@@ -18,6 +18,8 @@ import com.devaxo.templeoftheaxolotl.mixin.AxoliteArrowStackAccessor;
 public final class SiphonEvents {
     private record Strike(ServerPlayer owner, ItemStack weapon) {}
     private static final ThreadLocal<Strike> SECONDARY = new ThreadLocal<>();
+    /** Server-thread context for lightning, Starfall, and other secondary strikes. */
+    public static boolean isSecondaryDamage() { return SECONDARY.get() != null; }
     public static boolean secondary(net.minecraft.world.entity.player.Player owner, ItemStack weapon, java.util.function.BooleanSupplier hit) {
         if (!(owner instanceof ServerPlayer p)) return hit.getAsBoolean();
         Strike old=SECONDARY.get();

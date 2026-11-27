@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/pearl_bricks_glimmer_v07"
+      }
+    ]
+  }
+}

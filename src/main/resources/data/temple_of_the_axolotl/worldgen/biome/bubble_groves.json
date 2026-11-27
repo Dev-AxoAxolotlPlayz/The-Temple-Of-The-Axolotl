@@ -1,0 +1,74 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.61,
+  "downfall": 0.84,
+  "effects": {
+    "fog_color": 9362923,
+    "water_color": 5879015,
+    "water_fog_color": 2317721,
+    "sky_color": 11770597
+  },
+  "spawners": {
+    "water_ambient": [
+      {
+        "type": "temple_of_the_axolotl:giant_basket_star",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:sawtooth_eel",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:abyssal_jellyfish",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:tropical_fish",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "temple_of_the_axolotl:giant_oarfish",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:leedsichthys",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:dolphin",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

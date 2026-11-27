@@ -32,6 +32,7 @@ public class CosmicBrewingBlock extends BaseEntityBlock {
  @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
   if(!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof CosmicBrewingEntity e){
    net.minecraft.world.Containers.dropContents(level,pos,e.items);
+   net.minecraft.world.Containers.dropContents(level,pos,e.filters);
   }
   super.onRemove(state,level,pos,next,moving);
  }

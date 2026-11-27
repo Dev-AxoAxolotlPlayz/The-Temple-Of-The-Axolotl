@@ -13,9 +13,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.model.PlayerModel;
 @EventBusSubscriber(modid="temple_of_the_axolotl",value=Dist.CLIENT)
 public final class PromiseWearableRender {
  private static boolean renderingBody;
@@ -37,19 +37,46 @@ public final class PromiseWearableRender {
  }
  static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl",p);}
  static final ResourceLocation TEX=id("textures/entity/axoluthus_promise.png");
+ // Full Promise emissiveness comes from MAX_LIGHT supplied to every vertex.
+ // The authored glowmask and base texture are pixel-identical, with binary
+ // alpha (0 or 255), so a translucent blending pass is unnecessary.
+ // entityTranslucentEmissive uses a late translucent draw bucket and can be
+ // incorrectly obscured/sorted against distant portals or other translucent
+ // world geometry. The cutout entity pass writes depth reliably while still
+ // rendering the entire wearable mesh at full brightness, including in the
+ // chestplate layer and first-person body replay.
+ private static final RenderType PROMISE_FULLBRIGHT=RenderType.entityCutoutNoCull(TEX);
+ // Swimming uses a separate root pitch from regular IK/mining/locomotion.
+ // The tentacle chains grow along local +Z; positive local X rotates them
+ // toward model -Y, i.e. down the torso toward the player's feet.
+ private static final float SWIM_ROOT_DOWN_DEGREES=55f;
+ private static final float SWIM_ROOT_FEET_BONUS_DEGREES=35f;
  static final Map<UUID, Map<String,float[]>> POSES=new WeakHashMap<>();
  static Map<String,float[]> currentPose;
  static float blend;
  static final Map<UUID,Long> TIMES=new WeakHashMap<>();
  static JsonArray bones; static JsonObject animations; static boolean failed; static Vec3 tip; static Vec3 tangent; static Vec3 target; static Vec3 renderTarget; static PromiseRig.Chain chain; static boolean swimmingStroke; static double strokeTime;
+ // Keep the stroke phase continuous when Space boost toggles. Multiplying the
+ // absolute world tick by 1.5 would jump the tentacles to a different pose.
+ private static final class SwimClock { double lastTick = Double.NaN; double phase; }
+ private static final Map<UUID, SwimClock> SWIM_CLOCKS = new HashMap<>();
+ private static Object swimClockWorld;
+ private static double swimClock(AbstractClientPlayer player,float partial){
+   Object world=Minecraft.getInstance().level;
+   if(swimClockWorld!=world){SWIM_CLOCKS.clear();swimClockWorld=world;}
+   var clock=SWIM_CLOCKS.computeIfAbsent(player.getUUID(),k->new SwimClock());
+   double now=player.tickCount+partial;
+   if(!Double.isFinite(clock.lastTick)||now<clock.lastTick||now-clock.lastTick>40){clock.phase=now;clock.lastTick=now;}
+   else{clock.phase+=(now-clock.lastTick)*(com.devaxo.templeoftheaxolotl.event.PromiseOxygenSwimBoost.isVisuallyBoosting(player)?1.5:1.0);clock.lastTick=now;}
+   return clock.phase;
+ }
+
  static JsonObject load(String path)throws IOException{try(var r=Minecraft.getInstance().getResourceManager().getResourceOrThrow(id(path)).openAsReader()){return JsonParser.parseReader(r).getAsJsonObject();}}
  static float[] vec(JsonObject o,String k){if(!o.has(k))return new float[3];var a=o.getAsJsonArray(k);return new float[]{a.get(0).getAsFloat(),a.get(1).getAsFloat(),a.size()>2?a.get(2).getAsFloat():0};}
- @SubscribeEvent public static void draw(RenderPlayerEvent.Post e){
- if(e.getEntity()==Minecraft.getInstance().player&&Minecraft.getInstance().options.getCameraType().isFirstPerson())return;
- render(e.getEntity(),e.getPoseStack(),e.getMultiBufferSource(),e.getPackedLight(),e.getPartialTick(),true);
- }
  @SubscribeEvent public static void firstPerson(RenderLevelStageEvent e){
- var mc=Minecraft.getInstance();if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||mc.player==null||mc.getCameraEntity()!=mc.player||!mc.options.getCameraType().isFirstPerson())return;
+ var mc=Minecraft.getInstance();if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||mc.player==null||mc.screen!=null||mc.getCameraEntity()!=mc.player||!mc.options.getCameraType().isFirstPerson())return;
+ // Riptide rotates the player model; never replay the first-person body during spin.
+ if(mc.player.isAutoSpinAttack())return;
  var snap=PromiseVisualState.get(mc.player.getUUID());if(!snap.equipped()||mc.player.isInvisible())return;
  float partial=e.getPartialTick().getGameTimeDeltaPartialTick(false);
  var pose=e.getPoseStack();var offset=mc.player.getPosition(partial).subtract(e.getCamera().getPosition());
@@ -66,24 +93,53 @@ public final class PromiseWearableRender {
      try{pr.render(mc.player,mc.player.getYRot(),partial,pose,buffers,light);}
      finally{pose.popPose();renderingBody=false;model.head.visible=head;model.hat.visible=hat;}
    }
-   render(mc.player,pose,buffers,light,partial,true);
+   // The registered chestplate layer renders during PlayerRenderer.render,
+   // with the exact animated torso ModelPart already prepared by vanilla.
  }finally{bodyOffset=Vec3.ZERO;renderingBody=false;pose.popPose();}
  buffers.endBatch();
  }
- static void render(net.minecraft.world.entity.player.Player player,PoseStack pose,MultiBufferSource buffers,int light,float partial,boolean physical){
+ static void renderChestplate(AbstractClientPlayer player,PlayerModel<AbstractClientPlayer> model,PoseStack pose,MultiBufferSource buffers,int light,float partial){
  var snap=PromiseVisualState.get(player.getUUID());if(!snap.equipped()||player.isInvisible()||failed)return;
  if(bones==null)try{bones=load("geo/axoluthus_promise.geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones");animations=load("animations/axoluthus_promise.animation.json").getAsJsonObject("animations");}catch(Exception ex){failed=true;return;}
- long now=System.nanoTime(); Long previous=TIMES.put(player.getUUID(),now);
- blend=previous==null?1:(float)(1-Math.exp(-14*Math.min(.1,Math.max(0,(now-previous)*1e-9))));
- currentPose=POSES.computeIfAbsent(player.getUUID(),k->new HashMap<>());
- float yaw=180-net.minecraft.util.Mth.rotLerp(partial,player.yBodyRotO,player.yBodyRot);
- pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(yaw));
- var vc=buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));
+ // GUI inventory preview is rendered in a different coordinate frame from the world.
+ // Never interpolate its bones against world-space IK or update world pose caches.
+ boolean inventoryPreview = Minecraft.getInstance().screen != null
+         && player == Minecraft.getInstance().player;
+ if (inventoryPreview) {
+     blend = 1.0F;
+     currentPose = new HashMap<>();
+ } else {
+     long now=System.nanoTime(); Long previous=TIMES.put(player.getUUID(),now);
+     blend=previous==null?1:(float)(1-Math.exp(-14*Math.min(.1,Math.max(0,(now-previous)*1e-9))));
+     currentPose=POSES.computeIfAbsent(player.getUUID(),k->new HashMap<>());
+ }
+ // Layer rendering supplies the same transformed coordinate frame as ordinary
+ // chest armor. Capture the player's feet in that frame BEFORE moving into the
+ // torso model part, so absolute server contacts still meet their world blocks.
+ var base=pose.last().pose().transformPosition(new org.joml.Vector3f(0,1.501f,0));
+ Vec3 renderOrigin=new Vec3(base.x,base.y,base.z);
+ pose.pushPose();
+ // Crucial: this is the actual animated body ModelPart, not a hand-authored
+ // crouch/swim/Elytra rotation. It inherits all upstream renderer transforms.
+ model.body.translateAndRotate(pose);
+ // Blockbench exports these bones in model coordinates (Y up, 24px player).
+ // Reconcile that with vanilla's body-part coordinates (Y down from shoulder).
+ pose.scale(-1,-1,1);
+ pose.translate(0,-24.0/16.0,0);
+ var vc=buffers.getBuffer(PROMISE_FULLBRIGHT);
+ // Even when the world is dark, the entire Promise mesh retains its own light.
+ light=0x00F000F0;
 
+ strokeTime=swimClock(player,partial);
  float scale=1+.03f*snap.upgrade();
- for(var el:bones){var b=el.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("_Root_"))continue;pose.pushPose();float[] pivot=vec(b,"pivot");pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);tip=null;chain=PromiseRig.CHAINS.stream().filter(c->c.root().equals(name)).findFirst().orElse(null);int slot=PromiseRig.CHAINS.indexOf(chain);if(slot<0){pose.popPose();continue;}swimmingStroke=snap.mobility()&&slot%4>=2&&player.isInWater()&&player.isSwimming();strokeTime=player.tickCount+partial;var anim=animations.getAsJsonObject(snap.enabled(slot)?"active_tentacle_idle":"dormant_tentacle_idle").getAsJsonObject("bones");Vec3 contact=snap.enabled(slot)&&!swimmingStroke?snap.target(slot):null;target=contact==null?null:contact.subtract(player.getPosition(partial)).subtract(bodyOffset).yRot((float)Math.toRadians(-yaw));if(target!=null){pose.popPose();var q=pose.last().pose().transformPosition(new org.joml.Vector3f((float)target.x,(float)target.y,(float)target.z));renderTarget=new Vec3(q.x,q.y,q.z);pose.pushPose();pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);}drawBone(b,anim,pose,vc,light,physical && !(player==Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && !snap.enabled(slot)));pose.popPose(); if(tip!=null && contact!=null){var world=contact.subtract(player.getPosition(partial)).subtract(bodyOffset); var local=world.yRot((float)Math.toRadians(-yaw)); var end=pose.last().pose().transformPosition(new org.joml.Vector3f((float)local.x,(float)local.y,(float)local.z)); Vec3 endpoint=new Vec3(end.x,end.y,end.z);int face=snap.face(slot);
- if(slot%4>=2&&face>=0&&face<6){var f=net.minecraft.core.Direction.from3DDataValue(face);Vec3 n=new Vec3(f.getStepX(),f.getStepY(),f.getStepZ()).yRot((float)Math.toRadians(-yaw));var nd=pose.last().pose().transformDirection(new org.joml.Vector3f((float)n.x,(float)n.y,(float)n.z));Vec3 normal=new Vec3(nd.x,nd.y,nd.z).normalize();Vec3 neck=endpoint.add(normal.scale(.18));curve(buffers,tip,neck,tangent,true);cup(buffers,endpoint,normal,player.tickCount+partial);}
- else curve(buffers,tip,endpoint,tangent,slot%4>=2); vc=buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));}}
+ for(var el:bones){var b=el.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("_Root_"))continue;pose.pushPose();float[] pivot=vec(b,"pivot");pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);tip=null;chain=PromiseRig.CHAINS.stream().filter(c->c.root().equals(name)).findFirst().orElse(null);int slot=PromiseRig.CHAINS.indexOf(chain);if(slot<0){pose.popPose();continue;}swimmingStroke=!inventoryPreview&&snap.locomotionArm(slot)&&player.isInWater()&&player.isSwimming();var anim=animations.getAsJsonObject(snap.enabled(slot)?"active_tentacle_idle":"dormant_tentacle_idle").getAsJsonObject("bones");Vec3 contact=!inventoryPreview&&snap.enabled(slot)&&player.getSwimAmount(partial)<0.001f&&!swimmingStroke?snap.target(slot):null;
+ // The tentacle IK and its glowing contact geometry both work in the current
+ // render coordinate frame; do not rotate contacts with the wearer's torso.
+ renderTarget=contact==null?null:renderOrigin.add(contact.subtract(player.getPosition(partial)).subtract(bodyOffset));
+ target=renderTarget;
+drawBone(b,anim,pose,vc,light, !(player==Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && !snap.enabled(slot)));pose.popPose(); if(tip!=null && contact!=null){Vec3 endpoint=renderTarget;int face=snap.face(slot);
+ if(snap.locomotionArm(slot)&&face>=0&&face<6){var f=net.minecraft.core.Direction.from3DDataValue(face);Vec3 normal=new Vec3(f.getStepX(),f.getStepY(),f.getStepZ());Vec3 neck=endpoint.add(normal.scale(.18));curve(buffers,tip,neck,tangent,true);cup(buffers,endpoint,normal,player.tickCount+partial);}
+ else curve(buffers,tip,endpoint,tangent,snap.locomotionArm(slot)); vc=buffers.getBuffer(PROMISE_FULLBRIGHT);}}
  pose.popPose();}
  static void drawBone(JsonObject b,JsonObject anim,PoseStack pose,VertexConsumer vc,int light,boolean physical){
  String name=b.get("name").getAsString();float[] p=vec(b,"pivot"),r=vec(b,"rotation");if(anim.has(name)){var a=anim.getAsJsonObject(name);if(a.has("rotation")&&a.get("rotation").isJsonObject()){var rr=vec(a.getAsJsonObject("rotation"),"vector");for(int i=0;i<3;i++)r[i]+=rr[i];}}
@@ -101,7 +157,29 @@ public final class PromiseWearableRender {
    }
  }
 
- if(swimmingStroke && chain!=null){int i=chain.bones().indexOf(name);if(i>=0){double phase=(strokeTime%24)/24.0;double wave=Math.cos(phase*2*Math.PI-i*.32);r[0]=(float)PromiseRig.clampX(5*wave);r[1]=(float)PromiseRig.clampY(chain,(chain.left()?1:-1)*(5+5*wave));r[2]=(float)PromiseRig.clampZ(chain,i,(chain.left()?1:-1)*(12+10*Math.cos(phase*2*Math.PI)));}}
+ if(swimmingStroke && chain!=null){
+   int i=chain.bones().indexOf(name);
+   if(i>=0){
+     double phase=(strokeTime%24)/24.0;
+     double wave=Math.cos(phase*2*Math.PI-i*.32);
+     if(i==0){
+       // All six locomotion roots aim down the actual animated torso to the
+       // feet during swimming: 55 degrees downward + 35 degrees extra tilt.
+       // Root pitch intentionally bypasses clampX(+/-7.5), which is for the
+       // smaller joint corrections in normal locomotion and swimming strokes.
+       r[0]=SWIM_ROOT_DOWN_DEGREES+SWIM_ROOT_FEET_BONUS_DEGREES;
+       // Keep the authored per-row fan-out instead of bunching all roots
+       // together. A small mirrored sway makes the propulsion look natural.
+       r[1]=(float)PromiseRig.clampY(chain,r[1]+(chain.left()?1:-1)*3*wave);
+       r[2]=(float)PromiseRig.clampZ(chain,0,r[2]+(chain.left()?1:-1)*3*wave);
+     }else{
+       // Distal segments retain the existing 24-tick traveling swim stroke.
+       r[0]=(float)PromiseRig.clampX(5*wave);
+       r[1]=(float)PromiseRig.clampY(chain,(chain.left()?1:-1)*(5+5*wave));
+       r[2]=(float)PromiseRig.clampZ(chain,i,(chain.left()?1:-1)*(12+10*Math.cos(phase*2*Math.PI)));
+     }
+   }
+ }
  float[] old=currentPose.get(name);
  if(old!=null)for(int i=0;i<3;i++)r[i]=old[i]+net.minecraft.util.Mth.wrapDegrees(r[i]-old[i])*blend;
  currentPose.put(name,r.clone());

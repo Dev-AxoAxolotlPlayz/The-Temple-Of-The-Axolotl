@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
+      "y": 0
+    },
+    "active=false,facing=east": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
+      "y": 0
+    },
+    "active=true,facing=east": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
+      "y": 270
+    }
+  }
+}

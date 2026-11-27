@@ -17,7 +17,8 @@ import software.bernie.geckolib.renderer.GeoBlockRenderer;
 /** Renders the complete Blockbench frame plus a pulsing translucent interior surface. */
 public final class WatergateRenderer extends GeoBlockRenderer<WatergateEntity> {
     private static final ResourceLocation PORTAL = ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
-    public WatergateRenderer(BlockEntityRendererProvider.Context context) { super(new WatergateModel()); }
+    public WatergateRenderer(BlockEntityRendererProvider.Context context) { super(new WatergateModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this)); }
 
     @Override public void render(WatergateEntity entity, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         pose.pushPose();
@@ -35,7 +36,9 @@ public final class WatergateRenderer extends GeoBlockRenderer<WatergateEntity> {
         // 9..13: fifth pair stays cyan while earlier pairs shut off every 20 ticks.
         int stage = entity.getAwakeningStage();
         int progress = entity.getChunkProgress();
-        if (stage >= 9 && stage < 14 || stage < 9 && progress != 0) {
+        boolean red = entity.rageMode();
+        boolean staged = entity.portalMode() != 0 || stage >= 9 && stage < 14 || stage < 9 && progress != 0;
+        if (staged) {
             VertexConsumer beamBuffer = buffers.getBuffer(RenderType.entityTranslucent(PORTAL));
             Matrix4f beamMatrix = pose.last().pose();
             // Coordinates relative to the Watergate controller at the bottom center.
@@ -50,14 +53,17 @@ public final class WatergateRenderer extends GeoBlockRenderer<WatergateEntity> {
             };
             for (int pair = 1; pair <= 5; pair++) {
                 int status = pair <= 4 ? ((progress >> ((pair - 1) * 2)) & 3) : 0;
-                boolean on = pair == 5 ? stage >= 9 && stage < 14
+                boolean useModePairs = entity.rageMode() || (entity.portalMode() == 1 && stage >= 14)
+                        || entity.visiblePairs() > 0;
+                boolean on = useModePairs ? pair <= entity.visiblePairs()
+                        : pair == 5 ? stage >= 9 && stage < 14
                         : stage >= 9 ? stage < 9 + pair : status != 0;
                 if (!on) continue;
                 boolean violet = stage < 9 && pair <= 4 && status == 1;
                 float[] target = endpoints[pair - 1];
                 for (int side = -1; side <= 1; side += 2) {
                     beam(beamBuffer, beamMatrix, 0.5f, 0.28f,
-                            0.5f + side * target[0], target[1], violet, overlay);
+                            0.5f + side * target[0], target[1], violet, red, overlay);
                 }
             }
         }
@@ -74,12 +80,12 @@ public final class WatergateRenderer extends GeoBlockRenderer<WatergateEntity> {
             // The frame geometry and the working horizontal alignment are unchanged.
             float zFront = .5f + 1f / 32f;
             float zBack = .5f - 1f / 32f;
-            panel(vc, matrix, -1f, 0f, zFront, 2f, 4f, u, pulse, light, overlay, 0, 0, 1);
-            panel(vc, matrix, 2f, 0f, zBack, -1f, 4f, u, pulse, light, overlay, 0, 0, -1);
-            edge(vc, matrix, -1f, 0f, zBack, -1f, 4f, zFront, pulse, light, overlay, -1, 0, 0);
-            edge(vc, matrix, 2f, 0f, zFront, 2f, 4f, zBack, pulse, light, overlay, 1, 0, 0);
-            cap(vc, matrix, -1f, 4f, zFront, 2f, zBack, pulse, light, overlay, 0, 1, 0);
-            cap(vc, matrix, -1f, 0f, zBack, 2f, zFront, pulse, light, overlay, 0, -1, 0);
+            panel(vc, matrix, -1f, 0f, zFront, 2f, 4f, u, pulse, light, overlay, red, 0, 0, 1);
+            panel(vc, matrix, 2f, 0f, zBack, -1f, 4f, u, pulse, light, overlay, red, 0, 0, -1);
+            edge(vc, matrix, -1f, 0f, zBack, -1f, 4f, zFront, pulse, light, overlay, red, -1, 0, 0);
+            edge(vc, matrix, 2f, 0f, zFront, 2f, 4f, zBack, pulse, light, overlay, red, 1, 0, 0);
+            cap(vc, matrix, -1f, 4f, zFront, 2f, zBack, pulse, light, overlay, red, 0, 1, 0);
+            cap(vc, matrix, -1f, 0f, zBack, 2f, zFront, pulse, light, overlay, red, 0, -1, 0);
         }
         pose.popPose();
     }
@@ -92,53 +98,53 @@ public final class WatergateRenderer extends GeoBlockRenderer<WatergateEntity> {
     }
 
     private static void beam(VertexConsumer vc, Matrix4f m, float x1, float y1,
-                             float x2, float y2, boolean violet, int overlay) {
+                             float x2, float y2, boolean violet, boolean red, int overlay) {
         float z = 0.50f;
         float half = .035f;
-        beamPoint(vc,m,x1-half,y1,z, 0,0,violet,overlay);
-        beamPoint(vc,m,x1+half,y1,z, 1,0,violet,overlay);
-        beamPoint(vc,m,x2+half,y2,z, 1,1,violet,overlay);
-        beamPoint(vc,m,x2-half,y2,z, 0,1,violet,overlay);
-        beamPoint(vc,m,x2-half,y2,z, 0,1,violet,overlay);
-        beamPoint(vc,m,x2+half,y2,z, 1,1,violet,overlay);
-        beamPoint(vc,m,x1+half,y1,z, 1,0,violet,overlay);
-        beamPoint(vc,m,x1-half,y1,z, 0,0,violet,overlay);
+        beamPoint(vc,m,x1-half,y1,z, 0,0,violet,red,overlay);
+        beamPoint(vc,m,x1+half,y1,z, 1,0,violet,red,overlay);
+        beamPoint(vc,m,x2+half,y2,z, 1,1,violet,red,overlay);
+        beamPoint(vc,m,x2-half,y2,z, 0,1,violet,red,overlay);
+        beamPoint(vc,m,x2-half,y2,z, 0,1,violet,red,overlay);
+        beamPoint(vc,m,x2+half,y2,z, 1,1,violet,red,overlay);
+        beamPoint(vc,m,x1+half,y1,z, 1,0,violet,red,overlay);
+        beamPoint(vc,m,x1-half,y1,z, 0,0,violet,red,overlay);
     }
     private static void beamPoint(VertexConsumer vc, Matrix4f m, float x,float y,float z,
-                                  float u, float v, boolean violet,int overlay) {
+                                  float u, float v, boolean violet,boolean red,int overlay) {
         vc.addVertex(m,x,y,z)
-          .setColor(violet ? 166 : 55, violet ? 94 : 242, violet ? 255 : 245, 230)
+          .setColor(red ? 211 : violet ? 166 : 55, red ? 28 : violet ? 94 : 242, red ? 36 : violet ? 255 : 245, 230)
           .setUv(u,v).setOverlay(overlay).setLight(0x00F000F0).setNormal(0,0,1);
     }
 
     private static void panel(VertexConsumer vc, Matrix4f m, float l, float b, float z,
-                              float r, float t, float u, float a, int light, int overlay,
+                              float r, float t, float u, float a, int light, int overlay, boolean red,
                               float nx, float ny, float nz) {
-        point(vc,m,l,b,z,u,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,r,b,z,u+1,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,r,t,z,u+1,1,a,light,overlay,nx,ny,nz);
-        point(vc,m,l,t,z,u,1,a,light,overlay,nx,ny,nz);
+        point(vc,m,l,b,z,u,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,r,b,z,u+1,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,r,t,z,u+1,1,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,l,t,z,u,1,a,light,overlay,red,nx,ny,nz);
     }
     private static void edge(VertexConsumer vc, Matrix4f m, float x1,float y1,float z1,
-                             float x2,float y2,float z2,float a,int light,int overlay,
+                             float x2,float y2,float z2,float a,int light,int overlay, boolean red,
                              float nx,float ny,float nz) {
-        point(vc,m,x1,y1,z1,0,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,x2,y1,z2,1,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,x2,y2,z2,1,1,a,light,overlay,nx,ny,nz);
-        point(vc,m,x1,y2,z1,0,1,a,light,overlay,nx,ny,nz);
+        point(vc,m,x1,y1,z1,0,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x2,y1,z2,1,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x2,y2,z2,1,1,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x1,y2,z1,0,1,a,light,overlay,red,nx,ny,nz);
     }
     private static void cap(VertexConsumer vc, Matrix4f m, float x1,float y,float z1,
-                            float x2,float z2,float a,int light,int overlay,
+                            float x2,float z2,float a,int light,int overlay, boolean red,
                             float nx,float ny,float nz) {
-        point(vc,m,x1,y,z1,0,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,x2,y,z1,1,0,a,light,overlay,nx,ny,nz);
-        point(vc,m,x2,y,z2,1,1,a,light,overlay,nx,ny,nz);
-        point(vc,m,x1,y,z2,0,1,a,light,overlay,nx,ny,nz);
+        point(vc,m,x1,y,z1,0,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x2,y,z1,1,0,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x2,y,z2,1,1,a,light,overlay,red,nx,ny,nz);
+        point(vc,m,x1,y,z2,0,1,a,light,overlay,red,nx,ny,nz);
     }
     private static void point(VertexConsumer vc, Matrix4f m, float x,float y,float z,
-                              float u,float v,float a,int light,int overlay,
+                              float u,float v,float a,int light,int overlay,boolean red,
                               float nx,float ny,float nz) {
-        vc.addVertex(m,x,y,z).setColor(50,221,230,115).setUv(u,v)
+        vc.addVertex(m,x,y,z).setColor(red ? 184 : 50, red ? 18 : 221, red ? 27 : 230, 145).setUv(u,v)
           .setOverlay(overlay).setLight(0x00F000F0).setNormal(nx,ny,nz);
     }
 }

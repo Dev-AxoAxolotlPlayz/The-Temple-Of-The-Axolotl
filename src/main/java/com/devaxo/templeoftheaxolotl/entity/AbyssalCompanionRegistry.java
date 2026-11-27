@@ -25,7 +25,16 @@ public final class AbyssalCompanionRegistry {
         if (tag.getString("State").equals("stored") || tag.getString("State").equals("revive") || tag.getString("State").equals("pending")) return;
         tag.putString("Name", axo.getName().getString()); tag.putString("State", "active");
         tag.putBoolean("CustomNamed", axo.hasCustomName());
-        copyStyledName(tag, axo.saveWithoutId(new CompoundTag()));
+        CompoundTag noodleSnapshot = axo.saveWithoutId(new CompoundTag());
+        copyStyledName(tag, noodleSnapshot);
+        tag.putFloat("NoodleHealth", axo.getHealth());
+        tag.putFloat("NoodleMaxHealth", axo.getMaxHealth());
+        if (noodleSnapshot.contains("NoodleInnates", net.minecraft.nbt.Tag.TAG_LIST))
+            tag.put("NoodleInnates", noodleSnapshot.getList("NoodleInnates", net.minecraft.nbt.Tag.TAG_STRING).copy());
+        if (noodleSnapshot.contains("NoodleMedalGroups", net.minecraft.nbt.Tag.TAG_LIST))
+            tag.put("NoodleMedalGroups", noodleSnapshot.getList("NoodleMedalGroups", net.minecraft.nbt.Tag.TAG_STRING).copy());
+        if (noodleSnapshot.contains("NoodleInnateSlots", net.minecraft.nbt.Tag.TAG_INT))
+            tag.putInt("NoodleInnateSlots", noodleSnapshot.getInt("NoodleInnateSlots"));
         tag.putString("Category", "Abyssal");
         tag.putUUID("UUID", axo.getUUID()); all.put(key(axo.getUUID()), tag); commit(player, all);
     }
@@ -211,8 +220,24 @@ public final class AbyssalCompanionRegistry {
                     all.put(id, entry);
                 }
         commit(player, all);
+        // Docking is derived from the live, powered Conduit; never trust a stored
+        // registry status or an unloaded Noodle as proof of physical docking.
+        CompoundTag publicEntries = publicRoster(all);
+        for (String id : publicEntries.getAllKeys()) {
+            UUID noodleId;
+            try { noodleId = UUID.fromString(id); }
+            catch (IllegalArgumentException badKey) { continue; }
+            var dock = activeDock(player, noodleId);
+            if (dock == null) continue;
+            CompoundTag shown = publicEntries.getCompound(id);
+            shown.putBoolean("ReefDocked", true);
+            shown.putInt("DockX", dock.pos().getX());
+            shown.putInt("DockY", dock.pos().getY());
+            shown.putInt("DockZ", dock.pos().getZ());
+            shown.putString("DockDimension", dock.level().dimension().location().toString());
+        }
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
-                new com.devaxo.templeoftheaxolotl.network.AbyssalRosterPayload(publicRoster(all).toString()));
+                new com.devaxo.templeoftheaxolotl.network.AbyssalRosterPayload(publicEntries.toString()));
     }
     /** Copies vanilla's serialized custom-name component verbatim, never flattening
      * Celestial Anvil fonts/colors into plain strings. */
@@ -249,6 +274,22 @@ public final class AbyssalCompanionRegistry {
             if (!styledName.isBlank()) entry.putString("StyledName", styledName);
             entry.putString("State", original.getString("State"));
             entry.putString("Category", original.getString("Category").isEmpty() ? "Abyssal" : original.getString("Category"));
+            // Academy: expose only the training/health fields needed by the client.
+            // Active companions carry these on their registry entry; recalled ones
+            // may have them only in their preserved entity snapshot.
+            CompoundTag savedNoodle = original.getCompound("Entity");
+            for (String field : new String[]{"NoodleInnates", "NoodleMedalGroups", "NoodleInnateSlots"}) {
+                if (original.contains(field)) entry.put(field, original.get(field).copy());
+                else if (savedNoodle.contains(field)) entry.put(field, savedNoodle.get(field).copy());
+            }
+            if (original.contains("NoodleHealth", net.minecraft.nbt.Tag.TAG_FLOAT))
+                entry.putFloat("NoodleHealth", original.getFloat("NoodleHealth"));
+            else if (savedNoodle.contains("Health", net.minecraft.nbt.Tag.TAG_FLOAT))
+                entry.putFloat("NoodleHealth", savedNoodle.getFloat("Health"));
+            if (original.contains("NoodleMaxHealth", net.minecraft.nbt.Tag.TAG_FLOAT))
+                entry.putFloat("NoodleMaxHealth", original.getFloat("NoodleMaxHealth"));
+            else if (savedNoodle.contains("NoodleMaxHealth", net.minecraft.nbt.Tag.TAG_FLOAT))
+                entry.putFloat("NoodleMaxHealth", savedNoodle.getFloat("NoodleMaxHealth"));
             view.put(key, entry);
         }
         return view;
@@ -347,10 +388,101 @@ public final class AbyssalCompanionRegistry {
         }
         axo.setUUID(id);
         axo.moveTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, player.getYRot(), 0);
-        if (state.equals("revive")) axo.setHealth(axo.getMaxHealth());
         if (!level.addFreshEntity(axo)) return;
+        // The owner-authorized Lectern + Moai summons are full-heal rituals,
+        // including an injured Axoluthu summoned from storage (not just death).
+        if (state.equals("revive") || validShrine(player)) axo.setHealth(axo.getMaxHealth());
         entry.putString("State", "active"); all.put(key(id), entry); commit(player, all); sync(player);
         player.sendSystemMessage(Component.literal(state.equals("revive") ? "Axoluthu revived!" : "Axoluthu summoned!"));
+    }
+    /** Registry-backed selection; no name-based identity and no revive bypass. */
+    public static java.util.List<UUID> dockableNoodles(ServerPlayer owner) {
+        CompoundTag entries = all(owner);
+        java.util.List<UUID> result = new java.util.ArrayList<>();
+        for (String key : entries.getAllKeys()) {
+            CompoundTag entry = entries.getCompound(key);
+            if (!"Abyssal".equals(entry.getString("Category")) || !entry.hasUUID("UUID")) continue;
+            UUID id = entry.getUUID("UUID");
+            if (!key.equals(id.toString())) continue;
+            String state = entry.getString("State");
+            if ("active".equals(state) || "stored".equals(state)) result.add(id);
+        }
+        result.sort(java.util.Comparator.comparing(UUID::toString));
+        return result;
+    }
+    public static String dockingName(ServerPlayer owner, UUID id) {
+        return all(owner).getCompound(key(id)).getString("Name");
+    }
+    public static String dockingState(ServerPlayer owner, UUID id) {
+        return all(owner).getCompound(key(id)).getString("State");
+    }
+    public record LiveDock(ServerLevel level, BlockPos pos) {}
+
+    /** Authoritative live Conduit seat. Independent of network power or overload. */
+    public static LiveDock activeDock(ServerPlayer owner, UUID noodleId) {
+        if (owner == null || noodleId == null) return null;
+        for (ServerLevel dimension : owner.server.getAllLevels()) {
+            Entity entity = dimension.getEntity(noodleId);
+            if (!(entity instanceof AbyssalAxolotlEntity noodle) || !noodle.isAlive()
+                    || !noodle.isTame() || !owner.getUUID().equals(noodle.getOwnerUUID())
+                    || !noodle.isOrderedToSit()) continue;
+            CompoundTag target = noodle.getPersistentData().getCompound("ReefDockTarget");
+            if (!target.contains("Pos", net.minecraft.nbt.Tag.TAG_LONG)
+                    || !dimension.dimension().location().toString().equals(target.getString("Dimension"))) continue;
+            BlockPos pos = BlockPos.of(target.getLong("Pos"));
+            if (!dimension.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) continue;
+            if (!(dimension.getBlockEntity(pos) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit)
+                    || !conduit.isAssignedTo(noodleId)
+                    || !owner.getUUID().equals(conduit.assignedOwnerId())) continue;
+            if (noodle.blockPosition().getX() == pos.getX() && noodle.blockPosition().getZ() == pos.getZ()
+                    && noodle.blockPosition().getY() == pos.getY() + 1) return new LiveDock(dimension, pos);
+        }
+        return null;
+    }
+    /** Explicit owner selection. Restore only stored Noodles, never missing active entities. */
+    public static boolean dockAtConduit(ServerPlayer owner, UUID id, ServerLevel destination, BlockPos conduitPos) {
+        if (!dockableNoodles(owner).contains(id)) return false;
+        if (!(destination.getBlockEntity(conduitPos) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity)) return false;
+        BlockPos seat = conduitPos.above();
+        if (!destination.getBlockState(seat).getCollisionShape(destination, seat).isEmpty()
+                || !destination.getBlockState(seat.above()).getCollisionShape(destination, seat.above()).isEmpty()) return false;
+        CompoundTag entries = all(owner), entry = entries.getCompound(key(id));
+        String state = entry.getString("State");
+        if ("active".equals(state)) {
+            for (ServerLevel dimension : owner.server.getAllLevels()) {
+                Entity entity = dimension.getEntity(id);
+                if (entity instanceof AbyssalAxolotlEntity axo && axo.isTame()
+                        && owner.getUUID().equals(axo.getOwnerUUID())) {
+                    if (dimension != destination) return false; // No cross-dimensional teleport for active Noodles.
+                    axo.setOrderedToSit(false);
+                    CompoundTag target = new CompoundTag();
+                    target.putLong("Pos", conduitPos.asLong());
+                    target.putString("Dimension", destination.dimension().location().toString());
+                    axo.getPersistentData().put("ReefDockTarget", target);
+                    return true;
+                }
+                if (entity != null) return false;
+            }
+            return false; // Unloaded active companion: never manufacture a duplicate.
+        }
+        if (!"stored".equals(state) || !entry.contains("Entity", net.minecraft.nbt.Tag.TAG_COMPOUND)) return false;
+        for (ServerLevel dimension : owner.server.getAllLevels()) if (dimension.getEntity(id) != null) return false;
+        AbyssalAxolotlEntity axo = ModEntities.ABYSSAL_AXOLOTL.get().create(destination);
+        if (axo == null) return false;
+        try { axo.load(entry.getCompound("Entity").copy()); }
+        catch (RuntimeException error) {
+            TempleOfTheAxolotl.LOGGER.error("Reef.IO failed to restore stored Noodle {}", id, error);
+            return false;
+        }
+        axo.setUUID(id);
+        axo.moveTo(seat.getX()+0.5, seat.getY(), seat.getZ()+0.5, 0, 0);
+        if (!axo.isTame() || !owner.getUUID().equals(axo.getOwnerUUID())) return false;
+        axo.setOrderedToSit(true);
+        if (!destination.addFreshEntity(axo)) return false;
+        entry.putString("State", "active"); entries.put(key(id), entry); commit(owner, entries); sync(owner);
+        destination.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,
+                axo.getX(), axo.getY()+0.5, axo.getZ(), 15, .3, .3, .3, .05);
+        return true;
     }
     public static void action(ServerPlayer player, UUID id) {
         CompoundTag all = all(player);
@@ -383,6 +515,22 @@ public final class AbyssalCompanionRegistry {
             return;
         }
         String state = tag.getString("State");
+        if ("active".equals(state)) {
+            // A docked companion's Registry action is UNDOCK, not Recall.
+            // Validate the live seating, frequency and ownership via activeDock;
+            // clearAssignment also re-checks the owning player server-side.
+            LiveDock dock = activeDock(player, id);
+            if (dock != null) {
+                if (dock.level().getBlockEntity(dock.pos()) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit
+                        && conduit.isAssignedTo(id) && conduit.clearAssignment(player)) {
+                    player.sendSystemMessage(Component.literal("Noodle undocked from its OowoO Conduit."));
+                } else {
+                    player.sendSystemMessage(Component.literal("Unable to undock this Noodle. The Conduit is no longer available."));
+                }
+                sync(player);
+                return;
+            }
+        }
         if (!state.equals("active") && !state.equals("pending") && !state.equals("stored") && !state.equals("revive")) {
             player.sendSystemMessage(Component.literal("Companion has unknown registry state: '" + state + "'. Entry preserved for recovery."));
             return;
@@ -457,7 +605,7 @@ public final class AbyssalCompanionRegistry {
                 return;
             }
             axo.setUUID(id); axo.moveTo(spot.getX()+0.5, spot.getY(), spot.getZ()+0.5, player.getYRot(), 0);
-            if (state.equals("revive")) { axo.setHealth(axo.getMaxHealth()); axo.setGuarding(false); }
+            if (state.equals("revive")) axo.setGuarding(false);
             if (!player.getUUID().equals(axo.getOwnerUUID()) || !axo.isTame()) {
                 player.sendSystemMessage(Component.literal("Cannot summon: saved companion owner/taming data does not match. Entry preserved for recovery."));
                 return;
@@ -466,6 +614,10 @@ public final class AbyssalCompanionRegistry {
                 player.sendSystemMessage(Component.literal("Cannot summon: world rejected the entity. Entry preserved for recovery."));
                 return;
             }
+            // The Lectern + Moai fully heals even an injured, living Noodle
+            // recalled to storage. Revival already requires a valid shrine.
+            // Read/load has now recalculated legacy HP and Innate bonuses.
+            if (state.equals("revive") || validShrine(player)) axo.setHealth(axo.getMaxHealth());
             tag.putString("State", "active"); all.put(key(id), tag); commit(player, all);
             player.sendSystemMessage(Component.literal(axo.getName().getString() + " summoned."));
         }
@@ -539,7 +691,7 @@ public final class AbyssalCompanionRegistry {
                 return;
             }
             restored.setUUID(id);
-            if (state.equals("revive")) restored.setHealth(restored.getMaxHealth());
+            // Heal after a successful spawn, for both stored and revived companions.
             if (!restored.isTame() || !player.getUUID().equals(restored.getOwnerUUID())) {
                 player.sendSystemMessage(Component.literal("Saved companion ownership mismatch; original snapshot preserved."));
                 return;
@@ -554,6 +706,9 @@ public final class AbyssalCompanionRegistry {
                 player.sendSystemMessage(Component.literal("World rejected companion; saved snapshot preserved."));
                 return;
             }
+            // Valid Lectern + Moai summons heal living companions too;
+            // ordinary non-shrine recalls/summons keep their current health.
+            if (state.equals("revive") || validShrine(player)) restored.setHealth(restored.getMaxHealth());
             tag.putString("State", "active");
             tag.remove("Entity");
             tag.putString("Dimension", level.dimension().location().toString());

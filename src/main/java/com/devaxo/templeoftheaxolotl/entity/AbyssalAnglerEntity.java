@@ -13,10 +13,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** Abyss swimmer with model-fitted entity dimensions. */
 public class AbyssalAnglerEntity extends PathfinderMob implements GeoEntity {
-    // Abyss inhabitants persist across player-distance despawn checks.
+    // Naturally roaming wildlife must release its spawn slot after players leave.
+    // Vanilla's persistence checks still protect renamed and explicitly persistent mobs.
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return false;
+        return super.removeWhenFarAway(distanceToClosestPlayer);
     }
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -24,7 +25,7 @@ public class AbyssalAnglerEntity extends PathfinderMob implements GeoEntity {
         super(type, level);
         this.moveControl = new net.minecraft.world.entity.ai.control.MoveControl(this) {
             @Override public void tick() {
-                if (!AbyssalAnglerEntity.this.isInWater()) { super.tick(); return; }
+                if (!ThermoclineSwimming.inSwimmingFluid(AbyssalAnglerEntity.this)) { super.tick(); return; }
                 if (operation != Operation.MOVE_TO) { AbyssalAnglerEntity.this.setSpeed(0); return; }
                 Vec3 delta = new Vec3(wantedX - getX(), wantedY - getY(), wantedZ - getZ());
                 if (delta.lengthSqr() < 0.16) { AbyssalAnglerEntity.this.setSpeed(0); return; }
@@ -46,7 +47,7 @@ public class AbyssalAnglerEntity extends PathfinderMob implements GeoEntity {
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
     @Override public void travel(Vec3 input) {
-        if (isInWater()) {
+        if (ThermoclineSwimming.inSwimmingFluid(this)) {
             moveRelative(0.02F, input);
             move(MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.90));

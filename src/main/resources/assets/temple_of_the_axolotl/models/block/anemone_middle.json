@@ -1,0 +1,432 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "temple_of_the_axolotl:block/anemone_hd_0",
+    "tips": "temple_of_the_axolotl:block/anemone_hd_0_emissive",
+    "particle": "temple_of_the_axolotl:block/anemone_hd_0"
+  },
+  "elements": [
+    {
+      "from": [
+        5.2,
+        0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        16,
+        10.8
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "from": [
+        10.299999999999999,
+        0,
+        7.1
+      ],
+      "to": [
+        12.1,
+        15,
+        8.9
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.2,
+          5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        9.55134221798073,
+        0,
+        9.156920350996925
+      ],
+      "to": [
+        11.351342217980731,
+        15,
+        10.956920350996926
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.45134221798073,
+          5,
+          10.056920350996926
+        ],
+        "axis": "z",
+        "angle": 22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        7.655674168534176,
+        0,
+        10.251384809639065
+      ],
+      "to": [
+        9.455674168534177,
+        15,
+        12.051384809639066
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.555674168534177,
+          5,
+          11.151384809639065
+        ],
+        "axis": "x",
+        "angle": -22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0,
+        9.871281292110204
+      ],
+      "to": [
+        7.300000000000001,
+        15,
+        11.671281292110205
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.4,
+          5,
+          10.771281292110205
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        4.092983613485092,
+        0,
+        8.19446445864214
+      ],
+      "to": [
+        5.892983613485093,
+        15,
+        9.99446445864214
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.992983613485093,
+          5,
+          9.09446445864214
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        4.092983613485092,
+        0,
+        6.00553554135786
+      ],
+      "to": [
+        5.892983613485093,
+        15,
+        7.805535541357861
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.992983613485093,
+          5,
+          6.90553554135786
+        ],
+        "axis": "z",
+        "angle": 22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        5.499999999999998,
+        0,
+        4.328718707889797
+      ],
+      "to": [
+        7.299999999999999,
+        15,
+        6.128718707889798
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.399999999999999,
+          5,
+          5.228718707889797
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        7.655674168534176,
+        0,
+        3.948615190360934
+      ],
+      "to": [
+        9.455674168534177,
+        15,
+        5.748615190360934
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.555674168534177,
+          5,
+          4.848615190360934
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        9.551342217980729,
+        0,
+        5.043079649003072
+      ],
+      "to": [
+        11.35134221798073,
+        15,
+        6.843079649003073
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "down": {
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.451342217980729,
+          5,
+          5.943079649003073
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": true
+      }
+    }
+  ]
+}

@@ -85,6 +85,19 @@ public final class AbyssalCompanionRecovery {
             }
         }
     }
+    private static boolean isActivelyDocked(AbyssalAxolotlEntity axo, ServerPlayer owner) {
+        if (!(axo.level() instanceof ServerLevel level) || !axo.isAlive() ||
+                !axo.isTame() || !axo.isOrderedToSit() ||
+                !owner.getUUID().equals(axo.getOwnerUUID())) return false;
+        net.minecraft.core.BlockPos seat = axo.blockPosition();
+        net.minecraft.world.level.block.entity.BlockEntity block =
+                level.getBlockEntity(seat.below());
+        if (!(block instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit))
+            return false;
+        return conduit.isAssignedTo(axo.getUUID()) &&
+                owner.getUUID().equals(conduit.assignedOwnerId());
+    }
+
     private static void recallLoaded(ServerPlayer owner) {
         // Snapshot matches before removal: do not mutate the live entity collection
         // while iterating over it. Include Axoluthu as well as Abyssal Axolotls.
@@ -102,8 +115,12 @@ public final class AbyssalCompanionRecovery {
         }
         for (Entity entity : companions) {
             if (entity.isRemoved()) continue;
-            if (entity instanceof AbyssalAxolotlEntity axo)
+            if (entity instanceof AbyssalAxolotlEntity axo) {
+                // A Noodle serving as a live Reef.IO controller is a world fixture,
+                // not a following companion. Keep its original entity and UUID.
+                if (isActivelyDocked(axo, owner)) continue;
                 AbyssalCompanionRegistry.recallLoaded(owner, axo);
+            }
             else if (entity instanceof WaifuAxoluthuEntity axo)
                 AbyssalCompanionRegistry.recallAxoluthuOnLogout(owner, axo);
         }

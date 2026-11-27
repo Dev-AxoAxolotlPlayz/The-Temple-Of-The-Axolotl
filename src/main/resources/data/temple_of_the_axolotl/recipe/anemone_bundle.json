@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "JJJ",
+    "JJJ",
+    "JJJ"
+  ],
+  "key": {
+    "J": {
+      "item": "temple_of_the_axolotl:jellyfish_stinger"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:anemone_bundle",
+    "count": 1
+  }
+}

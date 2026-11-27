@@ -1,0 +1,33 @@
+{
+  "name": "Innate Synergies",
+  "category": "temple_of_the_axolotl:companions",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "When Innates Meet",
+      "text": "Certain Innates reveal secret effects when learned together. They work whether the powers came from separate medals, a filled Demi, or a Quasi. Multiple synergies can be active at once. In the Companion Registry, hover the heart circle beside a companion name to inspect active synergies."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Heavenly Lamplighter",
+      "text": "$(l)Ghost + Angelic$()$(br2)A flying companion can place hanging soul lanterns under suitable dark ceilings, while Ghost can still place its normal ground lanterns. Ceiling searching is limited to nearby loaded areas."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Phantom Prospector",
+      "text": "$(l)Ghost + Prospector$()$(br2)Prospector's bonus Fetch roll increases from 15% to 30%. Ghost's slower Fetch speed remains. Only one bonus roll is made per completed Fetch order."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Infernal Prospector",
+      "text": "$(l)Devilish + Prospector$()$(br2)When Prospector grants bonus materials, the bonus is automatically smelted if a valid smelting recipe exists. No fuel is required. Ordinary fetched materials remain unchanged."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Synergies Stack",
+      "text": "A companion with Ghost, Angelic, Devilish, and Prospector can activate Heavenly Lamplighter, Phantom Prospector, and Infernal Prospector together. The Registry heart-circle tooltip lists every active synergy. The five Innate slots are unchanged."
+    }
+  ]
+}

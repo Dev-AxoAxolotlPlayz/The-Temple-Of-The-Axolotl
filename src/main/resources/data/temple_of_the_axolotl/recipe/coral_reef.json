@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TNT",
+    "DCD",
+    "SDS"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tropical_fish"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "item": "temple_of_the_axolotl:stardust"
+    },
+    "C": {
+      "item": "temple_of_the_axolotl:coral_base"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:coral_reef",
+    "count": 1
+  }
+}

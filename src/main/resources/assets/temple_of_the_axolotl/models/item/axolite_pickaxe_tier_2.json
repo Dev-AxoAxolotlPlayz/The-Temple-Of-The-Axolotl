@@ -1,6 +1,27 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "minecraft:item/diamond_pickaxe"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_icon"
+  },
+  "perspectives": {
+    "thirdperson_righthand": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    },
+    "thirdperson_lefthand": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    },
+    "firstperson_righthand": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    },
+    "firstperson_lefthand": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    },
+    "ground": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    },
+    "fixed": {
+      "parent": "temple_of_the_axolotl:item/axolite_pickaxe_tier_2_3d"
+    }
   }
 }

@@ -14,10 +14,11 @@ public class NoodleMedalItem extends Item {
         super.appendHoverText(stack, context, lines, flag);
         String kind = NoodleInnates.kind(stack);
         if (kind.isEmpty()) { lines.add(Component.literal("Base medal - upgrade at a smithing table").withStyle(ChatFormatting.GRAY)); return; }
+        if (kind.equals("quasi")) { lines.add(Component.literal("Secret Quasi fusion: four Innates").withStyle(ChatFormatting.LIGHT_PURPLE)); }
         if (kind.equals("demi")) { lines.add(Component.literal("Fusion catalyst: combines two opposing medals").withStyle(ChatFormatting.AQUA)); return; }
         for (String trait : NoodleInnates.traits(stack))
             lines.add(Component.literal("Innate: " + trait.replace('_',' ')).withStyle(ChatFormatting.AQUA));
         lines.add(Component.literal("Capacity cost: " + NoodleInnates.cost(stack) + "/5").withStyle(ChatFormatting.GRAY));
-        if (NoodleInnates.fused(stack)) lines.add(Component.literal("Demi fusion").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (NoodleInnates.fused(stack) && !kind.equals("quasi")) lines.add(Component.literal("Demi fusion").withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 }

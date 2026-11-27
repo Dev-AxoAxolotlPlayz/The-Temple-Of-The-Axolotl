@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:item/generated",
+  "gui_light": "front",
   "textures": {
     "layer0": "temple_of_the_axolotl:item/temple_seeker_26"
   }

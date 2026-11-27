@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:abyssal_seafloor",
+    "temple_of_the_axolotl:abyssal_sandbars",
+    "temple_of_the_axolotl:abyssal_ravines",
+    "temple_of_the_axolotl:bubble_groves",
+    "temple_of_the_axolotl:abyssal_plateaus",
+    "temple_of_the_axolotl:abyssal_coral_shelves",
+    "temple_of_the_axolotl:abyssal_kelp_seas"
+  ]
+}

@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 public class TameableWrathRenderer extends GeoEntityRenderer<TameableWrathEntity> {
     public TameableWrathRenderer(EntityRendererProvider.Context context) {
         super(context, new TameableWrathModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         // Let the named tamed companion show its nameplate at normal viewing distance.
         addRenderLayer(new BlockAndItemGeoLayer<TameableWrathEntity>(this) {
             @Override

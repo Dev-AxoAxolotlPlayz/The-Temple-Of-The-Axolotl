@@ -3,12 +3,19 @@ import com.devaxo.templeoftheaxolotl.client.model.AxokrakenModel;
 import com.devaxo.templeoftheaxolotl.entity.AxokrakenEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AxokrakenRenderer extends GeoEntityRenderer<AxokrakenEntity> {
-    public AxokrakenRenderer(EntityRendererProvider.Context context) { super(context, new AxokrakenModel()); this.shadowRadius = 1.5F; }
+    @Override public RenderType getRenderType(AxokrakenEntity entity, ResourceLocation texture,
+                    MultiBufferSource buffers, float partialTick) {
+        return RenderType.entityCutoutNoCull(texture);
+    }
+    public AxokrakenRenderer(EntityRendererProvider.Context context) { super(context, new AxokrakenModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this)); this.shadowRadius = 1.5F; }
     @Override public void render(AxokrakenEntity entity, float yaw, float partialTick, PoseStack poseStack,
                                  MultiBufferSource buffers, int light) {
         poseStack.pushPose();

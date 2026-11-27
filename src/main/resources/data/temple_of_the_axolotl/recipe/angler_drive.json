@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BKB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "temple_of_the_axolotl:angler_bulb"
+    },
+    "B": {
+      "item": "temple_of_the_axolotl:ghostfish_drive"
+    },
+    "K": {
+      "item": "temple_of_the_axolotl:kraken_limb"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:angler_drive",
+    "count": 1
+  }
+}

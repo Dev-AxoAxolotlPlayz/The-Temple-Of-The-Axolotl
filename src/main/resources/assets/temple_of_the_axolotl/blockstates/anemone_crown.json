@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "waterlogged=true": [
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown_2",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown_3",
+        "weight": 1
+      }
+    ],
+    "waterlogged=false": [
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown_2",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/anemone_crown_3",
+        "weight": 1
+      }
+    ]
+  }
+}

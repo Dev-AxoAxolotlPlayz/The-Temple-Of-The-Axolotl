@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "temple_of_the_axolotl:polished_emerald"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:polished_emerald_bricks",
+    "count": 4
+  }
+}

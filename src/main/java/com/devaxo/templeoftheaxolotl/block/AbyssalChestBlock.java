@@ -52,7 +52,16 @@ public final class AbyssalChestBlock extends BaseEntityBlock {
             server.displayClientMessage(Component.literal("This Abyssal Chest belongs to another Repository."),true);
             return InteractionResult.FAIL;
         }
+        if (server.isShiftKeyDown()) {
+            chest.cycleIoMode();
+            server.displayClientMessage(Component.literal("Abyssal Chest Reef.IO: " + chest.modeName()), false);
+            return InteractionResult.CONSUME;
+        }
         server.openMenu(new SimpleMenuProvider((id,inv,who)->new CelestialRepositoryMenu(id,inv),Component.literal("Abyssal Chest")));
         return InteractionResult.CONSUME;
+    }
+    @Override @org.jetbrains.annotations.Nullable
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, AbyssalChestEntities.CHEST.get(), AbyssalChestEntity::serverTick);
     }
 }

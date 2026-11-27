@@ -3,6 +3,8 @@ package com.devaxo.templeoftheaxolotl.event;
 
 import com.devaxo.templeoftheaxolotl.TempleOfTheAxolotl;
 import com.devaxo.templeoftheaxolotl.item.ModItems;
+import com.devaxo.templeoftheaxolotl.entity.AbyssalJellyfishEntity;
+import com.devaxo.templeoftheaxolotl.entity.AbyssalAnglerEntity;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -113,6 +115,13 @@ public class LuckyStarsEvents {
 
         // Must be holding the enchanted Ring.
         if (!hasLuckyStars(player)) {
+            return;
+        }
+
+        // Reef.IO rare drops use dedicated bounded rerolls; never duplicate
+        // the entire loot table for jellyfish or anglerfish.
+        if (victim instanceof AbyssalJellyfishEntity
+                || victim instanceof AbyssalAnglerEntity) {
             return;
         }
 

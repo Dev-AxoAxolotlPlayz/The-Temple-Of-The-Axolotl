@@ -12,11 +12,12 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AxobloopRenderer extends GeoEntityRenderer<AxobloopEntity> {
     public AxobloopRenderer(EntityRendererProvider.Context context) {
         super(context, new AxobloopModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         this.shadowRadius = 0.0F;
     }
     @Override public RenderType getRenderType(AxobloopEntity animatable, ResourceLocation texture,
             MultiBufferSource bufferSource, float partialTick) {
-        return RenderType.entityTranslucent(texture);
+        return super.getRenderType(animatable, texture, bufferSource, partialTick);
     }
     @Override public void render(AxobloopEntity entity, float yaw, float partialTick,
             PoseStack poseStack, MultiBufferSource buffers, int light) {

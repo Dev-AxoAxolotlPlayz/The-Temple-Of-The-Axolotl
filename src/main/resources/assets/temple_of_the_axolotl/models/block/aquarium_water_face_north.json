@@ -1,0 +1,34 @@
+{
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "water": "temple_of_the_axolotl:block/aquarium_water",
+    "particle": "temple_of_the_axolotl:block/aquarium_water"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "to": [
+        15.9375,
+        15.9375,
+        15.9375
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": true
+    }
+  ]
+}

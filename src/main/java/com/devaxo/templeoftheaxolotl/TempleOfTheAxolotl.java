@@ -64,7 +64,6 @@ public class TempleOfTheAxolotl {
                                 // Temple portal (custom emerald-looking block)
                                 output.accept(ModBlocks.TEMPLE_PORTAL_ITEM.get());
                                 output.accept(ModBlocks.SHALLOWS_PORTAL_ITEM.get());
-                                output.accept(ModBlocks.ELDRITCH_WATERS_PORTAL_ITEM.get());
                                 output.accept(ModBlocks.SHALLOWS_EXIT_PORTAL_ITEM.get());
                 output.accept(ModBlocks.LORE_BLOCK_ITEM.get());
                 output.accept(ModBlocks.BROKEN_LORE_BLOCK_ITEM.get());
@@ -72,6 +71,16 @@ public class TempleOfTheAxolotl {
                 output.accept(ModBlocks.BROKEN_ABYSSAL_LORE_BLOCK_ITEM.get());
                                 output.accept(ModBlocks.DIARY_ITEM.get());
                                 output.accept(ModBlocks.FIELD_GUIDE_ITEM.get());
+                                // V32 Reef.IO placeable network components.
+                                output.accept(ModBlocks.OOWOO_CONDUIT_ITEM.get());
+                                output.accept(ModBlocks.CORAL_REEF_ITEM.get());
+                                output.accept(ModBlocks.REEF_DASHBOARD_ITEM.get());
+                                output.accept(ModBlocks.AQUARIUM_CABLE_ITEM.get());
+                                output.accept(ModBlocks.AQUARIUM_BLOCK_ITEM.get());
+                                output.accept(ModBlocks.STARRY_PEDESTAL_ITEM.get());
+                                output.accept(ModBlocks.CELESTIAL_TABLE_ITEM.get());
+                                output.accept(ModBlocks.CELESTIAL_GRINDSTONE_ITEM.get());
+                                output.accept(ModBlocks.DIVINE_CLUSTER_ITEM.get());
                                 output.accept(ModBlocks.SHIPYARD_CRANE_ITEM.get());
                                 output.accept(ModBlocks.ANNEALING_KILN_ITEM.get());
                                 output.accept(ModBlocks.AXOLITE_ORE_ITEM.get());
@@ -109,12 +118,19 @@ public class TempleOfTheAxolotl {
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.ShorkolotlPilotInput.Registration::register);
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.CelestialRadialWheel.Registration::register);
+            modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.EtherealAbyssNoClouds::register);
         }
+        // NeoForge MOD bus: avoid deprecated EventBusSubscriber.Bus.MOD annotation.
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.reef.ReefChunkTickets::register);
         // Register custom spawn-relative temple structure placement.
         com.devaxo.templeoftheaxolotl.abyss.WatergateEntities.TYPES.register(modEventBus);
         TempleWorldgenPlacements.PLACEMENTS.register(modEventBus);
         com.devaxo.templeoftheaxolotl.axolite.AxoliteWorldgen.FEATURES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.worldgen.ShallowsRuinStructures.STRUCTURES.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.worldgen.PearlVillageStructures.STRUCTURES.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.worldgen.PearlVillagePieceTypes.TYPES.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.worldgen.AbyssLandmarkRegistries.STRUCTURES.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.worldgen.AbyssLandmarkRegistries.PIECES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.worldgen.ShallowsRuinPieceTypes.TYPES.register(modEventBus);
         TempleRewardMenuTypes.MENUS.register(modEventBus);
         com.devaxo.templeoftheaxolotl.brewing.CosmicBrewingRegistries.BLOCKS.register(modEventBus);
@@ -126,6 +142,8 @@ public class TempleOfTheAxolotl {
         com.devaxo.templeoftheaxolotl.block.AbyssalChestEntities.TYPES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.compass.CelestialModulesMenuTypes.MENUS.register(modEventBus);
         com.devaxo.templeoftheaxolotl.repository.CelestialRepositoryMenuTypes.MENUS.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.MENUS.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.celestial.CelestialTableMenus.MENUS.register(modEventBus);
 
         com.devaxo.templeoftheaxolotl.kiln.KilnRegistries.ENTITIES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.kiln.KilnRegistries.MENUS.register(modEventBus);
@@ -134,10 +152,15 @@ public class TempleOfTheAxolotl {
 
         // Temple portal block and item registration (register once)
         ModBlocks.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.register(modEventBus);
+        // Reef.IO block entities must be bound before Conduit/Reef placement.
+        com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.TYPES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.shipyard.ShipyardRegistries.BLOCK_ENTITIES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.shipyard.ShipyardRegistries.MENUS.register(modEventBus);
         com.devaxo.templeoftheaxolotl.lore.LoreBlockEntities.TYPES.register(modEventBus);
         NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.abyss.AbyssTrialEvents());
+        NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.abyss.WatergateRageEvents());
+        NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.worldgen.PearlVillagePopulationEvents());
         NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.abyss.AbyssTerrainEvents());
 
         // Item registration
@@ -177,6 +200,8 @@ public class TempleOfTheAxolotl {
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.TridentFovPayload::register);
         modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.devaxo.templeoftheaxolotl.registry.CreativeBookFilter::filter);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.CelestialRadialStatePayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.CelestialQuickPocketsActionPayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.CelestialQuickPocketsStatePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.CelestialRadialOpenBookPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AxoluthuJournalPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AxoluthuProjectionSyncPayload::register);
@@ -184,12 +209,17 @@ public class TempleOfTheAxolotl {
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AxoluthuBlueprintClaimPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AbyssalLorePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.RepositoryRecipeFillPayload::register);
+        // Boss state is decided by the server and synced to each client for music priority.
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.WrathMusicStatePayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.EldritchMusicStatePayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.WatergateRumblePayload::register);
 
         // Explicit mod-bus lifecycle/network registrations (no deprecated annotation bus selectors).
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.BedrockMiningPayload.Registration::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.CelestialJumpNetworking.Registration::registerPayloads);
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.compass.TempleSeekerClient::onClientSetup);
+            modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.SpawnEggNoTint::register);
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.pre07.Pre07FluidClientExtensions::register);
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.TempleRewardScreenRegistration::register);
             // Diary formatting must register before Patchouli parses the book.
@@ -200,6 +230,10 @@ public class TempleOfTheAxolotl {
         }
 
         // Maze development commands
+        // Server-authoritative protection for physically persistent, owner-bound Reef Drives.
+        NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.reef.ReefDriveProtection::onBreak);
+        NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.reef.ReefDriveProtection::onExplosion);
+        NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.reef.ReefDriveProtection::onPickup);
         NeoForge.EVENT_BUS.addListener(AxoMazeCommands::register);
         NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.abyss.MerfolkVillageTestCommands::register);
         NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.maze.OriginMazeCommands::register);

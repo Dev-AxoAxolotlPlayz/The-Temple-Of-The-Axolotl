@@ -31,6 +31,22 @@ public abstract class AxoliteSmithingMixin {
 
     @Inject(method = "matches(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;Lnet/minecraft/world/level/Level;)Z", at = @At("RETURN"), cancellable = true)
     private void axoliteRequireHealthyIron(SmithingRecipeInput input, Level level, CallbackInfoReturnable<Boolean> cir) {
+        if (input.template().is(ModItems.NOODLE_TRAINING_MEDAL.get())
+                && input.base().is(ModItems.NOODLE_FUSED_DEMI_MEDAL.get())
+                && input.addition().is(ModItems.NOODLE_FUSED_DEMI_MEDAL.get())) {
+            // Never turn an unrelated smithing recipe into a match. The quasi JSON
+            // recipe already matches the three registered ingredient IDs.
+            if (cir.getReturnValue())
+                cir.setReturnValue(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.quasiInput(input));
+            return;
+        }
+        // Dedicated Demi fusion: only the six approved Innate Medal pairs match.
+        // The JSON recipe tag admits all nine registered medal IDs; this enforces compatibility.
+        if (input.template().is(ModItems.NOODLE_DEMI_MEDAL.get())
+                && cir.getReturnValue()) {
+            cir.setReturnValue(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.fusionInput(input));
+            return;
+        }
         if (input.base().is(ModItems.NOODLE_TRAINING_MEDAL.get()) &&
                 (input.template().is(ModItems.NOODLE_TRAINING_MEDAL.get()) ||
                  !com.devaxo.templeoftheaxolotl.entity.NoodleInnates.kind(input.base()).isEmpty())) {
@@ -48,6 +64,19 @@ public abstract class AxoliteSmithingMixin {
 
     @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", at = @At("RETURN"), cancellable = true)
     private void axoliteCopyDataAndRepair(SmithingRecipeInput input, HolderLookup.Provider registries, CallbackInfoReturnable<ItemStack> cir) {
+        if (input.template().is(ModItems.NOODLE_TRAINING_MEDAL.get())
+                && input.base().is(ModItems.NOODLE_FUSED_DEMI_MEDAL.get())
+                && input.addition().is(ModItems.NOODLE_FUSED_DEMI_MEDAL.get())
+                && cir.getReturnValue().is(ModItems.NOODLE_QUASI_MEDAL.get())) {
+            cir.setReturnValue(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.smith(input));
+            return;
+        }
+        // Vanilla smithing would produce a blank fused item. Attach both Innates instead.
+        if (input.template().is(ModItems.NOODLE_DEMI_MEDAL.get())
+                && cir.getReturnValue().is(ModItems.NOODLE_FUSED_DEMI_MEDAL.get())) {
+            cir.setReturnValue(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.smith(input));
+            return;
+        }
         if (!cir.getReturnValue().isEmpty() && input.base().is(ModItems.NOODLE_TRAINING_MEDAL.get())) {
             ItemStack medal = com.devaxo.templeoftheaxolotl.entity.NoodleInnates.smith(input);
             if (!medal.isEmpty()) { cir.setReturnValue(medal); return; }

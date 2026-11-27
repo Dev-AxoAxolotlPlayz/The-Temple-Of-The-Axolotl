@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "temple_of_the_axolotl:block/coral_reef_cute"
+  }
+}

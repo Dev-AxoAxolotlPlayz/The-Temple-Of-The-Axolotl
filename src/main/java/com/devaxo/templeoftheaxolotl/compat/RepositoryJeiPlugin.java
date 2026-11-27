@@ -2,6 +2,8 @@ package com.devaxo.templeoftheaxolotl.compat;
 
 import com.devaxo.templeoftheaxolotl.repository.CelestialRepositoryMenu;
 import com.devaxo.templeoftheaxolotl.repository.CelestialRepositoryMenuTypes;
+import com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenu;
+import com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes;
 import com.devaxo.templeoftheaxolotl.network.RepositoryRecipeFillPayload;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.IModPlugin;
@@ -26,6 +28,18 @@ public final class RepositoryJeiPlugin implements IModPlugin {
         return ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "repository_jei");
     }
     @Override public void registerRecipes(mezz.jei.api.registration.IRecipeRegistration registration) {
+        // Registered Reef.IO items appear in JEI's ingredient list automatically.
+        // Add discoverable instructions for the two Shipyard Crane 9x9-only recipes.
+        registration.addIngredientInfo(
+                new net.minecraft.world.item.ItemStack(com.devaxo.templeoftheaxolotl.registry.ModBlocks.OOWOO_CONDUIT_ITEM.get()),
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                net.minecraft.network.chat.Component.literal(
+                        "Craft in the Shipyard Crane's 9x9 grid. All 81 slots are used. See the Reef.IO guide for the exact pattern."));
+        registration.addIngredientInfo(
+                new net.minecraft.world.item.ItemStack(com.devaxo.templeoftheaxolotl.registry.ModBlocks.DIVINE_CLUSTER_ITEM.get()),
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                net.minecraft.network.chat.Component.literal(
+                        "Craft in the Shipyard Crane's 9x9 grid: 14 Shards of Divinity, 24 Stardust, 3 Hearts of the Sea and 1 Orb of Envy."));
         registration.addIngredientInfo(new net.minecraft.world.item.ItemStack(com.devaxo.templeoftheaxolotl.item.ModItems.NOODLE_TRAINING_MEDAL.get()),
                 mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
                 net.minecraft.network.chat.Component.literal("Look for Recipes in An Axolotl's Field Guide."));
@@ -53,6 +67,30 @@ public final class RepositoryJeiPlugin implements IModPlugin {
                     RecipeHolder<CraftingRecipe> recipe, IRecipeSlotsView recipeSlots,
                     Player player, boolean maxTransfer, boolean doTransfer) {
                 if (!menu.hasCrafting()) return null;
+                if (doTransfer) PacketDistributor.sendToServer(new RepositoryRecipeFillPayload(recipe.id()));
+                return null;
+            }
+        }, RecipeTypes.CRAFTING);
+
+        // The Reef.IO Dashboard has its own real 3x3 crafting inventory
+        // (menu slots 90..98, output slot 99). It is not a vanilla crafting
+        // table menu, so JEI needs an explicit transfer handler here too.
+        registration.addRecipeTransferHandler(new IRecipeTransferHandler<ReefDashboardMenu, RecipeHolder<CraftingRecipe>>() {
+            @Override public Class<? extends ReefDashboardMenu> getContainerClass() {
+                return ReefDashboardMenu.class;
+            }
+            @Override public Optional<MenuType<ReefDashboardMenu>> getMenuType() {
+                return Optional.of(ReefDashboardMenuTypes.DASHBOARD.get());
+            }
+            @Override public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType() {
+                return RecipeTypes.CRAFTING;
+            }
+            @Override public IRecipeTransferError transferRecipe(ReefDashboardMenu menu,
+                    RecipeHolder<CraftingRecipe> recipe, IRecipeSlotsView recipeSlots,
+                    Player player, boolean maxTransfer, boolean doTransfer) {
+                // Only the server chooses materials/variants and changes slots.
+                // Normal transfer and JEI's max-transfer shortcut both insert
+                // one recipe at a time (the dashboard grid holds one set).
                 if (doTransfer) PacketDistributor.sendToServer(new RepositoryRecipeFillPayload(recipe.id()));
                 return null;
             }

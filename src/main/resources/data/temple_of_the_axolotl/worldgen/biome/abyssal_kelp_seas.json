@@ -8,7 +8,30 @@
     "water_fog_color": 1197411,
     "sky_color": 2455650
   },
-  "spawners": {},
+  "spawners": {
+    "water_creature": [
+      {
+        "type": "temple_of_the_axolotl:giant_oarfish",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "water_ambient": [
+      {
+        "type": "temple_of_the_axolotl:glowing_sucker_octopus",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:sawtooth_eel",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [

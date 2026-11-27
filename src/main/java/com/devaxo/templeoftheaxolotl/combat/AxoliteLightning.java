@@ -49,7 +49,9 @@ public final class AxoliteLightning {
             for(int i=0;i<branches;i++) {
                 Vec3 origin=node.pos();
                 Mob target=level.getEntitiesOfClass(Mob.class,new AABB(origin,origin).inflate(20),m ->
-                                !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && m.isPickable() && !m.getUUID().equals(owner.getUUID()) && !visited.contains(m.getUUID())
+                                !(m instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity)
+                                && !(m instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity)
+                                && !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && m.isPickable() && !m.getUUID().equals(owner.getUUID()) && !visited.contains(m.getUUID())
                     && !m.isAlliedTo(owner) && !owner.isAlliedTo(m)
                     && !(m instanceof TamableAnimal t && t.isTame())
                     && m.getBoundingBox().getCenter().distanceToSqr(origin)<=400)

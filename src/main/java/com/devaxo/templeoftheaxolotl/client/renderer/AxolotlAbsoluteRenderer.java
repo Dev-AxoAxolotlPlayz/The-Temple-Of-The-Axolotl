@@ -13,5 +13,6 @@ public class AxolotlAbsoluteRenderer
 
     public AxolotlAbsoluteRenderer(EntityRendererProvider.Context context) {
         super(context, new AxolotlAbsoluteModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 }

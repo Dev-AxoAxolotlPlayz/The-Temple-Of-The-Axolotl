@@ -8,5 +8,6 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 public final class RingOfTheOneRenderer extends GeoItemRenderer<RingOfTheOneItem> {
     public RingOfTheOneRenderer() {
         super(new RingOfTheOneModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 }

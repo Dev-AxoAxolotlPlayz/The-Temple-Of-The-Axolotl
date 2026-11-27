@@ -57,6 +57,11 @@ public final class TempleHudModules {
         return slot == 0 ? KEY : slot == 1 ? COMPASS_KEY : slot == 2 ? CLOCK_KEY : "tota_hud_module_" + slot;
     }
 
+    public static boolean isRepository(ItemStack item) {
+        return !item.isEmpty() && (item.is(ModItems.CELESTIAL_REPOSITORY.get())
+                || item.is(ModItems.IRON_REPOSITORY.get()) || item.is(ModItems.GOLD_REPOSITORY.get())
+                || item.is(ModItems.DIAMOND_REPOSITORY.get()) || item.is(ModItems.NETHERITE_REPOSITORY.get()));
+    }
     public static ItemStack getSlot(ServerPlayer player, int slot) {
         CompoundTag data = player.getPersistentData();
 
@@ -105,6 +110,7 @@ public final class TempleHudModules {
             case 10 -> stack.is(ModItems.ABYSSAL_GILLS.get());
             case 11 -> stack.is(ModItems.ABYSSAL_LANTERN.get());
             case 12 -> stack.is(ModItems.AXOLUTHUS_PROMISE.get());
+            case 13 -> stack.is(ModItems.OOWOO_WIRELESS_NETWORKING.get());
             case 14 -> stack.is(ModItems.ABYSSAL_COMPANION_REGISTRY.get());
             case 15 -> stack.is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.DIARY_ITEM.get());
             case 16 -> stack.is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.FIELD_GUIDE_ITEM.get());
@@ -192,7 +198,8 @@ public final class TempleHudModules {
                 "tota_cluckles_in",
                 "tota_cluckles_out",
                 "tota_cluckles_radius",
-                "tota_cluckles_magnet"
+                "tota_cluckles_magnet",
+                "tota_cluckles_magnet_inventory"
         }) {
             if (event.getOriginal().getPersistentData().contains(settingKey)) {
                 event.getEntity().getPersistentData().put(settingKey,
@@ -263,20 +270,34 @@ public final class TempleHudModules {
                 com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player) != 2) {
             for (ItemEntity entity : player.serverLevel().getEntitiesOfClass(
                     ItemEntity.class, new AABB(player.blockPosition()).inflate(magnetReach))) {
-                if (!entity.isAlive() || entity.hasPickUpDelay() ||
+                if (!entity.isAlive() || (entity.hasPickUpDelay()
+                        && !entity.getPersistentData().getBoolean("tota_repo_magnet_active")) ||
                         !com.devaxo.templeoftheaxolotl.event.TrapLootOwnershipEvents.canCollect(player, entity)) continue;
                 ItemStack stack = entity.getItem();
                 int accepted = 0;
                 int mode = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player);
-                if (mode == 0 && getSlot(player, 3).is(ModItems.CELESTIAL_REPOSITORY.get())) {
-                    accepted += CelestialRepository.insert(player, stack.copyWithCount(stack.getCount() - accepted));
-                    if (accepted < stack.getCount())
-                        accepted += CelestialRepository.insertSecond(player, stack.copyWithCount(stack.getCount() - accepted));
-                }
-                if (accepted < stack.getCount()) {
-                    ItemStack remainder = stack.copyWithCount(stack.getCount() - accepted);
+                boolean routeToRepository=mode==0 && isRepository(getSlot(player,3));
+                if(routeToRepository){
+                    net.minecraft.world.phys.Vec3 destination=player.position().add(0,1.45,0);
+                    net.minecraft.world.phys.Vec3 delta=destination.subtract(entity.position());
+                    if(delta.lengthSqr()>0.75*0.75){
+                        // Delay automatic vanilla pickup while the physical item
+                        // spirals/rises toward the Repository module.
+                        entity.getPersistentData().putBoolean("tota_repo_magnet_active",true);
+                        entity.setPickUpDelay(8);
+                        var motion=magnetVelocity(delta,pull*1.5);
+                        entity.setDeltaMovement(motion.add(0,.055,0));
+                        if(magnetTier>0 && (entity.horizontalCollision || entity.verticalCollision))
+                            entity.setPos(entity.getX()+motion.x,entity.getY()+motion.y,entity.getZ()+motion.z);
+                        continue;
+                    }
+                    accepted+=CelestialRepository.insert(player,stack.copyWithCount(stack.getCount()));
+                    if(accepted<stack.getCount())
+                        accepted+=CelestialRepository.insertSecond(player,stack.copyWithCount(stack.getCount()-accepted));
+                }else {
+                    ItemStack remainder=stack.copy();
                     player.getInventory().add(remainder);
-                    accepted += stack.getCount() - accepted - remainder.getCount();
+                    accepted=stack.getCount()-remainder.getCount();
                 }
                 if (accepted == 0) {
                     // Preserve the original item entity; no repeated respawning or item duplication.
@@ -287,6 +308,8 @@ public final class TempleHudModules {
                 if (stack.isEmpty()) entity.discard();
                 else {
                     entity.setItem(stack);
+                    entity.getPersistentData().remove("tota_repo_magnet_active");
+                    entity.setPickUpDelay(0);
                     // Unstored remainder stays as ONE real item entity following the owner.
                     pullOverflow(player,entity,pull,magnetTier);
                 }

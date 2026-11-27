@@ -185,11 +185,12 @@ public class AxolotlAbsoluteEntity extends TamableAnimal
     protected void registerGoals() {
         super.registerGoals();
 
-        // Creeper-sense: engage nearby creepers before they reach the owner.
+        // Shared Abyssal Axolotl hostility whitelist (hostile mobs, hunt tags,
+        // angry neutral mobs, and Eldritch wave adds). Never target the boss
+        // during its trident-only shields or Crimson Awakening cinematic.
         this.targetSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
-                this, net.minecraft.world.entity.monster.Creeper.class, 10, true, false,
-                candidate -> isTame() && !isOrderedToSit() && !this.isVehicle() && getOwner() != null
-                        && candidate.isAlive() && candidate.distanceToSqr(getOwner()) <= 256.0D));
+                this, LivingEntity.class, 10, true, false,
+                candidate -> CompanionTargetWhitelist.royalAuto(this, candidate)));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
@@ -380,7 +381,9 @@ public class AxolotlAbsoluteEntity extends TamableAnimal
 
     @Override
     public boolean canAttack(LivingEntity victim) {
-        return !isProtectedCompanion(victim) && super.canAttack(victim);
+        return !isProtectedCompanion(victim)
+                && !CompanionTargetWhitelist.protectedTarget(victim)
+                && super.canAttack(victim);
     }
 
     @Override

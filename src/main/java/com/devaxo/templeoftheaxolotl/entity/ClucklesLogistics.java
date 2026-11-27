@@ -26,7 +26,18 @@ public final class ClucklesLogistics {
     public static void toggleInbound(ServerPlayer p) { p.getPersistentData().putBoolean(PREFIX+"in", !inbound(p)); }
     public static void toggleOutbound(ServerPlayer p) { p.getPersistentData().putBoolean(PREFIX+"out", !outbound(p)); }
     public static void cycleRadius(ServerPlayer p) { p.getPersistentData().putInt(PREFIX+"radius",radius(p)==32?8:radius(p)+8); }
-    public static void cycleMagnet(ServerPlayer p) { p.getPersistentData().putInt(PREFIX+"magnet",magnetMode(p)==2 ? 0 : 2); }
+    private static int preferredMagnetRoute(ServerPlayer p) {
+        return p.getPersistentData().getBoolean(PREFIX+"magnet_inventory") ? 1 : 0;
+    }
+    public static void cycleMagnet(ServerPlayer p) {
+        p.getPersistentData().putInt(PREFIX+"magnet",magnetMode(p)==2 ? preferredMagnetRoute(p) : 2);
+    }
+    /** Repository vs inventory routing, independent of the magnet's power switch. */
+    public static void toggleMagnetDestination(ServerPlayer p) {
+        boolean toInventory=!p.getPersistentData().getBoolean(PREFIX+"magnet_inventory");
+        p.getPersistentData().putBoolean(PREFIX+"magnet_inventory",toInventory);
+        if(magnetMode(p)!=2)p.getPersistentData().putInt(PREFIX+"magnet",toInventory?1:0);
+    }
     public static boolean enabled(ServerPlayer p) { return TempleHudModules.getSlot(p,7).is(ModItems.LOGISTICS_MAESTRO.get()); }
 
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {

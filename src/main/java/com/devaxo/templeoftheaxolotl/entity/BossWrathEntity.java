@@ -70,6 +70,7 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
     }
     public boolean isSecondFall() { return !secondFallRing.isEmpty(); }
 
+    private boolean rageDiscDropped = false;
     private boolean sanctumBound = false;
     private int originDifficultyTier = 0;
     private UUID originTriggeringPlayer;
@@ -91,6 +92,15 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
     public boolean isOriginWrath() { return originDifficultyTier > 0 && getTags().contains("is bound to Origin Temple"); }
     public BlockPos getSanctumTemplateOrigin() { return sanctumOrigin; }
     public boolean isOriginResolved() { return victoryProcessed; }
+    /** True only while this hostile Wrath encounter is eligible for Rage music.
+     * Dormant Sanctum bosses and resolved Origin/Decoy encounters must stay silent.
+     * Redeemed/tamed Wrath companions are separate entity types and do not match
+     * the BossWrathEntity class queried by the music server.
+     */
+    public boolean isRageMusicEncounterActive() {
+        return isAlive() && !isRemoved() && !victoryProcessed
+                && (!sanctumBound || sanctumActivated);
+    }
     public void resolveOriginByForgiveness() { victoryProcessed = true; }
 
     private boolean sanctumActivated = false;
@@ -128,6 +138,7 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
         tag.putInt("SecondFallCorruptionCursor", secondFallCorruptionCursor);
         tag.put("SecondFallCorruptionOrigin", NbtUtils.writeBlockPos(secondFallCorruptionOrigin));
         tag.putBoolean("SanctumBound", sanctumBound);
+        tag.putBoolean("RageDiscDropped", rageDiscDropped);
         tag.putInt("OriginDifficultyTier", originDifficultyTier);
         if (originTriggeringPlayer != null) tag.putUUID("OriginTriggeringPlayer", originTriggeringPlayer);
         if (secondFallBetrayer != null) tag.putUUID("SecondFallBetrayer", secondFallBetrayer);
@@ -146,6 +157,7 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
         secondFallCorruptionCursor = tag.getInt("SecondFallCorruptionCursor");
         if (tag.contains("SecondFallCorruptionOrigin")) secondFallCorruptionOrigin = NbtUtils.readBlockPos(tag, "SecondFallCorruptionOrigin").orElse(blockPosition());
         sanctumBound = tag.getBoolean("SanctumBound");
+        rageDiscDropped = tag.getBoolean("RageDiscDropped");
         originDifficultyTier = tag.getInt("OriginDifficultyTier");
         originTriggeringPlayer = tag.hasUUID("OriginTriggeringPlayer") ? tag.getUUID("OriginTriggeringPlayer") : null;
         secondFallBetrayer = tag.hasUUID("SecondFallBetrayer") ? tag.getUUID("SecondFallBetrayer") : null;
@@ -984,6 +996,12 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
                 System.out.println("[WRATH SHARD] FAILED! Roll: " + shardRoll + " | Threshold: 0.40");
                 System.out.println("[WRATH SHARD] No shard awarded.");
             }
+        }
+        // One guaranteed Rage disc from the hostile Second Fall encounter.
+        // The separate boolean survives saves and prevents repeated die() duplication.
+        if (level() instanceof ServerLevel && isSecondFall() && !rageDiscDropped) {
+            rageDiscDropped = true;
+            this.spawnAtLocation(new ItemStack(com.devaxo.templeoftheaxolotl.item.ModItems.DISC_RAGE.get()));
         }
         if (level() instanceof ServerLevel server) restoreSecondFallSky(server);
         super.die(source);

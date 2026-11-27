@@ -11,6 +11,11 @@ public final class PromiseUpgrade {
  public static final int[] COST={2500,3125,3907,4883,6104,7630,9537,11921};
  public static int level(ItemStack s){return Math.max(0,Math.min(8,s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("promise_upgrade")));}
  public static int level(ServerPlayer p){return level(TempleHudModules.getSlot(p,PromiseState.SLOT));}
+ public static int overdrive(ServerPlayer p){return com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.level(TempleHudModules.getSlot(p,PromiseState.SLOT));}
+ public static int reach(ServerPlayer p){return 5 + level(p) + 2 * overdrive(p);}
+ public static int width(ServerPlayer p){return width(level(p)) + 2 * overdrive(p);}
+ public static int height(ServerPlayer p){return height(level(p)) + 2 * overdrive(p);}
+ public static int depth(ServerPlayer p){return depth(level(p));}
  public static int width(int n){return 3+Math.min(n,3);}
  public static int depth(int n){return 2+Math.max(0,Math.min(n-3,3));}
  public static int height(int n){return 4+Math.max(0,n-6);}

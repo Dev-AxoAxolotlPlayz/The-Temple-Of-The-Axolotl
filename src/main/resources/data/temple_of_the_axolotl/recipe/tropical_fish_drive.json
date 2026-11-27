@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FHF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:tropical_fish"
+    },
+    "H": {
+      "item": "minecraft:heart_of_the_sea"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:tropical_fish_drive",
+    "count": 1
+  }
+}

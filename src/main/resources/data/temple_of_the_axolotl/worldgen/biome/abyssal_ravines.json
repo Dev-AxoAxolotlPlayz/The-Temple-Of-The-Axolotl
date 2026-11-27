@@ -8,7 +8,84 @@
     "water_fog_color": 465713,
     "sky_color": 3442600
   },
-  "spawners": {},
+  "spawners": {
+    "water_ambient": [
+      {
+        "type": "temple_of_the_axolotl:bigfin_squid",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:deep_sea_lizardfish",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:glowing_sucker_octopus",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:pacific_blackdragon",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:pacific_viperfish",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:seven_arm_octopus",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:supergiant_amphipod",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:vampire_squid",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:yeti_crab",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "temple_of_the_axolotl:cetus",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:jormungandr",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:lusca",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [

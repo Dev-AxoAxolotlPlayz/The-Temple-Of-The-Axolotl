@@ -1,0 +1,395 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v01"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v02"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v03"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v04"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v05"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v06"
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_post_glimmer_v07"
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "low"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v01",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v02",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v03",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v04",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v05",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v06",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v07",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "tall"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v01",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v02",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v03",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v04",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v05",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v06",
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v07",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "east": "low"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v01",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v02",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v03",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v04",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v05",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v06",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v07",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "east": "tall"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v01",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v02",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v03",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v04",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v05",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v06",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v07",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "south": "low"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v01",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v02",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v03",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v04",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v05",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v06",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v07",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "south": "tall"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v01",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v02",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v03",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v04",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v05",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v06",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v07",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "west": "low"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v01",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v02",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v03",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v04",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v05",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v06",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_glimmer_v07",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "west": "tall"
+      },
+      "apply": [
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v01",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v02",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v03",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v04",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v05",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v06",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "temple_of_the_axolotl:block/polished_emerald_wall_side_tall_glimmer_v07",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    }
+  ]
+}

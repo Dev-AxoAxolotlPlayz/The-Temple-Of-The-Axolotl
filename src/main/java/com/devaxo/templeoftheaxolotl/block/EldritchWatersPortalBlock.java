@@ -35,50 +35,44 @@ public final class EldritchWatersPortalBlock extends Block {
 
     public EldritchWatersPortalBlock(BlockBehaviour.Properties properties) { super(properties); }
 
-    private void activate(Level level, Player player) {
-        if (level.isClientSide || !(player instanceof ServerPlayer sp)) return;
-        if (level.dimension().equals(DIMENSION)) {
-            var data = sp.getPersistentData();
-            if (!data.contains(RETURN_DIM)) {
-                sp.displayClientMessage(Component.literal("No saved Eldritch Waters return location."), true);
-                return;
-            }
-            ResourceLocation id = ResourceLocation.tryParse(data.getString(RETURN_DIM));
-            if (id == null) return;
-            ServerLevel target = sp.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
-            if (target == null) return;
-            double x = data.getDouble(RETURN_X), y = data.getDouble(RETURN_Y), z = data.getDouble(RETURN_Z);
-            if (sp.teleportTo(target, x, y, z, Set.of(), sp.getYRot(), sp.getXRot())) {
-                data.remove(RETURN_DIM); data.remove(RETURN_X); data.remove(RETURN_Y); data.remove(RETURN_Z);
-            }
-            return;
-        }
+    /** Only the music-powered Watergate is a valid entrance. The legacy portal block is inert. */
+    public void activate(Level level, Player player) {
+        if (level.isClientSide || !(player instanceof ServerPlayer sp) || level.dimension().equals(DIMENSION)) return;
         ServerLevel destination = sp.server.getLevel(DIMENSION);
         if (destination == null) {
             sp.displayClientMessage(Component.literal("Eldritch Waters dimension is unavailable."), true);
             return;
         }
-        if (com.devaxo.templeoftheaxolotl.world.EldritchWipe.pending(sp.server)) { sp.displayClientMessage(Component.literal("Eldritch Waters wipe pending; restart the world."),true); return; }
-        // Flat worldgen supplies the water column and seabed; no giant synchronous block-fill.
-        destination.getChunk(0, 0);
-        BlockPos exitPos = ARRIVAL.below(2);
-        if (!destination.getBlockState(exitPos).is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.ELDRITCH_WATERS_PORTAL.get())) {
-            destination.setBlock(exitPos, com.devaxo.templeoftheaxolotl.registry.ModBlocks.ELDRITCH_WATERS_PORTAL.get().defaultBlockState(), 3);
+        if (com.devaxo.templeoftheaxolotl.world.EldritchWipe.pending(sp.server)) {
+            sp.displayClientMessage(Component.literal("Eldritch Waters wipe pending; restart the world."), true);
+            return;
         }
-        var data = sp.getPersistentData();
-        data.putString(RETURN_DIM, level.dimension().location().toString());
-        data.putDouble(RETURN_X, sp.getX()); data.putDouble(RETURN_Y, sp.getY()); data.putDouble(RETURN_Z, sp.getZ());
-        if (!sp.teleportTo(destination, ARRIVAL.getX()+0.5, ARRIVAL.getY()+0.5, ARRIVAL.getZ()+0.5,
+        var encounter = com.devaxo.templeoftheaxolotl.world.EldritchEncounter.get(destination);
+        if (encounter.closing()) {
+            sp.displayClientMessage(Component.literal("Eldritch Waters is sealing. The next encounter cannot begin yet."), true);
+            return;
+        }
+        // Compatibility cleanup for older arena saves. Never create a return portal again.
+        destination.getChunk(0, 0);
+        BlockPos oldReturn = ARRIVAL.below(2);
+        if (destination.getBlockState(oldReturn).is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.ELDRITCH_WATERS_PORTAL.get())) {
+            var neighborFluid = destination.getFluidState(oldReturn.relative(net.minecraft.core.Direction.NORTH));
+            destination.setBlock(oldReturn, neighborFluid.isEmpty()
+                    ? Blocks.AIR.defaultBlockState() : neighborFluid.createLegacyBlock(), 3);
+        }
+        if (!sp.teleportTo(destination, ARRIVAL.getX()+.5, ARRIVAL.getY()+.5, ARRIVAL.getZ()+.5,
                 Set.of(), sp.getYRot(), sp.getXRot())) return;
         com.devaxo.templeoftheaxolotl.world.EldritchEncounter.ensure(destination);
         sp.displayClientMessage(Component.literal("Eldritch Waters: defeat the summoned waves to expose each shield."), false);
     }
+
+    // No clickable return portal: victory initiates automatic spawn-based extraction.
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit) {
-        activate(level, player); return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.PASS;
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
             BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        activate(level, player); return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 }

@@ -188,6 +188,8 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
             com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.cycleMagnet(server);
         else if (id == 24) { if (!com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.toggle(server)) return false; }
         else if (id == 25) { if (!com.devaxo.templeoftheaxolotl.combat.RingMiningMode.toggleSustainable(server)) return false; }
+        else if (id == 26 && TempleHudModules.accepts(3, TempleHudModules.getSlot(server,3)))
+            com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.toggleMagnetDestination(server);
         else if (id == 16) com.devaxo.templeoftheaxolotl.combat.RingMiningMode.toggle(server);
         else if (id == 17) com.devaxo.templeoftheaxolotl.event.CelestialArmorEvents.toggleHelmetNightVision(server);
         else if (id == 18) com.devaxo.templeoftheaxolotl.event.CelestialArmorEvents.toggleHelmetConduit(server);

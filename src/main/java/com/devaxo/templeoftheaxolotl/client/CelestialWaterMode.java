@@ -16,7 +16,7 @@ import java.util.Properties;
 
 import static net.minecraft.commands.Commands.literal;
 
-/** Local, persistent visual preference. Never touches water or boat physics. */
+/** Local, persistent Starry Seas preference; no custom water geometry or boat physics. */
 @EventBusSubscriber(modid = "temple_of_the_axolotl", value = Dist.CLIENT)
 public final class CelestialWaterMode {
     private static final Path CONFIG = Path.of("config", "tota-water.properties");

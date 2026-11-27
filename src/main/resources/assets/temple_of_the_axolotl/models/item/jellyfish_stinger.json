@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "textures": {
+    "layer0": "temple_of_the_axolotl:item/jellyfish_stinger"
+  }
+}

@@ -38,6 +38,7 @@ public class Shorkolotl100Renderer extends GeoEntityRenderer<Shorkolotl100Entity
 
     public Shorkolotl100Renderer(EntityRendererProvider.Context context) {
         super(context, new Shorkolotl100Model());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 
     @Override

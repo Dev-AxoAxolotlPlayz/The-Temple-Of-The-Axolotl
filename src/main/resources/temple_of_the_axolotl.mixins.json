@@ -4,7 +4,6 @@
   "package": "com.devaxo.templeoftheaxolotl.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BoatWaveMixin",
     "RingDisplayTransformInvoker",
     "AxoliteSmithingMixin",
     "AxoliteArrowStackAccessor",
@@ -14,13 +13,14 @@
     "ShellShockedCreeperMixin",
     "EldritchFlatGeneratorMixin",
     "PersistentTridentItemMixin",
+    "CosmicTridentDurabilityMixin",
     "ExperienceOrbCountAccessor",
     "PlatedNameMixin",
-    "RepositoryAirMixin"
+    "RepositoryAirMixin",
+    "MegolotlProjectileQueryMixin"
   ],
   "client": [
-    "BoatRendererWaveMixin",
-    "LiquidBlockRendererWaveMixin",
+    "LiquidBlockRendererCelestialWaterMixin",
     "WaterShaderCameraMixin",
     "NightVisionNoFlickerMixin",
     "AbyssPressureNoHurtCameraMixin",
@@ -41,7 +41,8 @@
     "PromiseFirstPersonPlayerMixin",
     "PromiseFirstPersonArmorMixin",
     "PromiseFirstPersonHeadLayerMixin",
-    "PromiseFirstPersonEquipmentMixin"
+    "PromiseFirstPersonEquipmentMixin",
+    "PromiseFirstPersonShadowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

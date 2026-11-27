@@ -44,7 +44,7 @@ public final class ShipyardJeiPlugin implements IModPlugin {
   @Override public int getHeight() { return 172; }
   @Override public void setRecipe(IRecipeLayoutBuilder builder, ShipyardRecipes.Assembly recipe, IFocusGroup focuses) {
    for (int y=0;y<9;y++) for (int x=0;x<9;x++) {
-    var item = ShipyardRecipes.ingredient(recipe.pattern()[y].charAt(x));
+    var item = ShipyardRecipes.ingredientFor(recipe.id(), recipe.pattern()[y].charAt(x));
     // Register every cell, including empty cells. JEI's recipe transfer maps
     // INPUT slots to menu slots in registration order; skipping empty cells
     // packs the recipe into the top-left corner of the crane's 9x9 inventory.

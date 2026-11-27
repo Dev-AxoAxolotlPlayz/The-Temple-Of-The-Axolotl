@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_seafloor",
+    "temple_of_the_axolotl:abyssal_ravines",
+    "temple_of_the_axolotl:abyssal_sandbars"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:deep_sea_lizardfish",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

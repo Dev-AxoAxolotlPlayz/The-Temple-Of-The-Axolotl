@@ -54,6 +54,10 @@ public final class EldritchSwimGoal extends Goal {
         double reach=mob instanceof AxokrakenEntity? 9:4;
         // Giant models contact players long before their entity origins coincide.
         if(mob instanceof MegolotlEntity) reach=Math.pow(mob.getBbWidth()*0.5+1.5,2);
+        if(mob instanceof AbyssBestiaryEntity) {
+            double contact=mob.getBbWidth()*0.5+target.getBbWidth()*0.5+0.9;
+            reach=contact*contact;
+        }
         Vec3 aim=target.getBoundingBox().getCenter().subtract(mob.getBoundingBox().getCenter());
         if(aim.lengthSqr()>0.01) {
             mob.setYRot(net.minecraft.util.Mth.rotLerp(.22F,mob.getYRot(),(float)Math.toDegrees(Math.atan2(aim.z,aim.x))-90));
@@ -62,9 +66,21 @@ public final class EldritchSwimGoal extends Goal {
         }
         if(dist>(ranged?100:reach))mob.getMoveControl().setWantedPosition(target.getX(),target.getY()+target.getBbHeight()*0.4,target.getZ(),1.15);
         else {mob.getMoveControl().setWantedPosition(mob.getX(),mob.getY(),mob.getZ(),0);mob.setDeltaMovement(mob.getDeltaMovement().scale(0.65));}
-        if(cooldown==0 && mob.hasLineOfSight(target)){
-            if(ranged && dist<=196){((MerolotlEntity)mob).performRangedAttack(target,1);cooldown=40;}
-            else if(!(mob instanceof AxokrakenEntity) && dist<=reach){if(mob instanceof MegolotlEntity) target.hurt(mob.damageSources().mobAttack(mob),(float)mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)); else mob.doHurtTarget(target);cooldown=20;}
+        // Check range before the raycast; large encounter swimmers can sit
+        // far across the arena and should not sight-trace needlessly.
+        if(cooldown==0 && dist<=(ranged?196:reach) && mob.hasLineOfSight(target)){
+            if(ranged){((MerolotlEntity)mob).performRangedAttack(target,1);cooldown=40;}
+            else if(!(mob instanceof AxokrakenEntity)){
+                if(mob instanceof MegolotlEntity) {
+                    target.hurt(mob.damageSources().mobAttack(mob),(float)mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
+                } else if(mob instanceof AbyssBestiaryEntity bestiary && bestiary.species()==AbyssBestiarySpecies.LEEDSICHTHYS) {
+                    // Leedsichthys remains passive (zero attack damage) in the
+                    // open Abyss; its EldritchOwner variant strikes only here.
+                    target.hurt(mob.damageSources().mobAttack(mob),
+                            (float)mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
+                } else mob.doHurtTarget(target);
+                cooldown=20;
+            }
         }
     }
 }

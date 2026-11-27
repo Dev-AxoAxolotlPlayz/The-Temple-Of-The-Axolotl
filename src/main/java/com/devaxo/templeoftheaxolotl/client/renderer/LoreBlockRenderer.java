@@ -9,5 +9,6 @@ import software.bernie.geckolib.renderer.GeoBlockRenderer;
 public final class LoreBlockRenderer extends GeoBlockRenderer<LoreBlockEntity> {
     public LoreBlockRenderer(BlockEntityRendererProvider.Context context) {
         super(new LoreBlockModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 }

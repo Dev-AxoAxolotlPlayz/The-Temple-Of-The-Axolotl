@@ -11,10 +11,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 @EventBusSubscriber(modid="temple_of_the_axolotl")
-public record PromiseDashboardPayload(boolean open, int upgrade, CompoundTag settings) implements CustomPacketPayload {
+public record PromiseDashboardPayload(boolean open, int upgrade, int overdrive, CompoundTag settings) implements CustomPacketPayload {
  public static final Type<PromiseDashboardPayload> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","promise_dashboard"));
- public static final StreamCodec<RegistryFriendlyByteBuf,PromiseDashboardPayload> CODEC=StreamCodec.of((b,v)->{b.writeBoolean(v.open);b.writeVarInt(v.upgrade);b.writeNbt(v.settings);},b->new PromiseDashboardPayload(b.readBoolean(),b.readVarInt(),b.readNbt()));
+ public static final StreamCodec<RegistryFriendlyByteBuf,PromiseDashboardPayload> CODEC=StreamCodec.of((b,v)->{b.writeBoolean(v.open);b.writeVarInt(v.upgrade);b.writeVarInt(v.overdrive);b.writeNbt(v.settings);},b->new PromiseDashboardPayload(b.readBoolean(),b.readVarInt(),b.readVarInt(),b.readNbt()));
  public Type<? extends CustomPacketPayload> type(){return TYPE;}
- public static void send(ServerPlayer p,boolean open){if(PromiseState.installed(p))PacketDistributor.sendToPlayer(p,new PromiseDashboardPayload(open,PromiseUpgrade.level(p),PromiseState.settings(p)));}
+ public static void send(ServerPlayer p,boolean open){if(PromiseState.installed(p))PacketDistributor.sendToPlayer(p,new PromiseDashboardPayload(open,PromiseUpgrade.level(p),PromiseUpgrade.overdrive(p),PromiseState.settings(p)));}
  @SubscribeEvent public static void register(RegisterPayloadHandlersEvent e){e.registrar("1").playToClient(TYPE,CODEC,(v,c)->c.enqueueWork(()->com.devaxo.templeoftheaxolotl.client.PromiseDashboard.receive(v)));}
 }

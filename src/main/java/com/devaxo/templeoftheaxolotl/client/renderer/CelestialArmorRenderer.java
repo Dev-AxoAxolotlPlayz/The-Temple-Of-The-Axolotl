@@ -15,6 +15,7 @@ public class CelestialArmorRenderer
 
     public CelestialArmorRenderer() {
         super(new CelestialArmorModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 
     @Override

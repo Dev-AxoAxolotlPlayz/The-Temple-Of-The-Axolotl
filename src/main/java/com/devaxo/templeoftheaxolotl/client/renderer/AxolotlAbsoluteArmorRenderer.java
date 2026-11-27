@@ -13,6 +13,7 @@ public class AxolotlAbsoluteArmorRenderer
 
     public AxolotlAbsoluteArmorRenderer() {
         super(new AxolotlAbsoluteArmorModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 
     @Override

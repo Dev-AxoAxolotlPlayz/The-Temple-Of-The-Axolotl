@@ -59,7 +59,7 @@ public final class OriginSanctumRescue {
         if (chestPos == null || !(level.getBlockEntity(chestPos) instanceof Container chest)) {
             return false;
         }
-        int needed = forgiven ? 3 : 2;
+        int needed = forgiven ? 4 : 3;
         int free = 0;
         for (int i = 0; i < chest.getContainerSize(); i++) if (chest.getItem(i).isEmpty()) free++;
         if (free < needed) return false;
@@ -69,6 +69,17 @@ public final class OriginSanctumRescue {
         int index = 0;
         for (int i = 0; i < chest.getContainerSize() && index < rewards.length; i++)
             if (chest.getItem(i).isEmpty()) chest.setItem(i, rewards[index++]);
+        // Always append the musical key. For the forgiveness path this is the
+        // fourth reward. The defeat path retains both existing rewards and
+        // adds the disc without fabricating an extra third legacy reward.
+        if (index == rewards.length) {
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                if (chest.getItem(i).isEmpty()) {
+                    chest.setItem(i, new ItemStack(ModItems.DISC_COSMIC_SEAS.get()));
+                    break;
+                }
+            }
+        }
         chest.setChanged();
         state.resolve(forgiven, chestPos);
         for (ServerPlayer player : level.players())

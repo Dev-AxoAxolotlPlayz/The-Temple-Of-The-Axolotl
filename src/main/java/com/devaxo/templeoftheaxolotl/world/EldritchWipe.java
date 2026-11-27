@@ -25,11 +25,11 @@ public final class EldritchWipe {
             .then(Commands.literal("confirm").executes(c->{
                 var src=c.getSource();var server=src.getServer();var level=server.getLevel(EldritchWatersPortalBlock.DIMENSION);
                 if(level==null)return 0;
-                for(ServerPlayer p:List.copyOf(level.players())){
-                    var d=p.getPersistentData();var id=net.minecraft.resources.ResourceLocation.tryParse(d.getString("TotaEldritchReturnDimension"));
-                    var dest=id==null?null:server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,id));
-                    if(dest==null || EldritchEncounter.arena(dest)) { dest=server.overworld();var pos=dest.getSharedSpawnPos();if(!p.teleportTo(dest,pos.getX()+.5,pos.getY()+1,pos.getZ()+.5,Set.of(),p.getYRot(),p.getXRot()))return 0; }
-                    else if(!p.teleportTo(dest,d.getDouble("TotaEldritchReturnX"),d.getDouble("TotaEldritchReturnY"),d.getDouble("TotaEldritchReturnZ"),Set.of(),p.getYRot(),p.getXRot()))return 0;
+                for (ServerPlayer p : List.copyOf(level.players())) {
+                    if (!EldritchEncounter.extract(p)) {
+                        src.sendFailure(Component.literal("Cannot queue wipe: a player has no safe Overworld spawn."));
+                        return 0;
+                    }
                 }
                 if(!level.players().isEmpty())return 0;
                 try{Files.writeString(marker(server),"Eldritch Waters only\n");}catch(IOException ex){src.sendFailure(Component.literal("Cannot queue wipe: "+ex.getMessage()));return 0;}

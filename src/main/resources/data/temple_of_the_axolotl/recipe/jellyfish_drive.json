@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MIM",
+    "ILI",
+    "MIM"
+  ],
+  "key": {
+    "M": {
+      "item": "temple_of_the_axolotl:jelly_membrane"
+    },
+    "I": {
+      "item": "temple_of_the_axolotl:tropical_fish_drive"
+    },
+    "L": {
+      "item": "minecraft:sea_lantern"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:jellyfish_drive",
+    "count": 1
+  }
+}

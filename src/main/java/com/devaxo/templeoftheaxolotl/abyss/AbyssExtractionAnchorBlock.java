@@ -11,6 +11,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.EntityBlock;
@@ -27,6 +28,13 @@ public final class AbyssExtractionAnchorBlock extends BaseEntityBlock implements
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Nullable @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AbyssExtractionAnchorEntity(pos,state); }
+    @Nullable @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // No extraction escape anchors below the thermocline. Keep the existing
+        // place-then-right-click extraction logic untouched in the upper Abyss.
+        if (context.getLevel().dimension().equals(AbyssTrialEvents.ABYSS)
+                && context.getClickedPos().getY() < 101) return null;
+        return super.getStateForPlacement(context);
+    }
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level,pos,state,placer,stack);
         if (placer instanceof ServerPlayer player && level.getBlockEntity(pos) instanceof AbyssExtractionAnchorEntity anchor) anchor.setOwner(player.getUUID());

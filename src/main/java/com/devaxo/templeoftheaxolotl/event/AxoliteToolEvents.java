@@ -34,13 +34,17 @@ public final class AxoliteToolEvents {
     private static final Map<UUID, Integer> BLEED = new HashMap<>();
     @SubscribeEvent public static void damage(LivingDamageEvent.Post event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)
-                || !player.getMainHandItem().is(ModItems.AXOLITE_SWORD.get()) || event.getNewDamage() <= 0) return;
+                || !player.getMainHandItem().is(ModItems.AXOLITE_SWORD.get())
+                || com.devaxo.templeoftheaxolotl.item.AxoliteCondition.broken(player.getMainHandItem())
+                || event.getNewDamage() <= 0) return;
         player.heal(event.getNewDamage() * 0.05F);
         if (player.getRandom().nextFloat() < 0.10F) BLEED.put(event.getEntity().getUUID(), 100);
     }
     @SubscribeEvent public static void bonemeal(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isShiftKeyDown()
-                || !event.getItemStack().is(ModItems.AXOLITE_HOE.get()) || !(player.level() instanceof ServerLevel level)) return;
+                || !event.getItemStack().is(ModItems.AXOLITE_HOE.get())
+                || com.devaxo.templeoftheaxolotl.item.AxoliteCondition.broken(event.getItemStack())
+                || !(player.level() instanceof ServerLevel level)) return;
         BlockPos pos=event.getPos();
         ItemStack simulated = new ItemStack(Items.BONE_MEAL);
         if (BoneMealItem.applyBonemeal(simulated, level, pos, player)) {
@@ -52,6 +56,7 @@ public final class AxoliteToolEvents {
         if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel level)) return;
         ItemStack tool=player.getMainHandItem(); BlockState state=event.getState(); BlockPos pos=event.getPos();
+        if (com.devaxo.templeoftheaxolotl.item.AxoliteCondition.broken(tool)) return;
         if (tool.is(ModItems.AXOLITE_HOE.get()) && state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
             // Replant only when the player possesses planting material; no free seed duplication.
             ItemStack seed=new ItemStack(state.is(net.minecraft.world.level.block.Blocks.WHEAT) ? Items.WHEAT_SEEDS :
@@ -104,6 +109,7 @@ public final class AxoliteToolEvents {
         if (!(event.getBreaker() instanceof ServerPlayer player) || !player.isShiftKeyDown()
                 || !(player.level() instanceof ServerLevel level)
                 || !event.getTool().is(ModItems.AXOLITE_SHOVEL.get())
+                || com.devaxo.templeoftheaxolotl.item.AxoliteCondition.broken(event.getTool())
                 || !event.getState().is(BlockTags.MINEABLE_WITH_SHOVEL)) return;
         for (var dropEntity : event.getDrops()) {
             ItemStack original=dropEntity.getItem();

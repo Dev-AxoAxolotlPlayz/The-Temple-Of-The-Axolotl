@@ -1,5 +1,5 @@
 {
-  "credit": "Abyssal Chest \u2014 full cube, latch-free, original animated textures",
+  "credit": "Abyssal Chest — full cube, latch-free, original animated textures",
   "ambientocclusion": false,
   "textures": {
     "front": "temple_of_the_axolotl:block/abyssal_chest_front",
@@ -8,7 +8,13 @@
     "right": "temple_of_the_axolotl:block/abyssal_chest_right",
     "top": "temple_of_the_axolotl:block/abyssal_chest_top",
     "bottom": "temple_of_the_axolotl:block/abyssal_chest_bottom",
-    "particle": "temple_of_the_axolotl:block/abyssal_chest_front"
+    "particle": "temple_of_the_axolotl:block/abyssal_chest_front",
+    "glow_front": "temple_of_the_axolotl:block/abyssal_chest_front_glowmask",
+    "glow_back": "temple_of_the_axolotl:block/abyssal_chest_back_glowmask",
+    "glow_left": "temple_of_the_axolotl:block/abyssal_chest_left_glowmask",
+    "glow_right": "temple_of_the_axolotl:block/abyssal_chest_right_glowmask",
+    "glow_top": "temple_of_the_axolotl:block/abyssal_chest_top_glowmask",
+    "glow_bottom": "temple_of_the_axolotl:block/abyssal_chest_bottom_glowmask"
   },
   "elements": [
     {
@@ -78,6 +84,80 @@
           ]
         }
       }
+    },
+    {
+      "from": [
+        -0.025,
+        -0.025,
+        -0.025
+      ],
+      "to": [
+        16.025,
+        16.025,
+        16.025
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "texture": "#glow_front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#glow_back",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#glow_left",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#glow_right",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#glow_top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#glow_bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
     }
   ],
   "display": {
@@ -112,5 +192,6 @@
         0.7
       ]
     }
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

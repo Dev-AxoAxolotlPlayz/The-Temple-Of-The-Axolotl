@@ -28,7 +28,12 @@
           "height": 161
         }
       ],
-      "structure_overrides": []
+      "structure_overrides": [
+        "temple_of_the_axolotl:abyss_villages",
+        "temple_of_the_axolotl:galleon_wreck",
+        "temple_of_the_axolotl:submarine_wreck",
+        "temple_of_the_axolotl:sandy_treedome"
+      ]
     }
   }
 }

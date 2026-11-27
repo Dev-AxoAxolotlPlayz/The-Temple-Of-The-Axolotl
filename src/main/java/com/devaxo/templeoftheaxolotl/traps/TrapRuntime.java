@@ -31,6 +31,15 @@ public final class TrapRuntime {
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        // Any departure from the Temple must clear its curse and scheduled apparition.
+        // This also handles teleports/commands, disconnect-return and nonstandard exits.
+        if (player.serverLevel().dimension() != com.devaxo.templeoftheaxolotl.maze.TempleDimensionManager.TEMPLE_DIMENSION) {
+            STATES.remove(player.getUUID());
+            if (TempleProgress.curse(player)>0 || TempleProgress.state(player)!=0 ||
+                    player.hasEffect(com.devaxo.templeoftheaxolotl.effect.ModEffects.RNGESUS_CURSE))
+                TempleProgress.finishRun(player);
+            return;
+        }
         if (player.isCreative() || player.isSpectator()) return;
 
         ServerLevel level = player.serverLevel();

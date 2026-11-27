@@ -44,7 +44,7 @@ public class AxokrakenEntity extends PathfinderMob implements GeoEntity {
     }
     @Override protected int increaseAirSupply(int air) { return getMaxAirSupply(); }
     @Override public void travel(Vec3 input) {
-        if (isInWater()) {
+        if (ThermoclineSwimming.inSwimmingFluid(this)) {
             moveRelative(0.02F, input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.87D));
@@ -54,7 +54,7 @@ public class AxokrakenEntity extends PathfinderMob implements GeoEntity {
         private final PathfinderMob swimmer;
         AquaticMoveControl(PathfinderMob swimmer) { super(swimmer); this.swimmer = swimmer; }
         @Override public void tick() {
-            if (!swimmer.isInWater()) { super.tick(); return; }
+            if (!ThermoclineSwimming.inSwimmingFluid(swimmer)) { super.tick(); return; }
             if (operation != Operation.MOVE_TO) { swimmer.setSpeed(0); return; }
             Vec3 delta = new Vec3(wantedX - swimmer.getX(), wantedY - swimmer.getY(), wantedZ - swimmer.getZ());
             if (delta.lengthSqr() < 0.09D) { swimmer.setSpeed(0); return; }
@@ -63,14 +63,18 @@ public class AxokrakenEntity extends PathfinderMob implements GeoEntity {
                 direction = new Vec3(direction.x, 0, direction.z).normalize();
             }
             // Never steer into the thermocline, including while pursuing a player.
-            if (!EldritchSwimGoal.active(swimmer) && swimmer.getY() <= MIN_GUARDIAN_Y + 1.0D && direction.y < 0.0D) {
+            if (swimmer instanceof AxokrakenEntity kraken && kraken.home != null
+                    && !EldritchSwimGoal.active(swimmer) && swimmer.getTarget() == null
+                    && swimmer.getY() <= MIN_GUARDIAN_Y + 1.0D && direction.y < 0.0D) {
                 direction = new Vec3(direction.x, 0.0D, direction.z);
                 if (direction.lengthSqr() > 1.0E-6D) direction = direction.normalize();
             }
-            Vec3 desired = direction.scale(Math.max(0.08D, speedModifier * 0.23D));
-            if (!EldritchSwimGoal.active(swimmer) && swimmer.getY() < MIN_GUARDIAN_Y + 1.0D)
+            Vec3 desired = direction.scale(Math.max(0.08D, speedModifier * 0.40D));
+            if (swimmer instanceof AxokrakenEntity kraken && kraken.home != null
+                    && !EldritchSwimGoal.active(swimmer) && swimmer.getTarget() == null
+                    && swimmer.getY() < MIN_GUARDIAN_Y + 1.0D)
                 desired = new Vec3(desired.x, Math.max(0.10D, desired.y), desired.z);
-            swimmer.setDeltaMovement(swimmer.getDeltaMovement().lerp(desired, 0.18D));
+            swimmer.setDeltaMovement(swimmer.getDeltaMovement().lerp(desired, 0.25D));
             swimmer.setYRot((float)(net.minecraft.util.Mth.atan2(direction.z, direction.x) * (180D / Math.PI)) - 90F);
             swimmer.yBodyRot = swimmer.getYRot();
             double horizontal = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
@@ -83,11 +87,46 @@ public class AxokrakenEntity extends PathfinderMob implements GeoEntity {
     @Override protected int decreaseAirSupply(int currentAir) { return currentAir; }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new EldritchSwimGoal(this));
-        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25, true));
+        goalSelector.addGoal(1, new Goal() {
+            { setFlags(EnumSet.of(Flag.MOVE)); }
+            @Override public boolean canUse() { return getTarget() != null && getTarget().isAlive()
+                    && ThermoclineSwimming.inSwimmingFluid(AxokrakenEntity.this); }
+            @Override public boolean canContinueToUse() { return canUse(); }
+            @Override public boolean requiresUpdateEveryTick() { return true; }
+            @Override public void tick() {
+                var target = getTarget();
+                if (target == null) return;
+                getMoveControl().setWantedPosition(target.getX(), target.getY(0.5), target.getZ(), 1.35D);
+            }
+        });
         goalSelector.addGoal(2, new Goal() {
             { setFlags(EnumSet.of(Flag.MOVE)); }
             @Override public boolean canUse() { return home != null && getTarget() == null && !getNavigation().isInProgress(); }
             @Override public void start() { choosePatrolPoint(); }
+        });
+        goalSelector.addGoal(3, new Goal() {
+            private Vec3 destination;
+            private int age;
+            { setFlags(EnumSet.of(Flag.MOVE)); }
+            @Override public boolean canUse() { return home == null && getTarget() == null
+                    && ThermoclineSwimming.inSwimmingFluid(AxokrakenEntity.this); }
+            @Override public boolean canContinueToUse() { return canUse(); }
+            @Override public void tick() {
+                if (destination == null || position().distanceToSqr(destination) < 9 || ++age > 260) {
+                    destination = null;
+                    for (int attempt = 0; attempt < 12; attempt++) {
+                        BlockPos p = blockPosition().offset(random.nextInt(65) - 32,
+                                random.nextInt(29) - 14, random.nextInt(65) - 32);
+                        if (level().getChunkSource().hasChunk(p.getX() >> 4, p.getZ() >> 4)
+                                && ThermoclineSwimming.isNavigable(AxokrakenEntity.this, p)) {
+                            destination = Vec3.atCenterOf(p); age = 0; break;
+                        }
+                    }
+                }
+                if (destination != null) getMoveControl().setWantedPosition(
+                        destination.x, destination.y, destination.z, 0.85D);
+            }
+            @Override public void stop() { destination = null; age = 0; }
         });
         goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 10));
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true,
@@ -102,7 +141,7 @@ public class AxokrakenEntity extends PathfinderMob implements GeoEntity {
         if (snagTicks > 0) snagTicks--;
         // Hard safety floor, including after knockback, currents, or saved-world reload.
         // Cancel downward velocity and steer back upward instead of teleporting.
-        if (!EldritchSwimGoal.active(this) && getY() < MIN_GUARDIAN_Y) {
+        if (home != null && !EldritchSwimGoal.active(this) && getTarget() == null && getY() < MIN_GUARDIAN_Y) {
             Vec3 motion = getDeltaMovement();
             setDeltaMovement(motion.x, Math.max(0.16D, motion.y), motion.z);
             getNavigation().stop();

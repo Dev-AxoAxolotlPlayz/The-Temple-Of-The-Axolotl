@@ -1,0 +1,8 @@
+{
+  "sound_event": "temple_of_the_axolotl:disc_dominion",
+  "description": {
+    "translate": "item.temple_of_the_axolotl.disc_dominion"
+  },
+  "length_in_seconds": 69.768,
+  "comparator_output": 14
+}

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_coral_shelves",
+    "temple_of_the_axolotl:abyssal_plateaus"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:giant_basket_star",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -21,7 +21,7 @@ public final class AxoliteTridentMode {
     }
     public static boolean toggle(ServerPlayer p) {
         var stack=held(p);
-        if(stack.isEmpty() || p.isUsingItem()) return false;
+        if(stack.isEmpty() || p.isUsingItem() || AxoliteCondition.broken(stack)) return false;
         var registry=p.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
         boolean riptide=state(p)==1;
         EnchantmentHelper.updateEnchantments(stack, e -> {

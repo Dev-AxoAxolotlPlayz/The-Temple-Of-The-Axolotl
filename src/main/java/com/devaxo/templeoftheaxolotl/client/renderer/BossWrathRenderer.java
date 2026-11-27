@@ -18,6 +18,7 @@ public class BossWrathRenderer extends GeoEntityRenderer<BossWrathEntity> {
 
     public BossWrathRenderer(EntityRendererProvider.Context context) {
         super(context, new BossWrathModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
 
         addRenderLayer(new BlockAndItemGeoLayer<BossWrathEntity>(this) {
 

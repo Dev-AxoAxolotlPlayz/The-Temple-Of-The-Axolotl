@@ -11,6 +11,7 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
     private net.minecraft.world.phys.Vec3 renderedSnoot;
     public AbyssalAxolotlRenderer(EntityRendererProvider.Context context) {
         super(context, new AbyssalAxolotlModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
     @Override
     public void preRender(PoseStack poseStack, AbyssalAxolotlEntity animatable, software.bernie.geckolib.cache.object.BakedGeoModel model, MultiBufferSource bufferSource, com.mojang.blaze3d.vertex.VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
@@ -23,7 +24,7 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
             poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(pitch));
             poseStack.translate(0.0D, -animatable.getBbHeight() * 0.5D, 0.0D);
         }
-        poseStack.scale(0.25f, 0.25f, 0.25f);
+        poseStack.scale(0.45f, 0.45f, 0.45f);
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
     }
     @Override

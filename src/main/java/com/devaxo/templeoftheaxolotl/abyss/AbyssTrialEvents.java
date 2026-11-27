@@ -75,13 +75,22 @@ public final class AbyssTrialEvents {
                 if (!state.is(ModBlocks.ABYSSAL_WATERGATE.get())) continue;
                 Direction facing = state.getValue(WatergateBlock.FACING);
                 BlockPos jukebox = pos.relative(facing,2);
-                boolean keyPlaying = player.serverLevel().getBlockEntity(jukebox) instanceof JukeboxBlockEntity jb
-                        && jb.getSongPlayer().isPlaying()
+                JukeboxBlockEntity jb = player.serverLevel().getBlockEntity(jukebox) instanceof JukeboxBlockEntity musicBox ? musicBox : null;
+                boolean keyPlaying = jb != null && jb.getSongPlayer().isPlaying()
                         && jb.getTheItem().is(ModItems.DISC_COSMIC_SEAS.get());
-                boolean portalActive = ready && awakeningStage == 14 && keyPlaying;
+                boolean ragePlaying = jb != null && jb.getSongPlayer().isPlaying()
+                        && jb.getTheItem().is(ModItems.DISC_RAGE.get());
+                // The Rage controller owns this Watergate during red mode and shutdown.
+                // Never reset its state to the ordinary cyan portal in the same tick.
+                if (ragePlaying || (!keyPlaying && player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity redGate
+                        && redGate.rageMode())) continue;
                 int progress = encodedProgress();
+                boolean portalActive = false;
                 if (player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity gate) {
                     gate.setProgress(awakeningStage, progress);
+                    gate.tickVisuals(keyPlaying ? 1 : 0, ready && awakeningStage == 14 && keyPlaying,
+                            player.serverLevel().getGameTime());
+                    portalActive = ready && awakeningStage == 14 && keyPlaying && gate.isPortalLit();
                 }
                 if (state.getValue(WatergateBlock.READY) != portalActive) {
                     player.serverLevel().setBlock(pos, state.setValue(WatergateBlock.READY, portalActive), 3);
@@ -96,7 +105,9 @@ public final class AbyssTrialEvents {
                     if (!ready) {
                         player.displayClientMessage(Component.literal("The Ethereal Abyss is still awakening..."),true);
                     } else if (!keyPlaying) {
-                        player.displayClientMessage(Component.literal("The Watergate needs the Cosmic Seas disc playing."), true);
+                        player.displayClientMessage(Component.literal("The Watergate needs a dimensional music disc playing."), true);
+                    } else if (!portalActive) {
+                        player.displayClientMessage(Component.literal("The Watergate is still lighting up..."), true);
                     } else if (player.teleportTo(abyss,.5,202,.5,java.util.Set.of(),player.getYRot(),player.getXRot())) {
                         cooldowns.put(player.getUUID(),ticks+80);
                         giveAnchor(player);

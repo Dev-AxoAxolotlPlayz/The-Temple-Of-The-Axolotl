@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_ravines",
+    "temple_of_the_axolotl:abyssal_seafloor",
+    "temple_of_the_axolotl:abyssal_plateaus"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:vampire_squid",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

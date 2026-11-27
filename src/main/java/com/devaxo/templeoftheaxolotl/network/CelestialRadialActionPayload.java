@@ -23,6 +23,8 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
             if (packet.index() == -1) { sendState(p); return; }
             switch (packet.index()) {
                 case 11 -> PromiseDashboardPayload.send(p,true);
+                case 12 -> { if (TempleHudModules.getSlot(p,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get()))
+                    com.devaxo.templeoftheaxolotl.reef.ReefWirelessCommands.openFirst(p); }
                 case 10 -> { if (hasRing(p)) com.devaxo.templeoftheaxolotl.combat.RingMiningMode.toggleSustainable(p); }
                 case 9 -> com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.toggle(p);
                 case 0 -> { if (hasHelmet(p)) com.devaxo.templeoftheaxolotl.event.CelestialArmorEvents.toggleHelmetNightVision(p); }
@@ -58,6 +60,7 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
     }
     private static void sendState(ServerPlayer p) {
         int flags = 0;
+        if (TempleHudModules.getSlot(p,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get())) flags |= 1 << 19;
         if (com.devaxo.templeoftheaxolotl.promise.PromiseState.installed(p)) flags |= 1 << 18;
         if (com.devaxo.templeoftheaxolotl.event.CelestialArmorEvents.helmetNightVisionEnabled(p)) flags |= 1;
         if (com.devaxo.templeoftheaxolotl.event.CelestialArmorEvents.helmetConduitEnabled(p)) flags |= 2;

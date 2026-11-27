@@ -18,8 +18,11 @@ public final class AxoliteMeleeEvents {
     public static void onMelee(LivingDamageEvent.Post event) {
         if(!(event.getEntity().level() instanceof ServerLevel level)
                 || !(event.getSource().getDirectEntity() instanceof Player player)
+                || !event.getSource().is(DamageTypes.PLAYER_ATTACK)
+                || event.getSource().is(DamageTypes.THORNS)
                 || event.getSource().is(DamageTypes.MAGIC)
                 || !AxoliteTridentMode.isAxoliteFamily(player.getMainHandItem())
+                || com.devaxo.templeoftheaxolotl.item.AxoliteCondition.broken(player.getMainHandItem())
                 || AxoliteTridentMode.state(player)!=1
                 || com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(event.getEntity())
                 || event.getNewDamage()<=0) return;

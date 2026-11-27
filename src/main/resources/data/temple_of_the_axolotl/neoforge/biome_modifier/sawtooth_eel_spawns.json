@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_kelp_seas"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:sawtooth_eel",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

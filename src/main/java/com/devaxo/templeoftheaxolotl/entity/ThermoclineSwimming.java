@@ -1,0 +1,33 @@
+package com.devaxo.templeoftheaxolotl.entity;
+
+import com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids;
+import com.devaxo.templeoftheaxolotl.pre07.SubthermalThermoclineBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.PathfinderMob;
+
+/** Shared fluid waypoint rules for licensed large swimmers. */
+public final class ThermoclineSwimming {
+    private ThermoclineSwimming() { }
+    public static boolean licensed(PathfinderMob mob) {
+        return mob.getType().is(SubthermalThermoclineBlock.SUBTHERMAL);
+    }
+    private static boolean isThermocline(net.minecraft.world.level.material.FluidState state) {
+        return state.is(Pre07Fluids.THERMOCLINE.get())
+                || state.is(Pre07Fluids.THERMOCLINE_FLOWING.get());
+    }
+    public static boolean inThermocline(PathfinderMob mob) {
+        return licensed(mob) && isThermocline(mob.level().getFluidState(mob.blockPosition()));
+    }
+    public static boolean inSwimmingFluid(PathfinderMob mob) {
+        return mob.isInWater() || inThermocline(mob);
+    }
+    public static boolean isNavigable(PathfinderMob mob, BlockPos pos) {
+        var fluid = mob.level().getFluidState(pos);
+        // Even though the layer is tagged as water for swim physics, non-subthermal
+        // creatures must NOT use it as a pathfinding shortcut through the barrier.
+        if (isThermocline(fluid)) return licensed(mob);
+        return fluid.is(FluidTags.WATER)
+                && mob.level().getBlockState(pos).getCollisionShape(mob.level(), pos).isEmpty();
+    }
+}

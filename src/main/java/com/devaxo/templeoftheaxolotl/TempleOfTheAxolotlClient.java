@@ -42,10 +42,25 @@ public class TempleOfTheAxolotlClient {
 
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(com.devaxo.templeoftheaxolotl.celestial.CelestialTableMenus.TABLE.get(), com.devaxo.templeoftheaxolotl.celestial.CelestialTableScreen::new);
+        event.register(com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.GRINDSTONE.get(), com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneScreen::new);
+        event.register(com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.DASHBOARD.get(), com.devaxo.templeoftheaxolotl.reef.ReefDashboardScreen::new);
+        event.register(com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.DRIVES.get(), com.devaxo.templeoftheaxolotl.reef.ReefDriveScreen::new);
         event.register(
                 com.devaxo.templeoftheaxolotl.kiln.KilnRegistries.MENU.get(),
                 com.devaxo.templeoftheaxolotl.kiln.AnnealingKilnScreen::new
         );
+    }
+
+    // Attach the Promise as a player chestplate render layer, for both skin types.
+    // The layer runs with vanilla's live torso transforms (crouch, swim, Elytra).
+    @SubscribeEvent
+    public static void addPromiseChestplateLayers(EntityRenderersEvent.AddLayers event) {
+        for (var skin : event.getSkins()) {
+            if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer renderer) {
+                renderer.addLayer(new com.devaxo.templeoftheaxolotl.client.PromiseChestplateLayer(renderer));
+            }
+        }
     }
 
     // Register Axo's GeckoLib renderer!
@@ -53,10 +68,62 @@ public class TempleOfTheAxolotlClient {
     public static void registerRenderers(
             EntityRenderersEvent.RegisterRenderers event
     ) {
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.CORAL_FAUNA.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.CoralFaunaRenderer::new);
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.CELESTIAL_TABLE.get(),
+                ctx -> new com.devaxo.templeoftheaxolotl.client.renderer.CelestialWorkstationRenderer<>(ctx, "celestial_table"));
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.CELESTIAL_GRINDSTONE.get(),
+                ctx -> new com.devaxo.templeoftheaxolotl.client.renderer.CelestialWorkstationRenderer<>(ctx, "celestial_grindstone"));
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.STARRY_PEDESTAL.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.StarryPedestalRenderer::new);
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.AQUARIUM_BLOCK.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AquariumFishRenderer::new);
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.AQUARIUM_CABLE.get(), com.devaxo.templeoftheaxolotl.client.renderer.AquariumCablePulseRenderer::new);
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.REEF.get(), com.devaxo.templeoftheaxolotl.client.renderer.CoralReefCuteRenderer::new);
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.DIVINE_CLUSTER.get(), com.devaxo.templeoftheaxolotl.client.renderer.DivineClusterCuteRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.lore.LoreBlockEntities.LORE.get(), com.devaxo.templeoftheaxolotl.client.renderer.LoreBlockRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.abyss.WatergateEntities.WATERGATE.get(), com.devaxo.templeoftheaxolotl.client.renderer.WatergateRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.brewing.CosmicBrewingRegistries.ENTITY.get(), com.devaxo.templeoftheaxolotl.client.renderer.CosmicBrewingRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.eclipse.EclipseBlockEntities.ALTAR.get(), com.devaxo.templeoftheaxolotl.client.renderer.CelestialAnvilRenderer::new);
+        event.registerEntityRenderer(ModEntities.ELDRITCH_SEA_MINE.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.EldritchSeaMineRenderer::new);
+        // New species share renderer plumbing but retain their unique bones and textures.
+        event.registerEntityRenderer(ModEntities.BARREL_AMPHIPOD.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.BIGFIN_SQUID.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.CETUS.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.DEEP_SEA_LIZARDFISH.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.GIANT_BASKET_STAR.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.GIANT_ISOPOD.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.GIANT_OARFISH.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.GLOWING_SUCKER_OCTOPUS.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.JORMUNGANDR.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.LEEDSICHTHYS.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.LUSCA.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.PACIFIC_BLACKDRAGON.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.PACIFIC_VIPERFISH.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.SAWTOOTH_EEL.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEVEN_ARM_OCTOPUS.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.SUPERGIANT_AMPHIPOD.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.VAMPIRE_SQUID.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.VampireSquidRenderer::new);
+        event.registerEntityRenderer(ModEntities.YETI_CRAB.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AbyssBestiaryRenderer::new);
         event.registerEntityRenderer(ModEntities.ABYSSAL_AXOLOTL.get(),
                 com.devaxo.templeoftheaxolotl.client.renderer.AbyssalAxolotlRenderer::new);
         event.registerEntityRenderer(ModEntities.AXOBLOOP.get(), com.devaxo.templeoftheaxolotl.client.renderer.AxobloopRenderer::new);
@@ -66,6 +133,8 @@ public class TempleOfTheAxolotlClient {
         event.registerEntityRenderer(ModEntities.ABYSSAL_ANGLER.get(), com.devaxo.templeoftheaxolotl.client.renderer.AbyssalAnglerRenderer::new);
         event.registerEntityRenderer(ModEntities.AXOKRAKEN.get(), com.devaxo.templeoftheaxolotl.client.renderer.AxokrakenRenderer::new);
         event.registerEntityRenderer(ModEntities.MEROLOTL.get(), com.devaxo.templeoftheaxolotl.client.renderer.MerolotlRenderer::new);
+        event.registerEntityRenderer(ModEntities.ATLANTEAN_MEROLOTL.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AtlanteanMerolotlRenderer::new);
         event.registerEntityRenderer(ModEntities.ATTACK_TENTACLE.get(), com.devaxo.templeoftheaxolotl.client.renderer.AttackTentacleRenderer::new);
         event.registerEntityRenderer(ModEntities.AXOCTHULU.get(), com.devaxo.templeoftheaxolotl.client.renderer.AxoCthuluRenderer::new);
         event.registerEntityRenderer(ModEntities.AXOLEVIATHAN.get(),com.devaxo.templeoftheaxolotl.client.renderer.AxoleviathanRenderer::new);

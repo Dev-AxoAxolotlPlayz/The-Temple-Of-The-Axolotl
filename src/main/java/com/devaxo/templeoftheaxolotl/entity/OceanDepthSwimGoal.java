@@ -30,8 +30,8 @@ public class OceanDepthSwimGoal extends Goal {
                 ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "ethereal_abyss"));
     }
 
-    @Override public boolean canUse() { return mob.isInWater(); }
-    @Override public boolean canContinueToUse() { return mob.isInWater(); }
+    @Override public boolean canUse() { return ThermoclineSwimming.inSwimmingFluid(mob); }
+    @Override public boolean canContinueToUse() { return ThermoclineSwimming.inSwimmingFluid(mob); }
 
     @Override public void tick() {
         if (mob.level().isClientSide) return;
@@ -74,8 +74,7 @@ public class OceanDepthSwimGoal extends Goal {
             y = Math.max(minY, Math.min(maxY, y));
             BlockPos p = new BlockPos(x, y, z);
             if (!mob.level().getChunkSource().hasChunk(p.getX() >> 4, p.getZ() >> 4)) continue;
-            if (mob.level().getFluidState(p).is(FluidTags.WATER)
-                    && mob.level().getBlockState(p).getCollisionShape(mob.level(), p).isEmpty()) {
+            if (ThermoclineSwimming.isNavigable(mob, p)) {
                 return Vec3.atCenterOf(p);
             }
         }

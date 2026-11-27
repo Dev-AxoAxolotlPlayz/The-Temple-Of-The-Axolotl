@@ -34,5 +34,123 @@
       }
     ],
     "subtitle": "subtitles.temple_of_the_axolotl.disc_out_of_reach"
+  },
+  "music_ethereal_abyss": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_ethereal_abyss",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.music_ethereal_abyss"
+  },
+  "music_eldritch_waters": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_eldritch_waters",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.music_eldritch_waters"
+  },
+  "music_fractured_origin": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_fractured_origin",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.music_fractured_origin"
+  },
+  "music_temple_dimension": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_temple_dimension",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.music_temple_dimension"
+  },
+  "music_wrath_rage": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_wrath_rage",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.music_wrath_rage"
+  },
+  "disc_rage": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:disc_rage",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.disc_rage"
+  },
+  "atlantean_poh": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:atlantean_poh_1",
+        "weight": 1,
+        "pitch": 1.0
+      },
+      {
+        "name": "temple_of_the_axolotl:atlantean_poh_2",
+        "weight": 1,
+        "pitch": 1.0
+      },
+      {
+        "name": "temple_of_the_axolotl:atlantean_poh_3",
+        "weight": 1,
+        "pitch": 1.0
+      },
+      {
+        "name": "temple_of_the_axolotl:atlantean_glub",
+        "weight": 1,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.atlantean_poh"
+  },
+  "atlantean_trade": {
+    "sounds": [
+      "temple_of_the_axolotl:atlantean_trade"
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.atlantean_trade"
+  },
+  "atlantean_hurt": {
+    "sounds": [
+      "temple_of_the_axolotl:atlantean_hurt"
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.atlantean_hurt"
+  },
+  "atlantean_death": {
+    "sounds": [
+      "temple_of_the_axolotl:atlantean_death"
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.atlantean_death"
+  },
+  "disc_dominion": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_eldritch_waters",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.temple_of_the_axolotl.disc_dominion"
+  },
+  "atlantean_agree": {
+    "category": "neutral",
+    "sounds": [
+      "temple_of_the_axolotl:atlantean_agree"
+    ]
+  },
+  "atlantean_disagree": {
+    "category": "neutral",
+    "sounds": [
+      "temple_of_the_axolotl:atlantean_disagree"
+    ]
   }
 }

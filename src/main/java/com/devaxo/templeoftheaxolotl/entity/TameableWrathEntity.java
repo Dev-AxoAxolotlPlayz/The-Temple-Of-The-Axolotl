@@ -159,6 +159,29 @@ public class TameableWrathEntity extends TamableAnimal implements GeoEntity {
         this.setInvulnerable(true);
     }
 
+    /**
+     * Older releases saved Tameable Wrath with a 60 HP base attribute. Correct those
+     * serialized instances when they load, while preserving custom attribute values
+     * and the current health of any Wrath that wasn't already fully healed.
+     */
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (this.level().isClientSide) return;
+
+        var maxHealthAttribute = this.getAttribute(
+                net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (maxHealthAttribute == null || Math.abs(maxHealthAttribute.getBaseValue() - 60.0D) > 0.0001D) {
+            return;
+        }
+
+        boolean wasFullyHealed = this.getHealth() >= this.getMaxHealth() - 0.001F;
+        maxHealthAttribute.setBaseValue(100.0D);
+        if (wasFullyHealed) {
+            this.setHealth(this.getMaxHealth());
+        }
+    }
+
     @Override
     protected void defineSynchedData(
             SynchedEntityData.Builder builder
@@ -194,11 +217,12 @@ public class TameableWrathEntity extends TamableAnimal implements GeoEntity {
     protected void registerGoals() {
         super.registerGoals();
 
-        // Creeper-sense: engage nearby creepers before they reach the owner.
+        // Shared Abyssal Axolotl hostility whitelist (hostile mobs, hunt tags,
+        // angry neutral mobs, and Eldritch wave adds). Never target the boss
+        // during its trident-only shields or Crimson Awakening cinematic.
         this.targetSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
-                this, net.minecraft.world.entity.monster.Creeper.class, 10, true, false,
-                candidate -> isTame() && !isOrderedToSit() && getOwner() != null
-                        && candidate.isAlive() && candidate.distanceToSqr(getOwner()) <= 256.0D));
+                this, LivingEntity.class, 10, true, false,
+                candidate -> CompanionTargetWhitelist.royalAuto(this, candidate)));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
@@ -385,7 +409,9 @@ public class TameableWrathEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public boolean canAttack(LivingEntity victim) {
-        return !isProtectedCompanion(victim) && super.canAttack(victim);
+        return !isProtectedCompanion(victim)
+                && !CompanionTargetWhitelist.protectedTarget(victim)
+                && super.canAttack(victim);
     }
 
     // Never harm the owner, even when other combat goals are added later.
@@ -546,7 +572,7 @@ public class TameableWrathEntity extends TamableAnimal implements GeoEntity {
                             + difference.z * difference.z
             );
 
-            double speed = escortFlight ? 0.24 : 0.14;
+            double speed = escortFlight ? 0.48 : 0.32;
 
             double velocityX = 0;
             double velocityZ = 0;

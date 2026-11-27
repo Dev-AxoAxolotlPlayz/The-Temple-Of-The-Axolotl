@@ -1,0 +1,6 @@
+{
+  "parent": "temple_of_the_axolotl:block/pearl_bricks_stairs_inner",
+  "textures": {
+    "emissive": "temple_of_the_axolotl:block/pearl_bricks_emissive_v04"
+  }
+}

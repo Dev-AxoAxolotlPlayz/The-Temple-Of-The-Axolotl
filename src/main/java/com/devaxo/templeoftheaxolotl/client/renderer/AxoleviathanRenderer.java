@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AxoleviathanRenderer extends GeoEntityRenderer<AxoleviathanEntity> {
     public AxoleviathanRenderer(EntityRendererProvider.Context context) {
         super(context, new AxoleviathanModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 
     @Override

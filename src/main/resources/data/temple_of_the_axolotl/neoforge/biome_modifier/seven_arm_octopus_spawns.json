@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_ravines",
+    "temple_of_the_axolotl:abyssal_coral_shelves"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:seven_arm_octopus",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

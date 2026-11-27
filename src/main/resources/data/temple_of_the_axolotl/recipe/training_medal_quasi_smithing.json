@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": { "item": "temple_of_the_axolotl:training_medal" },
+  "base": { "item": "temple_of_the_axolotl:fused_demi_medal" },
+  "addition": { "item": "temple_of_the_axolotl:fused_demi_medal" },
+  "result": { "id": "temple_of_the_axolotl:quasi_medal", "count": 1 }
+}

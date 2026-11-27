@@ -29,5 +29,6 @@ public class WaifuAxoluthuRenderer extends GeoEntityRenderer<WaifuAxoluthuEntity
 
     public WaifuAxoluthuRenderer(EntityRendererProvider.Context context) {
         super(context, new WaifuAxoluthuModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 }

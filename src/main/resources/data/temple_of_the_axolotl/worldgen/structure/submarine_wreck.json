@@ -1,0 +1,7 @@
+{
+  "type": "temple_of_the_axolotl:submarine_wreck",
+  "biomes": "#temple_of_the_axolotl:has_structure/abyss_landmark",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -1,10 +1,12 @@
 package com.devaxo.templeoftheaxolotl.shipyard;
 
 import com.devaxo.templeoftheaxolotl.item.ModItems;
+import com.devaxo.templeoftheaxolotl.registry.ModBlocks;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -14,6 +16,8 @@ public final class ShipyardRecipes {
  public record Assembly(String id, String[] pattern, Item output) {}
  public static List<Assembly> all() {
    return List.of(
+     new Assembly("divine_cluster", new String[]{".........", "....S....", "...DSD...", "...DOD...", ".D.DSD.D.", "DSDDSDDSD", "DSDDHDDSD", ".DSHSHSD.", "..DSSSD.."}, ModBlocks.DIVINE_CLUSTER_ITEM.get()),
+     new Assembly("oowoo_conduit", new String[]{"SSWIIIWSS", "SSWWWWWSS", "WWEKKKEWW", "IWGDDDGWI", "IWGDHDGWI", "IWGDDDGWI", "WWEKKKEWW", "SSWWWWWSS", "SSWIIIWSS"}, ModBlocks.OOWOO_CONDUIT_ITEM.get()),
      new Assembly("cockpit_glass", new String[]{".........", ".LLLLLLL.", "PRRRRRRRP", "PMAAAAAMP", "PMAAAAAMP", "PMAAAAAMP", "PRRRRRRRP", ".LLLLLLL.", "........."}, ModItems.COCKPIT_GLASS.get()),
      new Assembly("air_jet_thruster", new String[]{"..B......", ".BW......", "PWMMMMMR.", "PPMGRGRLL", "PPMRGRGLL", "PPMGRGRLL", "PWMMMMMR.", ".BW......", "..B......"}, ModItems.AIR_JET_THRUSTER.get()),
      new Assembly("tail_rudder", new String[]{"..LLLL...", ".BPPPPL..", ".WPPPPL..", ".SPPPL...", ".SPPPL...", ".SPPPPL..", ".WPPPPL..", ".BLLLLL..", "........."}, ModItems.TAIL_RUDDER.get()),
@@ -47,12 +51,33 @@ public final class ShipyardRecipes {
      default -> Items.AIR;
    };
  }
+ public static Item ingredientFor(String recipeId, char c) {
+   if (recipeId.equals("divine_cluster")) return switch (c) {
+     case 'S' -> ModItems.SHARD_OF_DIVINITY.get();
+     case 'D' -> ModItems.STARDUST.get();
+     case 'O' -> ModItems.ORB_OF_ENVY.get();
+     case 'H' -> Items.HEART_OF_THE_SEA;
+     default -> Items.AIR;
+   };
+   if (recipeId.equals("oowoo_conduit")) return switch (c) {
+     case 'S' -> Blocks.SEA_LANTERN.asItem();
+     case 'W' -> Blocks.WARPED_HYPHAE.asItem();
+     case 'I' -> Items.GLOW_INK_SAC;
+     case 'G' -> ModItems.GHOSTFISH_SCALE.get();
+     case 'E' -> ModItems.ORB_OF_ENVY.get();
+     case 'K' -> ModItems.KRAKEN_LIMB.get();
+     case 'D' -> ModItems.STARDUST.get();
+     case 'H' -> Items.HEART_OF_THE_SEA;
+     default -> Items.AIR;
+   };
+   return ingredient(c);
+ }
  public static Assembly match(Container contents) {
    for (Assembly recipe : all()) {
      boolean matches = true;
      for (int i=0;i<81;i++) {
        ItemStack stack = contents.getItem(i);
-       Item expected = ingredient(recipe.pattern()[i/9].charAt(i%9));
+       Item expected = ingredientFor(recipe.id(), recipe.pattern()[i/9].charAt(i%9));
        if (expected == Items.AIR ? !stack.isEmpty() : !stack.is(expected) || stack.getCount()<1) { matches=false; break; }
      }
      if (matches) return recipe;

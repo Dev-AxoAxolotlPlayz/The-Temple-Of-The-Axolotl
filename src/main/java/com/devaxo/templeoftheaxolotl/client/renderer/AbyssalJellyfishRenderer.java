@@ -10,7 +10,8 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AbyssalJellyfishRenderer extends GeoEntityRenderer<AbyssalJellyfishEntity> {
- public AbyssalJellyfishRenderer(EntityRendererProvider.Context context) {super(context,new AbyssalJellyfishModel());shadowRadius=0.0F;}
+ public AbyssalJellyfishRenderer(EntityRendererProvider.Context context) {super(context,new AbyssalJellyfishModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));shadowRadius=0.0F;}
  @Override public RenderType getRenderType(AbyssalJellyfishEntity entity, ResourceLocation texture, MultiBufferSource buffers, float partialTick) {return RenderType.entityTranslucent(texture);}
  @Override public void render(AbyssalJellyfishEntity entity,float yaw,float partialTick,PoseStack pose,MultiBufferSource buffers,int light) {
   pose.pushPose();pose.scale(3.0F,3.0F,3.0F);

@@ -1,0 +1,153 @@
+{
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "loader": "neoforge:obj",
+      "model": "temple_of_the_axolotl:models/item/axolite_sword.obj",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": true,
+      "textures": {
+        "axolite_perface": "temple_of_the_axolotl:item/axolite_sword_3d_uv",
+        "particle": "temple_of_the_axolotl:item/axolite_sword_3d_uv"
+      }
+    },
+    "emissive": {
+      "loader": "neoforge:obj",
+      "model": "temple_of_the_axolotl:models/item/axolite_sword.obj",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": true,
+      "textures": {
+        "axolite_perface": "temple_of_the_axolotl:item/axolite_sword_3d_uv_glowmask",
+        "particle": "temple_of_the_axolotl:item/axolite_sword_3d_uv_glowmask"
+      },
+      "emissive_ambient": true
+    }
+  },
+  "item_render_order": [
+    "base",
+    "emissive"
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        -12
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        12
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        -65
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        65
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

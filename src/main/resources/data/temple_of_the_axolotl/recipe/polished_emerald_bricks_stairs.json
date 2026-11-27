@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:polished_emerald"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:polished_emerald_bricks_stairs",
+    "count": 1
+  }
+}

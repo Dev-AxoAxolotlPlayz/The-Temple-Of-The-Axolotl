@@ -8,7 +8,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Reuse vanilla's compass animation with a 180-degree visual correction. */
+/** Reuse vanilla compass angle without the obsolete additional 180-degree visual offset. */
 public final class TempleSeekerClient {
 
     public static void onClientSetup(FMLClientSetupEvent event) {
@@ -29,7 +29,7 @@ public final class TempleSeekerClient {
                             float original =
                                     vanillaAngle.call(stack, level, entity, seed);
 
-                            return (original + 0.5F) % 1.0F;
+                            return original;
                         }
                 );
             }

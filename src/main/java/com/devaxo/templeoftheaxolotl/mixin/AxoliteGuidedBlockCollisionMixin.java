@@ -20,4 +20,12 @@ public abstract class AxoliteGuidedBlockCollisionMixin {
             ci.cancel();
         }
     }
+    // Ignore intended guided phasing (HEAD cancels the actual collision); only a real hit resets the throw.
+    @Inject(method = "onHitBlock", at = @At("TAIL"))
+    private void tota$finishPlayerTridentOnBlockHit(BlockHitResult hit, CallbackInfo ci) {
+        if (!((Object)this instanceof ThrownTrident trident) || trident.level().isClientSide()) return;
+        if (!com.devaxo.templeoftheaxolotl.trident.PersistentTridents.marked(trident)) return;
+        ((com.devaxo.templeoftheaxolotl.trident.TridentHitFinalizer) trident)
+                .tota$finishOnImpact(trident);
+    }
 }

@@ -1,8 +1,33 @@
 {
   "replace": false,
   "values": [
+    "temple_of_the_axolotl:pearl",
+    "temple_of_the_axolotl:pearl_slab",
+    "temple_of_the_axolotl:pearl_stairs",
+    "temple_of_the_axolotl:pearl_wall",
+    "temple_of_the_axolotl:pearl_bricks",
+    "temple_of_the_axolotl:pearl_bricks_slab",
+    "temple_of_the_axolotl:pearl_bricks_stairs",
+    "temple_of_the_axolotl:pearl_bricks_wall",
+    "temple_of_the_axolotl:polished_pearl",
+    "temple_of_the_axolotl:polished_pearl_slab",
+    "temple_of_the_axolotl:polished_pearl_stairs",
+    "temple_of_the_axolotl:polished_pearl_wall",
+    "temple_of_the_axolotl:polished_pearl_bricks",
+    "temple_of_the_axolotl:polished_pearl_bricks_slab",
+    "temple_of_the_axolotl:polished_pearl_bricks_stairs",
+    "temple_of_the_axolotl:polished_pearl_bricks_wall",
+    "temple_of_the_axolotl:polished_emerald",
+    "temple_of_the_axolotl:polished_emerald_slab",
+    "temple_of_the_axolotl:polished_emerald_stairs",
+    "temple_of_the_axolotl:polished_emerald_wall",
+    "temple_of_the_axolotl:polished_emerald_bricks",
+    "temple_of_the_axolotl:polished_emerald_bricks_slab",
+    "temple_of_the_axolotl:polished_emerald_bricks_stairs",
+    "temple_of_the_axolotl:polished_emerald_bricks_wall",
     "temple_of_the_axolotl:celestial_anvil",
-    "temple_of_the_axolotl:cosmic_brewing_stand",
-    "temple_of_the_axolotl:abyssal_torch"
+    "temple_of_the_axolotl:celestial_table",
+    "temple_of_the_axolotl:celestial_grindstone",
+    "temple_of_the_axolotl:starry_pedestal"
   ]
 }

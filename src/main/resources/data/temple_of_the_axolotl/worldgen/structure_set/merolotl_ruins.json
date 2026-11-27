@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "temple_of_the_axolotl:merolotl_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 20,
+    "salt": 97342216
+  }
+}

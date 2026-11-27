@@ -28,6 +28,9 @@ public class Config {
             .comment("A list of items to log on common setup.")
             .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), () -> "", Config::validateItemName);
 
+    public static final ModConfigSpec.BooleanValue WATERGATE_CAMERA_SHAKE = BUILDER
+            .comment("Gentle first-time Rage Watergate camera rumble. Turn off for motion sensitivity.")
+            .define("watergateCameraShake", true);
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

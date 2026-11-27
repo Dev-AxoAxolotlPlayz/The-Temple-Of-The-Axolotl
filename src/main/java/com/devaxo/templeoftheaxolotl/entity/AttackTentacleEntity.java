@@ -25,6 +25,14 @@ public class AttackTentacleEntity extends PathfinderMob implements GeoEntity {
     private int strikeCooldown = 35;
     private int strikeTicks;
     private int blinkCooldown = 80;
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> STRIKE_DAMAGE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "eldritch_tentacle"));
+    private DamageSource tentacleDamage() {
+        return new DamageSource(level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(STRIKE_DAMAGE), this);
+    }
+
 
     public AttackTentacleEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -79,7 +87,7 @@ public class AttackTentacleEntity extends PathfinderMob implements GeoEntity {
         }
         if (strikeTicks > 0) {
             if (--strikeTicks == 6 && distanceToSqr(nearest) <= 10 * 10) {
-                nearest.hurt(damageSources().mobAttack(this), 24.0F);
+                nearest.hurt(tentacleDamage(), 24.0F);
             }
         } else if (--strikeCooldown <= 0 && distanceToSqr(nearest) <= 10 * 10) {
             strikeTicks = 20;

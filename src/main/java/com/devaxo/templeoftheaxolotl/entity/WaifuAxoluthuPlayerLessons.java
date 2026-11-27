@@ -34,7 +34,7 @@ public final class WaifuAxoluthuPlayerLessons {
             CompoundTag entry = planned.getCompound(i);
             BlockPos pos = BlockPos.of(entry.getLong("pos"));
             plannedPositions.add(pos.asLong());
-            if (!level.hasChunkAt(pos)) continue;
+            if (!level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) continue;
             BlockState actual = level.getBlockState(pos);
             String actualId = BuiltInRegistries.BLOCK.getKey(actual.getBlock()).toString();
             String expected = entry.getString("block");
@@ -54,7 +54,7 @@ public final class WaifuAxoluthuPlayerLessons {
         for (int x = -2; x <= width; x++) for (int z = -2; z <= width; z++)
             for (int y = 1; y <= 8; y++) {
                 BlockPos pos = origin.offset(x,y,z);
-                if (plannedPositions.contains(pos.asLong()) || !level.hasChunkAt(pos)) continue;
+                if (plannedPositions.contains(pos.asLong()) || !level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) continue;
                 BlockState actual = level.getBlockState(pos);
                 if (actual.isAir()) continue;
                 String id = BuiltInRegistries.BLOCK.getKey(actual.getBlock()).toString();

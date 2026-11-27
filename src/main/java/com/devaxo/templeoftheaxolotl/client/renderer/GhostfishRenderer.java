@@ -12,6 +12,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class GhostfishRenderer extends GeoEntityRenderer<GhostfishEntity> {
     public GhostfishRenderer(EntityRendererProvider.Context context) {
         super(context, new GhostfishModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         this.shadowRadius = 0.0F;
     }
     @Override public RenderType getRenderType(GhostfishEntity animatable, ResourceLocation texture,

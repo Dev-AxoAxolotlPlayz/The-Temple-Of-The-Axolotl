@@ -12,6 +12,9 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 @EventBusSubscriber(modid="temple_of_the_axolotl",value=Dist.CLIENT)
 public final class CelestialUnderwaterFog {
     private CelestialUnderwaterFog() {}
+    private static boolean devDisabled;
+    public static void setDevDisabled(boolean value) { devDisabled=value; }
+    @SubscribeEvent public static void logout(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) { devDisabled=false; }
     private static boolean abyss() {
         Minecraft mc=Minecraft.getInstance();
         return mc.level!=null && mc.level.dimension().location().toString().equals("temple_of_the_axolotl:ethereal_abyss");
@@ -27,6 +30,7 @@ public final class CelestialUnderwaterFog {
         return smooth(clamp(abyss()?(200-y)/155.0:(62-y)/92.0));
     }
     @SubscribeEvent public static void color(ViewportEvent.ComputeFogColor event) {
+        if(devDisabled && abyss())return;
         if(!applies(event))return;
         float d=depth(event.getCamera().getPosition().y);
         event.setRed(lerp(.12f,.004f,d));
@@ -35,6 +39,11 @@ public final class CelestialUnderwaterFog {
     }
     @SubscribeEvent public static void fogDistance(ViewportEvent.RenderFog event) {
         Minecraft mc = Minecraft.getInstance();
+        if(devDisabled && abyss() && event.getCamera().getFluidInCamera()==FogType.WATER) {
+            event.setNearPlaneDistance(-8f);
+            event.setFarPlaneDistance(Math.max(2048f, mc.options.renderDistance().get()*16f+128f));
+            event.setCanceled(true); return;
+        }
         if (mc.level != null && mc.level.dimension() == Level.END
                 && CelestialWaterMode.enabled()
                 && event.getCamera().getFluidInCamera() == FogType.NONE) {

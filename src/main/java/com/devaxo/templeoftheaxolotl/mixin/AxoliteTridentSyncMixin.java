@@ -8,6 +8,7 @@ import org.joml.Vector3f;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.Mob;
@@ -22,7 +23,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ThrownTrident.class)
-public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualState {
+public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualState, com.devaxo.templeoftheaxolotl.trident.TridentHitFinalizer {
     @org.spongepowered.asm.mixin.Shadow private boolean dealtDamage;
     @Unique private static final EntityDataAccessor<Boolean> TOTA_AXOLITE = SynchedEntityData.defineId(ThrownTrident.class, EntityDataSerializers.BOOLEAN);
     @Unique private static final EntityDataAccessor<Boolean> TOTA_COSMIC = SynchedEntityData.defineId(ThrownTrident.class, EntityDataSerializers.BOOLEAN);
@@ -140,6 +141,45 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
             if(damage>0) mob.hurt(level.damageSources().playerAttack(owner),damage);
         }
     }
+    @Override public void tota$finishOnImpact(ThrownTrident trident) {
+        tota$endRetainedHit(trident);
+    }
+
+    /** Deliver picked-up items and release the active throw as soon as the hit resolves. */
+    @Unique private void tota$endRetainedHit(ThrownTrident trident) {
+        if (!com.devaxo.templeoftheaxolotl.trident.PersistentTridents.marked(trident)
+                || !(trident.getOwner() instanceof net.minecraft.server.level.ServerPlayer owner)
+                || !(trident.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
+        var weapon = ((AxoliteArrowStackAccessor) trident).tota$pickupStack();
+        int voidLevel = com.devaxo.templeoftheaxolotl.trident.EternalVoid.level(level, weapon);
+        for (java.util.UUID id : tota$cargo) {
+            var cargoEntity = level.getEntity(id);
+            if (cargoEntity instanceof ExperienceOrb orb && orb.isAlive()) {
+                // XP that this trident has actually collected is paid out immediately.
+                // Direct-trident kill XP already redirects at LivingExperienceDropEvent;
+                // those kills create no orb, so there is no double award.
+                owner.giveExperiencePoints(orb.getValue());
+                orb.discard();
+                continue;
+            }
+            if (!(cargoEntity instanceof ItemEntity item) || !item.isAlive()) continue;
+            if (item.getOwner() != null && !item.getOwner().equals(owner.getUUID())) continue;
+            ItemStack stack = item.getItem();
+            if (voidLevel > 0) {
+                for (int page=0; page<com.devaxo.templeoftheaxolotl.repository.CelestialRepository.pages(owner) && !stack.isEmpty(); page++) {
+                    int count = com.devaxo.templeoftheaxolotl.repository.CelestialRepository.insertPage(owner,page,stack);
+                    stack.shrink(count);
+                }
+            }
+            if (!stack.isEmpty()) owner.getInventory().add(stack);
+            if (stack.isEmpty()) item.discard();
+            else { item.setItem(stack); item.setPos(owner.getX(),owner.getY()+.4,owner.getZ()); item.setNoPickUpDelay(); }
+        }
+        tota$cargo.clear();
+        com.devaxo.templeoftheaxolotl.trident.PersistentTridents.clear(trident, owner, weapon);
+        trident.discard();
+    }
+
     @Inject(method="onHitEntity",at=@At("HEAD"))
     private void tota$beforeLoot(EntityHitResult hit, CallbackInfo ci) {
         ThrownTrident e=(ThrownTrident)(Object)this;
@@ -186,21 +226,31 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
                 && e.getOwner() instanceof Player attacker) {
             com.devaxo.templeoftheaxolotl.combat.ShellShockedLogic.apply(victim, attacker);
         }
-        if(!tota$impactSucceeded || !(e.getOwner() instanceof Player owner)) return;
-        if (com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(hit.getEntity())) { tota$return(e); return; }
+        if(!tota$impactSucceeded || !(e.getOwner() instanceof Player owner)) {
+            tota$endRetainedHit(e);
+            return;
+        }
+        if (com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(hit.getEntity())) {
+            if (!com.devaxo.templeoftheaxolotl.trident.PersistentTridents.marked(e)) tota$return(e);
+            tota$endRetainedHit(e);
+            return;
+        }
         if (((AxoliteArrowStackAccessor)e).tota$pickupStack().is(ModItems.COSMIC_TRIDENT.get())) {
             com.devaxo.templeoftheaxolotl.combat.StarfallBurst.doubleBurst(level,
                 hit.getEntity().getBoundingBox().getCenter(), owner, hit.getEntity(),
                 ((AxoliteArrowStackAccessor)e).tota$pickupStack());
         } else tota$detonate(level,hit.getEntity(),owner);
-        tota$return(e);
-        if(!(hit.getEntity() instanceof Mob)) return;
+        if (!com.devaxo.templeoftheaxolotl.trident.PersistentTridents.marked(e)) tota$return(e);
+        if (!(hit.getEntity() instanceof Mob)) {
+            tota$endRetainedHit(e);
+            return;
+        }
         // Shared lightning engine: thrown attacks start at 100%; melee starts at 50%.
         com.devaxo.templeoftheaxolotl.combat.AxoliteLightning.chain(
             level, owner, e, (Mob)hit.getEntity(), 0, tota$visited, tota$cargo,
             ((AxoliteArrowStackAccessor)e).tota$pickupStack().is(ModItems.COSMIC_TRIDENT.get()),
             ((AxoliteArrowStackAccessor)e).tota$pickupStack());
-
+        tota$endRetainedHit(e);
     }
     @Inject(method="tick",at=@At("HEAD"),cancellable=true)
     private void tota$sync(CallbackInfo ci) {

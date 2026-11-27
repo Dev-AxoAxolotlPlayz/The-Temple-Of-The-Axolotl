@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "temple_of_the_axolotl:block/divine_cluster"
+    },
+    "facing=down": {
+      "model": "temple_of_the_axolotl:block/divine_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "temple_of_the_axolotl:block/divine_cluster",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "temple_of_the_axolotl:block/divine_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "temple_of_the_axolotl:block/divine_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "temple_of_the_axolotl:block/divine_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

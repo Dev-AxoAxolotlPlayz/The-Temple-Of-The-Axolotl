@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "type=bottom,waterlogged=false": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v07"
+      }
+    ],
+    "type=bottom,waterlogged=true": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_glimmer_v07"
+      }
+    ],
+    "type=top,waterlogged=false": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v07"
+      }
+    ],
+    "type=top,waterlogged=true": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_slab_top_glimmer_v07"
+      }
+    ],
+    "type=double,waterlogged=false": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v07"
+      }
+    ],
+    "type=double,waterlogged=true": [
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v01"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v02"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v03"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v04"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v05"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v06"
+      },
+      {
+        "model": "temple_of_the_axolotl:block/polished_pearl_bricks_glimmer_v07"
+      }
+    ]
+  }
+}

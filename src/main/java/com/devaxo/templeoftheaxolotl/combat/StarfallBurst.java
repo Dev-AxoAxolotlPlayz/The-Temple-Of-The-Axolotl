@@ -73,7 +73,9 @@ public final class StarfallBurst {
         int fireAspect = level(world, weapon, "fire_aspect");
         int knockback = level(world, weapon, "knockback");
         for (Mob mob : world.getEntitiesOfClass(Mob.class, new AABB(center, center).inflate(5),
-                m -> !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && !m.isAlliedTo(owner)
+                m -> !(m instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity)
+                        && !(m instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity)
+                        && !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && !m.isAlliedTo(owner)
                         && !owner.isAlliedTo(m) && !(m instanceof TamableAnimal t && t.isTame()))) {
             double distance = mob.getBoundingBox().getCenter().distanceTo(center);
             float damage = (float) (8.0 * Math.max(0, 1 - distance / 5.0));

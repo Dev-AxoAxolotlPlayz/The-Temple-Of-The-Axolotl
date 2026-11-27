@@ -23,20 +23,94 @@ import java.util.*;
 
 /** Phase 1 companion. Commands and item rewards are authoritative on the server. */
 public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
-    // Abyss inhabitants persist across player-distance despawn checks.
+    /**
+     * Docked Noodles should not shove players or other entities. Docking is a physical
+     * assignment/seat state, NOT a power state: overload, low OowoO, or an inactive
+     * neighboring controller must not suddenly make a seated Noodle collide again.
+     *
+     * Display-like docking: no entity push/collision/normal interaction while
+     * seated on its assigned Conduit. The Registry owns intentional undocking.
+     * The client mirrors this via REEF_DOCKED.
+     */
+    // Visual geometry stays full-sized, but the seated entity has a tiny hitbox.
+    // Block/seat collision is handled by OowooConduitBlock's hollow frame.
+    private boolean reefSeatCollision;
+    public void setReefSeatCollision(boolean docked) {
+        if(reefSeatCollision==docked)return;
+        reefSeatCollision=docked;
+        refreshDimensions();
+    }
+    // LivingEntity#getDimensions(Pose) is final in Minecraft 1.21.1.
+    // Its protected getDefaultDimensions(Pose) hook retains the small docked seat box.
+    @Override protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        return reefSeatCollision ? net.minecraft.world.entity.EntityDimensions.fixed(.05F,.05F)
+                : super.getDefaultDimensions(pose);
+    }
+    private boolean reefIsDocked() {
+        if (level().isClientSide) return entityData.get(REEF_DOCKED);
+        if (!isTame() || !isOrderedToSit()) return false;
+        var target = getPersistentData().getCompound("ReefDockTarget");
+        if (!target.contains("Pos", net.minecraft.nbt.Tag.TAG_LONG)
+                || !level().dimension().location().toString().equals(target.getString("Dimension"))) return false;
+        var pos = net.minecraft.core.BlockPos.of(target.getLong("Pos"));
+        if (!(level().getBlockEntity(pos) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit)
+                || !conduit.isAssignedTo(getUUID())
+                || !java.util.Objects.equals(conduit.assignedOwnerId(), getOwnerUUID())) return false;
+        // Do not allow displacement to revoke docking; that would re-enable
+        // collision at precisely the moment another entity pushes this Noodle.
+        return true;
+    }
+
+    /** The OowoO seat is a fixed physical anchor, not an ordinary sit AI goal. */
+    private void enforceDockAnchor() {
+        if (!reefIsDocked()) return;
+        noPhysics = true;
+        setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        getNavigation().stop();
+        if (!level().isClientSide) {
+            var target = net.minecraft.core.BlockPos.of(getPersistentData()
+                    .getCompound("ReefDockTarget").getLong("Pos"));
+            double x=target.getX()+0.5, y=target.getY()+1.0, z=target.getZ()+0.5;
+            if (distanceToSqr(x,y,z)>0.000001) moveTo(x,y,z,getYRot(),getXRot());
+        }
+    }
+    @Override public void move(net.minecraft.world.entity.MoverType type, net.minecraft.world.phys.Vec3 delta) {
+        if (reefIsDocked()) return; // Prevent pre-tick pushing and fluid movement altogether.
+        super.move(type, delta);
+    }
+    @Override public boolean isPushable() {
+        return !reefIsDocked() && super.isPushable();
+    }
+    @Override public boolean isPickable() {
+        return !reefIsDocked() && super.isPickable();
+    }
+    @Override public void push(net.minecraft.world.entity.Entity entity) {
+        if (!reefIsDocked()) super.push(entity);
+    }
+    @Override public boolean canCollideWith(net.minecraft.world.entity.Entity other) {
+        return !reefIsDocked() && super.canCollideWith(other);
+    }
+    @Override public boolean canBeCollidedWith() {
+        return !reefIsDocked() && super.canBeCollidedWith();
+    }
+
+    // Bonded companions persist; ordinary untamed Noodles behave as wild fauna.
+    // Vanilla persistence flags still cover named, bucketed, or otherwise persistent mobs.
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return false;
+        return !isTame();
     }
 
     private static final EntityDataAccessor<Integer> BEAM_TARGET = SynchedEntityData.defineId(AbyssalAxolotlEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BEAM_UNTIL = SynchedEntityData.defineId(AbyssalAxolotlEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(AbyssalAxolotlEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> REEF_DOCKED = SynchedEntityData.defineId(AbyssalAxolotlEntity.class, EntityDataSerializers.BOOLEAN);
     
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private String permanentName = "";
     private final java.util.List<String> learnedInnates = new java.util.ArrayList<>();
     private int innateSlotsUsed = 0;
+    private final java.util.List<String> innateMedalGroups = new java.util.ArrayList<>();
     private int innateBlinkCooldown = 0;
     private int innateGhostCooldown = 0;
     private boolean innateStatsDirty = true;
@@ -52,13 +126,27 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         if(hp!=null){
             hp.removeModifier(INNATE_MAX_HP);
             // Compute percentage bonus from base HP, then apply the flat penalty.
-            double delta=(hasInnate("tank")?hp.getBaseValue():0.0) - (hasInnate("berserker")?20.0:0.0);
+            double delta=(hasInnate("tank")?hp.getBaseValue():0.0) - (hasInnate("berserker")?hp.getBaseValue()*0.20:0.0);
             if(delta!=0) hp.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(INNATE_MAX_HP,delta,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
         }
         if(armor!=null){armor.removeModifier(INNATE_ARMOR);if(hasInnate("tank"))armor.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(INNATE_ARMOR,30,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));}
         if(toughness!=null){toughness.removeModifier(INNATE_TOUGHNESS);if(hasInnate("tank"))toughness.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(INNATE_TOUGHNESS,20,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));}
         innateStatsDirty=false;
         if(getHealth()>getMaxHealth())setHealth(getMaxHealth());
+    }
+    // Vanilla TamableAnimal implementations can replace attributes when becoming tamed.
+    // Preserve the wild companion's current max-health baseline instead.
+    @Override public void setTame(boolean tame, boolean applyTamingSideEffects) {
+        var healthAttribute = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        double originalBase = healthAttribute == null ? 0.0 : healthAttribute.getBaseValue();
+        float originalHealth = getHealth();
+        super.setTame(tame, applyTamingSideEffects);
+        if (healthAttribute != null && originalBase > 0.0) {
+            healthAttribute.setBaseValue(originalBase);
+            innateStatsDirty = true;
+            if (!level().isClientSide) updateInnateStats();
+            setHealth(Math.min(originalHealth, getMaxHealth()));
+        }
     }
     @Override public boolean fireImmune(){return hasInnate("devilish") || hasInnate("impervious") || super.fireImmune();}
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource source,float amount){
@@ -87,7 +175,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
 
     public AbyssalAxolotlEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); this.moveControl = new NoodleSwimControl(this); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder); builder.define(SITTING, false); builder.define(BEAM_TARGET, -1); builder.define(BEAM_UNTIL, 0);
+        super.defineSynchedData(builder); builder.define(SITTING, false); builder.define(REEF_DOCKED, false); builder.define(BEAM_TARGET, -1); builder.define(BEAM_UNTIL, 0);
     }
     @Override public void setOrderedToSit(boolean sit) { super.setOrderedToSit(sit); entityData.set(SITTING, sit); }
     // Target speeds in blocks/tick: normal/follow 9.6 b/s, guard 13 b/s.
@@ -108,7 +196,8 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     @Override protected int increaseAirSupply(int air) { return getMaxAirSupply(); }
 
     @Override public void travel(net.minecraft.world.phys.Vec3 input) {
-        if (isInWater()) {
+        if (reefIsDocked()) { setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); return; }
+        if (ThermoclineSwimming.inSwimmingFluid(this)) {
             // Use the custom 3D swim controller without land-style upward buoyancy.
             moveRelative(0.02F, input);
             limitMovementToOwnerSpeed();
@@ -132,6 +221,36 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         // Aquatic companions must not use FloatGoal: it constantly pushes them to the surface.
         // Their 3D water navigation handles depth instead.
         goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        // Explicit Reef.IO docking overrides ordinary owner-follow, but not combat targeting.
+        goalSelector.addGoal(2, new Goal() {
+            { setFlags(EnumSet.of(Flag.MOVE)); }
+            private net.minecraft.core.BlockPos target() {
+                var data = getPersistentData().getCompound("ReefDockTarget");
+                if (!data.contains("Pos", net.minecraft.nbt.Tag.TAG_LONG)
+                        || !level().dimension().location().toString().equals(data.getString("Dimension"))) return null;
+                var pos = net.minecraft.core.BlockPos.of(data.getLong("Pos"));
+                if (!(level().getBlockEntity(pos) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit)
+                        || !conduit.isAssignedTo(getUUID())) return null;
+                return pos;
+            }
+            @Override public boolean canUse() { return isTame() && !isOrderedToSit() && target() != null; }
+            @Override public boolean canContinueToUse() { return canUse(); }
+            @Override public void tick() {
+                var pos = target();
+                if (pos == null) return;
+                double x = pos.getX()+0.5, y = pos.getY()+1.0, z = pos.getZ()+0.5;
+                if (distanceToSqr(x,y,z) <= 2.25D) {
+                    if (level().noCollision(AbyssalAxolotlEntity.this, getBoundingBox().move(
+                            x-getX(), y-getY(), z-getZ()))) {
+                        moveTo(x,y,z,getYRot(),getXRot());
+                        getNavigation().stop(); setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                        setOrderedToSit(true);
+                    }
+                } else if (tickCount % 10 == 0) {
+                    getNavigation().moveTo(x,y,z,1.1D);
+                }
+            }
+        });
         goalSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.Goal() {
             { setFlags(java.util.EnumSet.of(Flag.MOVE)); }
             @Override public boolean canUse() { return jobTicks > 0 || delivering; }
@@ -200,6 +319,22 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                     getNavigation().stop();
                     getMoveControl().setWantedPosition(trail.x, owner.getY() + owner.getBbHeight() * 0.35D,
                             trail.z, boost);
+                } else if (hasInnate("angelic") && !isOrderedToSit() && !busy()) {
+                    // True aerial pursuit: land pathfinding cannot steer a hovering entity.
+                    getNavigation().stop();
+                    net.minecraft.world.phys.Vec3 delta = new net.minecraft.world.phys.Vec3(
+                            trail.x - getX(), owner.getY() + 1.0D - getY(), trail.z - getZ());
+                    if (delta.lengthSqr() > 1.0D) {
+                        double speed = gap > 10.0D ? 0.48D : 0.32D;
+                        net.minecraft.world.phys.Vec3 desired = delta.normalize().scale(speed);
+                        net.minecraft.world.phys.Vec3 current = getDeltaMovement();
+                        net.minecraft.world.phys.Vec3 steer = new net.minecraft.world.phys.Vec3(
+                                current.x * 0.65D + desired.x * 0.35D,
+                                current.y * 0.65D + desired.y * 0.35D,
+                                current.z * 0.65D + desired.z * 0.35D);
+                        if (level().noCollision(AbyssalAxolotlEntity.this, getBoundingBox().move(steer)))
+                            setDeltaMovement(steer);
+                    }
                 } else {
                     if (tickCount % 5 == 0) getNavigation().moveTo(trail.x, trail.y, trail.z, 1.1D * boost);
                     // A short, collision-checked ledge step allows safe two-block descents.
@@ -223,33 +358,81 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                 getNavigation().stop();
             }
         });
-        // RandomStrollGoal uses land routes; aquatic wandering needs a 3D destination.
+        // Wild Noodles use real 3D swim waypoints. The thermocline's block shape is
+        // intentionally solid for unlicensed mobs; these Noodles have the subthermal
+        // tag and must evaluate their own entity-specific fluid permissions instead.
         goalSelector.addGoal(5, new Goal() {
             { setFlags(EnumSet.of(Flag.MOVE)); }
+            private net.minecraft.world.phys.Vec3 waypoint;
+            private net.minecraft.world.phys.Vec3 lastPosition;
             private int remaining;
+            private int stalledTicks;
+            private boolean swimming() {
+                return com.devaxo.templeoftheaxolotl.entity.ThermoclineSwimming
+                        .inSwimmingFluid(AbyssalAxolotlEntity.this);
+            }
             @Override public boolean canUse() {
-                return !isTame() && isInWater() && !isOrderedToSit() && !busy() && greetingTarget == null
-                        && getTarget() == null && random.nextInt(55) == 0;
+                return !isTame() && swimming() && !isOrderedToSit() && !busy()
+                        && greetingTarget == null && getTarget() == null && random.nextInt(55) == 0;
             }
             @Override public boolean canContinueToUse() {
-                return !isTame() && isInWater() && remaining-- > 0 && !isOrderedToSit() && !busy()
-                        && greetingTarget == null && getTarget() == null && !activelyFollowingOwner;
+                return !isTame() && swimming() && remaining > 0 && !isOrderedToSit()
+                        && !busy() && greetingTarget == null && getTarget() == null
+                        && !activelyFollowingOwner && waypoint != null;
             }
-            @Override public void start() {
-                remaining = 30 + random.nextInt(50);
-                for (int attempt = 0; attempt < 8; attempt++) {
-                    net.minecraft.core.BlockPos candidate = blockPosition().offset(
-                            random.nextInt(17) - 8, random.nextInt(11) - 5, random.nextInt(17) - 8);
-                    if (level().getFluidState(candidate).is(net.minecraft.tags.FluidTags.WATER)
-                            && level().getBlockState(candidate).getCollisionShape(level(), candidate).isEmpty()) {
-                        getMoveControl().setWantedPosition(candidate.getX() + .5D,
-                                candidate.getY() + .5D, candidate.getZ() + .5D, .65D);
-                        return;
-                    }
+            private boolean clearRoute(net.minecraft.world.phys.Vec3 destination) {
+                net.minecraft.world.phys.Vec3 origin = position().add(0, getBbHeight() * .5D, 0);
+                net.minecraft.world.phys.Vec3 diff = destination.subtract(origin);
+                int samples = Math.max(1, (int)Math.ceil(diff.length() * 2.0D));
+                for (int step = 1; step <= samples; step++) {
+                    net.minecraft.core.BlockPos probe = net.minecraft.core.BlockPos.containing(
+                            origin.add(diff.scale((double)step / samples)));
+                    if (!level().getChunkSource().hasChunk(probe.getX() >> 4, probe.getZ() >> 4)
+                            || !ThermoclineSwimming.isNavigable(AbyssalAxolotlEntity.this, probe))
+                        return false;
                 }
-                remaining = 0;
+                return true;
             }
-            @Override public void stop() { getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0); }
+            private boolean selectWaypoint() {
+                for (int attempt = 0; attempt < 24; attempt++) {
+                    net.minecraft.core.BlockPos probe = blockPosition().offset(
+                            random.nextInt(25) - 12, random.nextInt(11) - 5,
+                            random.nextInt(25) - 12);
+                    if (!level().getChunkSource().hasChunk(probe.getX() >> 4, probe.getZ() >> 4)
+                            || !ThermoclineSwimming.isNavigable(AbyssalAxolotlEntity.this, probe)
+                            || !ThermoclineSwimming.isNavigable(AbyssalAxolotlEntity.this, probe.above()))
+                        continue;
+                    var destination = net.minecraft.world.phys.Vec3.atCenterOf(probe);
+                    if (distanceToSqr(destination) < 9.0D || !clearRoute(destination)) continue;
+                    waypoint = destination;
+                    remaining = 55 + random.nextInt(65);
+                    stalledTicks = 0;
+                    lastPosition = position();
+                    return true;
+                }
+                waypoint = null;
+                remaining = 0;
+                return false;
+            }
+            @Override public void start() { selectWaypoint(); }
+            @Override public void tick() {
+                if (waypoint == null) return;
+                --remaining;
+                if (lastPosition != null && position().distanceToSqr(lastPosition) < .015D)
+                    ++stalledTicks;
+                else { stalledTicks = 0; lastPosition = position(); }
+                if (distanceToSqr(waypoint) < 2.25D || stalledTicks > 25 || remaining <= 0) {
+                    if (!selectWaypoint()) return;
+                }
+                getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, .65D);
+            }
+            @Override public void stop() {
+                waypoint = null;
+                lastPosition = null;
+                stalledTicks = 0;
+                remaining = 0;
+                getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
+            }
         });
         goalSelector.addGoal(6, new RandomStrollGoal(this, 0.75) {
             @Override public boolean canUse() { return !isTame() && !isInWater() && !busy() && !isOrderedToSit() && super.canUse(); }
@@ -263,7 +446,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         private final AbyssalAxolotlEntity noodle;
         NoodleSwimControl(AbyssalAxolotlEntity noodle) { super(noodle); this.noodle = noodle; }
         @Override public void tick() {
-            if (!noodle.isInWater()) {
+            if (!com.devaxo.templeoftheaxolotl.entity.ThermoclineSwimming.inSwimmingFluid(noodle)) {
                 // Restore vanilla land steering; otherwise ground pathfinding can never move.
                 super.tick();
                 return;
@@ -294,6 +477,9 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             noodle.setSpeed(0);
         }
     }
+    @Override public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
+        return !hasInnate("angelic") && super.causeFallDamage(distance,multiplier,source);
+    }
     @Override public boolean isFood(ItemStack stack) { return false; }
     @Override public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mate) { return null; }
     public String permanentName() { return permanentName; }
@@ -310,7 +496,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.is(ModItems.NOODLE_TRAINING_MEDAL.get()) && !com.devaxo.templeoftheaxolotl.entity.NoodleInnates.traits(stack).isEmpty()) {
+        if (com.devaxo.templeoftheaxolotl.entity.NoodleInnates.isMedal(stack) && !com.devaxo.templeoftheaxolotl.entity.NoodleInnates.traits(stack).isEmpty()) {
             if (!isTame() || !isOwnedBy(player)) return InteractionResult.FAIL;
             if (!level().isClientSide && player instanceof ServerPlayer owner) {
                 var incoming = com.devaxo.templeoftheaxolotl.entity.NoodleInnates.traits(stack);
@@ -318,6 +504,12 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                     && innateSlotsUsed + com.devaxo.templeoftheaxolotl.entity.NoodleInnates.cost(stack) <= 5;
                 if (valid) {
                     learnedInnates.addAll(incoming);
+                    String medalKind = com.devaxo.templeoftheaxolotl.entity.NoodleInnates.kind(stack);
+                    if (("quasi".equals(medalKind) && incoming.size() == 4)
+                            || (com.devaxo.templeoftheaxolotl.entity.NoodleInnates.fused(stack) && incoming.size() == 2)) {
+                        innateMedalGroups.add(("quasi".equals(medalKind) ? "quasi:" : "demi:")
+                                + String.join(":", incoming));
+                    }
                     innateSlotsUsed += com.devaxo.templeoftheaxolotl.entity.NoodleInnates.cost(stack);
                     innateStatsDirty=true;
                     if (!owner.getAbilities().instabuild) stack.shrink(1);
@@ -429,12 +621,48 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     private void beginDigJob() { previousSit=isOrderedToSit(); previousGuard=guarding; guarding=false; setTarget(null); diggingJob=true; digSite=null; digStallTicks=0; getNavigation().stop(); }
     public void cancelJob() { if(diggingJob){diggingJob=false;setOrderedToSit(previousSit);guarding=previousGuard;} digSite=null; scoutingDiamonds = false; diamondLocation = null; finishGreeting(); jobTicks = 0; jobQuantity = 0; jobItem = Items.AIR; delivering = false; materialDelivery.clear(); }
     @Override public void tick() {
+        // CRITICAL: vanilla tick performs movement/collisions, so anchor BEFORE it.
+        noPhysics = reefIsDocked();
+        setReefSeatCollision(noPhysics);
+        if (noPhysics) enforceDockAnchor();
         super.tick();
-        if (level().isClientSide) return;
+        // Physics must be disabled on both logical sides. Previously the client
+        // returned before applying the synced dock state, leaving a solid body.
+        if (level().isClientSide) {
+            noPhysics = entityData.get(REEF_DOCKED);
+            setReefSeatCollision(noPhysics);
+            return;
+        }
+        boolean docked = reefIsDocked();
+        if (entityData.get(REEF_DOCKED) != docked) entityData.set(REEF_DOCKED, docked);
+        noPhysics = docked; // stops block/vehicle pushes, restored automatically when undocked
+        setReefSeatCollision(docked);
+        if (docked) {
+            enforceDockAnchor();
+            // Docked means inert display, not ordinary AI still running after
+            // the snap-to-anchor operation and reintroducing velocity later.
+            return;
+        }
         if (entityData.get(BEAM_TARGET) >= 0 && tickCount >= entityData.get(BEAM_UNTIL)) {
             entityData.set(BEAM_TARGET, -1);
         }
         limitMovementToOwnerSpeed();
+        // Flight uses direct velocity steering, not MoveControl, so it must also
+        // update the server-authoritative heading (including body and head).
+        if (hasInnate("angelic") && !isInWater() && !isOrderedToSit() && !busy() && !onGround()) {
+            net.minecraft.world.phys.Vec3 motion = getDeltaMovement();
+            double horizontal = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
+            if (horizontal > 0.025D) {
+                float heading = (float)(Math.toDegrees(Math.atan2(motion.z, motion.x)) - 90.0D);
+                float yaw = net.minecraft.util.Mth.rotLerp(0.35F, getYRot(), heading);
+                setYRot(yaw);
+                setYBodyRot(yaw);
+                setYHeadRot(yaw);
+                float pitch = (float)(-Math.toDegrees(Math.atan2(motion.y, horizontal)));
+                setXRot(net.minecraft.util.Mth.rotLerp(0.22F, getXRot(),
+                        net.minecraft.util.Mth.clamp(pitch, -45.0F, 45.0F)));
+            }
+        }
         if(innateStatsDirty)updateInnateStats();
         tickInnateAbilities();
         // Restore air and cure only the actual owner, using the existing persistent Bends state.
@@ -487,17 +715,49 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                     if (owner instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal(permanentName + " found a diamond ore location! Check the tropical fish."));
                 } else if (materialDelivery.isEmpty()) {
                     // One 15% roll per completed Fetch order; no additional gathering time.
-                    int count=hasInnate("prospector") && random.nextFloat()<0.15f ? jobQuantity*2 : jobQuantity;
-                    dropSupply(jobItem, count);
+                    int count=hasInnate("prospector") && random.nextFloat()<(hasInnate("ghost") ? 0.30f : 0.15f) ? jobQuantity*2 : jobQuantity;
+                    dropSupply(jobItem, jobQuantity);
+                    if (count > jobQuantity) { dropProspectedBonus(jobItem, count-jobQuantity); celebrateLuckyFind(owner); }
                     if (owner instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal(permanentName + " brought back " + jobQuantity + " " + jobItem.getDescription().getString() + "!"));
                 } else {
-                    boolean doubled=hasInnate("prospector") && random.nextFloat()<0.15f;
-                    materialDelivery.forEach((item,count)->dropSupply(item,doubled ? count*2 : count));
+                    boolean doubled=hasInnate("prospector") && random.nextFloat()<(hasInnate("ghost") ? 0.30f : 0.15f);
+                    materialDelivery.forEach((item,count)->{
+                        dropSupply(item,count);
+                        if(doubled)dropProspectedBonus(item,count);
+                    });
+                    if (doubled) celebrateLuckyFind(owner);
                     if (owner instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal(permanentName + " delivered the requested recipe ingredients!"));
                 }
                 cancelJob();
             }
         }
+    }
+    private void celebrateLuckyFind(Player owner) {
+        if (level() instanceof ServerLevel server) {
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING,
+                    getX(),getY()+0.65,getZ(),22,0.45,0.4,0.45,0.08);
+            if (owner instanceof ServerPlayer sp) sp.sendSystemMessage(
+                    Component.literal("✦ Lucky Find! "+getName().getString()+" discovered bonus treasures!")
+                            .withStyle(net.minecraft.ChatFormatting.GOLD));
+        }
+    }
+    // Devilish converts ONLY the bonus resources generated by a successful Prospector roll.
+    private void dropProspectedBonus(Item item, int amount) {
+        if (!hasInnate("devilish") || !(level() instanceof ServerLevel server)) {
+            dropSupply(item,amount);
+            return;
+        }
+        var input = new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(item));
+        var recipe = server.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,input,server);
+        if (recipe.isPresent()) {
+            ItemStack output = recipe.get().value().assemble(input,server.registryAccess());
+            if (!output.isEmpty()) {
+                int count = Math.max(1,output.getCount());
+                for (int i=0;i<amount;i++) dropSupply(output.getItem(),count);
+                return;
+            }
+        }
+        dropSupply(item,amount);
     }
     private void stopMovement() {
         getNavigation().stop();
@@ -509,16 +769,10 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         else if (tickCount % 5 == 0 || getNavigation().isDone()) getNavigation().moveTo(x,y,z,1.15);
     }
     private boolean validEnemy(LivingEntity e) {
-        return e != null && e != this && e.isAlive() && e != getOwner() && !isAlliedTo(e)
-                && !(e instanceof TamableAnimal pet && pet.isTame())
-                && !(e instanceof Player p && (p.isCreative() || p.isSpectator())) && canAttack(e);
+        return CompanionTargetWhitelist.valid(this, e);
     }
     private boolean autoEnemy(LivingEntity e, LivingEntity owner) {
-        if (!validEnemy(e)) return false;
-        if (e instanceof NeutralMob neutral) return neutral.isAngryAt(owner);
-        return e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof AxoleviathanEntity
-                || e.getType().is(net.minecraft.tags.EntityTypeTags.AXOLOTL_ALWAYS_HOSTILES)
-                || e.getType().is(net.minecraft.tags.EntityTypeTags.AXOLOTL_HUNT_TARGETS);
+        return CompanionTargetWhitelist.auto(this, e, owner);
     }
     private void tickBoop() {
         if (boopCooldown > 0) --boopCooldown;
@@ -567,9 +821,28 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         if(!(level() instanceof ServerLevel server))return;
         var owner=getOwner();
         if(hasInnate("angelic")){
-            setNoGravity(true);
+            fallDistance = 0;
+            setNoGravity(!busy() && !isOrderedToSit() && !isPassenger() && !isInWater());
             if(tickCount%12==0)server.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,getX(),getY()+0.4,getZ(),2,.35,.25,.35,.01);
-            if(!isInWater() && !onGround() && getDeltaMovement().y<-.08)setDeltaMovement(getDeltaMovement().x,-.08,getDeltaMovement().z);
+            if (!isInWater() && !isOrderedToSit() && !isPassenger() && !busy() && !activelyFollowingOwner) {
+                // Keep the noodle about one block above the closest solid surface.
+                // Apply small acceleration rather than teleporting every tick.
+                net.minecraft.core.BlockPos below = blockPosition();
+                for (int d=0; d<=12; d++) {
+                    var probe = below.below(d);
+                    if (!server.getChunkSource().hasChunk(probe.getX() >> 4, probe.getZ() >> 4)) break;
+                    if (!server.getBlockState(probe).getCollisionShape(server, probe).isEmpty()) {
+                        double targetY = probe.getY() + 2.0;
+                        double error = targetY - getY();
+                        double vy = net.minecraft.util.Mth.clamp(error * 0.12 - getDeltaMovement().y * 0.18, -0.22, 0.22);
+                        setDeltaMovement(getDeltaMovement().x, getDeltaMovement().y + vy, getDeltaMovement().z);
+                        break;
+                    }
+                }
+            } else if (isOrderedToSit() || isPassenger()) {
+                setNoGravity(false);
+            }
+            if(!isInWater() && !onGround() && getDeltaMovement().y<-.22)setDeltaMovement(getDeltaMovement().x,-.22,getDeltaMovement().z);
         }else if(isNoGravity())setNoGravity(false);
         if(owner!=null && hasInnate("blink") && innateBlinkCooldown==0){
             // Protect the owner in dangerous lava or below-world falls by exchanging positions.
@@ -588,8 +861,29 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                 innateBlinkCooldown=20*10;
             }
         }
-        if(hasInnate("ghost") && innateGhostCooldown==0 && owner!=null){
+        if(hasInnate("ghost") && innateGhostCooldown==0 && owner!=null && !isOrderedToSit()){
             innateGhostCooldown=20*12;
+            // Heavenly Lamplighter: the two independently applied Innates unlock hanging lanterns.
+            // Check loaded blocks only; never force-load a chunk or replace existing structures.
+            if (hasInnate("angelic") && !isInWater() && tickCount % 2 == 0) {
+                net.minecraft.core.BlockPos origin = blockPosition();
+                boolean placed = false;
+                for (int dy = 2; dy <= 9 && !placed; dy++) {
+                    net.minecraft.core.BlockPos ceiling = origin.above(dy);
+                    net.minecraft.core.BlockPos lantern = ceiling.below();
+                    if (!server.getChunkSource().hasChunk(ceiling.getX() >> 4, ceiling.getZ() >> 4) || !server.getChunkSource().hasChunk(lantern.getX() >> 4, lantern.getZ() >> 4)) continue;
+                    if (server.getBlockState(lantern).isAir()
+                            && server.getBlockState(ceiling).isFaceSturdy(server, ceiling, net.minecraft.core.Direction.DOWN)
+                            && server.getMaxLocalRawBrightness(lantern) <= 4) {
+                        server.setBlock(lantern, net.minecraft.world.level.block.Blocks.SOUL_LANTERN.defaultBlockState()
+                                .setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 3);
+                        server.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,
+                                lantern.getX()+0.5, lantern.getY()+0.5, lantern.getZ()+0.5, 8, .2,.2,.2,.01);
+                        placed = true;
+                    }
+                }
+                if (placed) return;
+            }
             var pos=blockPosition();
             // Only use natural darkness and vacant, supported positions; never replace a player block.
             if(server.getMaxLocalRawBrightness(pos)<=4 && server.getBlockState(pos).isAir()
@@ -632,6 +926,9 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         super.addAdditionalSaveData(tag); tag.putString("PermanentName", permanentName);
         com.devaxo.templeoftheaxolotl.entity.NoodleInnates.writeTraits(tag, learnedInnates);
         tag.putInt("NoodleInnateSlots", innateSlotsUsed);
+        net.minecraft.nbt.ListTag groups = new net.minecraft.nbt.ListTag();
+        for (String group : innateMedalGroups) groups.add(net.minecraft.nbt.StringTag.valueOf(group));
+        tag.put("NoodleMedalGroups", groups);
         tag.putInt("NoodleBlinkCooldown",innateBlinkCooldown);
         tag.putInt("NoodleGhostCooldown",innateGhostCooldown);
         tag.putBoolean("NoodleGuarding", guarding);
@@ -655,7 +952,12 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         super.readAdditionalSaveData(tag); permanentName = tag.getString("PermanentName");
         learnedInnates.clear(); learnedInnates.addAll(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.readTraits(tag));
         innateBlinkCooldown=tag.getInt("NoodleBlinkCooldown");innateGhostCooldown=tag.getInt("NoodleGhostCooldown");innateStatsDirty=true;
-        innateSlotsUsed = tag.contains("NoodleInnateSlots") ? Math.max(learnedInnates.size(), Math.min(5,tag.getInt("NoodleInnateSlots"))) : learnedInnates.size();
+        innateMedalGroups.clear();
+        net.minecraft.nbt.ListTag savedGroups = tag.getList("NoodleMedalGroups", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < savedGroups.size(); i++) innateMedalGroups.add(savedGroups.getString(i));
+        innateSlotsUsed = tag.contains("NoodleInnateSlots")
+                ? Math.min(5, Math.max(0, tag.getInt("NoodleInnateSlots")))
+                : learnedInnates.size();
         if (!permanentName.isBlank()) { super.setCustomName(Component.literal(permanentName)); setCustomNameVisible(true); }
         setOrderedToSit(tag.getBoolean("NoodleSitting")); guarding = tag.getBoolean("NoodleGuarding");
         jobTicks = tag.getInt("JobTicks"); jobQuantity = tag.getInt("JobQuantity"); delivering = tag.getBoolean("Delivering");
@@ -675,10 +977,35 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             }
         }
         if (jobItem == Items.AIR && materialDelivery.isEmpty() && !scoutingDiamonds && !delivering && jobTicks > 0) cancelJob();
+        // Before this balance fix both wild and tamed Noodles were registered at
+        // 24 base HP. The vanilla Attributes NBT preserves that obsolete base
+        // across saves, buckets, and Registry snapshots. Upgrade only that
+        // exact legacy value; other customized bases are left alone.
+        if (!level().isClientSide) {
+            var maxHp = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            if (maxHp != null && Math.abs(maxHp.getBaseValue() - 24.0D) < 0.001D) {
+                double oldMax = 24.0D
+                        * (1.0D + (hasInnate("tank") ? 1.0D : 0.0D)
+                        - (hasInnate("berserker") ? 0.20D : 0.0D));
+                // Read the saved current HP directly: vanilla may temporarily
+                // clamp HP while loading attributes before Innates are restored.
+                float previousHealth = tag.contains("Health", net.minecraft.nbt.Tag.TAG_FLOAT)
+                        ? tag.getFloat("Health") : getHealth();
+                boolean wasFull = previousHealth >= oldMax - 0.01D;
+                maxHp.setBaseValue(40.0D);
+                innateStatsDirty = true;
+                updateInnateStats(); // Reapply Innates against the 40-HP base.
+                if (wasFull) setHealth(getMaxHealth());
+                else setHealth(Math.min(previousHealth, getMaxHealth()));
+            }
+        }
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "movement", 5, state -> {
             if (entityData.get(SITTING)) return state.setAndContinue(RawAnimation.begin().thenLoop("sitting"));
+            // Angelic aerial locomotion shares the aquatic swim cycle, not the cow-like land walk.
+            if (hasInnate("angelic") && !isInWater() && !isOrderedToSit() && !onGround())
+                return state.setAndContinue(RawAnimation.begin().thenLoop("swim_animation"));
             if (state.isMoving()) return state.setAndContinue(RawAnimation.begin().thenLoop(isInWater() ? "swim_animation" : "land_walking"));
             return state.setAndContinue(RawAnimation.begin().thenLoop("idle_gills"));
         }));

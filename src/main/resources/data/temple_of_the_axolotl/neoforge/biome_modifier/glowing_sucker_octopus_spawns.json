@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "temple_of_the_axolotl:abyssal_coral_shelves",
+    "temple_of_the_axolotl:abyssal_ravines",
+    "temple_of_the_axolotl:abyssal_kelp_seas"
+  ],
+  "spawners": {
+    "type": "temple_of_the_axolotl:glowing_sucker_octopus",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

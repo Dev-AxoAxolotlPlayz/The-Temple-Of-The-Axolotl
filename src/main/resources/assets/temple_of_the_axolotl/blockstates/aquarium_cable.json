@@ -1,0 +1,996 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_west"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_east"
+      }
+    },
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_down"
+      }
+    },
+    {
+      "when": {
+        "up": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_up"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_north"
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_water_face_south"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_center_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_center_overload"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "west": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_start_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "west": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_start_overload"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_end_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_north_end_overload"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_center_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_center_overload"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "west": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_start_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "west": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_start_overload"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "east": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_end_normal"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "east": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_down_south_end_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_center_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_center_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "west": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_start_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "west": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_start_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_end_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_north_end_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_center_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_center_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "west": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_start_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "west": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_start_overload"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "east": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_end_normal"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "east": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_x_up_south_end_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_center_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_center_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "down": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_start_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "down": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_start_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_end_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_north_end_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_center_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_center_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "down": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_start_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "down": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_start_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "up": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_end_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false",
+        "up": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_west_south_end_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_center_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_center_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "down": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_start_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "down": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_start_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_end_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_north_end_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_center_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_center_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "down": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_start_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "down": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_start_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_end_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_y_east_south_end_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_center_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_center_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "north": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_start_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "north": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_start_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "south": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_end_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "south": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_down_end_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_center_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_center_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "north": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_start_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "north": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_start_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "south": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_end_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "south": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_west_up_end_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_center_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_center_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "north": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_start_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "north": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_start_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "south": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_end_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "south": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_down_end_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_center_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_center_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "north": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_start_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "north": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_start_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "south": "true",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_end_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "south": "true",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_frame_z_east_up_end_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_down_north_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_down_north_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_down_south_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_down_south_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_up_north_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_up_north_overload"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_up_south_normal"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_west_up_south_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_down_north_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_down_north_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_down_south_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_down_south_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "north": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_up_north_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "north": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_up_north_overload"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "south": "false",
+        "overloaded": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_up_south_normal"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "south": "false",
+        "overloaded": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/aquarium_corner_east_up_south_overload"
+      }
+    }
+  ]
+}

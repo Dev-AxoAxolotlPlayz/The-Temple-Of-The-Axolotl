@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "north=false,east=false,south=false,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0000"
+    },
+    "north=true,east=false,south=false,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0001"
+    },
+    "north=false,east=true,south=false,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0010"
+    },
+    "north=true,east=true,south=false,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0011"
+    },
+    "north=false,east=false,south=true,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0100"
+    },
+    "north=true,east=false,south=true,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0101"
+    },
+    "north=false,east=true,south=true,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0110"
+    },
+    "north=true,east=true,south=true,west=false": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_0111"
+    },
+    "north=false,east=false,south=false,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1000"
+    },
+    "north=true,east=false,south=false,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1001"
+    },
+    "north=false,east=true,south=false,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1010"
+    },
+    "north=true,east=true,south=false,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1011"
+    },
+    "north=false,east=false,south=true,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1100"
+    },
+    "north=true,east=false,south=true,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1101"
+    },
+    "north=false,east=true,south=true,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1110"
+    },
+    "north=true,east=true,south=true,west=true": {
+      "model": "temple_of_the_axolotl:block/abyssal_sand_ctm_1111"
+    }
+  }
+}

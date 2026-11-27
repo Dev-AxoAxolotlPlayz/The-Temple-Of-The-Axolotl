@@ -56,7 +56,7 @@ public final class AbyssalLanternDynamicLighting {
                 && previous.pos.equals(pos) && level.getBlockState(pos).is(Blocks.LIGHT)) {
             if (previous.brightness != brightness) {
                 BlockState updated = level.getBlockState(pos).setValue(LightBlock.LEVEL, brightness);
-                if (level.setBlock(pos, updated, 3))
+                if (level.setBlock(pos, updated, 18))
                     PLACED.put(id, new Placement(level, pos, previous.original, brightness));
             }
             return;
@@ -73,11 +73,36 @@ public final class AbyssalLanternDynamicLighting {
         BlockState light = Blocks.LIGHT.defaultBlockState()
                 .setValue(LightBlock.LEVEL, brightness)
                 .setValue(LightBlock.WATERLOGGED, original.is(Blocks.WATER));
-        if (level.setBlock(pos, light, 3)) PLACED.put(id, new Placement(level, pos, original, brightness));
+        if (level.setBlock(pos, light, 18)) PLACED.put(id, new Placement(level, pos, original, brightness));
     }
 
     private static boolean lightSpace(BlockState state) {
-        return state.isAir() || state.is(Blocks.WATER);
+        // Moving water is NOT an interchangeable source block. Substituting a
+        // waterlogged LIGHT for flowing water turns levels 1-7 into water sources.
+        return state.isAir() || (state.is(Blocks.WATER) && state.getFluidState().isSource());
+    }
+
+    // Cleanup must not depend on a future player tick (logout, portal travel,
+    // module removal). Avoid leaving temporary blocks on server disconnect.
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        cleanup(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onDimensionChange(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent event) {
+        cleanup(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        for (Placement placement : PLACED.values()) restore(placement);
+        PLACED.clear();
+    }
+
+    private static void cleanup(UUID id) {
+        Placement old = PLACED.remove(id);
+        if (old != null) restore(old);
     }
 
     private static double smooth(double x) { return x * x * (3 - 2 * x); }
@@ -87,7 +112,7 @@ public final class AbyssalLanternDynamicLighting {
         BlockPos pos = placement.pos;
         if (level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
                 && level.getBlockState(pos).is(Blocks.LIGHT)) {
-            level.setBlock(pos, placement.original, 3);
+            level.setBlock(pos, placement.original, 18);
         }
     }
 }

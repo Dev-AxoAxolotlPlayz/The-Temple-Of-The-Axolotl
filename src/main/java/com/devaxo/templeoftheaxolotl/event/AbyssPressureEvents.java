@@ -45,6 +45,7 @@ public final class AbyssPressureEvents {
                 || !player.isUnderWater()
                 || TempleBubbleElevatorSafety.inside(player)) return;
 
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && AbyssDevCommands.pressureDisabled(sp)) return;
         Level level = player.level();
         double pressure = TemplePressureScale.pressure(player);
 

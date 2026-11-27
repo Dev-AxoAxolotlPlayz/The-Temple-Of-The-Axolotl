@@ -19,13 +19,18 @@ public final class ShellShockedLogic {
     private static final Map<UUID, Integer> LAST_DOT_TICK = new ConcurrentHashMap<>();
     private ShellShockedLogic() {}
 
+    public static boolean immune(LivingEntity e) {
+        return e instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity
+                || e instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity;
+    }
     public static boolean stunned(LivingEntity e) {
+        if (immune(e)) return false;
         var instance=e.getEffect(ModEffects.SHELL_SHOCKED);
         // A hit refreshes to 100 ticks; only the first 50 ticks are a hard freeze.
         return instance!=null && instance.getDuration()>DURATION-STUN_TICKS;
     }
     public static void apply(LivingEntity target, Player owner) {
-        if(target.level().isClientSide || !target.isAlive() || target==owner
+        if(immune(target) || target.level().isClientSide || !target.isAlive() || target==owner
                 || target.isAlliedTo(owner) || owner.isAlliedTo(target)) return;
         var previous=target.getEffect(ModEffects.SHELL_SHOCKED);
         int level=previous==null ? 0 : Math.min(4, previous.getAmplifier()+1);
@@ -35,6 +40,12 @@ public final class ShellShockedLogic {
         OWNERS.put(target.getUUID(),owner.getUUID());
     }
     public static void tick(LivingEntity target,int amplifier) {
+        if (immune(target)) {
+            target.removeEffect(ModEffects.SHELL_SHOCKED);
+            OWNERS.remove(target.getUUID());
+            LAST_DOT_TICK.remove(target.getUUID());
+            return;
+        }
         if(!(target.level() instanceof ServerLevel level)) return;
         if(stunned(target)) {
             target.setDeltaMovement(0,Math.min(0,target.getDeltaMovement().y),0);

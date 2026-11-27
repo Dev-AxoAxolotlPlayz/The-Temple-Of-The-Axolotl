@@ -1,16 +1,16 @@
 {
   "type": "minecraft:smithing_transform",
   "template": {
-    "item": "temple_of_the_axolotl:training_medal"
+    "item": "temple_of_the_axolotl:demi_medal"
   },
   "base": {
-    "item": "temple_of_the_axolotl:training_medal"
+    "tag": "temple_of_the_axolotl:innate_medals"
   },
   "addition": {
-    "item": "temple_of_the_axolotl:training_medal"
+    "tag": "temple_of_the_axolotl:innate_medals"
   },
   "result": {
-    "id": "temple_of_the_axolotl:training_medal",
+    "id": "temple_of_the_axolotl:fused_demi_medal",
     "count": 1
   }
 }

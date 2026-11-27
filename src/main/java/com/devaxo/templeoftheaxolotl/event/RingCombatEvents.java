@@ -112,7 +112,9 @@ public class RingCombatEvents {
         LivingEntity target = event.getEntity();
 
         if (target.getType() == EntityType.WITHER
-                || target.getType() == EntityType.ENDER_DRAGON) {
+                || target.getType() == EntityType.ENDER_DRAGON
+                || target instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity
+                || target instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity) {
             return;
         }
 

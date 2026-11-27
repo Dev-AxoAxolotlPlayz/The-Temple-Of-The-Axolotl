@@ -40,6 +40,13 @@ public final class CelestialInnateEvents {
 
     private CelestialInnateEvents() {
     }
+    @SubscribeEvent public static void syncHud(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount%20!=0) return;
+        long readyTick=player.getPersistentData().getLong(AEGIS_READY_TICK);
+        long left=Math.max(0L,readyTick-player.level().getGameTime());
+        // Periodic sync also repairs display after rejoining or a dimension change.
+        com.devaxo.templeoftheaxolotl.network.EternalGuardHudPayload.send(player,(int)Math.min(left,Integer.MAX_VALUE));
+    }
 
     private static boolean hasChestplate(Player player) {
         return player.getItemBySlot(EquipmentSlot.CHEST)
@@ -74,6 +81,12 @@ public final class CelestialInnateEvents {
 
         DamageSource source = event.getSource();
         if (source.getEntity() instanceof com.devaxo.templeoftheaxolotl.entity.BossWrathEntity) return;
+
+        if (source.getEntity() != null && (source.getEntity().getType().is(
+                net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "abyssal")))
+                || source.getEntity() instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity
+                || source.getEntity() instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity)) return;
 
         // A direct hit from a living attacker counts as melee.
         // Projectiles, explosions, and environmental damage do not.
@@ -163,6 +176,7 @@ public final class CelestialInnateEvents {
                 AEGIS_READY_TICK,
                 currentTick + AEGIS_COOLDOWN
         );
+        com.devaxo.templeoftheaxolotl.network.EternalGuardHudPayload.send(player,AEGIS_COOLDOWN);
 
         // Vanilla Totem effects, each increased by one level.
         // Regeneration II -> III

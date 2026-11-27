@@ -12,6 +12,7 @@ import java.io.IOException;
 public final class CosmicTridentMesh {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "textures/item/cosmic_trident.png");
     private static final ResourceLocation MESH = ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "models/cosmic_trident_mesh.bin");
+    private static final ResourceLocation GLOW = ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "textures/item/cosmic_trident_glowmask.png");
     private static float[] vertices;
     private CosmicTridentMesh() {}
 
@@ -25,7 +26,11 @@ public final class CosmicTridentMesh {
                 vertices = loaded;
             } catch (IOException e) { throw new IllegalStateException("Cosmic trident mesh", e); }
         }
-        var consumer = buffers.getBuffer(RenderType.armorCutoutNoCull(TEXTURE));
+                draw(pose,buffers,TEXTURE,light,overlay);
+        draw(pose,buffers,GLOW,0x00F000F0,overlay);
+    }
+    private static void draw(PoseStack pose,MultiBufferSource buffers,ResourceLocation texture,int light,int overlay){
+        var consumer = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));
         var last = pose.last();
         for (int i = 0; i < vertices.length; i += 8) {
             consumer.addVertex(last.pose(), vertices[i], vertices[i+1], vertices[i+2])

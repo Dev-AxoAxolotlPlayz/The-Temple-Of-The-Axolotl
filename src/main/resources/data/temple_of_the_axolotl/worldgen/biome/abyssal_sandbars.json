@@ -8,7 +8,42 @@
     "water_fog_color": 2327709,
     "sky_color": 3442600
   },
-  "spawners": {},
+  "spawners": {
+    "water_ambient": [
+      {
+        "type": "temple_of_the_axolotl:barrel_amphipod",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:deep_sea_lizardfish",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:giant_isopod",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "temple_of_the_axolotl:giant_oarfish",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "temple_of_the_axolotl:leedsichthys",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [

@@ -36,23 +36,25 @@ public final class CelestialMusicRack {
         if (p.getPersistentData().getInt(PLAYING) == slot + 1 && !isDisc(stack)) stop(p);
     }
     public static boolean isDisc(ItemStack s) {
-        return s.is(ModItems.DISC_COSMIC_SEAS.get()) || s.is(ModItems.DISC_BENEATH_SURFACE.get()) || s.is(ModItems.DISC_OUT_OF_REACH.get());
+        return s.is(ModItems.DISC_COSMIC_SEAS.get()) || s.is(ModItems.DISC_BENEATH_SURFACE.get()) || s.is(ModItems.DISC_OUT_OF_REACH.get()) || s.is(ModItems.DISC_RAGE.get()) || s.is(ModItems.DISC_DOMINION.get());
     }
     private static SoundEvent sound(ItemStack s) {
         if (s.is(ModItems.DISC_COSMIC_SEAS.get())) return CelestialMusicSounds.COSMIC_SEAS.get();
         if (s.is(ModItems.DISC_BENEATH_SURFACE.get())) return CelestialMusicSounds.BENEATH_SURFACE.get();
         if (s.is(ModItems.DISC_OUT_OF_REACH.get())) return CelestialMusicSounds.OUT_OF_REACH.get();
+        if (s.is(ModItems.DISC_RAGE.get())) return CelestialMusicSounds.RAGE_DISC.get();
+        if (s.is(ModItems.DISC_DOMINION.get())) return CelestialMusicSounds.DOMINION_DISC.get();
         return null;
     }
     private static int duration(ItemStack s) {
-        return s.is(ModItems.DISC_COSMIC_SEAS.get()) ? 5393 : s.is(ModItems.DISC_BENEATH_SURFACE.get()) ? 4640 : 4092;
+        return s.is(ModItems.DISC_COSMIC_SEAS.get()) ? 5393 : s.is(ModItems.DISC_BENEATH_SURFACE.get()) ? 4640 : s.is(ModItems.DISC_OUT_OF_REACH.get()) ? 4092 : s.is(ModItems.DISC_RAGE.get()) ? 3572 : s.is(ModItems.DISC_DOMINION.get()) ? 1395 : 0;
     }
     public static int playing(ServerPlayer p) { return p.getPersistentData().getInt(PLAYING) - 1; }
     public static boolean shuffle(ServerPlayer p) { return p.getPersistentData().getBoolean(SHUFFLE); }
     public static int repeat(ServerPlayer p) { return Math.floorMod(p.getPersistentData().getInt(REPEAT), 3); }
     public static boolean paused(ServerPlayer p) { return p.getPersistentData().getBoolean(PAUSED); }
     private static void silence(ServerPlayer p) {
-        for (String name : new String[]{"disc_cosmic_seas", "disc_beneath_surface", "disc_out_of_reach"})
+        for (String name : new String[]{"disc_cosmic_seas", "disc_beneath_surface", "disc_out_of_reach", "disc_rage", "disc_dominion"})
             p.connection.send(new ClientboundStopSoundPacket(ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, name), SoundSource.RECORDS));
     }
     public static void pauseResume(ServerPlayer p) {
@@ -106,7 +108,7 @@ public final class CelestialMusicRack {
         if (next >= 0) { p.getPersistentData().putInt(PLAYING, next + 1); play(p, next); }
     }
     public static void stop(ServerPlayer p) {
-        for (String name : new String[]{"disc_cosmic_seas", "disc_beneath_surface", "disc_out_of_reach"})
+        for (String name : new String[]{"disc_cosmic_seas", "disc_beneath_surface", "disc_out_of_reach", "disc_rage", "disc_dominion"})
             p.connection.send(new ClientboundStopSoundPacket(ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, name), SoundSource.RECORDS));
         p.getPersistentData().remove(PLAYING);
         p.getPersistentData().remove(NEXT);

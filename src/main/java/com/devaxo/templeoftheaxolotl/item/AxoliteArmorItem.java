@@ -1,6 +1,15 @@
 package com.devaxo.templeoftheaxolotl.item;
 
 import com.devaxo.templeoftheaxolotl.TempleOfTheAxolotl;
+import com.devaxo.templeoftheaxolotl.client.renderer.AxoliteArmorRenderer;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.world.entity.LivingEntity;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+import java.util.function.Consumer;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -14,7 +23,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 /** Diamond durability; Netherite protection, toughness, and knockback resistance. */
-public final class AxoliteArmorItem extends ArmorItem {
+public final class AxoliteArmorItem extends ArmorItem implements GeoItem {
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public AxoliteArmorItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
         super(material, type, properties);
     }
@@ -45,5 +55,34 @@ public final class AxoliteArmorItem extends ArmorItem {
     public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
                                             ArmorMaterial.Layer layer, boolean innerModel) {
         return slot == EquipmentSlot.LEGS ? INNER : OUTER;
+    }
+
+
+    // R6 armor is a static Geo model rigged to the vanilla biped animation bones.
+    // No independent animation controllers are necessary for normal armor movement.
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
+    @Override
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
+            private AxoliteArmorRenderer renderer;
+
+            @Override
+            public <T extends LivingEntity> HumanoidModel<?> getGeoArmorRenderer(
+                    T livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot,
+                    HumanoidModel<T> original) {
+                if (renderer == null) {
+                    renderer = new AxoliteArmorRenderer();
+                }
+                return renderer;
+            }
+        });
     }
 }

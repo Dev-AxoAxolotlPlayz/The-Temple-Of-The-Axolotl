@@ -319,13 +319,18 @@ public class AxoleviathanEntity extends PathfinderMob implements GeoEntity {
                     }
                 }
                 else if (prey instanceof LivingEntity living)
-                    living.hurt(randomNomDamage(), isEldritchVariant() ? 14 : 20);
+                    living.hurt(randomNomDamage(), (float)getAttributeValue(Attributes.ATTACK_DAMAGE));
             }
         }
         // The pitch tracks physical motion, not the target's altitude.
         updateSwimmingPitch();
-        // Terrain displacement disabled: Axoleviathans must never modify world blocks.
-        // Existing temporary terrain entries are still restored by TemporaryLeviathanTerrain. 
+        // Restore temporary terrain displacement during active pursuit only.
+        if (blockBudgetCooldown > 0) blockBudgetCooldown--;
+        if (wet && prey != null && prey.isAlive() && (ambushPhase == 0 || ambushPhase == 3)
+                && blockBudgetCooldown == 0) {
+            clearObstacles();
+            blockBudgetCooldown = 10;
+        } 
     }
 
     /** A six-chunk radius per animal: anchors must be 192 blocks apart. */
@@ -483,37 +488,19 @@ public class AxoleviathanEntity extends PathfinderMob implements GeoEntity {
     }
 
     private void acquireTarget() {
-        if (!(level() instanceof ServerLevel server)) return;
-        if (EldritchSwimGoal.active(this)) { prey=EldritchSwimGoal.nearest(server,this); return; }
-        if (level().dimension() != AbyssTrialEvents.ABYSS) return;
-        List<Shorkolotl100Entity> subs = server.getEntitiesOfClass(
-                Shorkolotl100Entity.class, getBoundingBox().inflate(20),
-                sub -> sub.isAlive() && !sub.getPassengers().isEmpty());
-        if (!subs.isEmpty()) {
-            subs.sort(Comparator.comparingDouble(this::distanceToSqr));
-            prey = subs.get(0);
-            return;
-        }
-        if (prey instanceof Shorkolotl100Entity && prey.isAlive() && distanceToSqr(prey) < 128 * 128) return;
-        List<Player> players = server.getEntitiesOfClass(Player.class, getBoundingBox().inflate(80),
-                p -> p.isAlive() && !p.isCreative() && !p.isSpectator()
-                        && (p.isInWater() || p.getVehicle() instanceof Boat));
-        players.sort(Comparator.comparingDouble(this::distanceToSqr));
-        prey = players.isEmpty() ? null : players.get(0);
+        prey = OceanPredatorTargeting.acquire(this, prey);
     }
 
     /** Clear a nine-block-diameter water passage ahead of the head.
-     * All original states are persisted for restoration after 600 ticks. */
+     * Original states are restored after the chunk is clear for 300 ticks. */
     private void clearObstacles() {
-        if (!(level() instanceof ServerLevel server) || !isInWater()) return;
+        if (!(level() instanceof ServerLevel server) || !ThermoclineSwimming.inSwimmingFluid(this)) return;
         Vec3 velocity = getDeltaMovement();
         Vec3 direction = velocity.lengthSqr() > 0.001 ? velocity.normalize() : getLookAngle();
         TemporaryLeviathanTerrain terrain = TemporaryLeviathanTerrain.get(server);
         // Multiple samples along the approach reduce visible clipping at high speed.
-        for (double lead : new double[]{2.0, 4.0, 6.0}) {
-            BlockPos center = BlockPos.containing(position().add(direction.scale(lead)));
-            terrain.devourSphere(server, center, 30);
-        }
+        BlockPos center = BlockPos.containing(position().add(direction.scale(4.0)));
+        terrain.devourSphere(server, center, 24);
     }
 
     public boolean hunting() { return prey != null; }
@@ -530,7 +517,14 @@ public class AxoleviathanEntity extends PathfinderMob implements GeoEntity {
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.getBoolean("TotaEldritchVariant")) setEldritchVariant(true);
+        if (tag.getBoolean("TotaEldritchVariant")) {
+            if (tag.getBoolean("TotaWaveScaled")) {
+                // Attributes and current HP have already been restored by super.
+                // Do not overwrite the wave's 75%-nerfed HP/attack on reload.
+                entityData.set(ELDRITCH_VARIANT, true);
+                refreshDimensions();
+            } else setEldritchVariant(true);
+        }
         attackCooldown = tag.getInt("AttackCooldown");
         ambushPhase = tag.getInt("AmbushPhase");
         ambushTicks = tag.getInt("AmbushTicks");
@@ -544,6 +538,7 @@ public class AxoleviathanEntity extends PathfinderMob implements GeoEntity {
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("TotaEldritchVariant", isEldritchVariant());
+        tag.putBoolean("TotaWaveScaled", getPersistentData().contains("EldritchWaveMultiplier"));
         tag.putInt("AttackCooldown", attackCooldown);
         tag.putInt("AmbushPhase", ambushPhase);
         tag.putInt("AmbushTicks", ambushTicks);

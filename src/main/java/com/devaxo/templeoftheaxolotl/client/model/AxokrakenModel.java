@@ -10,6 +10,6 @@ public class AxokrakenModel extends GeoModel<AxokrakenEntity> {
     @Override public void setCustomAnimations(AxokrakenEntity entity,long id,software.bernie.geckolib.animation.AnimationState<AxokrakenEntity> state) {
         super.setCustomAnimations(entity,id,state);
         var root=getAnimationProcessor().getBone("root");
-        if(root!=null) root.setRotX((float)Math.toRadians(net.minecraft.util.Mth.lerp(state.getPartialTick(),entity.xRotO,entity.getXRot())));
+        if(root!=null) root.setRotX((float)Math.toRadians(-net.minecraft.util.Mth.lerp(state.getPartialTick(),entity.xRotO,entity.getXRot())));
     }
 }

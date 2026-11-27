@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "temple_of_the_axolotl:abyssal_sand"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:abyssal_sandstone",
+    "count": 1
+  }
+}

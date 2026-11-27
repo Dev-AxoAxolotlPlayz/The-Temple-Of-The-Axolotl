@@ -22,6 +22,7 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
     }
     private boolean oxygenPage;
     private net.minecraft.client.gui.components.Button oxygenButton;
+    private net.minecraft.client.gui.components.Button variantBackButton;
     @Override protected void init() {
         super.init();
         oxygenButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("O2"), b -> setOxygenPage(!oxygenPage)).bounds(leftPos+133,topPos+149,21,15).build());
@@ -38,8 +39,19 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             .bounds(leftPos + 133, topPos + 132, 10, 15).build());
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(">"), b -> { setOxygenPage(false); click(1); })
             .bounds(leftPos + 144, topPos + 132, 10, 15).build());
+        variantBackButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("BACK"), b -> click(9))
+            .bounds(leftPos + 86, topPos + 171, 45, 15)
+            .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return to grouped storage"))).build());
     }
-    @Override public boolean mouseClicked(double x,double y,int button){if(oxygenPage && x>=leftPos+5 && x<leftPos+130 && y>=topPos+23 && y<topPos+169)return true;return super.mouseClicked(x,y,button);}
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if (!oxygenPage && button == 2) {
+            int sx = (int)x - leftPos - 8, sy = (int)y - topPos - 26;
+            if (sx >= 0 && sx < 126 && sy >= 0 && sy < 144) {
+                int col = sx / 18, row = sy / 18, slot = row * 7 + col;
+                if (menu.variantCount(slot) > 1) { click(100 + slot); return true; }
+            }
+        }
+        if(oxygenPage && x>=leftPos+5 && x<leftPos+130 && y>=topPos+23 && y<topPos+169)return true;return super.mouseClicked(x,y,button);}
     private void setOxygenPage(boolean value) { oxygenPage=value; menu.setOxygenView(value); }
     private void click(int id) {
         if (minecraft != null && minecraft.gameMode != null)
@@ -75,9 +87,9 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             g.fill(x, y, x + 18, y + 18, 0xFF7286B0);
             g.fill(x + 1, y + 1, x + 17, y + 17, 0xDB0B1129);
         }
-        if (menu.hasSecondPage())
-            g.drawString(font, "PAGE " + (menu.activePage() + 1) + "/" + menu.pageCount(), leftPos + 215, topPos + 7, 0xFFB5EAFB, false);
-        if (!oxygenPage) g.drawString(font, "CLICK: TAKE  HOLD+CLICK: STORE", leftPos + 8, topPos + 173, 0xFFB5EAFB, false);
+        if (menu.hasSecondPage() || menu.showingVariants())
+            g.drawString(font, (menu.showingVariants() ? "VARIANTS " : "PAGE ") + (menu.displayedPage() + 1) + "/" + menu.pageCount(), leftPos + 215, topPos + 7, 0xFFB5EAFB, false);
+        if (!oxygenPage) g.drawString(font, menu.showingVariants() ? "TAKE EXACT ITEM" : "CLICK: EXPAND OR TAKE", leftPos + 8, topPos + 173, 0xFFB5EAFB, false);
     }
     private static void drawFilterIcon(GuiGraphics g, int x, int y, int filter, int color) {
         String[] rows = switch (filter) {
@@ -111,6 +123,7 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
         oxygenButton.visible=nav.oxygenTier()>0;
         if(!oxygenButton.visible) setOxygenPage(false);
         menu.setOxygenView(oxygenPage);
+        variantBackButton.visible = !oxygenPage && menu.showingVariants();
         super.render(g, mx, my, partialTick);
         ModuleIcons.glyph(g,leftPos+135,topPos+110, "arrow");
         for (int i = 0; i < 5; i++) {
@@ -143,6 +156,8 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             g.pose().scale(0.57f, 0.57f, 1);
             g.drawString(font, label, -font.width(label), 0, 0xFFFFFFFF, true);
             g.pose().popPose();
+            if (menu.variantCount(i) > 1)
+                g.drawString(font, "+", x + 1, y + 1, 0xFF50E9EF, true);
         }
         renderTooltip(g, mx, my);
     }

@@ -20,6 +20,7 @@ final class ModuleIcons {
             case 10 -> Items.CARROT;
             case 12 -> ModItems.AXOLUTHUS_PROMISE.get();
             case 11 -> ModItems.ABYSSAL_GILLS.get();
+            case 13 -> ModItems.OOWOO_WIRELESS_NETWORKING.get();
             default -> Items.AIR;
         };
         g.renderFakeItem(new ItemStack(item),x,y);

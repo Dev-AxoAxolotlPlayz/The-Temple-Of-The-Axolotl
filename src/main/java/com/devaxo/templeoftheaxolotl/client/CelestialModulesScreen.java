@@ -31,6 +31,8 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         addIcon("", 14, 168, 71, "Magnet on / off");
         addIcon("⛏", 16, 228, 48, "Mining mode: on / off");
         addIcon("F", 25, 208, 48, "Sustainable Farming: preserve bamboo and sugarcane roots (held Ring)");
+        repositoryRouteButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(),
+                b -> clickControl(26)).bounds(leftPos+188,topPos+48,18,18).build());
         tridentButton = addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> clickControl(24)).bounds(leftPos+248,topPos+48,18,18).build());
         addIcon("", 17, 248, 71, "Helmet Night Vision: on / off");
         addIcon("", 18, 228, 71, "Helmet Conduit Power: on / off");
@@ -38,6 +40,7 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         addIcon("L", 23, 188, 71, "Abyssal Lantern: cyan light on / off");
     }
     private net.minecraft.client.gui.components.Button tridentButton;
+    private net.minecraft.client.gui.components.Button repositoryRouteButton;
     protected void addIcon(String glyph, int id, int x, int y, String tooltip) {
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> clickControl(id))
                 .bounds(leftPos + x, topPos + y, 18, 18)
@@ -101,6 +104,8 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         AbyssalLanternVisuals.updateModule(menu.lanternEnabled());
         // Custom pixel-art icons, avoiding missing Unicode glyphs in Minecraft's font.
         if (menu.sustainable()) g.renderOutline(leftPos + 207, topPos + 47, 20, 20, 0xFF68F4CA);
+        if(menu.magnetMode()==0)g.renderOutline(leftPos+187,topPos+47,20,20,0xFF68F4CA);
+        else if(menu.magnetMode()==1)g.renderOutline(leftPos+187,topPos+47,20,20,0xFF83C6FF);
         if (menu.miningMode()) g.renderOutline(leftPos + 227, topPos + 47, 20, 20, 0xFF68F4CA);
         if (menu.lanternEnabled()) g.renderOutline(leftPos + 187, topPos + 70, 20, 20, 0xFF68F4CA);
         if (menu.abyssalGillsEnabled()) g.renderOutline(leftPos + 207, topPos + 70, 20, 20, 0xFF68F4CA);
@@ -156,6 +161,15 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         g.drawString(font, this.playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFFFFFFF, false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float tick) {
+        if(repositoryRouteButton!=null){
+            net.minecraft.world.item.ItemStack repository=menu.getSlot(3).getItem();
+            boolean equipped=com.devaxo.templeoftheaxolotl.compass.TempleHudModules.accepts(3,repository);
+            repositoryRouteButton.active=equipped;
+            repositoryRouteButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                    !equipped?"Equip a Repository module to select pickup routing":
+                    menu.magnetMode()==1?"Pickup: Inventory (click for direct Repository)":
+                    "Pickup: Direct Repository (click for inventory)")));
+        }
         if (tridentButton != null) {
             tridentButton.active = menu.tridentMode() != 0;
             
@@ -170,6 +184,10 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
             ModuleIcons.glyph(g,leftPos+149,topPos+26,"next");
             ModuleIcons.glyph(g,leftPos+177,topPos+26,"shuffle");
             ModuleIcons.glyph(g,leftPos+197,topPos+26,"repeat");
+            // Real equipped module icon (Celestial / Iron / Gold / Diamond / Netherite),
+            // never a hard-coded texture that misidentifies the installed tier.
+            net.minecraft.world.item.ItemStack repository=menu.getSlot(3).getItem();
+            if(!repository.isEmpty())g.renderFakeItem(repository,leftPos+189,topPos+49);
             int[][] icons={{168,71,3},{228,48,2},{208,48,10},{248,48,9},{248,71,0},{228,71,1},{208,71,11},{188,71,8}};
             for(int[] icon:icons) ModuleIcons.item(g,leftPos+icon[0]+1,topPos+icon[1]+1,icon[2]);
         }

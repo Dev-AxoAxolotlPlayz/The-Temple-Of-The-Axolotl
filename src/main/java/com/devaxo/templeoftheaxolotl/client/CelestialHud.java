@@ -132,7 +132,9 @@ public final class CelestialHud {
         if (!player.getAbilities().instabuild && !player.isSpectator() && !player.isPassenger()) {
             int abilityX = graphics.guiWidth() / 2 + 95;
             int abilityY = graphics.guiHeight() - 7 - minecraft.font.lineHeight;
-            int abilityWidth = minecraft.font.width("Eternal Guard: equipped");
+            int seconds = EternalGuardHudState.remainingSeconds();
+            String eternalStatus = "Eternal Guard: " + (seconds>0 ? "Cooldown - " + seconds + "s" : "Ready");
+            int abilityWidth = minecraft.font.width(eternalStatus);
             // Narrow screens: keep text on screen, above the hotbar if necessary.
             if (abilityX + abilityWidth > graphics.guiWidth() - 4) {
                 abilityX = Math.max(4, graphics.guiWidth() - abilityWidth - 4);
@@ -140,7 +142,7 @@ public final class CelestialHud {
                 if (player.isUnderWater() || player.getAirSupply() < player.getMaxAirSupply()) abilityY -= 10;
             }
             if (chestplate) {
-                graphics.drawString(minecraft.font, "Eternal Guard: equipped", abilityX, abilityY, 0xFFFFD4A5, true);
+                graphics.drawString(minecraft.font, eternalStatus, abilityX, abilityY, seconds>0?0xFFFFC292:0xFFA9F4CF, true);
                 abilityY -= 10;
             }
             if (boots) {

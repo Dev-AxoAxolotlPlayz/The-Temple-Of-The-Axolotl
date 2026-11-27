@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "coral": "minecraft:block/horn_coral_fan",
+    "particle": "minecraft:block/horn_coral_fan"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        5.94,
+        0
+      ],
+      "to": [
+        16,
+        6.06,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#coral",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#coral",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

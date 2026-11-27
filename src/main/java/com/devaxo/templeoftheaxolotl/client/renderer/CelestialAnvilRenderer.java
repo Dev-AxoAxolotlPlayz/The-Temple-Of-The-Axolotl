@@ -25,5 +25,6 @@ public final class CelestialAnvilRenderer extends GeoBlockRenderer<EclipseAltarE
 
     public CelestialAnvilRenderer(BlockEntityRendererProvider.Context context) {
         super(new CelestialAnvilModel());
+        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
 }

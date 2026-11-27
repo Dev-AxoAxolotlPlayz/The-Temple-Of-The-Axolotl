@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "waterlogged=true": [
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora_2",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora_3",
+        "weight": 1
+      }
+    ],
+    "waterlogged=false": [
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora_2",
+        "weight": 1
+      },
+      {
+        "model": "temple_of_the_axolotl:block/jellyfish_field_flora_3",
+        "weight": 1
+      }
+    ]
+  }
+}

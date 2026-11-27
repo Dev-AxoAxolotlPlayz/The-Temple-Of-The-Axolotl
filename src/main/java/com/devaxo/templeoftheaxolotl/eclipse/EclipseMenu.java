@@ -92,6 +92,12 @@ public final class EclipseMenu extends AbstractContainerMenu {
         ItemStack right = altar.offerings.getItem(1);
         if (left.isEmpty() || right.isEmpty()) return ItemStack.EMPTY;
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(left)>0 && right.is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLITE_PLATING.get())) return com.devaxo.templeoftheaxolotl.item.AxolitePlating.plated(left)?ItemStack.EMPTY:com.devaxo.templeoftheaxolotl.item.AxolitePlating.apply(left);
+        // Celestial Overdrive is an ordinary Celestial TRANSMUTATION, not an AnvilMenu recipe.
+        // Item I: one eligible item. Item II: Heart (I-III) or Eye (Eldritch).
+        // Existing transmute button still requires one Diamond Block in slot 2.
+        int overdriveBaseXp = com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.upgradeCost(left, right);
+        if (overdriveBaseXp > 0 && left.getCount() == 1)
+            return com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.upgrade(left);
         if (promiseRecipe()) {
             int n=com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.level(left);
             if(n>=8)return ItemStack.EMPTY;
@@ -128,6 +134,11 @@ public final class EclipseMenu extends AbstractContainerMenu {
     private int ritualCost() {
         if (inscription) return inscriptionCost();
         if (enchantResult().isEmpty()) return 0;
+        // The recipe registers its BASE raw-XP cost. The existing Celestial Anvil
+        // 50% transmutation discount is applied to that price, once, here.
+        int overdriveBaseXp = com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.upgradeCost(
+                altar.offerings.getItem(0), altar.offerings.getItem(1));
+        if (overdriveBaseXp > 0) return (overdriveBaseXp + 1) / 2;
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(altar.offerings.getItem(0))>0 && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLITE_PLATING.get())) return 0;
         if(promiseRecipe())return com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.COST[com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.level(altar.offerings.getItem(0))];
         ItemStack left = altar.offerings.getItem(0);
@@ -283,7 +294,9 @@ public final class EclipseMenu extends AbstractContainerMenu {
             if ((inscription && (index == 1 || index == 5)) || (!inscription && (index == 3 || index == 4))) return ItemStack.EMPTY;
             if (!moveItemStackTo(source, 6, slots.size(), true)) return ItemStack.EMPTY;
         } else {
-            int[] preferred = inscription ? new int[]{2,3,4,0} : new int[]{2,0,1};
+            int[] preferred = inscription ? new int[]{2,3,4,0}
+                    : com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.ingredient(source)
+                            ? new int[]{1} : new int[]{2,0,1};
             boolean moved = false;
             for (int target : preferred) {
                 if (slots.get(target).mayPlace(source) && moveItemStackTo(source, target, target + 1, false)) {

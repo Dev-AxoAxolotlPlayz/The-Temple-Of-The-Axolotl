@@ -24,6 +24,19 @@ public final class ModItems {
             DeferredRegister.createItems(TempleOfTheAxolotl.MODID);
 
 
+    // V32 Reef.IO: materials, storage drives and wireless module.
+    public static final DeferredItem<Item> JELLYFISH_STINGER = basic("jellyfish_stinger", 64);
+    public static final DeferredItem<Item> JELLY_MEMBRANE = basic("jelly_membrane", 64);
+    public static final DeferredItem<Item> GHOSTFISH_SCALE = basic("ghostfish_scale", 64);
+    public static final DeferredItem<Item> ANGLER_BULB = basic("angler_bulb", 64);
+    public static final DeferredItem<Item> ANEMONE_BUNDLE = basic("anemone_bundle", 64);
+    public static final DeferredItem<Item> CORAL_BASE = basic("coral_base", 64);
+    public static final DeferredItem<Item> TROPICAL_FISH_DRIVE = basic("tropical_fish_drive", 1);
+    public static final DeferredItem<Item> JELLYFISH_DRIVE = basic("jellyfish_drive", 1);
+    public static final DeferredItem<Item> GHOSTFISH_DRIVE = basic("ghostfish_drive", 1);
+    public static final DeferredItem<Item> ANGLER_DRIVE = basic("angler_drive", 1);
+    public static final DeferredItem<Item> OOWOO_WIRELESS_NETWORKING = basic("oowoo_wireless_networking", 1);
+
     // Baby Noodle programmable companion items.
     public static final DeferredItem<Item> NOODLE_BUCKET = ITEMS.register("abyssal_axolotl_bucket", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleBucketItem(new Item.Properties().stacksTo(1)));
@@ -43,6 +56,23 @@ public final class ModItems {
     public static final DeferredItem<Item> NOODLE_TRAINING_MEDAL = ITEMS.register("training_medal", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1)));
 
+    // Round 6: each Innate medal has its own registry identity. Legacy training_medal remains for command teaching.
+    public static final DeferredItem<Item> NOODLE_DEMI_MEDAL = ITEMS.register("demi_medal", () ->
+            new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> NOODLE_FUSED_DEMI_MEDAL = ITEMS.register("fused_demi_medal", () ->
+            new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> NOODLE_QUASI_MEDAL = ITEMS.register("quasi_medal", () ->
+            new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1)));
+    public static final java.util.Map<String, DeferredItem<Item>> NOODLE_INNATE_MEDALS = registerInnateMedals();
+    private static java.util.Map<String, DeferredItem<Item>> registerInnateMedals() {
+        java.util.Map<String, DeferredItem<Item>> medals = new java.util.LinkedHashMap<>();
+        for (String trait : java.util.List.of("creeper_sense", "blink", "impervious", "devilish", "angelic", "berserker", "tank", "prospector", "ghost", "homing")) {
+            medals.put(trait, ITEMS.register(trait + "_medal", () ->
+                    new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1))));
+        }
+        return java.util.Collections.unmodifiableMap(medals);
+    }
+
     // Axolite metal: future smithing-template ingredient.
     public static final DeferredItem<Item> STARDUST = basic("stardust", 64);
     public static final DeferredItem<net.minecraft.world.item.TridentItem> AXOLITE_TRIDENT = ITEMS.register("axolite_trident", () -> new net.minecraft.world.item.TridentItem(new Item.Properties().durability(250).attributes(
@@ -59,7 +89,7 @@ public final class ModItems {
                     net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build())));
     // Cosmic Trident: inherits vanilla TridentItem behavior and Axolite combat hooks.
-    public static final DeferredItem<net.minecraft.world.item.TridentItem> COSMIC_TRIDENT = ITEMS.register("cosmic_trident", () -> new net.minecraft.world.item.TridentItem(new Item.Properties().durability(250).attributes(
+    public static final DeferredItem<net.minecraft.world.item.TridentItem> COSMIC_TRIDENT = ITEMS.register("cosmic_trident", () -> new CosmicTridentItem(new Item.Properties().durability(250).attributes(
             net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
                     new net.minecraft.world.entity.ai.attributes.AttributeModifier(
@@ -151,6 +181,8 @@ public final class ModItems {
     public static final DeferredItem<Item> DISC_COSMIC_SEAS = ITEMS.register("disc_cosmic_seas", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_cosmic_seas")))));
     public static final DeferredItem<Item> DISC_BENEATH_SURFACE = ITEMS.register("disc_beneath_surface", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_beneath_surface")))));
     public static final DeferredItem<Item> DISC_OUT_OF_REACH = ITEMS.register("disc_out_of_reach", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_out_of_reach")))));
+    public static final DeferredItem<Item> DISC_RAGE = ITEMS.register("disc_rage", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_rage")))));
+    public static final DeferredItem<Item> DISC_DOMINION = ITEMS.register("disc_dominion", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_dominion")))));
 
     // Patch 08-D1.5.2: dedicated equipment modules.
     public static final DeferredItem<Item> CELESTIAL_REPOSITORY = basic("celestial_repository_module", 1);
@@ -515,6 +547,9 @@ public final class ModItems {
     public static final DeferredItem<DeferredSpawnEggItem> ABYSSAL_AXOLOTL_SPAWN_EGG = ITEMS.register(
             "abyssal_axolotl_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ABYSSAL_AXOLOTL,
                     0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> ATLANTEAN_MEROLOTL_SPAWN_EGG = ITEMS.register(
+            "atlantean_merolotl_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ModEntities.ATLANTEAN_MEROLOTL,0x50E9EF,0x07538F,new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> MEROLOTL_SPAWN_EGG = ITEMS.register(
             "merolotl_spawn_egg", () -> new DeferredSpawnEggItem(
                     ModEntities.MEROLOTL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
@@ -562,6 +597,62 @@ public final class ModItems {
             "axoleviathan_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AXOLEVIATHAN, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> AXOKRAKEN_SPAWN_EGG = ITEMS.register(
             "axokraken_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AXOKRAKEN, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+
+    // GeckoLib bestiary creature spawn eggs for creative testing and debugging.
+    public static final DeferredItem<DeferredSpawnEggItem> BARREL_AMPHIPOD_SPAWN_EGG = ITEMS.register(
+            "barrel_amphipod_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BARREL_AMPHIPOD,
+                    0x5B6E80, 0xC8B58B, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BIGFIN_SQUID_SPAWN_EGG = ITEMS.register(
+            "bigfin_squid_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BIGFIN_SQUID,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> CETUS_SPAWN_EGG = ITEMS.register(
+            "cetus_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.CETUS,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> DEEP_SEA_LIZARDFISH_SPAWN_EGG = ITEMS.register(
+            "deep_sea_lizardfish_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DEEP_SEA_LIZARDFISH,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GIANT_BASKET_STAR_SPAWN_EGG = ITEMS.register(
+            "giant_basket_star_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GIANT_BASKET_STAR,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GIANT_ISOPOD_SPAWN_EGG = ITEMS.register(
+            "giant_isopod_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GIANT_ISOPOD,
+                    0x5B6E80, 0xC8B58B, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GIANT_OARFISH_SPAWN_EGG = ITEMS.register(
+            "giant_oarfish_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GIANT_OARFISH,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GLOWING_SUCKER_OCTOPUS_SPAWN_EGG = ITEMS.register(
+            "glowing_sucker_octopus_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GLOWING_SUCKER_OCTOPUS,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> JORMUNGANDR_SPAWN_EGG = ITEMS.register(
+            "jormungandr_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JORMUNGANDR,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> LEEDSICHTHYS_SPAWN_EGG = ITEMS.register(
+            "leedsichthys_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.LEEDSICHTHYS,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> LUSCA_SPAWN_EGG = ITEMS.register(
+            "lusca_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.LUSCA,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> PACIFIC_BLACKDRAGON_SPAWN_EGG = ITEMS.register(
+            "pacific_blackdragon_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.PACIFIC_BLACKDRAGON,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> PACIFIC_VIPERFISH_SPAWN_EGG = ITEMS.register(
+            "pacific_viperfish_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.PACIFIC_VIPERFISH,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SAWTOOTH_EEL_SPAWN_EGG = ITEMS.register(
+            "sawtooth_eel_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SAWTOOTH_EEL,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SEVEN_ARM_OCTOPUS_SPAWN_EGG = ITEMS.register(
+            "seven_arm_octopus_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SEVEN_ARM_OCTOPUS,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SUPERGIANT_AMPHIPOD_SPAWN_EGG = ITEMS.register(
+            "supergiant_amphipod_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SUPERGIANT_AMPHIPOD,
+                    0x5B6E80, 0xC8B58B, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> VAMPIRE_SQUID_SPAWN_EGG = ITEMS.register(
+            "vampire_squid_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.VAMPIRE_SQUID,
+                    0x17394F, 0x58CBD6, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> YETI_CRAB_SPAWN_EGG = ITEMS.register(
+            "yeti_crab_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.YETI_CRAB,
+                    0x5B6E80, 0xC8B58B, new Item.Properties()));
 
     // =========================================
     // CREATIVE TAB ICON ITEM
@@ -673,6 +764,19 @@ public final class ModItems {
         output.accept(ABYSSAL_GILLS.get());
         output.accept(ABYSSAL_LANTERN.get());
         output.accept(ABYSSAL_TORCH.get());
+        // V32 Reef.IO: all craftable materials, storage drives and the wireless module.
+        output.accept(JELLYFISH_STINGER.get());
+        output.accept(JELLY_MEMBRANE.get());
+        output.accept(GHOSTFISH_SCALE.get());
+        output.accept(ANGLER_BULB.get());
+        output.accept(ANEMONE_BUNDLE.get());
+        output.accept(CORAL_BASE.get());
+        output.accept(TROPICAL_FISH_DRIVE.get());
+        output.accept(JELLYFISH_DRIVE.get());
+        output.accept(GHOSTFISH_DRIVE.get());
+        output.accept(ANGLER_DRIVE.get());
+        output.accept(OOWOO_WIRELESS_NETWORKING.get());
+
         output.accept(NOODLE_BUCKET.get());
         output.accept(NOODLE_STARTER.get());
         output.accept(NOODLE_TRAINING_MEDAL.get());
@@ -689,13 +793,35 @@ public final class ModItems {
         output.accept(DISC_COSMIC_SEAS.get());
         output.accept(DISC_BENEATH_SURFACE.get());
         output.accept(DISC_OUT_OF_REACH.get());
+        output.accept(DISC_RAGE.get());
+        output.accept(DISC_DOMINION.get());
         output.accept(YIN_SINGULARITY.get());
         output.accept(YANG_SINGULARITY.get());
         output.accept(RING_OF_THE_ONE.get());
         output.accept(AXOLOTL_ABSOLUTE.get());
         output.accept(AXOLOTL_ABSOLUTE_SPAWN_EGG.get());
         output.accept(ABYSSAL_AXOLOTL_SPAWN_EGG.get());
+        output.accept(BARREL_AMPHIPOD_SPAWN_EGG.get());
+        output.accept(BIGFIN_SQUID_SPAWN_EGG.get());
+        output.accept(CETUS_SPAWN_EGG.get());
+        output.accept(DEEP_SEA_LIZARDFISH_SPAWN_EGG.get());
+        output.accept(GIANT_BASKET_STAR_SPAWN_EGG.get());
+        output.accept(GIANT_ISOPOD_SPAWN_EGG.get());
+        output.accept(GIANT_OARFISH_SPAWN_EGG.get());
+        output.accept(GLOWING_SUCKER_OCTOPUS_SPAWN_EGG.get());
+        output.accept(JORMUNGANDR_SPAWN_EGG.get());
+        output.accept(LEEDSICHTHYS_SPAWN_EGG.get());
+        output.accept(LUSCA_SPAWN_EGG.get());
+        output.accept(PACIFIC_BLACKDRAGON_SPAWN_EGG.get());
+        output.accept(PACIFIC_VIPERFISH_SPAWN_EGG.get());
+        output.accept(SAWTOOTH_EEL_SPAWN_EGG.get());
+        output.accept(SEVEN_ARM_OCTOPUS_SPAWN_EGG.get());
+        output.accept(SUPERGIANT_AMPHIPOD_SPAWN_EGG.get());
+        output.accept(VAMPIRE_SQUID_SPAWN_EGG.get());
+        output.accept(YETI_CRAB_SPAWN_EGG.get());
+
         output.accept(MEROLOTL_SPAWN_EGG.get());
+        output.accept(ATLANTEAN_MEROLOTL_SPAWN_EGG.get());
         output.accept(MEGOLOTL_SPAWN_EGG.get());
         output.accept(ABYSSAL_JELLYFISH_SPAWN_EGG.get());
         output.accept(AXOBLOOP_SPAWN_EGG.get());

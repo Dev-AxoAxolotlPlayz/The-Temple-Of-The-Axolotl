@@ -1,6 +1,18 @@
 {
   "parent": "minecraft:item/generated",
+  "gui_light": "front",
   "textures": {
-    "layer0": "temple_of_the_axolotl:item/axolite_leggings"
+    "layer0": "temple_of_the_axolotl:item/axolite_leggings",
+    "layer1": "temple_of_the_axolotl:item/axolite_leggings_glowmask"
+  },
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "1": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    }
   }
 }

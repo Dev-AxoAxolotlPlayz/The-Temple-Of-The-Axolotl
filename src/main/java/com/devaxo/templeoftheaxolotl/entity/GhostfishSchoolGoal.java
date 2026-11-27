@@ -16,10 +16,10 @@ public class GhostfishSchoolGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE));
     }
     @Override public boolean canUse() {
-        if (!fish.isInWater() || fish.getY() > 100 || --nextSearch > 0) return false;
+        if (!ThermoclineSwimming.inSwimmingFluid(fish) || --nextSearch > 0) return false;
         nextSearch = 100 + fish.getRandom().nextInt(40);
         List<GhostfishEntity> nearby = fish.level().getEntitiesOfClass(GhostfishEntity.class,
-                new AABB(fish.blockPosition()).inflate(32), f -> f != fish && f.isAlive() && f.getY() <= 100);
+                new AABB(fish.blockPosition()).inflate(32), f -> f != fish && f.isAlive() && ThermoclineSwimming.inSwimmingFluid(f));
         if (nearby.isEmpty()) return false;
         // A fish with nearby company is not lonely; only seek schools when separated.
         if (nearby.stream().anyMatch(f -> fish.distanceToSqr(f) < 64)) return false;
@@ -29,8 +29,8 @@ public class GhostfishSchoolGoal extends Goal {
         return leader != null;
     }
     @Override public boolean canContinueToUse() {
-        return leader != null && leader.isAlive() && fish.isInWater() && fish.getY() <= 100
-                && leader.getY() <= 100 && fish.distanceToSqr(leader) > 25
+        return leader != null && leader.isAlive() && ThermoclineSwimming.inSwimmingFluid(fish)
+                && ThermoclineSwimming.inSwimmingFluid(leader) && fish.distanceToSqr(leader) > 25
                 && fish.distanceToSqr(leader) < 1600;
     }
     @Override public void tick() {

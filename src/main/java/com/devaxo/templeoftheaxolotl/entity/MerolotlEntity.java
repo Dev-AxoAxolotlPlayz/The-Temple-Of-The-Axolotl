@@ -147,6 +147,12 @@ public class MerolotlEntity extends PathfinderMob implements GeoEntity, RangedAt
     @Override public void tick() {
         super.tick();
         if (!level().isClientSide) {
+            Vec3 velocity = getDeltaMovement();
+            if (velocity.lengthSqr() > 0.0005D) {
+                float pitch = (float) -Math.toDegrees(Math.atan2(velocity.y, Math.hypot(velocity.x, velocity.z)));
+                setXRot(net.minecraft.util.Mth.rotLerp(0.18F, getXRot(),
+                        net.minecraft.util.Mth.clamp(pitch, -55F, 55F)));
+            }
             if (villageAlarmTicks > 0) {
                 villageAlarmTicks--;
                 if (villageAlarmTarget != null && level() instanceof net.minecraft.server.level.ServerLevel server) {

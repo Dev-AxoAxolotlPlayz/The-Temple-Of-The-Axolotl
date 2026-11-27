@@ -25,9 +25,17 @@ public final class ModBlocks {
     public static void addCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(TEMPLE_PORTAL_ITEM.get());
+            event.accept(OOWOO_CONDUIT_ITEM.get());
+            event.accept(AQUARIUM_CABLE_ITEM.get());
+            event.accept(AQUARIUM_BLOCK_ITEM.get());
+            event.accept(STARRY_PEDESTAL_ITEM.get());
+            event.accept(CELESTIAL_TABLE_ITEM.get());
+            event.accept(CELESTIAL_GRINDSTONE_ITEM.get());
+            event.accept(CORAL_REEF_ITEM.get());
+            event.accept(REEF_DASHBOARD_ITEM.get());
+            event.accept(DIVINE_CLUSTER_ITEM.get());
             event.accept(ABYSSAL_CHEST_ITEM.get());
             event.accept(SHALLOWS_PORTAL_ITEM.get());
-            event.accept(ELDRITCH_WATERS_PORTAL_ITEM.get());
             event.accept(SHALLOWS_EXIT_PORTAL_ITEM.get());
             event.accept(LORE_BLOCK_ITEM.get());
             event.accept(BROKEN_LORE_BLOCK_ITEM.get());
@@ -164,6 +172,50 @@ public final class ModBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).strength(4.0F).noOcclusion()));
     public static final DeferredItem<BlockItem> SHIPYARD_CRANE_ITEM = ITEMS.register("shipyard_crane",
             () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(SHIPYARD_CRANE.get(), new Item.Properties(), "shipyard_crane"));
+
+    // Independent workstation: a normal 3x3 crafting table plus canonical reverse crafting.
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.celestial.CelestialTableBlock> CELESTIAL_TABLE =
+            BLOCKS.register("celestial_table", () -> new com.devaxo.templeoftheaxolotl.celestial.CelestialTableBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).requiresCorrectToolForDrops().strength(3.5f)));
+    public static final DeferredItem<BlockItem> CELESTIAL_TABLE_ITEM = ITEMS.register("celestial_table",
+            () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CELESTIAL_TABLE.get(),new Item.Properties(),"celestial_table"));
+
+    // V32 Reef.IO foundation blocks (functional block entities and seating follow in later stages).
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.StarryPedestalBlock> STARRY_PEDESTAL =
+            BLOCKS.register("starry_pedestal", () -> new com.devaxo.templeoftheaxolotl.reef.StarryPedestalBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRYING_OBSIDIAN).requiresCorrectToolForDrops().strength(4f).noOcclusion().lightLevel(s->0)));
+    public static final DeferredItem<BlockItem> STARRY_PEDESTAL_ITEM = ITEMS.register("starry_pedestal",
+            () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(STARRY_PEDESTAL.get(),new Item.Properties(),"starry_pedestal"));
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.AquariumCableBlock> AQUARIUM_CABLE =
+            BLOCKS.register("aquarium_cable", () -> new com.devaxo.templeoftheaxolotl.reef.AquariumCableBlock(
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN)
+                    .strength(2.8f).noOcclusion().lightLevel(s -> s.getValue(com.devaxo.templeoftheaxolotl.reef.AquariumCableBlock.ACTIVE) ? 12 : 2)));
+    public static final DeferredItem<BlockItem> AQUARIUM_CABLE_ITEM = ITEMS.register("aquarium_cable",
+            () -> new BlockItem(AQUARIUM_CABLE.get(),new Item.Properties()));
+    // Decorative connected aquarium; bucket-backed fish displays, never part of OowoO wiring.
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.AquariumBlock> AQUARIUM_BLOCK =
+            BLOCKS.register("aquarium_block", () -> new com.devaxo.templeoftheaxolotl.reef.AquariumBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN)
+                            .strength(0.8f).noOcclusion().lightLevel(state -> 5)));
+    public static final DeferredItem<BlockItem> AQUARIUM_BLOCK_ITEM = ITEMS.register("aquarium_block",
+            () -> new BlockItem(AQUARIUM_BLOCK.get(), new Item.Properties()));
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneBlock> CELESTIAL_GRINDSTONE =
+            BLOCKS.register("celestial_grindstone", () -> new com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRINDSTONE).requiresCorrectToolForDrops().strength(4f)));
+    public static final DeferredItem<BlockItem> CELESTIAL_GRINDSTONE_ITEM = ITEMS.register("celestial_grindstone",
+            () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CELESTIAL_GRINDSTONE.get(),new Item.Properties(),"celestial_grindstone"));
+    public static final DeferredBlock<Block> OOWOO_CONDUIT = BLOCKS.register("oowoo_conduit", () -> new com.devaxo.templeoftheaxolotl.reef.OowooConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).strength(3.0F).noOcclusion()));
+    public static final DeferredItem<BlockItem> OOWOO_CONDUIT_ITEM = ITEMS.register("oowoo_conduit", () -> new BlockItem(OOWOO_CONDUIT.get(), new Item.Properties()));
+    public static final DeferredBlock<Block> REEF_DASHBOARD = BLOCKS.register("reef_dashboard", () ->
+            new com.devaxo.templeoftheaxolotl.reef.ReefDashboardBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRYING_OBSIDIAN).strength(3.0f)));
+    public static final DeferredItem<BlockItem> REEF_DASHBOARD_ITEM = ITEMS.register("reef_dashboard", () ->
+            new BlockItem(REEF_DASHBOARD.get(), new Item.Properties()));
+
+    public static final DeferredBlock<Block> CORAL_REEF = BLOCKS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.reef.CoralReefBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRAIN_CORAL_BLOCK).strength(3.0F).noOcclusion()));
+    public static final DeferredItem<BlockItem> CORAL_REEF_ITEM = ITEMS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CORAL_REEF.get(), new Item.Properties(), "coral_reef_cute"));
+    public static final DeferredBlock<Block> DIVINE_CLUSTER = BLOCKS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.reef.DivineClusterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).strength(3.0F).noOcclusion()));
+    public static final DeferredItem<BlockItem> DIVINE_CLUSTER_ITEM = ITEMS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(DIVINE_CLUSTER.get(), new Item.Properties(), "divine_cluster_cute"));
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);

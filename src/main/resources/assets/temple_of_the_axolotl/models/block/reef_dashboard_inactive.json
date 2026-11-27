@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/respawn_anchor_bottom",
+    "down": "minecraft:block/respawn_anchor_bottom",
+    "up": "minecraft:block/respawn_anchor_top_off",
+    "north": "minecraft:block/respawn_anchor_top_off",
+    "south": "minecraft:block/respawn_anchor_side0",
+    "east": "minecraft:block/respawn_anchor_side0",
+    "west": "minecraft:block/respawn_anchor_side0"
+  }
+}

@@ -18,7 +18,6 @@ in vec2 texCoord0;
 in vec4 lightMapColor;
 in float totaWater;
 in vec2 totaWorldXZ;
-in float totaWaveStrength;
 in float totaWorldY;
 
 out vec4 fragColor;
@@ -112,7 +111,7 @@ void main() {
                         + vec2(wave * 0.12, wave * -0.08);
         float stars = starField(starCoords, t, seed);
 
-        // Narrow luminous ribbons follow the same crests as the vertex shader.
+        // Narrow luminous ribbons follow the procedural wave phase without geometry motion.
         // Their world-space modulation makes them ebb and flow with the waves.
         float ripple = sin(totaWorldXZ.x * 1.45 - totaWorldXZ.y * 0.76 + t * 0.018);
         float ribbon = pow(crest, 2.4) * (0.40 + 0.60 * smoothstep(-0.25, 0.9, ripple));

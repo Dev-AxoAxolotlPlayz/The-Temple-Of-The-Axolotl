@@ -1,0 +1,6 @@
+{
+  "parent": "temple_of_the_axolotl:block/polished_pearl_bricks",
+  "textures": {
+    "emissive": "temple_of_the_axolotl:block/polished_pearl_bricks_emissive_v03"
+  }
+}

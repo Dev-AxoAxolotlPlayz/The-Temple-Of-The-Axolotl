@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "minecraft:block/red_terracotta",
+    "top": "minecraft:block/red_terracotta",
+    "bottom": "minecraft:block/red_terracotta",
+    "particle": "minecraft:block/red_terracotta"
+  }
+}

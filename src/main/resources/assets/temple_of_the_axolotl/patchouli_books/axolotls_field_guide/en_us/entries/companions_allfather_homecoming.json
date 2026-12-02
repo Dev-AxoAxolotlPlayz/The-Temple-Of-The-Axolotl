@@ -1,0 +1,28 @@
+{
+  "name": "The Allfather's Homecoming",
+  "category": "temple_of_the_axolotl:companions",
+  "icon": "temple_of_the_axolotl:celestial_tesseract",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Crown Was Stolen",
+      "text": "AxoCthulu stole the Celestial Tesseract from the Allfather's orbital crown. Wrath and Above All, his sons, can help bring him home. The magic of the Abyss and Cosmic must meet at a Starry Pedestal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "temple_of_the_axolotl:celestial_tesseract",
+      "text": "Reconstruct the Tesseract with one Temple Seeker and four Eyes of the Abyss. Place it on the Starry Pedestal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Homecoming Ritual",
+      "text": "Seat Wrath and Above All within three blocks of the Starry Pedestal. Place an Abyssal Moai directly behind the pedestal, with an empty flower pot on the opposite side. Plant a Pearlescent Hibiscus from the Realm of the Cosmic in that pot to start the five-second charge. The Tesseract returns to the Allfather's crown; the sons remain safe."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:pearlescent_hibiscus",
+      "text": "The Allfather appears above the pedestal after the charge. Offer him another Pearlescent Hibiscus to tame him. He inherits his sons' movement, riding and weapon behaviors, fights with four horn lasers, and has ten Baby Noodle Academy slots."
+    }
+  ]
+}

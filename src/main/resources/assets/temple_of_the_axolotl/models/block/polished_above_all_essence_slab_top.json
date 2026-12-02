@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/polished_above_all_essence",
+    "top": "temple_of_the_axolotl:block/polished_above_all_essence",
+    "side": "temple_of_the_axolotl:block/polished_above_all_essence"
+  }
+}

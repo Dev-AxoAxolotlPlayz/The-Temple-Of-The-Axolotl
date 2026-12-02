@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:coal_block"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_coal_block_slab",
+    "count": 2
+  }
+}

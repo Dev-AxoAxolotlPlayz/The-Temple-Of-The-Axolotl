@@ -48,7 +48,8 @@ public final class StarryPedestalRenderer extends GeoBlockRenderer<StarryPedesta
         int beat=(int)Math.floor(ticks/3.0);
         Random random=new Random(pedestal.getBlockPos().asLong() ^ (beat*0x5DEECE66DL));
         int cap=com.devaxo.templeoftheaxolotl.event.StarryOowooShield.capacity(pedestal.held());
-        float progress=cap==0?0:(float)com.devaxo.templeoftheaxolotl.event.StarryOowooShield.charge(pedestal.held())/cap;
+        float progress=pedestal.isHomecomingCharging() ? pedestal.homecomingProgress()
+                : cap==0?0:(float)com.devaxo.templeoftheaxolotl.event.StarryOowooShield.charge(pedestal.held())/cap;
         int arcs=2+(progress>.5f?1:0)+(progress>.86f?1:0);
         VertexConsumer draw=buffers.getBuffer(RenderType.lightning());
         Matrix4f model=pose.last().pose();

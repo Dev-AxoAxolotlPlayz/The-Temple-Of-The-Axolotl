@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "minecraft:block/waxed_oxidized_copper",
+    "top": "minecraft:block/waxed_oxidized_copper",
+    "bottom": "minecraft:block/waxed_oxidized_copper",
+    "particle": "minecraft:block/waxed_oxidized_copper"
+  }
+}

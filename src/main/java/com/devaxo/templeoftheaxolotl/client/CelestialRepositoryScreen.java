@@ -89,7 +89,7 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
         }
         if (menu.hasSecondPage() || menu.showingVariants())
             g.drawString(font, (menu.showingVariants() ? "VARIANTS " : "PAGE ") + (menu.displayedPage() + 1) + "/" + menu.pageCount(), leftPos + 215, topPos + 7, 0xFFB5EAFB, false);
-        if (!oxygenPage) g.drawString(font, menu.showingVariants() ? "TAKE EXACT ITEM" : "CLICK: EXPAND OR TAKE", leftPos + 8, topPos + 173, 0xFFB5EAFB, false);
+        if (!oxygenPage) g.drawString(font, menu.showingVariants() ? "CLICK: 1 / SHIFT: STACK" : "CLICK: EXPAND OR TAKE 1", leftPos + 8, topPos + 173, 0xFFB5EAFB, false);
     }
     private static void drawFilterIcon(GuiGraphics g, int x, int y, int filter, int color) {
         String[] rows = switch (filter) {

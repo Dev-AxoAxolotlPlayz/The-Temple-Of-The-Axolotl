@@ -59,6 +59,11 @@ public final class PromiseLocomotion {
         }
         return used;
     }
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void miningSpeed(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed e){
+        if(e.getEntity() instanceof ServerPlayer p && !p.onGround() && PromiseState.installed(p)
+                && !occupiedArms(p).isEmpty() && !p.isSwimming()) e.setNewSpeed(e.getNewSpeed()*5f);
+    }
     private static boolean active(ServerPlayer p) { var settings=PromiseState.settings(p); return settings.getBoolean("mobility") || settings.getBoolean("mining") || settings.getInt("combat")!=0; }
     private static boolean valid(ServerPlayer p, PromiseAnchorPlanner.Candidate a,int reach) {
         var l=p.serverLevel(); var b=a.block(); var outside=b.relative(a.face());
@@ -109,6 +114,8 @@ public final class PromiseLocomotion {
             });
         }
         s.anchors.removeIf(a->!valid(p,a,reach));
+        boolean releasedAll=s.anchors.isEmpty();
+        if(releasedAll)s.altitude=Double.NaN;
         s.slots.keySet().retainAll(s.anchors);
         boolean activate=up&&!s.lastUp&&down&&!s.engaged;
         s.lastUp=up;
@@ -132,14 +139,17 @@ public final class PromiseLocomotion {
             // Keep one physical arm available for the next transfer.
             int desired=capacity-1;
             if(s.anchors.size()>desired && s.anchors.size()>1)s.anchors.remove(s.anchors.size()-1);
-            if((p.tickCount%2==0 && p.tickCount-s.lastTransfer>=8) || s.anchors.size()<desired){
+            if(p.tickCount%3==0 && (p.tickCount-s.lastTransfer>=8 || s.anchors.size()<desired)){
                 List<BlockPos> blocks=new ArrayList<>();BlockPos center=BlockPos.containing(origin);
                 int side=2*reach+1,volume=side*side*side;
-                for(int i=0;i<1024;i++){int n=Math.floorMod(s.cursor++,volume);blocks.add(center.offset(n%side-reach,(n/side)%side-reach,n/(side*side)-reach));}
+                for(int i=0;i<512;i++){int n=Math.floorMod(s.cursor++,volume);blocks.add(center.offset(n%side-reach,(n/side)%side-reach,n/(side*side)-reach));}
                 for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int y=-reach;y<=reach;y++)blocks.add(center.offset(x,y,z));
                 BlockPos ahead=BlockPos.containing(prediction);
                 for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int y=-reach;y<=reach;y++)blocks.add(ahead.offset(x,y,z));
-                var candidates=new ArrayList<>(PromiseAnchorPlanner.candidates(origin,new LinkedHashSet<>(blocks),reach,20000));
+                var loaded=new LinkedHashSet<BlockPos>();
+                for(var b:blocks)if(p.serverLevel().hasChunk(b.getX()>>4,b.getZ()>>4)
+                    && !p.serverLevel().getBlockState(b).isAir())loaded.add(b);
+                var candidates=new ArrayList<>(PromiseAnchorPlanner.candidates(origin,loaded,reach,20000));
                 int free=-1;
                 for(int i=0;i<capacity;i++){int index=(s.nextArm+i)%capacity;if(!s.slots.containsValue(locomotionArms[index])){free=index;break;}}
                 final int chosen=free<0?0:free;
@@ -160,10 +170,7 @@ public final class PromiseLocomotion {
             if(!s.anchors.isEmpty()){
                 if(!Double.isFinite(s.altitude))s.altitude=p.getY();
                 if(up&&!down)s.altitude+=.22+.05*PromiseUpgrade.overdrive(p);else if(down&&!up)s.altitude-=.22+.05*PromiseUpgrade.overdrive(p);
-                // A valid floor attachment supports altitude just like a wall or ceiling.
-                double min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;
-                for(var a:s.anchors){min=Math.min(min,a.contact().y-reach-1);max=Math.max(max,a.contact().y+reach-1);}
-                s.altitude=Math.max(min+.12,Math.min(max-.12,s.altitude));
+                // Never clamp altitude to anchor reach: that turns the limb into a rigid tether.
                 double verticalCap=.28+.05*PromiseUpgrade.overdrive(p);
                 double y=Math.max(-verticalCap,Math.min(verticalCap,(s.altitude-p.getY())*.32));
                 Vec3 horizontal=new Vec3(v.x,0,v.z).add(input.scale(.045));
@@ -173,10 +180,13 @@ public final class PromiseLocomotion {
                 if(input.lengthSqr()<.001)horizontal=horizontal.scale(.85);
                 Vec3 next=new Vec3(horizontal.x,y,horizontal.z);
                 Vec3 predictedNext=origin.add(next);
-                if(s.anchors.stream().noneMatch(a->PromiseAnchorPlanner.inCube(predictedNext,a.contact(),reach))){
-                    next=new Vec3(0,0,0);s.altitude=p.getY();
-                }
-                p.fallDistance=0;p.setDeltaMovement(next);p.hurtMarked=true;
+                // Release an arm before its next step exceeds reach, including an
+                // already fast incoming velocity. With no support, leave physics alone.
+                s.anchors.removeIf(a->!PromiseAnchorPlanner.inCube(predictedNext,a.contact(),reach)
+                    || !PromiseAnchorPlanner.inCube(origin.add(v),a.contact(),reach));
+                s.slots.keySet().retainAll(s.anchors);
+                if(s.anchors.isEmpty())s.altitude=Double.NaN;
+                else {p.fallDistance=0;p.setDeltaMovement(next);p.hurtMarked=true;}
             }else s.altitude=Double.NaN;
         }else{s.anchors.clear();s.altitude=Double.NaN;}
         if(p.tickCount-s.lastSync>=1){

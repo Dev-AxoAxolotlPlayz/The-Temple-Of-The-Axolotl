@@ -18,7 +18,7 @@ public final class WatergateEntity extends BlockEntity implements GeoBlockEntity
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int awakeningStage;
     private int chunkProgress;
-    /** 0=inactive, 1=Ethereal Abyss cyan, 2=Eldritch Waters red. */
+    /** 0=inactive, 1=Ethereal Abyss cyan, 2=Eldritch Waters red, 3=Cosmic Moon. */
     private int portalMode;
     private int visiblePairs;
     private boolean everRageAwakened;
@@ -35,7 +35,7 @@ public final class WatergateEntity extends BlockEntity implements GeoBlockEntity
     public boolean isPortalLit() { return visiblePairs == 5 && !sequencePending; }
     /** Returns true precisely when this particular Watergate first starts Rage. */
     public boolean tickVisuals(int requestedMode, boolean canOpen, long gameTime) {
-        requestedMode = Math.max(0, Math.min(2, requestedMode));
+        requestedMode = Math.max(0, Math.min(3, requestedMode));
         boolean firstRage = requestedMode == 2 && canOpen && !everRageAwakened;
         int desired = canOpen ? 5 : 0;
         if (requestedMode != 0 && portalMode != requestedMode) {
@@ -110,7 +110,7 @@ public final class WatergateEntity extends BlockEntity implements GeoBlockEntity
         super.loadAdditional(tag, registries);
         awakeningStage = Math.max(0, Math.min(14, tag.getInt("AwakeningStage")));
         chunkProgress = tag.getInt("ChunkProgress") & 255;
-        portalMode = Math.max(0, Math.min(2, tag.getInt("PortalMode")));
+        portalMode = Math.max(0, Math.min(3, tag.getInt("PortalMode")));
         visiblePairs = Math.max(0, Math.min(5, tag.getInt("VisiblePairs")));
         everRageAwakened = tag.getBoolean("EverRageAwakened");
         everActivated = tag.getBoolean("EverActivated");

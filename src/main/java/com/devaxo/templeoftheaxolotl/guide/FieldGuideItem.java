@@ -16,6 +16,7 @@ public final class FieldGuideItem extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) PatchouliAPI.get().openBookGUI(BOOK);
+        else if(player instanceof net.minecraft.server.level.ServerPlayer p) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,1);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 }

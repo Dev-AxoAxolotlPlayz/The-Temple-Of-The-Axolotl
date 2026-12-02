@@ -1,0 +1,52 @@
+package com.devaxo.templeoftheaxolotl.quest;
+public final class QuestCatalog {
+ public record Quest(int id,String title,String requirement){}
+ public static final String[] CHAPTERS={"CH1 — Introduction","CH1 — The Sushi Cuisine Adventure Begins","CH1 — The Axolite Adventure Begins","CH2 — The Shallows","CH2 — The Upgrading Path"};
+ public static final int[] START={0,16,26,34,44,44};
+ public static final Quest[] ALL={
+  new Quest(0,"Welcome To The Temple!","Join the world with the mod in it"),
+  new Quest(1,"A First Glance","Open the Field Guide for the first time"),
+  new Quest(2,"OOO! A Goodie Bag?","Open the starter bundle"),
+  new Quest(3,"Wait... I got pockets?","Open the repository for the first time"),
+  new Quest(4,"Waaait a minute. this a wheel.","Open the Celestial Quick Access Wheel for the first time"),
+  new Quest(5,"Ooo fancy stuff.","Open HUD Module gui for the first time"),
+  new Quest(6,"AAH! A NOODLE!","Right Click the Abyssal Charm"),
+  new Quest(7,"Awww its a baby noodle!","Tame and Name your first Abyssal Axolotl with an abyssal moai"),
+  new Quest(8,"Wait. Why is all this empty?","Open the Book of Axoluthu for the first time"),
+  new Quest(9,"Baby Noodle Academy Is in Session","Get your first training medal"),
+  new Quest(10,"You my hewo","First protection of an abyssal axolotl"),
+  new Quest(11,"Who's a Gud noodle?","Complete your first fetch"),
+  new Quest(12,"Wait... does this mean i dont have to place it always?","insert a crafting table into the hud and craft in the repository gui"),
+  new Quest(13,"Now you a noodle medic?","have an abyssal axolotl cure your bends"),
+  new Quest(14,"You're My Friend Now","catch your first axolotl in a bucket"),
+  new Quest(15,"All my friends in one place","Craft and equip a Companion Registry"),
+  new Quest(16,"This looks sus","punch vegetation until you Obtain Rice Grains"),
+  new Quest(17,"Ooo. now to cook this","shuck your first Rice grain"),
+  new Quest(18,"Yummi rice","make an uncooked rice bowl and cook it"),
+  new Quest(19,"Hmm.. this salt tastes funni.","craft a saltwater bucket and smelt it"),
+  new Quest(20,"wait. now this sus thing too?","get your first koji"),
+  new Quest(21,"Careful. this is sharp and fragile","Make a fillet knife"),
+  new Quest(22,"Bonk","make a meat tenderizer"),
+  new Quest(23,"Ooo.. now we getting somewhere","make your first fillet"),
+  new Quest(24,"hehe. balls.","make your first Sushi Rice"),
+  new Quest(25,"An Axolotl's simplest meal.","make your first tropical fish sushi"),
+  new Quest(26,"Finally... This thing has a purpose.","Craft/gain a golden pickaxe"),
+  new Quest(27,"Wait. this aint the right ore...","Gain your first raw axolite dust"),
+  new Quest(28,"Huh? wasn't this pink before?","Process and get your first refined axolite dust"),
+  new Quest(29,"This an ingot or a fish tank?","craft your first axolite ingot"),
+  new Quest(30,"This is great. but could be greater","upgrade your iron armor into axolite"),
+  new Quest(31,"ooo fancy iron pick","get an axolite pickaxe"),
+  new Quest(32,"wait. this better now?","get an upgraded axolite pickaxe"),
+  new Quest(33,"aight. no way this has more","get an enhanced axolite pickaxe"),
+  new Quest(34,"Oops... i think i broke it.","locate your first lore block and right click it"),
+  new Quest(35,"Hmm. this seems suspicious","Find your first Shallows Portal structure"),
+  new Quest(36,"Wait QwQ I wasn't ready yet!","Right click and enter the Shallows"),
+  new Quest(37,"HOW IS THIS ON EASY MODE","Kill your first sentinel"),
+  new Quest(38,"Hmm. this guy dropped this...","Get your first Ominous Trap Stone"),
+  new Quest(39,"\"HOW IS THIS EASY ANYONE?? HELLO?\"","Successfully find the Shallows Exit and exit safely"),
+  new Quest(40,"Ooo. Treasure... maybe i should try again","Crack your first trap stone in a stonecutter and open it"),
+  new Quest(41,"wait. does this make it better?","combine 8 of 1 trap stone to upgrade it"),
+  new Quest(42,"Les go gambling!","Open a cracked tier 2 or higher"),
+  new Quest(43,"Nah Nah. Run it back","Die in a dungeon for the first time")};
+ public static int chapter(int id){return id<16?0:id<26?1:id<34?2:3;}
+}

@@ -17,7 +17,9 @@
     "ExperienceOrbCountAccessor",
     "PlatedNameMixin",
     "RepositoryAirMixin",
-    "MegolotlProjectileQueryMixin"
+    "MegolotlProjectileQueryMixin",
+    "BulkOreSmeltingMixin",
+    "RingHarvestLootMixin"
   ],
   "client": [
     "LiquidBlockRendererCelestialWaterMixin",
@@ -42,7 +44,12 @@
     "PromiseFirstPersonArmorMixin",
     "PromiseFirstPersonHeadLayerMixin",
     "PromiseFirstPersonEquipmentMixin",
-    "PromiseFirstPersonShadowMixin"
+    "PromiseFirstPersonShadowMixin",
+    "VulkanEssentialScreenshotSafetyMixin",
+    "VulkanEssentialScreenshotFallbackMixin",
+    "VulkanEssentialBrushExportMixin",
+    "RainParticleDensityMixin",
+    "PromisePlayerPoseInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

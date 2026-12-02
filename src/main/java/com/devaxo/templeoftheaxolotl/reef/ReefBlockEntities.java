@@ -14,7 +14,10 @@ public final class ReefBlockEntities {
             TYPES.register("coral_fauna",() -> BlockEntityType.Builder.of(com.devaxo.templeoftheaxolotl.block.CoralFaunaBlockEntity::new,
                     com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.SMALL_CORAL_FLORA.get(),
                     com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.MEDIUM_CORAL_FAUNA.get(),
-                    com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.LARGE_CORAL_FAUNA.get()).build(null));
+                    com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.LARGE_CORAL_FAUNA.get(),
+                    com.devaxo.templeoftheaxolotl.cosmic.CosmicFloraBlocks.SMALL_LUNAR_CORAL.get(),
+                    com.devaxo.templeoftheaxolotl.cosmic.CosmicFloraBlocks.MEDIUM_LUNAR_CORAL.get(),
+                    com.devaxo.templeoftheaxolotl.cosmic.CosmicFloraBlocks.LARGE_LUNAR_CORAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<com.devaxo.templeoftheaxolotl.celestial.CelestialTableEntity>> CELESTIAL_TABLE =
             TYPES.register("celestial_table", () -> BlockEntityType.Builder.of(
                     com.devaxo.templeoftheaxolotl.celestial.CelestialTableEntity::new,

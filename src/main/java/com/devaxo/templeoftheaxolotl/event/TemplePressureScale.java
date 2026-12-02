@@ -31,6 +31,25 @@ public final class TemplePressureScale {
     public static double pressure(Player player) {
         Level level = player.level();
         if (exempt(level)) return 0;
+        if (level.dimension().equals(Level.OVERWORLD)) {
+            // A wet biome alone is not sufficient: a sealed aquifer below an ocean
+            // is not part of the exposed water column. Scan only the current column.
+            var eye = net.minecraft.core.BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+            if (!level.getBiome(eye).is(net.minecraft.tags.BiomeTags.IS_OCEAN)) return 0;
+            int sea = level instanceof net.minecraft.server.level.ServerLevel server
+                    ? server.getChunkSource().getGenerator().getSeaLevel() : 63;
+            var cursor = eye.mutable();
+            for (int y = eye.getY(); y < sea; y++) {
+                cursor.setY(y);
+                if (!level.getFluidState(cursor).is(net.minecraft.tags.FluidTags.WATER)) return 0;
+            }
+            return Math.max(0.0, Math.min(100.0, (sea - player.getEyeY()) * 100.0 / 92.0));
+        }
+        String dimension = level.dimension().location().toString();
+        if (!dimension.equals("temple_of_the_axolotl:ethereal_abyss")
+                && !level.dimension().equals(TempleDimensionManager.TEMPLE_DIMENSION)
+                && !level.dimension().equals(com.devaxo.templeoftheaxolotl.maze.OriginTempleState.DIMENSION)
+                && !level.dimension().equals(com.devaxo.templeoftheaxolotl.maze.ShallowsExpedition.DIMENSION)) return 0;
         return Math.max(0.0, Math.min(100.0,
                 (surface(level) - player.getEyeY()) * 100.0 / depthRange(level)));
     }

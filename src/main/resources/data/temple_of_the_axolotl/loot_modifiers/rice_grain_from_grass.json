@@ -4,5 +4,13 @@
   "target_block": "minecraft:short_grass",
   "bonus_item": "temple_of_the_axolotl:grain",
   "chance": 0.1,
-  "mature_only": false
+  "mature_only": false,
+  "additional_blocks": [
+    "minecraft:bush",
+    "minecraft:short_dry_grass",
+    "minecraft:tall_dry_grass",
+    "minecraft:red_shrub",
+    "minecraft:fern",
+    "minecraft:tall_fern"
+  ]
 }

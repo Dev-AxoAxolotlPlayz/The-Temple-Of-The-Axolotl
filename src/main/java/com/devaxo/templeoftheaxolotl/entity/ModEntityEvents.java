@@ -155,6 +155,15 @@ public class ModEntityEvents {
                         .add(Attributes.SCALE, 1.45).add(Attributes.ATTACK_DAMAGE, 4.0)
                         .build()
         );
+        event.put(ModEntities.AXOLOTL_ALLFATHER.get(), Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.FOLLOW_RANGE, 36)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .add(Attributes.SCALE, 2.0)
+                .add(Attributes.ATTACK_DAMAGE, 13.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 10.0).build());
         event.put(ModEntities.CLUCKLES.get(), Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 12).add(Attributes.MOVEMENT_SPEED, 0.32).build());
         event.put(ModEntities.BOSS_WRATH.get(), Mob.createMobAttributes()

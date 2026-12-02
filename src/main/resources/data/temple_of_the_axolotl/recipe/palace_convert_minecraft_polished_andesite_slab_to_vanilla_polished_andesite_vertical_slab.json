@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:polished_andesite_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_polished_andesite_vertical_slab",
+    "count": 1
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "parent": "temple_of_the_axolotl:block/lunawood_leaves",
+  "textures": {
+    "emissive": "temple_of_the_axolotl:block/lunawood_leaves_emissive"
+  },
+  "elements": [
+    {
+      "from": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "to": [
+        15.99,
+        15.99,
+        15.99
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#emissive",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

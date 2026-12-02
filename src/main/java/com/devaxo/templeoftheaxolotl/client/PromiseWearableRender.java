@@ -19,6 +19,8 @@ import net.minecraft.client.model.PlayerModel;
 @EventBusSubscriber(modid="temple_of_the_axolotl",value=Dist.CLIENT)
 public final class PromiseWearableRender {
  private static boolean renderingBody;
+ private static boolean beamOnly;
+ private static final List<Vec3> beamPoints=new ArrayList<>();
  private static Vec3 bodyOffset=Vec3.ZERO;
  public static boolean isFirstPersonBody(net.minecraft.world.entity.LivingEntity entity){
    return renderingBody && entity==Minecraft.getInstance().player;
@@ -33,7 +35,7 @@ public final class PromiseWearableRender {
    return new Vec3(distance*Math.sin(angle),vertical,-distance*Math.cos(angle));
  }
  @SubscribeEvent public static void hands(net.neoforged.neoforge.client.event.RenderHandEvent e){
-   var mc=Minecraft.getInstance();if(mc.player!=null&&mc.options.getCameraType().isFirstPerson()&&PromiseVisualState.get(mc.player.getUUID()).equipped()&&!mc.player.isInvisible())e.setCanceled(true);
+   var mc=Minecraft.getInstance();if(FirstPersonModelMode.enabled()&&mc.player!=null&&mc.options.getCameraType().isFirstPerson()&&PromiseVisualState.get(mc.player.getUUID()).equipped()&&!mc.player.isInvisible())e.setCanceled(true);
  }
  static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl",p);}
  static final ResourceLocation TEX=id("textures/entity/axoluthus_promise.png");
@@ -55,6 +57,7 @@ public final class PromiseWearableRender {
  static Map<String,float[]> currentPose;
  static float blend;
  static final Map<UUID,Long> TIMES=new WeakHashMap<>();
+ static final Map<String,List<JsonObject>> CHILDREN=new HashMap<>();
  static JsonArray bones; static JsonObject animations; static boolean failed; static Vec3 tip; static Vec3 tangent; static Vec3 target; static Vec3 renderTarget; static PromiseRig.Chain chain; static boolean swimmingStroke; static double strokeTime;
  // Keep the stroke phase continuous when Space boost toggles. Multiplying the
  // absolute world tick by 1.5 would jump the tentacles to a different pose.
@@ -82,25 +85,37 @@ public final class PromiseWearableRender {
  var pose=e.getPoseStack();var offset=mc.player.getPosition(partial).subtract(e.getCamera().getPosition());
  var buffers=mc.renderBuffers().bufferSource();var dispatcher=mc.getEntityRenderDispatcher();int light=dispatcher.getPackedLightCoords(mc.player,partial);
  var renderer=dispatcher.getRenderer(mc.player);
- bodyOffset=immersiveOffset(mc.player,partial);
+ boolean immersive=FirstPersonModelMode.enabled();
+ bodyOffset=immersive?immersiveOffset(mc.player,partial):Vec3.ZERO;
  pose.pushPose();
  try{
    pose.translate(offset.x+bodyOffset.x,offset.y+bodyOffset.y,offset.z+bodyOffset.z);
    if(renderer instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr){
      var model=pr.getModel(); boolean head=model.head.visible,hat=model.hat.visible;
-     renderingBody=true;
      pose.pushPose();
-     try{pr.render(mc.player,mc.player.getYRot(),partial,pose,buffers,light);}
-     finally{pose.popPose();renderingBody=false;model.head.visible=head;model.hat.visible=hat;}
+     try{if(immersive){renderingBody=true;pr.render(mc.player,mc.player.getYRot(),partial,pose,buffers,light);}
+         else{beamOnly=true;prepareBeamPose(pr,mc.player,pose,partial);renderChestplate(mc.player,model,pose,buffers,light,partial);}}
+     finally{pose.popPose();renderingBody=false;beamOnly=false;model.head.visible=head;model.hat.visible=hat;}
    }
    // The registered chestplate layer renders during PlayerRenderer.render,
    // with the exact animated torso ModelPart already prepared by vanilla.
  }finally{bodyOffset=Vec3.ZERO;renderingBody=false;pose.popPose();}
  buffers.endBatch();
  }
+ private static void prepareBeamPose(net.minecraft.client.renderer.entity.player.PlayerRenderer renderer,AbstractClientPlayer player,PoseStack pose,float partial){
+   var access=(com.devaxo.templeoftheaxolotl.mixin.PromisePlayerPoseInvoker)renderer;var model=renderer.getModel();
+   access.tota$prepare(player);model.attackTime=player.getAttackAnim(partial);model.riding=player.isPassenger()&&player.getVehicle()!=null&&player.getVehicle().shouldRiderSit();model.young=player.isBaby();
+   float body=net.minecraft.util.Mth.rotLerp(partial,player.yBodyRotO,player.yBodyRot),head=net.minecraft.util.Mth.rotLerp(partial,player.yHeadRotO,player.yHeadRot),yaw=head-body;
+   if(model.riding&&player.getVehicle() instanceof net.minecraft.world.entity.LivingEntity mount){body=net.minecraft.util.Mth.rotLerp(partial,mount.yBodyRotO,mount.yBodyRot);yaw=net.minecraft.util.Mth.wrapDegrees(head-body);float clamped=net.minecraft.util.Mth.clamp(yaw,-85,85);body=head-clamped;if(clamped*clamped>2500)body+=clamped*.2F;yaw=head-body;}
+   float pitch=net.minecraft.util.Mth.lerp(partial,player.xRotO,player.getXRot()),age=player.tickCount+partial;
+   float scale=player.getScale();pose.scale(scale,scale,scale);access.tota$rotations(player,pose,age,body,partial,scale);pose.scale(-1,-1,1);access.tota$scale(player,pose,partial);pose.translate(0,-1.501,0);
+   float amount=model.riding?0:Math.min(1,player.walkAnimation.speed(partial)),limb=model.riding?0:player.walkAnimation.position(partial);
+   model.prepareMobModel(player,limb,amount,partial);model.setupAnim(player,limb,amount,age,yaw,pitch);
+ }
  static void renderChestplate(AbstractClientPlayer player,PlayerModel<AbstractClientPlayer> model,PoseStack pose,MultiBufferSource buffers,int light,float partial){
+ if(!beamOnly&&!FirstPersonModelMode.enabled()&&Minecraft.getInstance().player==player&&Minecraft.getInstance().options.getCameraType().isFirstPerson()&&Minecraft.getInstance().screen==null)return;
  var snap=PromiseVisualState.get(player.getUUID());if(!snap.equipped()||player.isInvisible()||failed)return;
- if(bones==null)try{bones=load("geo/axoluthus_promise.geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones");animations=load("animations/axoluthus_promise.animation.json").getAsJsonObject("animations");}catch(Exception ex){failed=true;return;}
+ if(bones==null)try{bones=load("geo/axoluthus_promise.geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones");animations=load("animations/axoluthus_promise.animation.json").getAsJsonObject("animations");CHILDREN.clear();for(var el:bones){var bone=el.getAsJsonObject();if(bone.has("parent"))CHILDREN.computeIfAbsent(bone.get("parent").getAsString(),k->new ArrayList<>()).add(bone);}}catch(Exception ex){failed=true;return;}
  // GUI inventory preview is rendered in a different coordinate frame from the world.
  // Never interpolate its bones against world-space IK or update world pose caches.
  boolean inventoryPreview = Minecraft.getInstance().screen != null
@@ -132,12 +147,14 @@ public final class PromiseWearableRender {
 
  strokeTime=swimClock(player,partial);
  float scale=1+.03f*snap.upgrade();
+ var spineV=pose.last().pose().transformPosition(new org.joml.Vector3f(0,1.15f,0));Vec3 spine=new Vec3(spineV.x,spineV.y,spineV.z);
  for(var el:bones){var b=el.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("_Root_"))continue;pose.pushPose();float[] pivot=vec(b,"pivot");pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);tip=null;chain=PromiseRig.CHAINS.stream().filter(c->c.root().equals(name)).findFirst().orElse(null);int slot=PromiseRig.CHAINS.indexOf(chain);if(slot<0){pose.popPose();continue;}swimmingStroke=!inventoryPreview&&snap.locomotionArm(slot)&&player.isInWater()&&player.isSwimming();var anim=animations.getAsJsonObject(snap.enabled(slot)?"active_tentacle_idle":"dormant_tentacle_idle").getAsJsonObject("bones");Vec3 contact=!inventoryPreview&&snap.enabled(slot)&&player.getSwimAmount(partial)<0.001f&&!swimmingStroke?snap.target(slot):null;
  // The tentacle IK and its glowing contact geometry both work in the current
  // render coordinate frame; do not rotate contacts with the wearer's torso.
  renderTarget=contact==null?null:renderOrigin.add(contact.subtract(player.getPosition(partial)).subtract(bodyOffset));
  target=renderTarget;
-drawBone(b,anim,pose,vc,light, !(player==Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && !snap.enabled(slot)));pose.popPose(); if(tip!=null && contact!=null){Vec3 endpoint=renderTarget;int face=snap.face(slot);
+ if(beamOnly){beamPoints.clear();if(contact==null){pose.popPose();continue;}beamPoints.add(spine);}
+drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && !snap.enabled(slot)));pose.popPose(); if(tip!=null && contact!=null){if(beamOnly){beamPoints.add(tip);renderSpinalBeam(buffers,beamPoints);}Vec3 endpoint=renderTarget;int face=snap.face(slot);
  if(snap.locomotionArm(slot)&&face>=0&&face<6){var f=net.minecraft.core.Direction.from3DDataValue(face);Vec3 normal=new Vec3(f.getStepX(),f.getStepY(),f.getStepZ());Vec3 neck=endpoint.add(normal.scale(.18));curve(buffers,tip,neck,tangent,true);cup(buffers,endpoint,normal,player.tickCount+partial);}
  else curve(buffers,tip,endpoint,tangent,snap.locomotionArm(slot)); vc=buffers.getBuffer(PROMISE_FULLBRIGHT);}}
  pose.popPose();}
@@ -184,12 +201,27 @@ drawBone(b,anim,pose,vc,light, !(player==Minecraft.getInstance().player && Minec
  if(old!=null)for(int i=0;i<3;i++)r[i]=old[i]+net.minecraft.util.Mth.wrapDegrees(r[i]-old[i])*blend;
  currentPose.put(name,r.clone());
  pose.mulPose(Axis.ZP.rotationDegrees(r[2]));pose.mulPose(Axis.YP.rotationDegrees(r[1]));pose.mulPose(Axis.XP.rotationDegrees(r[0]));
+ if(beamOnly&&chain!=null&&chain.bones().contains(name)){var center=pose.last().pose().transformPosition(new org.joml.Vector3f());beamPoints.add(new Vec3(center.x,center.y,center.z));}
  if(physical&&b.has("cubes"))for(var el:b.getAsJsonArray("cubes")){var c=el.getAsJsonObject();float[] o=vec(c,"origin"),s=vec(c,"size");float x=(o[0]-p[0])/16,y=(o[1]-p[1])/16,z=(o[2]-p[2])/16,X=x+s[0]/16,Y=y+s[1]/16,Z=z+s[2]/16;
  float[][] v={{x,y,z},{X,y,z},{X,Y,z},{x,Y,z},{x,y,Z},{X,y,Z},{X,Y,Z},{x,Y,Z}};
  int[][] faces={{1,0,3,2},{5,1,2,6},{4,5,6,7},{0,4,7,3},{3,7,6,2},{0,1,5,4}};String[] names={"north","east","south","west","up","down"};float[][] normals={{0,0,-1},{1,0,0},{0,0,1},{-1,0,0},{0,1,0},{0,-1,0}};
  var uv=c.getAsJsonObject("uv");for(int f=0;f<6;f++){if(!uv.has(names[f]))continue;var face=uv.getAsJsonObject(names[f]);float[] t=vec(face,"uv"),sz=vec(face,"uv_size");for(int j=0;j<4;j++){float[] q=v[faces[f][j]],n=normals[f];vc.addVertex(pose.last().pose(),q[0],q[1],q[2]).setColor(255,255,255,255).setUv((t[0]+(j==1||j==2?sz[0]:0))/128,(t[1]+(j<2?sz[1]:0))/128).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(),n[0],n[1],n[2]);}}}
  if(name.contains("_Tip_") && Integer.parseInt(name.substring(name.lastIndexOf('_')+1))%3==0 && b.has("cubes")){var c=b.getAsJsonArray("cubes").get(0).getAsJsonObject();float[] o=vec(c,"origin"),sz=vec(c,"size");var q=pose.last().pose().transformPosition(new org.joml.Vector3f((o[0]+sz[0]/2-p[0])/16,(o[1]+sz[1]/2-p[1])/16,(o[2]+sz[2]-p[2])/16));tip=new Vec3(q.x,q.y,q.z);var d=pose.last().pose().transformDirection(new org.joml.Vector3f(0,0,1));tangent=new Vec3(d.x,d.y,d.z).normalize();}
- for(var el:bones){var child=el.getAsJsonObject();if(!child.has("parent")||!child.get("parent").getAsString().equals(name))continue;float[] q=vec(child,"pivot");pose.pushPose();pose.translate((q[0]-p[0])/16,(q[1]-p[1])/16,(q[2]-p[2])/16);drawBone(child,anim,pose,vc,light,physical);pose.popPose();}}
+ for(var child:CHILDREN.getOrDefault(name,List.of())){float[] q=vec(child,"pivot");pose.pushPose();pose.translate((q[0]-p[0])/16,(q[1]-p[1])/16,(q[2]-p[2])/16);drawBone(child,anim,pose,vc,light,physical);pose.popPose();}}
+ private static void renderSpinalBeam(MultiBufferSource buffers,List<Vec3> raw){
+   var points=new ArrayList<Vec3>();for(Vec3 p:raw)if(points.isEmpty()||points.getLast().distanceToSqr(p)>1e-7)points.add(p);if(points.size()<2)return;
+   var samples=new ArrayList<Vec3>();samples.add(points.getFirst());for(int i=0;i+1<points.size();i++){
+    Vec3 p0=points.get(Math.max(0,i-1)),p1=points.get(i),p2=points.get(i+1),p3=points.get(Math.min(points.size()-1,i+2));
+    for(int step=1;step<=3;step++){double t=step/3.0,t2=t*t,t3=t2*t;
+     samples.add(p1.scale(2).add(p2.subtract(p0).scale(t)).add(p0.scale(2).subtract(p1.scale(5)).add(p2.scale(4)).subtract(p3).scale(t2)).add(p0.scale(-1).add(p1.scale(3)).subtract(p2.scale(3)).add(p3).scale(t3)).scale(.5));}
+   }
+   var out=buffers.getBuffer(RenderType.lightning());Vec3 normal=null;Vec3[][] previous=null;
+   for(int i=0;i<samples.size();i++){Vec3 center=samples.get(i),dir=samples.get(Math.min(samples.size()-1,i+1)).subtract(samples.get(Math.max(0,i-1))).normalize();if(dir.lengthSqr()<1e-6)dir=new Vec3(0,0,1);
+    if(normal!=null)normal=normal.subtract(dir.scale(normal.dot(dir))).normalize();if(normal==null||normal.lengthSqr()<.01)normal=dir.cross(Math.abs(dir.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();Vec3 binormal=dir.cross(normal).normalize();
+    Vec3[][] ring=new Vec3[2][6];for(int layer=0;layer<2;layer++)for(int k=0;k<6;k++){double a=k*Math.PI/3,rad=layer==0?.10:.032;ring[layer][k]=center.add(normal.scale(Math.cos(a)*rad)).add(binormal.scale(Math.sin(a)*rad));}
+    if(previous!=null)for(int layer=0;layer<2;layer++)for(int k=0;k<6;k++){int next=(k+1)%6;for(Vec3 v:List.of(previous[layer][k],previous[layer][next],ring[layer][next],ring[layer][k]))out.addVertex((float)v.x,(float)v.y,(float)v.z).setColor(85,230,255,layer==0?30:220);}previous=ring;
+   }
+ }
  static void curve(MultiBufferSource buffers,Vec3 a,Vec3 b,Vec3 tangent,boolean curved){
    coloredBeam(buffers,a,b,tangent,curved,1.0,85,230,255);
  }

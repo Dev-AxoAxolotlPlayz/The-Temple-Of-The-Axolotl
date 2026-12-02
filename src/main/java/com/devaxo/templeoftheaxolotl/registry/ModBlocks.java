@@ -43,6 +43,8 @@ public final class ModBlocks {
             event.accept(BROKEN_ABYSSAL_LORE_BLOCK_ITEM.get());
             event.accept(DIARY_ITEM.get());
             event.accept(FIELD_GUIDE_ITEM.get());
+            event.accept(CELESTIAL_PALACE_SEED_ITEM.get());
+            event.accept(CELESTIAL_PALACE_SEED_TWO_ITEM.get());
         }
     }
 
@@ -59,7 +61,9 @@ public final class ModBlocks {
                             .noCollission().noOcclusion().instabreak().noLootTable()
                             .lightLevel(state -> 4)));
 
-    // Axolite: two variants with a shared Gold Pickaxe/Ring harvesting restriction.
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.grave.GravePotBlock> PEARLESCENT_GRAVE = BLOCKS.register("pearlescent_grave", () -> new com.devaxo.templeoftheaxolotl.grave.GravePotBlock(BlockBehaviour.Properties.of().strength(-1,3600000).noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
+    // Axolite: two variants with a shared Golden Pickaxe harvesting restriction.
     public static final DeferredBlock<Block> AXOLITE_ORE = BLOCKS.register("axolite_ore", () ->
             new com.devaxo.templeoftheaxolotl.axolite.AxoliteOreBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_ORE).lightLevel(state -> 3)));
@@ -216,6 +220,20 @@ public final class ModBlocks {
     public static final DeferredItem<BlockItem> CORAL_REEF_ITEM = ITEMS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CORAL_REEF.get(), new Item.Properties(), "coral_reef_cute"));
     public static final DeferredBlock<Block> DIVINE_CLUSTER = BLOCKS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.reef.DivineClusterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).strength(3.0F).noOcclusion()));
     public static final DeferredItem<BlockItem> DIVINE_CLUSTER_ITEM = ITEMS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(DIVINE_CLUSTER.get(), new Item.Properties(), "divine_cluster_cute"));
+
+    // Celestial Palace: one placement starts a staged chain of nested NBT structures.
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedBlock> CELESTIAL_PALACE_SEED =
+            BLOCKS.register("celestial_palace_seed", () -> new com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).strength(3.0f)));
+    public static final DeferredItem<BlockItem> CELESTIAL_PALACE_SEED_ITEM = ITEMS.register("celestial_palace_seed",
+            () -> new BlockItem(CELESTIAL_PALACE_SEED.get(), new Item.Properties()));
+
+    // Independent test structure: compact palace, front-center construction marker.
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedTwoBlock> CELESTIAL_PALACE_SEED_TWO =
+            BLOCKS.register("celestial_palace_seed_two", () -> new com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedTwoBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).strength(3.0f)));
+    public static final DeferredItem<BlockItem> CELESTIAL_PALACE_SEED_TWO_ITEM = ITEMS.register("celestial_palace_seed_two",
+            () -> new BlockItem(CELESTIAL_PALACE_SEED_TWO.get(), new Item.Properties()));
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);

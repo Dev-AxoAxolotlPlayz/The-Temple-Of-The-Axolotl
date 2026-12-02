@@ -24,6 +24,7 @@ public final class RingOreVeinMining {
     private static final int LIMIT = 256;
     private static final ThreadLocal<Boolean> ACTIVE = ThreadLocal.withInitial(() -> false);
     private RingOreVeinMining() {}
+    public static boolean active(){return ACTIVE.get();}
 
     /** Vanilla ore families and their corresponding raw storage blocks. */
     private static String family(BlockState state) {

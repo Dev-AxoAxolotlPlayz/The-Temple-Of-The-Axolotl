@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "temple_of_the_axolotl:block/tall_stardust_grass_lower"
+    },
+    "half=upper": {
+      "model": "temple_of_the_axolotl:block/tall_stardust_grass_upper"
+    }
+  }
+}

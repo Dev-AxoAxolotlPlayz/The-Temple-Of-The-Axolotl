@@ -1,0 +1,324 @@
+{
+  "variants": {
+    "facing=east,half=lower,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=lower,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=upper,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=lower,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=upper,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=lower,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=upper,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=lower,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=left,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=left,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=left,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=left,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=right,open=false,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=right,open=false,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=right,open=true,powered=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=upper,hinge=right,open=true,powered=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_door_top",
+      "y": 0,
+      "uvlock": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "A Way Home from the Moon",
+  "category": "temple_of_the_axolotl:expeditions",
+  "icon": "temple_of_the_axolotl:celestial_tesseract",
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Cosmic Extraction",
+      "text": "The Realm of the Cosmic has a permanent extraction anchor on its spawn platform near X=0 Z=0. Right-click to return to your own safe Overworld bed respawn, or world spawn when needed. Each adventurer returns independently."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Exploring Safely",
+      "text": "Take oxygen equipment for the airless Realm. New hills, varied craters and Moon flora lie beyond the protected flat arrival platform. Each cosmic tree set has its own planks, signs, doors and accessories."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Admin Reset (Dev Only)",
+      "text": "Operators testing fresh Moon terrain can use /tota dev cosmic reset confirm, then fully stop and restart the world. WARNING: this deletes ALL saved Realm-of-the-Cosmic terrain and buildings (including the palace there). It does not reset the Temple or the Abyss. Make backups first."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/cut_celestial_sandstone",
+    "top": "temple_of_the_axolotl:block/cut_celestial_sandstone",
+    "side": "temple_of_the_axolotl:block/cut_celestial_sandstone"
+  }
+}

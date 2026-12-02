@@ -1,0 +1,15 @@
+{
+  "name": "Accessibility Controls",
+  "category": "temple_of_the_axolotl:accessibility",
+  "icon": "minecraft:feather",
+  "pages": [
+    {
+      "type": "temple_of_the_axolotl:accessibility_controls"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "World Loot Cache",
+      "text": "With physical drops enabled, ordinary attributed drops form owner-bound bundles. Disable physical drops to send mining and combat loot directly to the unlocked World Cache (54 unique item variants, counted quantities). A full cache falls back to physical bundles. Temple rewards are always separate. Promise and magnet direct routing still follows their own settings."
+    }
+  ]
+}

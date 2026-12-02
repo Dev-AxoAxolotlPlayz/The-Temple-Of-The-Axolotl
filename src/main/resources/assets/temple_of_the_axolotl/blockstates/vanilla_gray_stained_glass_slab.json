@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_gray_stained_glass_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_gray_stained_glass_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/gray_stained_glass"
+    }
+  }
+}

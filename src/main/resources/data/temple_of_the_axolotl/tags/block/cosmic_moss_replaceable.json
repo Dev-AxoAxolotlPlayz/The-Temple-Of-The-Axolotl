@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:cosmic_sand",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:tuff",
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:coarse_dirt",
+    "minecraft:rooted_dirt",
+    "minecraft:sand",
+    "minecraft:red_sand"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:cosmic_sand"
+    },
+    {
+      "item": "temple_of_the_axolotl:stardust"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:celestial_sand",
+    "count": 8
+  }
+}

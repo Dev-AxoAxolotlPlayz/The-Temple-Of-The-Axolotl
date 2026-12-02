@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_waxed_oxidized_copper_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_waxed_oxidized_copper_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/waxed_oxidized_copper"
+    }
+  }
+}

@@ -75,7 +75,7 @@ public final class OriginMazeCommands {
     private static boolean hasPlayersInside(ServerLevel level) {
         return !level.players().isEmpty();
     }
-    /** Automatic cleanup uses the SAME deep-clean worker as /templefullreset. */
+    /** Automatic cleanup uses the SAME deep-clean worker as /tota dev templefullreset. */
     public static boolean beginAutomaticFullReset(ServerLevel level) {
         if (level == null || hasPlayersInside(level)) return false;
         // Static workers can survive integrated-server shutdown in the JVM.
@@ -458,7 +458,7 @@ public final class OriginMazeCommands {
             TempleOfTheAxolotl.LOGGER.error("Gradual maze construction failed", ex);
             job.source.sendFailure(Component.literal("Maze construction stopped at module "
                     + (job.next + 1) + ": " + ex.getMessage()
-                    + ". Use /templefullreset for an emergency deep clean (destructive)."));
+                    + ". Use /tota dev templefullreset for an emergency deep clean (destructive)."));
         }
     }
     /** Validate scheduled world-space cuboids before any block is modified. */
@@ -576,7 +576,7 @@ public final class OriginMazeCommands {
         source.sendSuccess(() -> Component.literal("Undo available: seed " + undo.seed()
                 + " | " + undo.snapshots().size() + " module regions. "
                 + "WARNING: changes made inside the maze since generation will be overwritten. "
-                + "Use /templefullreset for a destructive dimension reset if necessary."), false);
+                + "Use /tota dev templefullreset for a destructive dimension reset if necessary."), false);
         return 1;
     }
 
@@ -633,7 +633,7 @@ public final class OriginMazeCommands {
             NeoForge.EVENT_BUS.addListener(OriginMazeCommands::onServerStopped);
             tickListenerRegistered = true;
         }
-        event.getDispatcher().register(Commands.literal("temple")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("temple")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("fullresetorigin").executes(ctx -> startFullReset(ctx.getSource())))
                 .then(Commands.literal("setdecoywrathdefeats")
@@ -661,7 +661,7 @@ public final class OriginMazeCommands {
                                 net.minecraft.commands.CommandSourceStack source) {
         if (fullReset != null || lastGeneration != null || activeJob != null || activeUndo != null) {
             source.sendFailure(Component.literal("A maze undo snapshot is still active. "
-                    + "Wait for automatic demolition, or use /templefullreset for an emergency deep clean."));
+                    + "Wait for automatic demolition, or use /tota dev templefullreset for an emergency deep clean."));
             return 0;
         }
         // The combined sanctum reaches 12 cells below origin (192 blocks).

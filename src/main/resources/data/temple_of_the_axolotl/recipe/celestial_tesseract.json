@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "ESE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "temple_of_the_axolotl:eye_of_the_abyss"
+    },
+    "S": {
+      "item": "temple_of_the_axolotl:temple_seeker"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:celestial_tesseract",
+    "count": 1
+  }
+}

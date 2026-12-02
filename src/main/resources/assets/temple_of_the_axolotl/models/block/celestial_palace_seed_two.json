@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"side": "temple_of_the_axolotl:block/polished_pearl_bricks", "top": "minecraft:block/gold_block", "bottom": "temple_of_the_axolotl:block/polished_pearl_bricks"}}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_red_nether_bricks_vertical_stairs"
+    }
+  ],
+  "result": {
+    "id": "minecraft:red_nether_brick_stairs",
+    "count": 1
+  }
+}

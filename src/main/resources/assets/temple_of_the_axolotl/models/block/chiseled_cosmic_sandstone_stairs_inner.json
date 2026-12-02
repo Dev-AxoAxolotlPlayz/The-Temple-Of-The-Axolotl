@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/chiseled_cosmic_sandstone",
+    "top": "temple_of_the_axolotl:block/cosmic_sandstone",
+    "bottom": "temple_of_the_axolotl:block/cosmic_sandstone",
+    "particle": "temple_of_the_axolotl:block/chiseled_cosmic_sandstone"
+  }
+}

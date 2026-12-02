@@ -172,7 +172,7 @@ public final class BabyNoodleChat {
                     }
                     if (a.busy()) { owner.sendSystemMessage(Component.literal(a.permanentName() + " is already on a mission.")); return; }
                     Item requestedItem = BuiltInRegistries.ITEM.get(requestedId);
-                    a.fetch(requestedItem, amount);
+                    if(!a.fetch(requestedItem, amount))return;
                     owner.sendSystemMessage(Component.literal(a.permanentName() + " is fetching " + amount + " " + requestedItem.getDescription().getString() + "!"));
                     return;
                 }
@@ -204,7 +204,7 @@ public final class BabyNoodleChat {
                 if (ingredients == null || ingredients.isEmpty()) {
                     owner.sendSystemMessage(Component.literal("No eligible vanilla crafting recipe found for " + targetItem.getDescription().getString() + ".")); return;
                 }
-                a.fetchMaterials(ingredients, crafts);
+                if(!a.fetchMaterials(ingredients, crafts))return;
                 owner.sendSystemMessage(Component.literal(a.permanentName() + " is collecting ingredients for " + crafts + " " + targetItem.getDescription().getString() + "!"));
                 return;
             }
@@ -216,14 +216,14 @@ public final class BabyNoodleChat {
                 try { quantity = amount == null ? 16 : Integer.parseInt(amount); } catch (NumberFormatException ex) { quantity = 64; }
                 quantity = Math.max(1, Math.min(4096, quantity));
                 Item log = biomeLog(a);
-                a.fetch(log, quantity);
+                if(!a.fetch(log, quantity))return;
                 owner.sendSystemMessage(Component.literal(a.permanentName() + " is gathering " + quantity + " " + log.getDescription().getString() + "!"));
                 return;
             }
             var custom = customPlan(owner, a, command);
             if (custom != null && !custom.isEmpty()) {
                 if (a.busy()) { owner.sendSystemMessage(Component.literal(a.permanentName() + " is already on a mission.")); return; }
-                a.fetchMaterials(custom, custom.values().stream().mapToInt(Integer::intValue).sum());
+                if(!a.fetchMaterials(custom, custom.values().stream().mapToInt(Integer::intValue).sum()))return;
                 owner.sendSystemMessage(Component.literal(a.permanentName() + " is gathering the entire shopping list in one trip!"));
                 return;
             }

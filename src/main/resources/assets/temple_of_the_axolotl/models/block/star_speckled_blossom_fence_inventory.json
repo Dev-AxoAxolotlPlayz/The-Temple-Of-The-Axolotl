@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "temple_of_the_axolotl:block/star_speckled_blossom_planks"
+  }
+}

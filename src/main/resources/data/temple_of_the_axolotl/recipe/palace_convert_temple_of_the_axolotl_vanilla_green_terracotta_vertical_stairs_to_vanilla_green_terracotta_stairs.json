@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_green_terracotta_vertical_stairs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_green_terracotta_stairs",
+    "count": 1
+  }
+}

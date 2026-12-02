@@ -133,7 +133,7 @@ public final class TempleHudModules {
         CommandDispatcher<CommandSourceStack> dispatcher =
                 event.getDispatcher();
 
-        dispatcher.register(Commands.literal("tota").then(Commands.literal("oxygen_debug")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("tota").then(Commands.literal("oxygen_debug")
                 .requires(source -> source.hasPermission(2))
                 .executes(context -> {
                     ServerPlayer p = context.getSource().getPlayerOrException();
@@ -264,55 +264,13 @@ public final class TempleHudModules {
             }
         }
 
-        // Celestial Magnet: store ordinary item entities; keep overflow in the world.
-        // Dungeon-specific reward routing will be added after lootbag API integration.
-        if (getSlot(player, 4).is(ModItems.CELESTIAL_MAGNET.get()) &&
-                com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player) != 2) {
-            for (ItemEntity entity : player.serverLevel().getEntitiesOfClass(
-                    ItemEntity.class, new AABB(player.blockPosition()).inflate(magnetReach))) {
-                if (!entity.isAlive() || (entity.hasPickUpDelay()
-                        && !entity.getPersistentData().getBoolean("tota_repo_magnet_active")) ||
-                        !com.devaxo.templeoftheaxolotl.event.TrapLootOwnershipEvents.canCollect(player, entity)) continue;
-                ItemStack stack = entity.getItem();
-                int accepted = 0;
-                int mode = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player);
-                boolean routeToRepository=mode==0 && isRepository(getSlot(player,3));
-                if(routeToRepository){
-                    net.minecraft.world.phys.Vec3 destination=player.position().add(0,1.45,0);
-                    net.minecraft.world.phys.Vec3 delta=destination.subtract(entity.position());
-                    if(delta.lengthSqr()>0.75*0.75){
-                        // Delay automatic vanilla pickup while the physical item
-                        // spirals/rises toward the Repository module.
-                        entity.getPersistentData().putBoolean("tota_repo_magnet_active",true);
-                        entity.setPickUpDelay(8);
-                        var motion=magnetVelocity(delta,pull*1.5);
-                        entity.setDeltaMovement(motion.add(0,.055,0));
-                        if(magnetTier>0 && (entity.horizontalCollision || entity.verticalCollision))
-                            entity.setPos(entity.getX()+motion.x,entity.getY()+motion.y,entity.getZ()+motion.z);
-                        continue;
-                    }
-                    accepted+=CelestialRepository.insert(player,stack.copyWithCount(stack.getCount()));
-                    if(accepted<stack.getCount())
-                        accepted+=CelestialRepository.insertSecond(player,stack.copyWithCount(stack.getCount()-accepted));
-                }else {
-                    ItemStack remainder=stack.copy();
-                    player.getInventory().add(remainder);
-                    accepted=stack.getCount()-remainder.getCount();
-                }
-                if (accepted == 0) {
-                    // Preserve the original item entity; no repeated respawning or item duplication.
-                    pullOverflow(player,entity,pull,magnetTier);
-                }
-                if (accepted <= 0) continue;
-                stack.shrink(accepted);
-                if (stack.isEmpty()) entity.discard();
-                else {
-                    entity.setItem(stack);
-                    entity.getPersistentData().remove("tota_repo_magnet_active");
-                    entity.setPickUpDelay(0);
-                    // Unstored remainder stays as ONE real item entity following the owner.
-                    pullOverflow(player,entity,pull,magnetTier);
-                }
+        // Claim directly every ten ticks. No homing item velocity or pull-through-walls loop.
+        if (player.tickCount % 10 == 0 && getSlot(player,4).is(ModItems.CELESTIAL_MAGNET.get())) {
+            int mode=com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player);
+            if(mode!=2)for(ItemEntity entity:player.serverLevel().getEntitiesOfClass(ItemEntity.class,new AABB(player.blockPosition()).inflate(magnetReach))){
+                if(!entity.isAlive() || (entity.hasPickUpDelay()&&!entity.getPersistentData().getBoolean("tota_repo_magnet_active")))continue;
+                entity.getPersistentData().remove("tota_repo_magnet_active");
+                com.devaxo.templeoftheaxolotl.loot.WorldLoot.magnet(player,entity,mode);
             }
         }
 

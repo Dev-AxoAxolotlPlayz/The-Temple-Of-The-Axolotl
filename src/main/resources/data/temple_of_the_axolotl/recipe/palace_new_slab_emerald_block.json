@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:emerald_block"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_emerald_block_slab",
+    "count": 2
+  }
+}

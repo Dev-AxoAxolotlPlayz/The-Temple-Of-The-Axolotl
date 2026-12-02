@@ -26,6 +26,10 @@ public final class TempleCrew {
     @SubscribeEvent public static void incoming(LivingIncomingDamageEvent event) {
         var victim = event.getEntity();
         var attacker = event.getSource().getEntity();
+        if (attacker instanceof net.minecraft.world.entity.monster.piglin.PiglinBrute
+                && attacker.getPersistentData().getBoolean("tota_sentinel_reward")) {
+            event.setAmount(event.getAmount() * 0.5F);
+        }
         if (attacker != null && victim.getPersistentData().getBoolean("tota_temple_crew")
                 && attacker.getPersistentData().getBoolean("tota_temple_crew")) event.setCanceled(true);
     }

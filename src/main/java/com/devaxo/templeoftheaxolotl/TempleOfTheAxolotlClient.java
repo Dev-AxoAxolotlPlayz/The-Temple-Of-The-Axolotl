@@ -42,6 +42,7 @@ public class TempleOfTheAxolotlClient {
 
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(com.devaxo.templeoftheaxolotl.palace.PalaceArmory.MENU.get(),com.devaxo.templeoftheaxolotl.palace.CelestialArmorDisplayScreen::new);
         event.register(com.devaxo.templeoftheaxolotl.celestial.CelestialTableMenus.TABLE.get(), com.devaxo.templeoftheaxolotl.celestial.CelestialTableScreen::new);
         event.register(com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.GRINDSTONE.get(), com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneScreen::new);
         event.register(com.devaxo.templeoftheaxolotl.reef.ReefDashboardMenuTypes.DASHBOARD.get(), com.devaxo.templeoftheaxolotl.reef.ReefDashboardScreen::new);
@@ -68,6 +69,7 @@ public class TempleOfTheAxolotlClient {
     public static void registerRenderers(
             EntityRenderersEvent.RegisterRenderers event
     ) {
+        event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.palace.PalaceArmory.ENTITY.get(), com.devaxo.templeoftheaxolotl.palace.CelestialArmorDisplayRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.CORAL_FAUNA.get(),
                 com.devaxo.templeoftheaxolotl.client.renderer.CoralFaunaRenderer::new);
         event.registerBlockEntityRenderer(com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.CELESTIAL_TABLE.get(),
@@ -148,6 +150,8 @@ public class TempleOfTheAxolotlClient {
                 com.devaxo.templeoftheaxolotl.client.renderer.WrathHeadHitboxRenderer::new);
         event.registerEntityRenderer(ModEntities.BOSS_WRATH.get(),
                 com.devaxo.templeoftheaxolotl.client.renderer.BossWrathRenderer::new);
+        event.registerEntityRenderer(ModEntities.AXOLOTL_ALLFATHER.get(),
+                com.devaxo.templeoftheaxolotl.client.renderer.AxolotlAllfatherRenderer::new);
         event.registerEntityRenderer(ModEntities.TAMEABLE_WRATH.get(),
                 com.devaxo.templeoftheaxolotl.client.renderer.TameableWrathRenderer::new);
         event.registerEntityRenderer(

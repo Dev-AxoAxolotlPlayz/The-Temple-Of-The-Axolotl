@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_sea_lantern_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_sea_lantern_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/sea_lantern"
+    }
+  }
+}

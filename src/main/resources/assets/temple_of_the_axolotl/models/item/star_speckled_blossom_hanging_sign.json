@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "temple_of_the_axolotl:block/star_speckled_blossom_hanging_sign"
+  }
+}

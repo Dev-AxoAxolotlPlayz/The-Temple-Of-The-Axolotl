@@ -1,0 +1,7 @@
+{
+  "name": "DEBUG",
+  "description": "Operator-only development controls.",
+  "icon": "minecraft:command_block",
+  "sortnum": 91,
+  "secret": true
+}

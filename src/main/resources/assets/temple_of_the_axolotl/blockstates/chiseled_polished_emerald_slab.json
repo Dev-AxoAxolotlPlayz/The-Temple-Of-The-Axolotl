@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/chiseled_polished_emerald_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/chiseled_polished_emerald_slab_top"
+    },
+    "type=double": {
+      "model": "temple_of_the_axolotl:block/chiseled_polished_emerald"
+    }
+  }
+}

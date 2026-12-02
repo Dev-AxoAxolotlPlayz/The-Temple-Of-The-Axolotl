@@ -16,6 +16,7 @@ public class NoodleStarterItem extends Item {
         ItemStack held = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(held);
         if (player instanceof ServerPlayer owner) {
+            com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,2);
             give(owner, new ItemStack(ModItems.ABYSSAL_CHARM.get()));
             give(owner, new ItemStack(ModItems.ABYSSAL_TORCH.get()));
             give(owner, new ItemStack(ModItems.NOODLE_TRAINING_MEDAL.get()));

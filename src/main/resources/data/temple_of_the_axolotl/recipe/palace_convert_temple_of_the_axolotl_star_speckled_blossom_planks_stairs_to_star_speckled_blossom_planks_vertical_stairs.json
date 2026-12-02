@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:star_speckled_blossom_planks_stairs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:star_speckled_blossom_planks_vertical_stairs",
+    "count": 1
+  }
+}

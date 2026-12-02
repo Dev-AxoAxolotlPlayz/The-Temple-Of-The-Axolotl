@@ -95,6 +95,7 @@ public final class LoreBlock extends BaseEntityBlock {
             serverPlayer.sendSystemMessage(Component.literal("The memory could not be recorded. The block remains intact."));
             return InteractionResult.SUCCESS;
         }
+        com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(serverPlayer,34);
         serverPlayer.sendSystemMessage(Component.literal("A forgotten memory has been added to the diary."));
         level.setBlock(pos, ModBlocks.BROKEN_LORE_BLOCK.get().defaultBlockState()
                 .setValue(BrokenLoreBlock.FACING, state.getValue(FACING)), 3);

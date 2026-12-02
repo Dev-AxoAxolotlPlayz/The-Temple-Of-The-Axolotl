@@ -17,7 +17,7 @@ public final class AbyssDevCommands {
     public static boolean abyss(Level level) { return level.dimension().location().toString().equals("temple_of_the_axolotl:ethereal_abyss"); }
     public static boolean pressureDisabled(ServerPlayer p) { return PRESSURE.contains(p.getUUID()) && abyss(p.level()); }
     @SubscribeEvent public static void register(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("tota").then(Commands.literal("dev").then(Commands.literal("abyss").requires(s->s.hasPermission(2))
+        e.getDispatcher().register(Commands.literal("tota").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("abyss").requires(s->s.hasPermission(2))
             .then(Commands.literal("pressure").then(Commands.literal("disable").executes(c->set(c.getSource(),true,true))).then(Commands.literal("enable").executes(c->set(c.getSource(),true,false))))
             .then(Commands.literal("fog").then(Commands.literal("disable").executes(c->set(c.getSource(),false,true))).then(Commands.literal("enable").executes(c->set(c.getSource(),false,false))))
             .then(Commands.literal("status").executes(c->status(c.getSource()))))));

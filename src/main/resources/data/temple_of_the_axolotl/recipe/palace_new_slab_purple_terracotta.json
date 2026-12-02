@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:purple_terracotta"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_purple_terracotta_slab",
+    "count": 2
+  }
+}

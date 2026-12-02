@@ -22,11 +22,13 @@ final class RingVegetation {
         if (b==Blocks.BAMBOO || b==Blocks.SUGAR_CANE) {
             BlockPos base=pos;
             for(int i=0;i<256 && level.getBlockState(base.below()).is(b);i++) base=base.below();
-            if (RingMiningMode.sustainable(player)) {
-                if (level.getBlockState(base.above()).is(b)) remove(player,base.above());
-            } else {
-                if (!player.mayInteract(level,base) || !player.mayInteract(level,pos)) return;
-                remove(player,base);
+            // Top down prevents the rest of the column from becoming unattributed
+            // scheduled-tick drops after its support disappears.
+            BlockPos top=base;
+            for(int i=0;i<256&&top.getY()+1<level.getMaxBuildHeight()&&level.getBlockState(top.above()).is(b);i++)top=top.above();
+            int bottom=base.getY()+(RingMiningMode.sustainable(player)?1:0);
+            for(BlockPos cursor=top;cursor.getY()>=bottom;cursor=cursor.below()){
+                if(!level.getBlockState(cursor).is(b)||!remove(player,cursor))break;
             }
         } else if (state.is(net.minecraft.tags.BlockTags.SMALL_FLOWERS) || state.is(net.minecraft.tags.BlockTags.TALL_FLOWERS) || b==Blocks.SHORT_GRASS || b==Blocks.TALL_GRASS
                 || b==Blocks.FERN || b==Blocks.LARGE_FERN || b==Blocks.AZALEA || b==Blocks.FLOWERING_AZALEA
@@ -35,16 +37,19 @@ final class RingVegetation {
                 || b==Blocks.TWISTING_VINES || b==Blocks.TWISTING_VINES_PLANT || b==Blocks.SCAFFOLDING
                 || b==Blocks.BAMBOO_SAPLING) remove(player,pos);
     }
-    private static void remove(ServerPlayer player,BlockPos pos) {
+    private static boolean remove(ServerPlayer player,BlockPos pos) {
         var level=player.serverLevel();
         if (!level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4) || !level.getWorldBorder().isWithinBounds(pos) || !player.mayInteract(level,pos)
-                || !player.mayUseItemAt(pos,net.minecraft.core.Direction.UP,player.getMainHandItem()) || player.isSpectator() || player.getAbilities().mayBuild==false) return;
+                || !player.mayUseItemAt(pos,net.minecraft.core.Direction.UP,player.getMainHandItem()) || player.isSpectator() || player.getAbilities().mayBuild==false) return false;
         var state=level.getBlockState(pos);
-        if (state.isAir() || state.getDestroySpeed(level,pos)<0) return;
-        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level,pos,state,player)).isCanceled()) return;
-        if (level.getBlockState(pos)!=state) return;
-        var blockEntity=level.getBlockEntity(pos);
-        if (level.destroyBlock(pos,false,player) && !player.isCreative())
-            Block.dropResources(state,level,pos,blockEntity,player,player.getMainHandItem());
+        if (state.isAir() || state.getDestroySpeed(level,pos)<0) return false;
+        boolean[] removed={false};
+        com.devaxo.templeoftheaxolotl.loot.WorldLoot.ringHarvest(player,()->{
+            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level,pos,state,player)).isCanceled()) return;
+            if (level.getBlockState(pos)!=state) return;
+            var blockEntity=level.getBlockEntity(pos);
+            removed[0]=level.destroyBlock(pos,false,player);
+            if(removed[0]&&!player.isCreative())Block.dropResources(state,level,pos,blockEntity,player,player.getMainHandItem());
+        });return removed[0];
     }
 }

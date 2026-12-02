@@ -5,26 +5,72 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "temple_of_the_axolotl:raw_axolite_dust",
-          "functions": [
+          "type": "minecraft:alternatives",
+          "children": [
             {
-              "function": "minecraft:apply_bonus",
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:ore_drops"
+              "type": "minecraft:item",
+              "name": "temple_of_the_axolotl:deepslate_axolite_ore",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "temple_of_the_axolotl:raw_axolite_dust",
+              "functions": [
+                {
+                  "function": "minecraft:apply_bonus",
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:ore_drops"
+                }
+              ]
             }
           ]
         }
       ],
       "conditions": [
         {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": [
-              "minecraft:golden_pickaxe",
-              "temple_of_the_axolotl:ring_of_the_one"
-            ]
-          }
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": [
+                  "minecraft:golden_pickaxe",
+                  "temple_of_the_axolotl:axolite_pickaxe",
+                  "temple_of_the_axolotl:axolite_pickaxe_tier_2",
+                  "temple_of_the_axolotl:axolite_pickaxe_tier_3"
+                ]
+              }
+            },
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": [
+                  "temple_of_the_axolotl:ring_of_the_one"
+                ],
+                "predicates": {
+                  "minecraft:custom_data": {
+                    "tota_ring_mining": true
+                  }
+                }
+              }
+            }
+          ]
         }
       ]
     }

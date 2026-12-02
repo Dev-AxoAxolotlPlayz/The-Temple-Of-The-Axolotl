@@ -78,12 +78,15 @@ public final class AbyssTrialEvents {
                 JukeboxBlockEntity jb = player.serverLevel().getBlockEntity(jukebox) instanceof JukeboxBlockEntity musicBox ? musicBox : null;
                 boolean keyPlaying = jb != null && jb.getSongPlayer().isPlaying()
                         && jb.getTheItem().is(ModItems.DISC_COSMIC_SEAS.get());
+                boolean cosmicPlaying = jb != null && jb.getSongPlayer().isPlaying()
+                        && jb.getTheItem().is(ModItems.DISC_OUT_OF_REACH.get());
                 boolean ragePlaying = jb != null && jb.getSongPlayer().isPlaying()
                         && jb.getTheItem().is(ModItems.DISC_RAGE.get());
                 // The Rage controller owns this Watergate during red mode and shutdown.
                 // Never reset its state to the ordinary cyan portal in the same tick.
-                if (ragePlaying || (!keyPlaying && player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity redGate
-                        && redGate.rageMode())) continue;
+                if (ragePlaying || cosmicPlaying || (!keyPlaying
+                        && player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity redGate
+                        && (redGate.rageMode() || redGate.portalMode() == 3))) continue;
                 int progress = encodedProgress();
                 boolean portalActive = false;
                 if (player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity gate) {

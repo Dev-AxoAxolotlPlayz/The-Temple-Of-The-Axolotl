@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/chiseled_polished_emerald",
+    "top": "temple_of_the_axolotl:block/polished_emerald_chiseled_top",
+    "bottom": "temple_of_the_axolotl:block/polished_emerald_chiseled_top",
+    "particle": "temple_of_the_axolotl:block/chiseled_polished_emerald"
+  }
+}

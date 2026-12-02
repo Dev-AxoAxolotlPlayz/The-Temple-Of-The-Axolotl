@@ -56,7 +56,7 @@ public final class SecondFallResurrection {
 
     @SubscribeEvent
     public void registerCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("tota_resurrect_debug")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("resurrect_debug")
             .executes(ctx -> diagnose(ctx.getSource().getPlayerOrException())));
         event.getDispatcher().register(Commands.literal("tota_resurrect")
             .then(Commands.argument("answer", StringArgumentType.word())

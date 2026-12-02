@@ -1,0 +1,31 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.0,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 329489,
+    "water_color": 8372192,
+    "water_fog_color": 1515833,
+    "sky_color": 329489,
+    "grass_color": 11917798,
+    "foliage_color": 11917798
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "temple_of_the_axolotl:cosmic_landscape"
+    ],
+    []
+  ]
+}

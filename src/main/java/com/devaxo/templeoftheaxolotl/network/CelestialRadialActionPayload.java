@@ -20,7 +20,7 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(TYPE, STREAM_CODEC, (packet,context) -> context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer p)) return;
-            if (packet.index() == -1) { sendState(p); return; }
+            if (packet.index() == -1) { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,4); sendState(p); return; }
             switch (packet.index()) {
                 case 11 -> PromiseDashboardPayload.send(p,true);
                 case 12 -> { if (TempleHudModules.getSlot(p,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get()))
@@ -39,11 +39,10 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
                     PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(2)); }
                 case 4 -> { if (TempleHudModules.getSlot(p,15).is(ModBlocks.DIARY_ITEM.get()))
                     PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(0)); }
-                case 5 -> { if (TempleHudModules.getSlot(p,16).is(ModBlocks.FIELD_GUIDE_ITEM.get()))
-                    PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(1)); }
+                case 5 -> { if (TempleHudModules.getSlot(p,16).is(ModBlocks.FIELD_GUIDE_ITEM.get())) { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,1); PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(1)); }}
                 case 6 -> {
-                    if (TempleHudModules.getSlot(p,17).is(ModItems.NOODLE_COMMAND_BOOK.get()))
-                        PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(3));
+                    if (TempleHudModules.getSlot(p,17).is(ModItems.NOODLE_COMMAND_BOOK.get())) {com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,8);
+                        PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(3));}
                     else if (TempleHudModules.getSlot(p,17).is(ModItems.ABYSSAL_COMPANION_REGISTRY.get()))
                         PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(2));
                 }

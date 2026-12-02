@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "minecraft:block/terracotta",
+    "top": "minecraft:block/terracotta",
+    "bottom": "minecraft:block/terracotta",
+    "particle": "minecraft:block/terracotta"
+  }
+}

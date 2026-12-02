@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:packed_mud"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_packed_mud_stairs",
+    "count": 1
+  }
+}

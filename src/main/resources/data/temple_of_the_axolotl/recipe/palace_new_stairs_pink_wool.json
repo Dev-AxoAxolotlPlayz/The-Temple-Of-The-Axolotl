@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_pink_wool_stairs",
+    "count": 1
+  }
+}

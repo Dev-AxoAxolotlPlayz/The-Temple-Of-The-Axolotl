@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "temple_of_the_axolotl:block/allfather_essence_block"
+  }
+}

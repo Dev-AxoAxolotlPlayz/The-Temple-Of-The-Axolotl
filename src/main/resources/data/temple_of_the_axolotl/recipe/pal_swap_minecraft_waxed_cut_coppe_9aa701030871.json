@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_cut_copper_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_waxed_cut_copper_vertical_slab",
+    "count": 1
+  }
+}

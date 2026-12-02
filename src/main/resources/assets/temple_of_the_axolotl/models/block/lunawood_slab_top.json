@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/lunawood_planks",
+    "top": "temple_of_the_axolotl:block/lunawood_planks",
+    "side": "temple_of_the_axolotl:block/lunawood_planks"
+  }
+}

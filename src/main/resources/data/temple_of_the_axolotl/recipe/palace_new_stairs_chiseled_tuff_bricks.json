@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:chiseled_tuff_bricks"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_chiseled_tuff_bricks_stairs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "minecraft:block/orange_terracotta",
+    "top": "minecraft:block/orange_terracotta",
+    "bottom": "minecraft:block/orange_terracotta",
+    "particle": "minecraft:block/orange_terracotta"
+  }
+}

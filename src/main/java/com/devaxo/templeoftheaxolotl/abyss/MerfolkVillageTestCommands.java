@@ -13,7 +13,7 @@ public final class MerfolkVillageTestCommands {
     private MerfolkVillageTestCommands() {}
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher=event.getDispatcher();
-        dispatcher.register(Commands.literal("tota")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("tota")
             .then(Commands.literal("spawn")
                 .then(Commands.literal("merolotl_ruins")
                     .requires(source -> source.hasPermission(2))
@@ -27,7 +27,7 @@ public final class MerfolkVillageTestCommands {
                         source.sendSuccess(() -> Component.literal("Generated "+count+" Merolotl ruin structures."),true);
                         return count;
                     }))));
-        dispatcher.register(Commands.literal("tota")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("tota")
             .then(Commands.literal("merfolk")
                 .then(Commands.literal("village")
                     .then(Commands.literal("test")

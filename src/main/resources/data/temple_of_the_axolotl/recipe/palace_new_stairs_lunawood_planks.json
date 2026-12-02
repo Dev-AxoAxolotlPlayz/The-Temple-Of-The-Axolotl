@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:lunawood_planks"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:lunawood_planks_stairs",
+    "count": 1
+  }
+}

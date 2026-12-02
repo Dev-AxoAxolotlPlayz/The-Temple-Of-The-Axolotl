@@ -32,6 +32,7 @@ public final class StarryPedestalBlock extends BaseEntityBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,
             Player player,InteractionHand hand,BlockHitResult hit){
         if(!(level.getBlockEntity(pos) instanceof StarryPedestalEntity pedestal))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(pedestal.isHomecomingCharging())return ItemInteractionResult.SUCCESS;
         // An occupied pedestal always gives its stored stack back first, even when
         // the player is holding a different item. Never replace/overwrite it.
         if(!pedestal.held().isEmpty()) {
@@ -53,6 +54,7 @@ public final class StarryPedestalBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if(level.getBlockEntity(pos) instanceof StarryPedestalEntity pedestal){
+            if(pedestal.isHomecomingCharging())return InteractionResult.CONSUME;
             ItemStack result=pedestal.extract();
             if(!result.isEmpty() && !player.getInventory().add(result))player.drop(result,false);
         }
@@ -60,7 +62,7 @@ public final class StarryPedestalBlock extends BaseEntityBlock {
     }
     @Override protected void onRemove(BlockState old,Level level,BlockPos pos,BlockState next,boolean moving){
         if(!old.is(next.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof StarryPedestalEntity pedestal){
-            ItemStack item=pedestal.extract();
+            ItemStack item=pedestal.abortHomecoming();
             if(!item.isEmpty())Containers.dropItemStack(level,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,item);
         }
         super.onRemove(old,level,pos,next,moving);

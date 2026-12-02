@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "minecraft:block/chiseled_red_sandstone",
+    "top": "minecraft:block/chiseled_red_sandstone",
+    "bottom": "minecraft:block/chiseled_red_sandstone",
+    "particle": "minecraft:block/chiseled_red_sandstone"
+  }
+}

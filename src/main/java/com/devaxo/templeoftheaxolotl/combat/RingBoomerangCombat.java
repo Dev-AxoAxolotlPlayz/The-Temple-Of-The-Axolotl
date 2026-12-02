@@ -97,6 +97,7 @@ public final class RingBoomerangCombat {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         RingMiningMode.migrate(player);
+        RingMiningMode.reconcile(player.getMainHandItem());
         UUID id = player.getUUID(); ServerLevel level = player.serverLevel(); long now = level.getGameTime();
         if (now % 20 == 0) for (Display.ItemDisplay d : level.getEntitiesOfClass(Display.ItemDisplay.class, player.getBoundingBox().inflate(96),
                 e -> e.getCustomName() != null && e.getCustomName().getString().startsWith("ring_boomerang:"))) {

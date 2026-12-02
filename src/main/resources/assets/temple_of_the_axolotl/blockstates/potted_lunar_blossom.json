@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "temple_of_the_axolotl:block/potted_lunar_blossom_closed"
+    },
+    "open=true": {
+      "model": "temple_of_the_axolotl:block/potted_lunar_blossom_open"
+    }
+  }
+}

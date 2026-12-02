@@ -59,7 +59,10 @@ public final class PromiseOxygenSwimBoost {
             int oxygen = AxolitePlating.oxygen(tank);
             if (oxygen > 0) {
                 int cost = (player.tickCount & 1) == 0 ? 2 : 3;
-                AxolitePlating.oxygen(tank, Math.max(0, oxygen - cost));
+                int spent=0;
+                for(int i=0;i<cost;i++)
+                    if(!com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.conserve(player,player.getRandom()))spent++;
+                AxolitePlating.oxygen(tank, Math.max(0, oxygen - spent));
                 TempleHudModules.storeSlot(player, 3, tank);
                 boost = true;
             }

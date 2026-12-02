@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_cracked_polished_blackstone_bricks_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_cracked_polished_blackstone_bricks_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/cracked_polished_blackstone_bricks"
+    }
+  }
+}

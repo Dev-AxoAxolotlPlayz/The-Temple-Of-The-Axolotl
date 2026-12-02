@@ -25,7 +25,8 @@ public abstract class RepositoryAirMixin {
         // Space boost is ALREADY spending tank O2 directly on this tick.
         // Do not charge an additional one-unit breathing cost on top of 2.5x.
         if (!PromiseOxygenSwimBoost.isBoosting(player)) {
-            AxolitePlating.oxygen(tank, oxygen - 1);
+            if (!com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.conserve(player, player.getRandom()))
+                AxolitePlating.oxygen(tank, oxygen - 1);
             TempleHudModules.storeSlot(player, 3, tank);
         }
 

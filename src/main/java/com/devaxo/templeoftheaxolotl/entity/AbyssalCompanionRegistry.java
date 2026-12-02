@@ -27,6 +27,7 @@ public final class AbyssalCompanionRegistry {
         tag.putBoolean("CustomNamed", axo.hasCustomName());
         CompoundTag noodleSnapshot = axo.saveWithoutId(new CompoundTag());
         copyStyledName(tag, noodleSnapshot);
+        tag.putInt("NoodleXP",axo.noodleXp());tag.putInt("NoodleLevel",axo.noodleLevel());
         tag.putFloat("NoodleHealth", axo.getHealth());
         tag.putFloat("NoodleMaxHealth", axo.getMaxHealth());
         if (noodleSnapshot.contains("NoodleInnates", net.minecraft.nbt.Tag.TAG_LIST))
@@ -116,7 +117,7 @@ public final class AbyssalCompanionRegistry {
      * authoritative proof of death; missing/unloaded entities are NOT proof. */
     public static void defeatedPet(ServerPlayer owner, net.minecraft.world.entity.TamableAnimal pet) {
         if (!pet.isTame() || !owner.getUUID().equals(pet.getOwnerUUID())) return;
-        if (!pet.hasCustomName() && !(pet instanceof AbyssalAxolotlEntity)) return;
+        if (!pet.hasCustomName() && !(pet instanceof AbyssalAxolotlEntity) && !(pet instanceof AxolotlAllfatherEntity)) return;
         if (pet instanceof AbyssalAxolotlEntity axo) {
             defeated(owner, axo);
             return;
@@ -125,7 +126,7 @@ public final class AbyssalCompanionRegistry {
         CompoundTag tag = all.getCompound(key(pet.getUUID()));
         tag.putUUID("UUID", pet.getUUID());
         tag.putString("Name", pet.getName().getString());
-        tag.putBoolean("CustomNamed", pet.hasCustomName());
+        tag.putBoolean("CustomNamed", pet.hasCustomName() || pet instanceof AxolotlAllfatherEntity);
         tag.putString("Category", companionCategory(pet));
         tag.putString("EntityType", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(pet.getType()).toString());
         tag.put("Entity", pet.saveWithoutId(new CompoundTag()));
@@ -137,22 +138,31 @@ public final class AbyssalCompanionRegistry {
     }
     private static String companionCategory(net.minecraft.world.entity.TamableAnimal pet) {
         if (pet instanceof AbyssalAxolotlEntity) return "Abyssal";
-        if (pet instanceof TameableWrathEntity || pet instanceof AxolotlAbsoluteEntity ||
+        if (pet instanceof TameableWrathEntity || pet instanceof AxolotlAbsoluteEntity
+                || pet instanceof AxolotlAllfatherEntity ||
                 pet.getType().toString().toLowerCase(java.util.Locale.ROOT).contains("above_all")) return "Celestial";
         return "Normal";
     }
 
     private static void observeNamedPet(ServerPlayer owner, net.minecraft.world.entity.TamableAnimal pet) {
-        if (!pet.isTame() || !pet.hasCustomName() || !owner.getUUID().equals(pet.getOwnerUUID()) || pet.getPersistentData().getBoolean("tota_forgotten_ghost")) return;
+        if (!pet.isTame() || (!pet.hasCustomName() && !(pet instanceof AxolotlAllfatherEntity))
+                || !owner.getUUID().equals(pet.getOwnerUUID()) || pet.getPersistentData().getBoolean("tota_forgotten_ghost")) return;
         if (pet instanceof AbyssalAxolotlEntity axo) { observe(owner, axo); return; }
         CompoundTag all = all(owner);
         String id = key(pet.getUUID());
         CompoundTag entry = all.getCompound(id);
         entry.putUUID("UUID", pet.getUUID());
-        entry.putString("Name", pet.getCustomName().getString());
+        entry.putString("Name", pet.getName().getString());
         copyStyledName(entry, pet.saveWithoutId(new CompoundTag()));
         entry.putString("Category", companionCategory(pet));
         entry.putBoolean("CustomNamed", true);
+        if (pet instanceof AxolotlAllfatherEntity) {
+            var allfatherSnapshot=pet.saveWithoutId(new CompoundTag());
+            for (String field : new String[]{"NoodleInnates","NoodleMedalGroups","NoodleInnateSlots"})
+                if (allfatherSnapshot.contains(field)) entry.put(field,allfatherSnapshot.get(field).copy());
+            entry.putFloat("NoodleHealth",pet.getHealth());
+            entry.putFloat("NoodleMaxHealth",pet.getMaxHealth());
+        }
         entry.putString("Dimension", pet.level().dimension().location().toString());
         entry.putInt("X", pet.blockPosition().getX());
         entry.putInt("Y", pet.blockPosition().getY());
@@ -171,7 +181,8 @@ public final class AbyssalCompanionRegistry {
     }
 
     private static boolean teleportNamedPet(ServerPlayer owner, net.minecraft.world.entity.TamableAnimal pet) {
-        if (!pet.isTame() || !pet.hasCustomName() || !owner.getUUID().equals(pet.getOwnerUUID())) return false;
+        if (!pet.isTame() || (!pet.hasCustomName() && !(pet instanceof AxolotlAllfatherEntity))
+                || !owner.getUUID().equals(pet.getOwnerUUID())) return false;
         ServerLevel destination = owner.serverLevel();
         BlockPos base = owner.blockPosition();
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
@@ -274,6 +285,8 @@ public final class AbyssalCompanionRegistry {
             if (!styledName.isBlank()) entry.putString("StyledName", styledName);
             entry.putString("State", original.getString("State"));
             entry.putString("Category", original.getString("Category").isEmpty() ? "Abyssal" : original.getString("Category"));
+            // Academy needs the entity ID to distinguish Allfather (10) from Noodle (5).
+            entry.putString("EntityType", original.getString("EntityType"));
             // Academy: expose only the training/health fields needed by the client.
             // Active companions carry these on their registry entry; recalled ones
             // may have them only in their preserved entity snapshot.
@@ -282,6 +295,8 @@ public final class AbyssalCompanionRegistry {
                 if (original.contains(field)) entry.put(field, original.get(field).copy());
                 else if (savedNoodle.contains(field)) entry.put(field, savedNoodle.get(field).copy());
             }
+            var xpSource="active".equals(original.getString("State"))?original:savedNoodle;
+            entry.putInt("NoodleXP",xpSource.getInt("NoodleXP"));entry.putInt("NoodleLevel",Math.max(1,xpSource.getInt("NoodleLevel")));
             if (original.contains("NoodleHealth", net.minecraft.nbt.Tag.TAG_FLOAT))
                 entry.putFloat("NoodleHealth", original.getFloat("NoodleHealth"));
             else if (savedNoodle.contains("Health", net.minecraft.nbt.Tag.TAG_FLOAT))
@@ -723,7 +738,8 @@ public final class AbyssalCompanionRegistry {
             player.sendSystemMessage(Component.literal("Original companion not found in its last registered chunk. Recall queued; no duplicate created."));
             return;
         }
-        if (!pet.isTame() || !player.getUUID().equals(pet.getOwnerUUID()) || !pet.hasCustomName()) {
+        if (!pet.isTame() || !player.getUUID().equals(pet.getOwnerUUID())
+                || (!pet.hasCustomName() && !(pet instanceof AxolotlAllfatherEntity))) {
             player.sendSystemMessage(Component.literal("Companion ownership/name validation failed. Entry preserved."));
             return;
         }
@@ -731,7 +747,7 @@ public final class AbyssalCompanionRegistry {
         CompoundTag snapshot = pet.saveWithoutId(new CompoundTag());
         tag.put("Entity", snapshot);
         tag.putString("EntityType", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(pet.getType()).toString());
-        tag.putString("Name", pet.getCustomName().getString());
+        tag.putString("Name", pet.getName().getString());
         copyStyledName(tag, snapshot);
         tag.putString("State", "stored");
         all.put(key(id), tag); commit(player, all);

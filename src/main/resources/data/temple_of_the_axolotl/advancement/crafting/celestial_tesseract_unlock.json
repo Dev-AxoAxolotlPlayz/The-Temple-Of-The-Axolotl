@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "has_temple_seeker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "temple_of_the_axolotl:temple_seeker"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "temple_of_the_axolotl:celestial_tesseract"
+    ]
+  }
+}

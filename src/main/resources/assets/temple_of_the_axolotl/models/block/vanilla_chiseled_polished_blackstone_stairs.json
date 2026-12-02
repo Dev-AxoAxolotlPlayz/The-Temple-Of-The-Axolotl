@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "minecraft:block/chiseled_polished_blackstone",
+    "top": "minecraft:block/chiseled_polished_blackstone",
+    "bottom": "minecraft:block/chiseled_polished_blackstone",
+    "particle": "minecraft:block/chiseled_polished_blackstone"
+  }
+}

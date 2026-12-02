@@ -120,7 +120,7 @@ public final class DungeonRewardDevCommands {
         player.sendSystemMessage(Component.literal("[Extract Now]").withStyle(style -> style
                 .withColor(net.minecraft.ChatFormatting.GREEN)
                 .withUnderlined(true)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/temple extractnow"))));
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tota dev temple extractnow"))));
         return 1;
     }
 
@@ -135,7 +135,7 @@ public final class DungeonRewardDevCommands {
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("temple")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("temple")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("BossKill").executes(ctx -> bossKill(ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("extractnow").executes(ctx -> extractNow(ctx.getSource().getPlayerOrException())))
@@ -179,7 +179,7 @@ public final class DungeonRewardDevCommands {
                         return 0;
                     }
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                            "Added 3 test diamonds to dungeon reward staging. Use /temple status, success, or failed."), false);
+                            "Added 3 test diamonds to dungeon reward staging. Use /tota dev temple status, success, or failed."), false);
                     return 1;
                 }))
                 .then(Commands.literal("status").executes(ctx -> {

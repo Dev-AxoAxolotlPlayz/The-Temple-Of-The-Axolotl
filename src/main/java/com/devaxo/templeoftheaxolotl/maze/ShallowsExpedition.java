@@ -232,6 +232,7 @@ public final class ShallowsExpedition {
         }
         if (player.teleportTo(overworld,safe.getX()+0.5,safe.getY(),safe.getZ()+0.5,
                 Set.of(),player.getYRot(),player.getXRot())) {
+            if(!player.getPersistentData().getBoolean("tota_lethal_ejection")) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,39);
             if(player.getPersistentData().contains(MODE)) player.setGameMode(GameType.byId(player.getPersistentData().getInt(MODE)));
             player.getPersistentData().remove(MODE); player.getPersistentData().remove(RETURN);
             // Leaving the Shallows ends its RNGesus curse.

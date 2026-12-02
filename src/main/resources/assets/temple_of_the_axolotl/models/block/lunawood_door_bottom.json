@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/lunawood_door_bottom",
+    "top": "temple_of_the_axolotl:block/lunawood_door_top"
+  }
+}

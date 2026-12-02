@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:tuff_brick_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_tuff_bricks_vertical_slab",
+    "count": 1
+  }
+}

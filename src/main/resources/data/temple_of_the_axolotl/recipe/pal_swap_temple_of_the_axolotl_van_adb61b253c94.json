@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_cracked_deepslate_tiles_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_cracked_deepslate_tiles_vertical_slab",
+    "count": 1
+  }
+}

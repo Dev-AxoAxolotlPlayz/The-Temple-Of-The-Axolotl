@@ -409,7 +409,7 @@ public final class WaifuAxoluthuBrainCommands {
     }
 
     @SubscribeEvent public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("tota").then(Commands.literal("axoluthu")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.registerAxoluthu(event,Commands.literal("tota").then(Commands.literal("axoluthu")
                 .then(Commands.literal("dev")
                         .then(Commands.literal("reset_after_workshop")
                                 .requires(source -> source.hasPermission(2))

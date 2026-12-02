@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "temple_of_the_axolotl:wrath_essence_block",
+  "result": {
+    "id": "temple_of_the_axolotl:wrath_essence_block_stairs",
+    "count": 1
+  }
+}

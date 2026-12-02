@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S ",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "temple_of_the_axolotl:vanilla_purple_stained_glass_slab"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_purple_stained_glass_stairs",
+    "count": 2
+  }
+}

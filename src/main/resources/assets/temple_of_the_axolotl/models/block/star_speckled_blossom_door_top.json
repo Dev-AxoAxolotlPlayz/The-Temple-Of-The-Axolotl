@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/star_speckled_blossom_door_bottom",
+    "top": "temple_of_the_axolotl:block/star_speckled_blossom_door_top"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:dark_oak_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_dark_oak_planks_vertical_slab",
+    "count": 1
+  }
+}

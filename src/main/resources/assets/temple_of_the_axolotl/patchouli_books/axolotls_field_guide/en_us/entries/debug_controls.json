@@ -1,0 +1,12 @@
+{
+  "name": "DEBUG Controls",
+  "category": "temple_of_the_axolotl:debug",
+  "icon": "minecraft:command_block",
+  "pages": [
+    {
+      "type": "temple_of_the_axolotl:debug_controls"
+    }
+  ],
+  "advancement": "temple_of_the_axolotl:internal/debug_guide",
+  "secret": true
+}

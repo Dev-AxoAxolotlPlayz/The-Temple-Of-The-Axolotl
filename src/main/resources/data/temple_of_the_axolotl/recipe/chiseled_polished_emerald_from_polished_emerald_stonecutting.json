@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "temple_of_the_axolotl:polished_emerald",
+  "result": {
+    "id": "temple_of_the_axolotl:chiseled_polished_emerald",
+    "count": 1
+  }
+}

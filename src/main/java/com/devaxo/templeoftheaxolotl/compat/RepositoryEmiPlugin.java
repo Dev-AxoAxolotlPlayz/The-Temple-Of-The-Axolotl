@@ -11,6 +11,8 @@ import java.util.List;
 /** Exposes actual embedded crafting grid and player inventory to EMI. */
 public final class RepositoryEmiPlugin implements EmiPlugin {
     @Override public void register(EmiRegistry registry) {
+        for(String id:com.devaxo.templeoftheaxolotl.palace.PalaceArchitecture.LEGACY_CHISELED)
+            registry.removeEmiStacks(dev.emi.emi.api.stack.EmiStack.of(com.devaxo.templeoftheaxolotl.palace.PalaceArchitecture.CREATIVE.get(id).get()));
         registry.addRecipeHandler(CelestialRepositoryMenuTypes.REPOSITORY.get(),
             new StandardRecipeHandler<CelestialRepositoryMenu>() {
                 @Override public List<Slot> getInputSources(CelestialRepositoryMenu menu) {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:smooth_basalt"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_smooth_basalt_slab",
+    "count": 2
+  }
+}

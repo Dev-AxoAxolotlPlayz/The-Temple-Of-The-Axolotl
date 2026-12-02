@@ -34,12 +34,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid="temple_of_the_axolotl")
 public final class PromiseActions {
+ public static boolean acting(ServerPlayer p){return ACTIVE.contains(p);}
  private static final Set<ServerPlayer> ACTIVE=Collections.newSetFromMap(new IdentityHashMap<>());
  // A freshly observed block stays eligible for 10 seconds (200 game ticks).
  // LinkedHashMap preserves a fair retry order without duplicating block positions.
  private static final int TARGET_TTL=200;
  private static final int MAX_PENDING=4096;
- private record Job(Object level, ItemStack tool, LinkedHashMap<BlockPos,Integer> blocks){}
+ private record Job(Object level, ItemStack tool, LinkedHashMap<BlockPos,Integer> blocks, net.minecraft.world.level.block.Block vein, Set<BlockPos> visited,BlockPos seed){}
  // A pulse remembers its *job*, not the chain's original role: combat and
  // locomotion chains may be borrowed while idle and returned on demand.
  private record Pulse(Vec3 point,int expires,int arm,boolean mining){}
@@ -81,7 +82,7 @@ public final class PromiseActions {
   ACTIVE.add(p);
   try{
    p.getInventory().setItem(slot,ItemStack.EMPTY);
-   return target.hurt(p.damageSources().playerAttack(p),8.0F + 2.0F * PromiseUpgrade.overdrive(p));
+   return target.hurt(new net.minecraft.world.damagesource.DamageSource(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","promise_innate"))),p),8.0F + 2.0F * PromiseUpgrade.overdrive(p));
   }finally{
    p.getInventory().setItem(slot,original);
    ACTIVE.remove(p);
@@ -92,12 +93,19 @@ public final class PromiseActions {
  @SubscribeEvent public static void loot(LivingDropsEvent e){if(e.getEntity() instanceof AxokrakenEntity a)e.getDrops().add(new ItemEntity(a.level(),a.getX(),a.getY(),a.getZ(),new ItemStack(ModItems.KRAKEN_LIMB.get())));}
  @SubscribeEvent public static void commands(RegisterCommandsEvent e){
  var root=Commands.literal("promise");
+ root.then(Commands.literal("veinMining").then(Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c->{var p=c.getSource().getPlayerOrException();var s=PromiseState.settings(p);s.putBoolean("veinMining",com.mojang.brigadier.arguments.BoolArgumentType.getBool(c,"enabled"));PromiseState.set(p,s);return 1;})));
  root.then(Commands.literal("mining").executes(c->{var p=c.getSource().getPlayerOrException();var s=PromiseState.settings(p);s.putBoolean("mining",!s.getBoolean("mining"));PromiseState.set(p,s);p.sendSystemMessage(Component.literal("Mining: "+s.getBoolean("mining")));return 1;}));
  root.then(Commands.literal("combat").then(Commands.argument("mode",IntegerArgumentType.integer(0,2)).executes(c->{var p=c.getSource().getPlayerOrException();var s=PromiseState.settings(p);s.putInt("combat",IntegerArgumentType.getInteger(c,"mode"));PromiseState.set(p,s);return 1;})));
  for(String key:List.of("left","right","above","below","depth"))root.then(Commands.literal(key).then(Commands.argument("value",IntegerArgumentType.integer(key.equals("depth")?1:0,15)).executes(c->{var p=c.getSource().getPlayerOrException();var s=PromiseState.settings(p);int value=IntegerArgumentType.getInteger(c,"value"),n=PromiseUpgrade.level(p);int max=key.equals("depth")?PromiseUpgrade.depth(p):key.equals("left")||key.equals("right")?PromiseUpgrade.width(n)-1:PromiseUpgrade.height(n)-1;String other=switch(key){case "left"->"right";case "right"->"left";case "above"->"below";case "below"->"above";default->"";};if(value+(other.isEmpty()?0:s.getInt(other))>max)return 0;s.putInt(key,value);PromiseState.set(p,s);return 1;})));
  e.getDispatcher().register(Commands.literal("tota").then(root));}
- @SubscribeEvent public static void mining(BlockEvent.BreakEvent e){if(e.isCanceled()||!(e.getPlayer() instanceof ServerPlayer p)||ACTIVE.contains(p)||!enabled(p)||!PromiseState.settings(p).getBoolean("mining")||p.isCreative())return;
- var s=PromiseState.settings(p);int n=PromiseUpgrade.level(p),o=PromiseUpgrade.overdrive(p),
+ @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void mining(BlockEvent.BreakEvent e){if(com.devaxo.templeoftheaxolotl.combat.RingOreVeinMining.active()||com.devaxo.templeoftheaxolotl.loot.WorldLoot.ringActive()||e.isCanceled()||!(e.getPlayer() instanceof ServerPlayer p)||ACTIVE.contains(p)||!enabled(p)||!PromiseState.settings(p).getBoolean("mining")||p.isCreative())return;
+ var s=PromiseState.settings(p);
+ if(s.getBoolean("veinMining")){
+     var job=new Job(p.level(),p.getMainHandItem().copy(),new LinkedHashMap<>(),e.getState().getBlock(),new HashSet<>(),e.getPos().immutable());
+     job.visited().add(e.getPos().immutable());
+     enqueueVein(p,job,e.getPos());JOBS.put(p,job);return;
+ }
+ int n=PromiseUpgrade.level(p),o=PromiseUpgrade.overdrive(p),
      l=Math.min(s.getInt("left")+o,PromiseUpgrade.width(p)-1),
      r=Math.min(s.getInt("right")+o,PromiseUpgrade.width(p)-1-l),
      u=Math.min(s.getInt("above")+o,PromiseUpgrade.height(p)-1),
@@ -105,8 +113,8 @@ public final class PromiseActions {
      depth=Math.max(1,Math.min(s.getInt("depth"),PromiseUpgrade.depth(p)));
  Direction forward=p.getDirection(),right=forward.getClockWise();
  Job job=JOBS.get(p);
- if(job==null||job.level()!=p.level()||job.tool().getItem()!=p.getMainHandItem().getItem()){
-     job=new Job(p.level(),p.getMainHandItem().copy(),new LinkedHashMap<>());
+ if(job==null||job.vein()!=null||job.level()!=p.level()||job.tool().getItem()!=p.getMainHandItem().getItem()){
+     job=new Job(p.level(),p.getMainHandItem().copy(),new LinkedHashMap<>(),null,new HashSet<>(),null);
      JOBS.put(p,job);
  }
  // Merge new mining strokes with unfinished ones instead of replacing the job.
@@ -123,6 +131,15 @@ public final class PromiseActions {
      if(pending.size()>=MAX_PENDING)pending.remove(pending.keySet().iterator().next());
      pending.put(pos,expires);
  }}
+ private static void enqueueVein(ServerPlayer p,Job job,BlockPos from){
+     for(Direction face:Direction.values()){
+         BlockPos next=from.relative(face).immutable();
+         if(job.blocks().size()>=MAX_PENDING || job.visited().size()>=65536)break;
+         if(!reach(p,Vec3.atCenterOf(next)) || !p.serverLevel().hasChunk(next.getX()>>4,next.getZ()>>4)
+             || !p.serverLevel().getBlockState(next).is(job.vein()) || !job.visited().add(next))continue;
+         job.blocks().put(next,Integer.MAX_VALUE);
+     }
+ }
  private static boolean reach(ServerPlayer p,Vec3 target){return PromiseAnchorPlanner.inCube(p.position().add(0,1,0),target,PromiseUpgrade.reach(p));}
  private static void preserve(ServerPlayer p,Runnable action){ItemStack tool=p.getMainHandItem();int slot=p.getInventory().selected;ACTIVE.add(p);try{p.getInventory().setItem(slot,tool.copy());action.run();}finally{p.getInventory().setItem(slot,tool);ACTIVE.remove(p);}}
  private static boolean valid(ServerPlayer p,LivingEntity t){return t!=null&&t!=p&&t.isAlive()&&t.level()==p.level()&&!(t instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity)&&!(t instanceof Player)&&!(t instanceof TamableAnimal a&&a.isTame())&&!(t instanceof WaifuAxoluthuEntity)&&!p.isAlliedTo(t)&&reach(p,t.position());}
@@ -169,18 +186,19 @@ public final class PromiseActions {
          if(p.tickCount>=expires)continue;
          var level=p.serverLevel();
          if(!level.hasChunk(b.getX()>>4,b.getZ()>>4)||!reach(p,Vec3.atCenterOf(b))){
-             pending.put(b,expires); // Revisit while still inside the 10-second window.
+             if(job.vein()==null)pending.put(b,expires); // Shaped mining retains its retry window.
              continue;
          }
          if(!level.mayInteract(p,b))continue;
          var state=level.getBlockState(b);
          String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-         if(state.isAir()||state.getDestroySpeed(level,b)<0||id.contains("bedrock")
+         if(state.isAir()||(job.vein()!=null&&!state.is(job.vein()))||state.getDestroySpeed(level,b)<0||id.contains("bedrock")
              || !(!state.requiresCorrectToolForDrops() || p.getMainHandItem().isCorrectToolForDrops(state)
                || p.getMainHandItem().is(ModItems.RING_OF_THE_ONE.get())))continue;
          boolean[] broken={false};
          preserve(p,()->broken[0]=p.gameMode.destroyBlock(b));
          if(broken[0]){
+             if(job.vein()!=null)enqueueVein(p,job,b);
              pulse(p,Vec3.atCenterOf(b),available.get(successes),true);
              successes++;
          }
@@ -251,7 +269,8 @@ public final class PromiseActions {
      Job j=JOBS.get(p);
      if(j!=null){
          if(j.level()!=p.level()||!s.getBoolean("mining")||p.isCreative()
-             ||j.tool().getItem()!=p.getMainHandItem().getItem())JOBS.remove(p);
+             ||j.tool().getItem()!=p.getMainHandItem().getItem()||(j.vein()!=null)!=s.getBoolean("veinMining"))JOBS.remove(p);
+         else if(j.vein()!=null&&(!p.serverLevel().hasChunk(j.seed().getX()>>4,j.seed().getZ()>>4)||p.serverLevel().getBlockState(j.seed()).is(j.vein())))JOBS.remove(p);
          else{
              mineCached(p,j); // Mining happens first, reserving arms 1/5 when busy.
              if(j.blocks().isEmpty())JOBS.remove(p);

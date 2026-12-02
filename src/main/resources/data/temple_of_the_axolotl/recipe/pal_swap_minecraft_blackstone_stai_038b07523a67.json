@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:blackstone_stairs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_blackstone_vertical_stairs",
+    "count": 1
+  }
+}

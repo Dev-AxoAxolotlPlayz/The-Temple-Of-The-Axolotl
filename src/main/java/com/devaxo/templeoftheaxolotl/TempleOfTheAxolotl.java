@@ -60,6 +60,11 @@ public class TempleOfTheAxolotl {
 
                                 // Existing mod items
                                 ModItems.addToCreativeTab(output);
+                                // Handpicked Palace highlights; full building palette lives in Building Blocks.
+                                output.accept(com.devaxo.templeoftheaxolotl.palace.PalaceArmory.ITEM.get());
+                                for (var painting: com.devaxo.templeoftheaxolotl.palace.PalacePaintings.ALL.values()) output.accept(painting.get());
+                                for (String glass: com.devaxo.templeoftheaxolotl.palace.PalaceArchitecture.GLASS_PIECES)
+                                    output.accept(com.devaxo.templeoftheaxolotl.palace.PalaceArchitecture.CREATIVE.get(glass).get());
 
                                 // Temple portal (custom emerald-looking block)
                                 output.accept(ModBlocks.TEMPLE_PORTAL_ITEM.get());
@@ -87,6 +92,10 @@ public class TempleOfTheAxolotl {
                                 output.accept(ModBlocks.DEEPSLATE_AXOLITE_ORE_ITEM.get());
                                 output.accept(ModBlocks.ABYSSAL_WATERGATE_ITEM.get());
                                 output.accept(com.devaxo.templeoftheaxolotl.brewing.CosmicBrewingRegistries.STAND_ITEM.get());
+                                for(var entry:com.devaxo.templeoftheaxolotl.block.CompanionEssenceBlocks.CREATIVE.values())
+                    output.accept(entry.get());
+                for(var entry:com.devaxo.templeoftheaxolotl.cosmic.CosmicFloraBlocks.CREATIVE.values())
+                                    output.accept(entry.get());
 
                                 // =====================================
                                 // THE FOUR CURSED FLOOR BRICKS
@@ -119,6 +128,10 @@ public class TempleOfTheAxolotl {
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.ShorkolotlPilotInput.Registration::register);
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.CelestialRadialWheel.Registration::register);
             modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.EtherealAbyssNoClouds::register);
+            modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.CosmicSkyEffects::register);
+            NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.client.CosmicLeafSparkles());
+            NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.client.LunarMothParticle.Ambient());
+            modEventBus.addListener(com.devaxo.templeoftheaxolotl.client.LunarMothParticle::register);
         }
         // NeoForge MOD bus: avoid deprecated EventBusSubscriber.Bus.MOD annotation.
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.reef.ReefChunkTickets::register);
@@ -147,17 +160,34 @@ public class TempleOfTheAxolotl {
 
         com.devaxo.templeoftheaxolotl.kiln.KilnRegistries.ENTITIES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.kiln.KilnRegistries.MENUS.register(modEventBus);
+        // Cosmic Moon: independent blocks, trees and decoration features.
+        com.devaxo.templeoftheaxolotl.cosmic.CosmicFloraBlocks.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.cosmic.CosmicParticles.TYPES.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.cosmic.CosmicLandscapeFeature.FEATURES.register(modEventBus);
         // Entity registration
         ModEntities.ENTITY_TYPES.register(modEventBus);
 
         // Temple portal block and item registration (register once)
         ModBlocks.register(modEventBus);
         com.devaxo.templeoftheaxolotl.block.PearlEmeraldBlocks.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.block.CompanionEssenceBlocks.register(modEventBus);
+        // Palace construction toolkit; all source blocks are registered before dependent shapes.
+        com.devaxo.templeoftheaxolotl.palace.PalaceArchitecture.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.palace.PalacePaintings.register(modEventBus);
+        com.devaxo.templeoftheaxolotl.palace.PalaceArmory.register(modEventBus);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.palace.PalaceCreative::add);
         // Reef.IO block entities must be bound before Conduit/Reef placement.
         com.devaxo.templeoftheaxolotl.reef.ReefBlockEntities.TYPES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.shipyard.ShipyardRegistries.BLOCK_ENTITIES.register(modEventBus);
         com.devaxo.templeoftheaxolotl.shipyard.ShipyardRegistries.MENUS.register(modEventBus);
         com.devaxo.templeoftheaxolotl.lore.LoreBlockEntities.TYPES.register(modEventBus);
+        NeoForge.EVENT_BUS.register(com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceBuilder.class);
+        NeoForge.EVENT_BUS.register(com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceTwoBuilder.class);
+        NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.cosmic.MoonPhaseLights());
+        NeoForge.EVENT_BUS.addListener(com.devaxo.templeoftheaxolotl.cosmic.CosmicDevCommands::register);
+        NeoForge.EVENT_BUS.register(com.devaxo.templeoftheaxolotl.cosmic.CosmicDimensionReset.class);
+        NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.cosmic.CosmicRealmEvents());
+        NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.cosmic.CosmicGravity());
         NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.abyss.AbyssTrialEvents());
         NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.abyss.WatergateRageEvents());
         NeoForge.EVENT_BUS.register(new com.devaxo.templeoftheaxolotl.worldgen.PearlVillagePopulationEvents());
@@ -209,6 +239,9 @@ public class TempleOfTheAxolotl {
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AxoluthuBlueprintClaimPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AbyssalLorePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.RepositoryRecipeFillPayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AccessibilityStatePayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.quest.QuestPayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.grave.GraveLocatorPayload::register);
         // Boss state is decided by the server and synced to each client for music priority.
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.WrathMusicStatePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.EldritchMusicStatePayload::register);

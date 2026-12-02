@@ -27,6 +27,7 @@ public final class AbyssalCharmItem extends Item {
                     if (!server.noCollision(axolotl) || !server.getBlockState(pos.below()).isFaceSturdy(server, pos.below(), net.minecraft.core.Direction.UP)) continue;
                     // No tame(), owner assignment, or permanent naming here.
                     if (server.addFreshEntity(axolotl)) {
+                        if(player instanceof net.minecraft.server.level.ServerPlayer p) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,6);
                         if (!player.getAbilities().instabuild) held.shrink(1);
                         return InteractionResultHolder.consume(held);
                     }

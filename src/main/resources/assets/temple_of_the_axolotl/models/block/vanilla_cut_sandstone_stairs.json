@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "minecraft:block/cut_sandstone",
+    "top": "minecraft:block/cut_sandstone",
+    "bottom": "minecraft:block/cut_sandstone",
+    "particle": "minecraft:block/cut_sandstone"
+  }
+}

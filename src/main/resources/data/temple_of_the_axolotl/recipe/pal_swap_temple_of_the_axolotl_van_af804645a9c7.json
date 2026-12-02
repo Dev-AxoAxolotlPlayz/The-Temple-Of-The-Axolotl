@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_chiseled_polished_blackstone_stairs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_chiseled_polished_blackstone_vertical_stairs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

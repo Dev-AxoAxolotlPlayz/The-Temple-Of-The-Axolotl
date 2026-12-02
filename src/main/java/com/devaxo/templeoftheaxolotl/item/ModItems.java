@@ -174,6 +174,9 @@ public final class ModItems {
     public static final DeferredItem<TempleLootbagItem> TEMPLE_LOOTBAG =
             ITEMS.register("temple_lootbag", () -> new TempleLootbagItem(new Item.Properties().stacksTo(1)));
 
+    public static final DeferredItem<Item> GRAVE_KEY = ITEMS.register("pearlescent_grave_key", () -> new Item(new Item.Properties().stacksTo(1).fireResistant()));
+    public static final DeferredItem<WorldLootBundleItem> WORLD_LOOT_BUNDLE = ITEMS.register("world_loot_bundle", () -> new WorldLootBundleItem(new Item.Properties()));
+
     // 08-D1.5.5.1 celestial soundtrack and collectible materials.
     public static final DeferredItem<Item> COSMIC_ESSENCE = basic("cosmic_essence", 64);
     public static final DeferredItem<Item> EYE_OF_THE_ABYSS = basic("eye_of_the_abyss", 64);
@@ -540,6 +543,14 @@ public final class ModItems {
             );
 
 
+    /** Celestial Tesseract = Temple Seeker + four Eyes of the Abyss. */
+    public static final DeferredItem<CelestialTesseractItem> CELESTIAL_TESSERACT =
+            ITEMS.register("celestial_tesseract", () -> new CelestialTesseractItem(
+                    new Item.Properties().stacksTo(1).fireResistant()));
+    public static final DeferredItem<DeferredSpawnEggItem> AXOLOTL_ALLFATHER_SPAWN_EGG =
+            ITEMS.register("axolotl_allfather_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ModEntities.AXOLOTL_ALLFATHER, 0xEAE9FF, 0x49DFE6, new Item.Properties()));
+
     // =========================================
     // AXOLOTL ABOVE ALL - TEMPORARY SPAWN EGG
     // =========================================
@@ -789,6 +800,8 @@ public final class ModItems {
         output.accept(CELESTIAL_ANVIL.get());
         output.accept(COSMIC_ESSENCE.get());
         output.accept(EYE_OF_THE_ABYSS.get());
+        output.accept(CELESTIAL_TESSERACT.get());
+        output.accept(AXOLOTL_ALLFATHER_SPAWN_EGG.get());
         output.accept(CELESTIAL_JUKEBOX.get());
         output.accept(DISC_COSMIC_SEAS.get());
         output.accept(DISC_BENEATH_SURFACE.get());

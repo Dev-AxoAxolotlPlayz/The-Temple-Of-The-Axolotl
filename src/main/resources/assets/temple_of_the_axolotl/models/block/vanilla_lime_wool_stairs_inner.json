@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "minecraft:block/lime_wool",
+    "top": "minecraft:block/lime_wool",
+    "bottom": "minecraft:block/lime_wool",
+    "particle": "minecraft:block/lime_wool"
+  }
+}

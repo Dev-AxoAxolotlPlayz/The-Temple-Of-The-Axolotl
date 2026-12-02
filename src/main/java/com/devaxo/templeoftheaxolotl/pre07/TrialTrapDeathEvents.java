@@ -22,6 +22,7 @@ public final class TrialTrapDeathEvents {
    // No credited player: do not create an unrestricted exclusive reward.
    return;
   }
+  if(killer instanceof net.minecraft.server.level.ServerPlayer p && com.devaxo.templeoftheaxolotl.promise.PromiseActions.acting(p) && com.devaxo.templeoftheaxolotl.promise.PromiseLootRouting.route(p,drop))return;
   level.addFreshEntity(drop);
  }
 }

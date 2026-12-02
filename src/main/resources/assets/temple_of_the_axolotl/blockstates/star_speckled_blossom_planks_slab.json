@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_planks_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_planks_slab_top"
+    },
+    "type=double": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_planks"
+    }
+  }
+}

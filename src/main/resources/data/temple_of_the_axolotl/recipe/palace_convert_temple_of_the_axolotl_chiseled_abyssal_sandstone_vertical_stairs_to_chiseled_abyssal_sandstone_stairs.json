@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:chiseled_abyssal_sandstone_vertical_stairs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:chiseled_abyssal_sandstone_stairs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

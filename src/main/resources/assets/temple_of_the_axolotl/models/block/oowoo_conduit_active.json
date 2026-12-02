@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "minecraft:block/respawn_anchor_bottom",
-    "down": "minecraft:block/respawn_anchor_bottom",
-    "up": "minecraft:block/respawn_anchor_top",
-    "north": "minecraft:block/respawn_anchor_side4",
-    "south": "minecraft:block/respawn_anchor_side4",
-    "east": "minecraft:block/respawn_anchor_side4",
-    "west": "minecraft:block/respawn_anchor_side4"
+    "particle": "temple_of_the_axolotl:block/cyan_respawn_anchor_bottom",
+    "down": "temple_of_the_axolotl:block/cyan_respawn_anchor_bottom",
+    "up": "temple_of_the_axolotl:block/cyan_respawn_anchor_top",
+    "north": "temple_of_the_axolotl:block/cyan_respawn_anchor_side4",
+    "south": "temple_of_the_axolotl:block/cyan_respawn_anchor_side4",
+    "east": "temple_of_the_axolotl:block/cyan_respawn_anchor_side4",
+    "west": "temple_of_the_axolotl:block/cyan_respawn_anchor_side4"
   }
 }

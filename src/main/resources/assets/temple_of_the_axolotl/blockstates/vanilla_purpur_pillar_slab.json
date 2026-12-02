@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_purpur_pillar_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_purpur_pillar_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/purpur_pillar"
+    }
+  }
+}

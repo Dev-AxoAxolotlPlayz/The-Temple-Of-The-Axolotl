@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:cosmic_glass"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:cosmic_glass_slab",
+    "count": 2
+  }
+}

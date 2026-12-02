@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:clay"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_clay_stairs",
+    "count": 1
+  }
+}

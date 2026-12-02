@@ -91,6 +91,8 @@ public final class EclipseMenu extends AbstractContainerMenu {
         ItemStack left = altar.offerings.getItem(0);
         ItemStack right = altar.offerings.getItem(1);
         if (left.isEmpty() || right.isEmpty()) return ItemStack.EMPTY;
+        if (com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.recipe(left, right))
+            return com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.upgrade(left);
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(left)>0 && right.is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLITE_PLATING.get())) return com.devaxo.templeoftheaxolotl.item.AxolitePlating.plated(left)?ItemStack.EMPTY:com.devaxo.templeoftheaxolotl.item.AxolitePlating.apply(left);
         // Celestial Overdrive is an ordinary Celestial TRANSMUTATION, not an AnvilMenu recipe.
         // Item I: one eligible item. Item II: Heart (I-III) or Eye (Eldritch).
@@ -134,6 +136,9 @@ public final class EclipseMenu extends AbstractContainerMenu {
     private int ritualCost() {
         if (inscription) return inscriptionCost();
         if (enchantResult().isEmpty()) return 0;
+        int cosmicOxygenCost = com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.cost(
+                altar.offerings.getItem(0), altar.offerings.getItem(1));
+        if (cosmicOxygenCost > 0) return cosmicOxygenCost;
         // The recipe registers its BASE raw-XP cost. The existing Celestial Anvil
         // 50% transmutation discount is applied to that price, once, here.
         int overdriveBaseXp = com.devaxo.templeoftheaxolotl.item.CelestialOverdrive.upgradeCost(
@@ -258,15 +263,17 @@ public final class EclipseMenu extends AbstractContainerMenu {
         if (id == 4 && !inscription) {
             ItemStack result = enchantResult();
             int price = ritualCost();
+            boolean cosmicOxygen = com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.recipe(
+                    altar.offerings.getItem(0), altar.offerings.getItem(1));
             if (result.isEmpty() || price < 0 || sessionXp < price
-                    || (!promiseRecipe() && !altar.offerings.getItem(2).is(Items.DIAMOND_BLOCK))
+                    || (!promiseRecipe() && !cosmicOxygen && !altar.offerings.getItem(2).is(Items.DIAMOND_BLOCK))
                     || !altar.offerings.getItem(5).isEmpty()) return false;
             boolean promise=promiseRecipe();
             altar.offerings.setItem(5, result.copy());
             sessionXp -= price;
             altar.offerings.removeItem(0, 1);
             altar.offerings.removeItem(1, 1);
-            if(!promise) altar.offerings.removeItem(2, 1); // One diamond block per successful ritual.
+            if(!promise && !cosmicOxygen) altar.offerings.removeItem(2, 1); // Oxygen only consumes its family-specific reagent.
             altar.setChanged();
             broadcastChanges();
             return true;

@@ -588,6 +588,10 @@ public final class AbyssalCommandBookScreen extends Screen {
             case "demi", "quasi_demi" -> com.devaxo.templeoftheaxolotl.item.ModItems.NOODLE_FUSED_DEMI_MEDAL.get();
             default -> net.minecraft.world.item.Items.AIR;};
     }
+    /** An Allfather diploma has ten innate slots; Baby Noodles remain at five. */
+    private static int academyCapacity(net.minecraft.nbt.CompoundTag entry){
+        return entry.getString("EntityType").endsWith(":axolotl_allfather") ? 10 : 5;
+    }
     /** Three visible slots per medal: Quasi symbol + two Demi symbols, or Demi trait / symbol / trait. */
     private static java.util.List<String> displaySlots(net.minecraft.nbt.CompoundTag entry){
         net.minecraft.nbt.CompoundTag medalData = entry.contains("NoodleInnates", net.minecraft.nbt.Tag.TAG_LIST)
@@ -622,13 +626,15 @@ public final class AbyssalCommandBookScreen extends Screen {
             }
         }
         for(String trait:traits)if(!used.contains(trait))slots.add(trait);
-        while(slots.size()<5)slots.add("");
-        return slots.subList(0,Math.min(5,slots.size()));
+        int capacity=academyCapacity(entry);
+        while(slots.size()<capacity)slots.add("");
+        return slots.subList(0,Math.min(capacity,slots.size()));
     }
     private java.util.List<String> academyIds() {
         java.util.List<String> ids = new java.util.ArrayList<>();
         for (String id : orderedCompanionIds())
-            if ("Abyssal".equals(roster.getCompound(id).getString("Category"))) ids.add(id);
+            if ("Abyssal".equals(roster.getCompound(id).getString("Category"))
+                    || academyCapacity(roster.getCompound(id))==10) ids.add(id);
         return ids;
     }
     private net.minecraft.nbt.CompoundTag academyData(net.minecraft.nbt.CompoundTag entry) {
@@ -648,9 +654,11 @@ public final class AbyssalCommandBookScreen extends Screen {
         double hp=entry.contains("NoodleHealth",net.minecraft.nbt.Tag.TAG_FLOAT) ? entry.getFloat("NoodleHealth") : data.getFloat("Health");
         double max=entry.contains("NoodleMaxHealth",net.minecraft.nbt.Tag.TAG_FLOAT) ? entry.getFloat("NoodleMaxHealth") : data.getFloat("NoodleMaxHealth");
         drawInk(g,max>0?String.format(java.util.Locale.ROOT,"Health: %.1f / %.1f HP",hp,max):"Health: awaiting live status",x+24,y+91,0xFF7B3E42,false);
-        drawInk(g,"Innate training - "+data.getInt("NoodleInnateSlots")+" / 5 slots",x+24,y+108,0xFF533B27,false);
-        for(int i=0;i<5;i++){
-            int sx=x+26+i*57,sy=y+124;
+        int capacity=academyCapacity(entry);
+        drawInk(g,"Innate training - "+data.getInt("NoodleInnateSlots")+" / "+capacity+" slots",x+24,y+108,0xFF533B27,false);
+        if("Abyssal".equals(entry.getString("Category")))drawInk(g,"Lv. "+Math.max(1,entry.getInt("NoodleLevel"))+" | "+entry.getInt("NoodleXP")+" XP",x+190,y+91,0xFF533B27,false);
+        for(int i=0;i<capacity;i++){
+            int sx=x+26+(i%5)*57,sy=y+124+(i/5)*26;
             String value=slots.get(i);
             g.fill(sx,sy,sx+51,sy+24,0xFFD6AC63);
             g.fill(sx+2,sy+2,sx+49,sy+22,0xFF2B2434);
@@ -672,21 +680,23 @@ public final class AbyssalCommandBookScreen extends Screen {
                 }
             }
         }
-        drawInk(g,"Mastered: "+learned.size()+" innate abilities",x+24,y+155,0xFF60452D,false);
+        int academyOffset=capacity==10?26:0;
+        drawInk(g,"Mastered: "+learned.size()+" innate abilities",x+24,y+155+academyOffset,0xFF60452D,false);
         java.util.List<String> synergy=new java.util.ArrayList<>();
         if(learned.contains("ghost")&&learned.contains("angelic"))synergy.add("Heavenly Lamplighter: aerial soul lanterns");
         if(learned.contains("ghost")&&learned.contains("prospector"))synergy.add("Phantom Prospector: 30% lucky finds");
         if(learned.contains("devilish")&&learned.contains("prospector"))synergy.add("Infernal Prospector: smelt lucky finds");
-        drawInk(g,"Synergies:",x+24,y+169,0xFF713A48,false);
-        if(synergy.isEmpty())drawInk(g,"None discovered",x+95,y+169,0xFF765B42,false);
-        else for(int i=0;i<Math.min(2,synergy.size());i++)drawInk(g,synergy.get(i),x+24,y+180+i*11,0xFF60452D,false);
+        drawInk(g,"Synergies:",x+24,y+169+academyOffset,0xFF713A48,false);
+        if(synergy.isEmpty())drawInk(g,"None discovered",x+95,y+169+academyOffset,0xFF765B42,false);
+        else for(int i=0;i<Math.min(2,synergy.size());i++)
+            drawInk(g,synergy.get(i),x+24,y+180+academyOffset+i*11,0xFF60452D,false);
     }
     private void renderAcademyTooltips(GuiGraphics g,int mx,int my,int x,int y){
         java.util.List<String> ids=academyIds();if(ids.isEmpty())return;
         var entry=roster.getCompound(ids.get(Math.min(academyPage,ids.size()-1)));
         java.util.List<String> slots=displaySlots(entry);
-        for(int i=0;i<5;i++){
-            int sx=x+26+i*57,sy=y+124;
+        for(int i=0;i<academyCapacity(entry);i++){
+            int sx=x+26+(i%5)*57,sy=y+124+(i/5)*26;
             if(mx<sx||mx>=sx+51||my<sy||my>=sy+24)continue;
             String value=slots.get(i);
             java.util.List<Component> tooltip=new java.util.ArrayList<>();

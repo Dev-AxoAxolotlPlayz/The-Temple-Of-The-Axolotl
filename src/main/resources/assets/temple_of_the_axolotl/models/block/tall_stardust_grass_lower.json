@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "temple_of_the_axolotl:block/tall_stardust_grass_lower"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:abyssal_sand"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:abyssal_glass"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

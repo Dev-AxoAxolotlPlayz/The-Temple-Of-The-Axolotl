@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "minecraft:block/chiseled_tuff",
+    "top": "minecraft:block/chiseled_tuff",
+    "bottom": "minecraft:block/chiseled_tuff",
+    "particle": "minecraft:block/chiseled_tuff"
+  }
+}

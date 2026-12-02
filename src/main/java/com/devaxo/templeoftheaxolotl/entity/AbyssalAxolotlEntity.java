@@ -152,6 +152,12 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource source,float amount){
         return !hasInnate("impervious") && super.hurt(source,amount);
     }
+    private int noodleXp;
+    private long fetchReadyAt;
+    public int noodleXp(){return noodleXp;}
+    public int noodleLevel(){return NoodleProgression.level(noodleXp);}
+    public long fetchReadyAt(){return fetchReadyAt;}
+    public void awardNoodleXp(int amount){if(isTame()&&!level().isClientSide)noodleXp=Math.min(4900,noodleXp+Math.max(0,amount));}
     private int jobTicks = 0;
     private int jobQuantity = 0;
     private Item jobItem = Items.AIR;
@@ -192,6 +198,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
 
 
+    private boolean shorePursuit(){return getOwner()!=null&&!getOwner().isInWater()&&(activelyFollowingOwner||busy()||guarding);}
     @Override public int getMaxAirSupply() { return 300; }
     @Override protected int increaseAirSupply(int air) { return getMaxAirSupply(); }
 
@@ -204,7 +211,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             net.minecraft.world.phys.Vec3 motion = getDeltaMovement();
             // Never launch above the water surface while pursuing a navigation target.
             net.minecraft.core.BlockPos above = blockPosition().above();
-            if (motion.y > 0 && level().getFluidState(above).isEmpty()) {
+            if (motion.y > 0 && level().getFluidState(above).isEmpty() && !shorePursuit()) {
                 motion = new net.minecraft.world.phys.Vec3(motion.x, 0, motion.z);
                 setDeltaMovement(motion);
             }
@@ -336,7 +343,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                             setDeltaMovement(steer);
                     }
                 } else {
-                    if (tickCount % 5 == 0) getNavigation().moveTo(trail.x, trail.y, trail.z, 1.1D * boost);
+                    if ((tickCount+getId()) % 10 == 0) getNavigation().moveTo(trail.x, trail.y, trail.z, 1.1D * boost);
                     // A short, collision-checked ledge step allows safe two-block descents.
                     if (getNavigation().isDone() && onGround()
                             && owner.getY() < getY() - 0.5D && owner.getY() >= getY() - 2.5D
@@ -462,7 +469,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             double gap = noodle.getOwner() == null ? 0 : noodle.distanceTo(noodle.getOwner());
             double desiredSpeed = noodle.guarding ? GUARD_SPEED : SWIM_SPEED * (noodle.activelyFollowingOwner && gap > 8 ? (gap > 16 ? 2.2D : gap > 10 ? 1.65D : 1.3D) : 1.0D);
             // Don't chase a target above the waterline with a vertical leap.
-            if (direction.y > 0 && noodle.level().getFluidState(noodle.blockPosition().above()).isEmpty()) {
+            if (direction.y > 0 && noodle.level().getFluidState(noodle.blockPosition().above()).isEmpty() && !noodle.shorePursuit()) {
                 direction = new net.minecraft.world.phys.Vec3(direction.x, 0, direction.z).normalize();
             }
             net.minecraft.world.phys.Vec3 desired = direction.scale(desiredSpeed);
@@ -488,7 +495,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         if (!isTame() || !isOwnedBy(player) || hasPermanentName()) return false;
         String clean = requested.strip();
         if (clean.length() < 1 || clean.length() > 32 || !clean.matches("[\\p{L}\\p{N} _-]+")) return false;
-        permanentName = clean; setCustomName(Component.literal(clean)); setCustomNameVisible(true); acknowledge(); return true;
+        permanentName = clean; setCustomName(Component.literal(clean)); setCustomNameVisible(true); acknowledge(); com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,7); return true;
     }
     @Override public void setCustomName(Component name) {
         if (hasPermanentName() && (name == null || !permanentName.equals(name.getString()))) return;
@@ -585,41 +592,46 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         } else if (greetingTicks >= 55) finishGreeting();
     }
     private void finishGreeting() { greetingTarget = null; greetingTicks = 0; greetingNuzzled = false; getNavigation().stop(); }
+    private net.minecraft.core.BlockPos scoutOrigin;
+    private int scoutCursor;
+    private double scoutDistance;
     public boolean scoutDiamond(ServerPlayer owner) {
         if (busy()) return false;
-        net.minecraft.core.BlockPos origin = blockPosition();
-        net.minecraft.core.BlockPos best = null; double bestDistance = Double.MAX_VALUE;
-        // Loaded chunks only: no chunk generation or blocking world scans.
-        for (int x = origin.getX()-16; x <= origin.getX()+16; x += 1)
-            for (int z = origin.getZ()-16; z <= origin.getZ()+16; z += 1) {
-                if (!owner.serverLevel().hasChunk(x >> 4, z >> 4)) continue;
-                for (int y = owner.serverLevel().getMinBuildHeight(); y < Math.min(32, owner.serverLevel().getMaxBuildHeight()); y++) {
-                    net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(x,y,z);
-                    var block = owner.serverLevel().getBlockState(pos);
-                    if (block.is(net.minecraft.world.level.block.Blocks.DIAMOND_ORE) || block.is(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)) {
-                        double distance = pos.distSqr(origin);
-                        if (distance < bestDistance) { bestDistance = distance; best = pos; }
-                    }
-                }
-            }
-        if (best == null) return false;
-        beginDigJob(); diamondLocation = best; scoutingDiamonds = true;
-        jobItem = Items.AIR; jobQuantity = 1; jobTicks = 100; delivering = false;
-        setOrderedToSit(false); acknowledge(); return true;
+        if(!NoodleProgression.permit(owner,this,Map.of(Items.DIAMOND,1)))return false;
+        beginDigJob(); scoutOrigin=blockPosition(); scoutCursor=0; scoutDistance=Double.MAX_VALUE;
+        scoutingDiamonds=true;diamondLocation=null;jobItem=Items.AIR;jobQuantity=1;jobTicks=100;delivering=false;
+        setOrderedToSit(false);acknowledge();return true;
     }
-    public void fetch(Item item, int quantity) {
+    private void tickScout(ServerPlayer owner){
+        var level=owner.serverLevel();int min=level.getMinBuildHeight(),height=Math.min(32,level.getMaxBuildHeight())-min;
+        if(height<=0){cancelJob();return;}
+        int total=33*33*height;
+        var pos=new net.minecraft.core.BlockPos.MutableBlockPos();
+        for(int budget=0;budget<512&&scoutCursor<total;budget++,scoutCursor++){
+            int column=scoutCursor/height,x=scoutOrigin.getX()-16+column/33,z=scoutOrigin.getZ()-16+column%33;
+            if(!level.hasChunk(x>>4,z>>4)){scoutCursor=(column+1)*height-1;continue;}
+            pos.set(x,min+scoutCursor%height,z);var state=level.getBlockState(pos);
+            if(state.is(net.minecraft.world.level.block.Blocks.DIAMOND_ORE)||state.is(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)){
+                double distance=pos.distSqr(scoutOrigin);if(distance<scoutDistance){scoutDistance=distance;diamondLocation=pos.immutable();}
+            }
+        }
+        if(scoutCursor>=total){scoutOrigin=null;if(diamondLocation==null){owner.sendSystemMessage(Component.literal(permanentName+" found no nearby diamond ore."));cancelJob();}}
+    }
+    public boolean fetch(Item item, int quantity) {
+        if(!(getOwner() instanceof ServerPlayer p)||!NoodleProgression.permit(p,this,Map.of(item,quantity)))return false;
         beginDigJob(); jobItem = item; jobQuantity = Math.max(1, Math.min(4096, quantity));
         jobTicks = 20 * (5 + Math.round(10f * Math.min(4095, jobQuantity - 1) / 4095f));
-        materialDelivery.clear(); delivering = false; setOrderedToSit(false); acknowledge();
+        materialDelivery.clear(); delivering = false; setOrderedToSit(false); acknowledge();return true;
     }
-    public void fetchMaterials(java.util.Map<Item,Integer> materials, int craftCount) {
+    public boolean fetchMaterials(java.util.Map<Item,Integer> materials, int craftCount) {
+        if(!(getOwner() instanceof ServerPlayer p)||!NoodleProgression.permit(p,this,materials))return false;
         beginDigJob(); materialDelivery.clear(); materialDelivery.putAll(materials);
         jobItem = Items.AIR; jobQuantity = Math.max(1, craftCount);
         jobTicks = 20 * (5 + Math.round(10f * Math.min(4095, Math.max(0, materials.values().stream().mapToInt(Integer::intValue).sum()-1)) / 4095f));
-        delivering = false; setOrderedToSit(false); acknowledge();
+        delivering = false; setOrderedToSit(false); acknowledge();return true;
     }
     private void beginDigJob() { previousSit=isOrderedToSit(); previousGuard=guarding; guarding=false; setTarget(null); diggingJob=true; digSite=null; digStallTicks=0; getNavigation().stop(); }
-    public void cancelJob() { if(diggingJob){diggingJob=false;setOrderedToSit(previousSit);guarding=previousGuard;} digSite=null; scoutingDiamonds = false; diamondLocation = null; finishGreeting(); jobTicks = 0; jobQuantity = 0; jobItem = Items.AIR; delivering = false; materialDelivery.clear(); }
+    public void cancelJob() { scoutOrigin=null; if(diggingJob){diggingJob=false;setOrderedToSit(previousSit);guarding=previousGuard;} digSite=null; scoutingDiamonds = false; diamondLocation = null; finishGreeting(); jobTicks = 0; jobQuantity = 0; jobItem = Items.AIR; delivering = false; materialDelivery.clear(); }
     @Override public void tick() {
         // CRITICAL: vanilla tick performs movement/collisions, so anchor BEFORE it.
         noPhysics = reefIsDocked();
@@ -671,13 +683,16 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                 && distanceToSqr(owner) <= BENDS_CURE_RADIUS * BENDS_CURE_RADIUS
                 && com.devaxo.templeoftheaxolotl.event.BendsEvents.hasBends(owner)) {
             com.devaxo.templeoftheaxolotl.event.BendsEvents.cure(owner);
+            com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,13);
             if (level() instanceof ServerLevel server) server.sendParticles(
                     net.minecraft.core.particles.ParticleTypes.HEART, owner.getX(), owner.getY() + 1,
                     owner.getZ(), 6, .35, .35, .35, .03);
         }
         tickBoop();
+        if(scoutOrigin!=null && getOwner() instanceof ServerPlayer scoutOwner){tickScout(scoutOwner);return;}
         if (jobTicks > 0 && getOwner() instanceof Player owner) {
-            if (digSite == null || !suitableDigSite(digSite)) digSite = chooseDigSite(owner);
+            if (digSite != null && !suitableDigSite(digSite)) digSite=null;
+            if (digSite == null && (tickCount+getId())%20==0) digSite=chooseDigSite(owner);
             // Recovery: never allow a failed route or inaccessible site to freeze a job indefinitely.
             if (++digStallTicks >= 100) {
                 digSite = chooseDigSite(owner);
@@ -705,6 +720,15 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         if (delivering && getOwner() instanceof Player owner) {
             moveToward(owner.getX(), owner.getY(), owner.getZ());
             if (distanceToSqr(owner) < 9) {
+                if(!(owner instanceof ServerPlayer spOwner)||!NoodleProgression.survival(spOwner)){cancelJob();return;}
+                Map<Item,Integer> completed=materialDelivery.isEmpty()?Map.of(jobItem,jobQuantity):materialDelivery;
+                if(!scoutingDiamonds){
+                    for(var resource:completed.entrySet())if(!NoodleProgression.known(spOwner,resource.getKey())||noodleLevel()<NoodleProgression.minLevel(resource.getKey())){cancelJob();return;}
+                    if(completed.values().stream().mapToInt(Integer::intValue).sum()>NoodleProgression.allowance(noodleLevel())){cancelJob();return;}
+                    fetchReadyAt=level().getGameTime()+NoodleProgression.cooldown(completed);
+                    awardNoodleXp(hasInnate("prospector")||hasInnate("ghost")?8:5);
+                }else{fetchReadyAt=level().getGameTime()+2400;awardNoodleXp(5);}
+
                 if (scoutingDiamonds && diamondLocation != null) {
                     ItemStack fish = new ItemStack(Items.TROPICAL_FISH);
                     fish.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal("Diamond Prospecting Fish"));
@@ -728,6 +752,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                     if (doubled) celebrateLuckyFind(owner);
                     if (owner instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal(permanentName + " delivered the requested recipe ingredients!"));
                 }
+                if(!scoutingDiamonds) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(spOwner,11);
                 cancelJob();
             }
         }
@@ -766,7 +791,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
     private void moveToward(double x, double y, double z) {
         if (isInWater()) { getNavigation().stop(); getMoveControl().setWantedPosition(x,y,z,1.0); }
-        else if (tickCount % 5 == 0 || getNavigation().isDone()) getNavigation().moveTo(x,y,z,1.15);
+        else if ((tickCount+getId()) % 10 == 0) getNavigation().moveTo(x,y,z,1.15);
     }
     private boolean validEnemy(LivingEntity e) {
         return CompanionTargetWhitelist.valid(this, e);
@@ -793,7 +818,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             if (validEnemy(attacker) && (!validEnemy(assist) || distanceToSqr(attacker)<distanceToSqr(assist))) assist=attacker;
         }
         if (validEnemy(assist) && distanceToSqr(assist)<=range*range && (target==null || distanceToSqr(assist)<distanceToSqr(target))) target=assist;
-        if (target == null && tickCount % 5 == 0) {
+        if (target == null && (tickCount+getId()) % 10 == 0) {
             target = level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(range),e->autoEnemy(e,owner) && distanceToSqr(e)<=range*range && (pursue || hasLineOfSight(e)))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
         }
@@ -810,7 +835,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         float multiplier=1f + (hasInnate("berserker")?1f:0f) + (hasInnate("tank")?.5f:0f) + (hasInnate("devilish")?.5f:0f);
         float damage=9f*multiplier;
         if(hasInnate("creeper_sense") && target instanceof net.minecraft.world.entity.monster.Creeper)damage=Math.max(damage,target.getHealth()+1);
-        target.hurt(damageSources().mobAttack(this),damage);
+        if(target.hurt(damageSources().mobAttack(this),damage)){awardNoodleXp(hasInnate("berserker")||hasInnate("devilish")?3:2);if(owner instanceof ServerPlayer p&&target==owner.getLastHurtByMob())com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,10);}
         float attackSpeed=1f + (hasInnate("berserker")?1f:0f) - (hasInnate("tank")?.1f:0f) + (hasInnate("devilish")?.25f:0f);
         boopCooldown=Math.max(2,Math.round(25/attackSpeed));
         if(hasInnate("creeper_sense") && target instanceof net.minecraft.world.entity.monster.Creeper)boopCooldown=Math.min(boopCooldown,5);
@@ -900,11 +925,14 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
     private net.minecraft.core.BlockPos chooseDigSite(Player owner) {
         var origin=owner.blockPosition();
-        for(int angle=0;angle<16;angle++) {
+        int testedPaths=0;
+        int firstAngle=random.nextInt(16);
+        for(int step=0;step<16;step++) {
+            int angle=(firstAngle+step)%16;
             double theta=angle*Math.PI/8;
             for(int y=0;y<=12;y++) for(int sign:new int[]{-1,1}) {
                 var candidate=origin.offset((int)Math.round(10*Math.cos(theta)),y*sign,(int)Math.round(10*Math.sin(theta)));
-                if(suitableDigSite(candidate) && (isInWater() || getNavigation().createPath(candidate,0)!=null)) return candidate;
+                if(suitableDigSite(candidate)){if(isInWater() || getNavigation().createPath(candidate,0)!=null)return candidate;if(++testedPaths>=3)return null;}
             }
         }
         return null;
@@ -919,11 +947,14 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                 net.minecraft.world.phys.Vec3 direction = getOwner().position().subtract(position()).normalize();
                 drop.setDeltaMovement(direction.x * 0.3, 0.22, direction.z * 0.3);
             }
+            drop.getPersistentData().putBoolean("tota_noodle_fetch",true);
             level().addFreshEntity(drop); remaining -= n;
         }
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag); tag.putString("PermanentName", permanentName);
+        tag.putInt("NoodleXP",noodleXp);tag.putInt("NoodleLevel",noodleLevel());tag.putLong("NoodleFetchReady",fetchReadyAt);
+        if(scoutOrigin!=null){tag.putLong("ScoutOrigin",scoutOrigin.asLong());tag.putInt("ScoutCursor",scoutCursor);tag.putDouble("ScoutDistance",scoutDistance);}
         com.devaxo.templeoftheaxolotl.entity.NoodleInnates.writeTraits(tag, learnedInnates);
         tag.putInt("NoodleInnateSlots", innateSlotsUsed);
         net.minecraft.nbt.ListTag groups = new net.minecraft.nbt.ListTag();
@@ -950,6 +981,8 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag); permanentName = tag.getString("PermanentName");
+        noodleXp=Math.max(0,Math.min(4900,tag.getInt("NoodleXP")));fetchReadyAt=tag.getLong("NoodleFetchReady");
+        scoutOrigin=tag.contains("ScoutOrigin")?net.minecraft.core.BlockPos.of(tag.getLong("ScoutOrigin")):null;scoutCursor=tag.getInt("ScoutCursor");scoutDistance=tag.getDouble("ScoutDistance");
         learnedInnates.clear(); learnedInnates.addAll(com.devaxo.templeoftheaxolotl.entity.NoodleInnates.readTraits(tag));
         innateBlinkCooldown=tag.getInt("NoodleBlinkCooldown");innateGhostCooldown=tag.getInt("NoodleGhostCooldown");innateStatsDirty=true;
         innateMedalGroups.clear();

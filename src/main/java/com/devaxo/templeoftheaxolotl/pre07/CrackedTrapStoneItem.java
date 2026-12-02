@@ -38,6 +38,7 @@ public class CrackedTrapStoneItem extends Item {
    }
   }
   if(!sp.getAbilities().instabuild) held.shrink(rolls);
+  com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,40); if(tier>=2) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,42);
   sp.sendSystemMessage(Component.literal("Redeemed " + rolls + " Tier " + tier + " cracked trap stone(s)."));
   return InteractionResultHolder.success(held);
  }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_light_gray_terracotta_vertical_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_light_gray_terracotta_slab",
+    "count": 1
+  }
+}

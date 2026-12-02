@@ -1,0 +1,38 @@
+{
+  "name": "Essence Architecture",
+  "category": "temple_of_the_axolotl:companions",
+  "icon": "temple_of_the_axolotl:above_all_essence_block",
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Essence Families",
+      "text": "Above All, Wrath, Axothulu and the Allfather have distinct building palettes. Each includes a raw block, polished stone, bricks, chiseled emblem, stairs, slabs and walls. Most shapes may be made on a stonecutter."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:above_all_essence_block",
+      "text": "Above All Essence is white, pale gold and cyan. Ask your owned Above All: /hey \"Above All\" request \"block of essence\" 64. The request must come from the correct nearby companion."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:wrath_essence_block",
+      "text": "Wrath Essence is crimson, maroon and dark ceremonial stone. Use the same owner-only request with your redeemed Wrath."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:allfather_essence_block",
+      "text": "Allfather Essence is pearl-white, gold and cyan. Only your tamed Allfather can supply this Essence with the /hey request command."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:axothulu_essence_block",
+      "text": "Axothulu Essence has lavender and teal ornamentation. Its survival acquisition is not yet determined; the building set is currently available for Creative construction."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Chiseled Emblems",
+      "text": "Character reliefs decorate Celestial Sandstone (Axolotl), Abyssal Sandstone (AxoCthulu), Cosmic Sandstone (Cluckles), Polished Emerald (Merolotl), and the four companion Essence sets (Above All, Wrath, Axothulu and Allfather)."
+    }
+  ]
+}

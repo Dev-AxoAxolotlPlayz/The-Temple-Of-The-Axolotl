@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/star_speckled_blossom_planks",
+    "top": "temple_of_the_axolotl:block/star_speckled_blossom_planks",
+    "bottom": "temple_of_the_axolotl:block/star_speckled_blossom_planks",
+    "particle": "temple_of_the_axolotl:block/star_speckled_blossom_planks"
+  }
+}

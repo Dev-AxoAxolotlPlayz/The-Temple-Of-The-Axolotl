@@ -13,6 +13,6 @@ public final class TempleRewardMenus {
         var stacks = DungeonRewardInventory.read(player);
         for (int i = 0; i < stacks.size(); i++) preview.setItem(i, stacks.get(i).copy());
         player.openMenu(new SimpleMenuProvider((id, inv, who) ->
-                new TempleRewardMenu(id, inv, preview), Component.literal("Temple Reward Vault")));
+                new TempleRewardMenu(id, inv, preview), Component.literal("Lootbag")));
     }
 }

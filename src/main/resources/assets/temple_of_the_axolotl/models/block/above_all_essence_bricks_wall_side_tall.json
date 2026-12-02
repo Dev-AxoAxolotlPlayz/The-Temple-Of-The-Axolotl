@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side_tall",
+  "textures": {
+    "wall": "temple_of_the_axolotl:block/above_all_essence_bricks"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=bottom,waterlogged=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab"
+    },
+    "type=bottom,waterlogged=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab"
+    },
+    "type=top,waterlogged=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab_top"
+    },
+    "type=top,waterlogged=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab_top"
+    },
+    "type=double,waterlogged=false": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab_double"
+    },
+    "type=double,waterlogged=true": {
+      "model": "temple_of_the_axolotl:block/star_speckled_blossom_slab_double"
+    }
+  }
+}

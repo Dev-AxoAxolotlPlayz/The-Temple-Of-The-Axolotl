@@ -40,9 +40,12 @@ public final class BonusCuisineDropModifier extends LootModifier {
             RecordCodecBuilder.mapCodec(instance ->
                     LootModifier.codecStart(instance).and(instance.group(
 
-                            BuiltInRegistries.BLOCK.byNameCodec()
+                            net.minecraft.resources.ResourceLocation.CODEC
                                     .fieldOf("target_block")
                                     .forGetter(modifier -> modifier.targetBlock),
+                            net.minecraft.resources.ResourceLocation.CODEC.listOf()
+                                    .optionalFieldOf("additional_blocks", java.util.List.of())
+                                    .forGetter(modifier -> modifier.additionalBlocks),
 
                             BuiltInRegistries.ITEM.byNameCodec()
                                     .fieldOf("bonus_item")
@@ -59,14 +62,16 @@ public final class BonusCuisineDropModifier extends LootModifier {
                     )).apply(instance, BonusCuisineDropModifier::new)
             );
 
-    private final Block targetBlock;
+    private final net.minecraft.resources.ResourceLocation targetBlock;
+    private final java.util.List<net.minecraft.resources.ResourceLocation> additionalBlocks;
     private final Item bonusItem;
     private final float chance;
     private final boolean matureOnly;
 
     public BonusCuisineDropModifier(
             LootItemCondition[] conditions,
-            Block targetBlock,
+            net.minecraft.resources.ResourceLocation targetBlock,
+            java.util.List<net.minecraft.resources.ResourceLocation> additionalBlocks,
             Item bonusItem,
             float chance,
             boolean matureOnly
@@ -74,6 +79,7 @@ public final class BonusCuisineDropModifier extends LootModifier {
         super(conditions);
 
         this.targetBlock = targetBlock;
+        this.additionalBlocks = java.util.List.copyOf(additionalBlocks);
         this.bonusItem = bonusItem;
         this.chance = chance;
         this.matureOnly = matureOnly;
@@ -99,10 +105,12 @@ public final class BonusCuisineDropModifier extends LootModifier {
             return generatedLoot;
         }
 
-        if (!state.is(targetBlock)) {
+        var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (!targetBlock.equals(id) && !additionalBlocks.contains(id)) {
             return generatedLoot;
         }
 
+        if(state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER)return generatedLoot;
         if (matureOnly) {
             if (!(state.getBlock() instanceof CropBlock crop)
                     || !crop.isMaxAge(state)) {

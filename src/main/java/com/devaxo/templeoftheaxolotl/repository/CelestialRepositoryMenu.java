@@ -102,7 +102,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     public int tier() { return moduleEquipped; }
     public boolean hasSecondPage() { return moduleEquipped != 0; }
     public int pageCount() { return showingVariants() ? expandedPageCount : activeFilter == 0 ? (moduleEquipped >= 5 ? 4 : moduleEquipped >= 2 ? 3 : moduleEquipped >= 1 ? 2 : 1) : filteredPageCount; }
-    private boolean equipped(ServerPlayer player) { return CelestialRepository.tier(player) > 0; }
+    private boolean equipped(ServerPlayer player) { return CelestialRepository.pages(player) > 0; }
 
     private boolean oxygenView;
     public void setOxygenView(boolean value) { oxygenView = value; }
@@ -200,6 +200,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             @Override public boolean mayPickup(Player player) { return repairEnabled != 0 && super.mayPickup(player); }
             @Override public void onTake(Player player, ItemStack stack) {
                 super.onTake(player, stack);
+                if(player instanceof ServerPlayer p && com.devaxo.templeoftheaxolotl.compass.TempleHudModules.getSlot(p,5).is(net.minecraft.world.item.Items.CRAFTING_TABLE)) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,12);
                 if (player instanceof ServerPlayer server) {
                     ItemStack original = repair.getItem(0);
                     if (!original.isEmpty() && original.isDamageableItem()) {
@@ -354,7 +355,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         }
     }
     @Override public boolean clickMenuButton(Player player, int id) {
-        if (!(player instanceof ServerPlayer server)) return false;
+        if (!(player instanceof ServerPlayer server) || server.containerMenu != this) return false;
         if (id == 9 && showingVariants()) { closeExpansion(); refresh(server); return true; }
         if (id >= 100 && id < 100 + CelestialRepository.TYPES && equipped(server)) {
             if (showingVariants()) { closeExpansion(); refresh(server); return true; }
@@ -375,9 +376,10 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             for (int i=9;i<36;i++) {
                 ItemStack stack=inventory.getItem(i);
                 if(stack.isEmpty()) continue;
-                stack.shrink(CelestialRepository.insertPage(server,activePage,stack));
-                for(int page=0;page<pageCount() && !stack.isEmpty();page++) {
-                    if(page!=activePage) stack.shrink(CelestialRepository.insertPage(server,page,stack));
+                int destination = activeFilter == 0 && !showingVariants() ? Math.min(activePage, CelestialRepository.pages(server) - 1) : 0;
+                stack.shrink(CelestialRepository.insertPage(server,destination,stack));
+                for(int page=0;page<CelestialRepository.pages(server) && !stack.isEmpty();page++) {
+                    if(page!=destination) stack.shrink(CelestialRepository.insertPage(server,page,stack));
                 }
                 if(stack.isEmpty()) inventory.setItem(i,ItemStack.EMPTY);
             }
@@ -405,8 +407,8 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
      * The recipe id is resolved on the server; clients never dictate extracted stacks.
      * We preflight the whole recipe before modifying either inventory or bulk storage.
      */
-    public boolean fillFromBulk(ServerPlayer player, net.minecraft.resources.ResourceLocation recipeId) {
-        if (player.containerMenu != this || !hasCrafting() || !equipped(player)) return false;
+    public boolean fillFromBulk(ServerPlayer player, net.minecraft.resources.ResourceLocation recipeId,boolean maxTransfer) {
+        if (player.containerMenu != this || !hasModule(player, 5, Items.CRAFTING_TABLE)) return false;
         var holder = player.serverLevel().getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe)) return false;
         // Existing grid contents are left untouched; this prevents loss of remainder items.
@@ -420,18 +422,8 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         // cannot accidentally consume the same single stored item twice.
         java.util.ArrayList<ItemStack> samples = new java.util.ArrayList<>();
         java.util.ArrayList<Integer> available = new java.util.ArrayList<>();
-        java.util.ArrayList<Boolean> fromBulk = new java.util.ArrayList<>();
-        for (int page = 0; page < CelestialRepository.pages(player); page++) {
-            for (var entry : CelestialRepository.readPage(player, page)) {
-                samples.add(entry.sample().copy()); available.add(entry.quantity()); fromBulk.add(true);
-            }
-        }
-        for (int i = 0; i < 36; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (!stack.isEmpty()) {
-                samples.add(stack.copy()); available.add(stack.getCount()); fromBulk.add(false);
-            }
-        }
+        for(int page=0;page<CelestialRepository.pages(player);page++)for(var entry:CelestialRepository.readPage(player,page))mergeSupply(samples,available,entry.sample(),entry.quantity());
+        for(int i=0;i<36;i++){var stack=player.getInventory().getItem(i);if(!stack.isEmpty())mergeSupply(samples,available,stack,stack.getCount());}
         int[] selected = new int[9];
         java.util.Arrays.fill(selected, -1);
         int[] targets = new int[9];
@@ -441,62 +433,57 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             if (target >= 9) return false;
             targets[i] = target;
         }
-        if (!reserveIngredients(ingredients, 0, samples, available, selected)) return false;
+        int batches=1;
+        if(maxTransfer){int low=1,high=64;while(low<=high){int mid=(low+high)/2;if(reserveIngredients(ingredients,0,samples,new java.util.ArrayList<>(available),selected,mid,new int[]{20000})){batches=mid;low=mid+1;}else high=mid-1;}}
+        if(!reserveIngredients(ingredients,0,samples,new java.util.ArrayList<>(available),selected,batches,new int[]{20000}))return false;
         // Verify the chosen variants actually match the recipe in the 3x3 grid.
         var proposed = new net.minecraft.world.item.ItemStack[9];
         java.util.Arrays.fill(proposed, ItemStack.EMPTY);
         for (int i = 0; i < ingredients.size(); i++) {
             if (selected[i] >= 0) {
-                proposed[targets[i]] = samples.get(selected[i]).copyWithCount(1);
+                proposed[targets[i]] = samples.get(selected[i]).copyWithCount(batches);
             }
         }
         var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, java.util.Arrays.asList(proposed));
         if (!recipe.matches(input, player.serverLevel())) return false;
         // All source checks passed. Extract exact item+component variants; if an
         // unexpected shortage appears, refuse to populate the grid.
-        java.util.ArrayList<ItemStack> extracted = new java.util.ArrayList<>();
-        for (int i = 0; i < ingredients.size(); i++) {
-            int source = selected[i];
-            if (source < 0) { extracted.add(ItemStack.EMPTY); continue; }
-            ItemStack sample = samples.get(source);
-            if (fromBulk.get(source)) {
-                if (CelestialRepository.countAvailable(player, sample) < 1) return false;
-                if (CelestialRepository.takeMatching(player, sample, 1) != 1) return false;
-            } else {
-                boolean removed = false;
-                for (int slot = 0; slot < 36; slot++) {
-                    ItemStack stack = player.getInventory().getItem(slot);
-                    if (!stack.isEmpty() && ItemStack.isSameItemSameComponents(stack, sample)) {
-                        stack.shrink(1); removed = true; break;
-                    }
-                }
-                if (!removed) return false;
+        java.util.ArrayList<ItemStack> extracted=new java.util.ArrayList<>();
+        for(int i=0;i<ingredients.size();i++){
+            int source=selected[i];if(source<0){extracted.add(ItemStack.EMPTY);continue;}
+            ItemStack sample=samples.get(source);int remaining=batches;
+            for(int slot=0;slot<36&&remaining>0;slot++){
+                ItemStack stack=player.getInventory().getItem(slot);
+                if(!stack.isEmpty()&&ItemStack.isSameItemSameComponents(stack,sample)){int n=Math.min(remaining,stack.getCount());stack.shrink(n);remaining-=n;}
             }
-            extracted.add(sample.copyWithCount(1));
+            remaining-=CelestialRepository.takeMatching(player,sample,remaining);
+            extracted.add(sample.copyWithCount(batches-remaining));
+            if(remaining>0){for(var returned:extracted){if(returned.isEmpty())continue;player.getInventory().add(returned);for(int page=0;page<CelestialRepository.pages(player)&&!returned.isEmpty();page++)returned.shrink(CelestialRepository.insertPage(player,page,returned));if(!returned.isEmpty())player.drop(returned,false);}refresh(player);return false;}
         }
-        for (int i = 0; i < extracted.size(); i++) {
-            if (!extracted.get(i).isEmpty()) craft.setItem(targets[i], extracted.get(i));
-        }
+        for(int i=0;i<extracted.size();i++)if(!extracted.get(i).isEmpty())craft.setItem(targets[i],extracted.get(i));
+        player.getInventory().setChanged();
         updateCraft(player);
         refresh(player);
         return true;
     }
 
+    private static void mergeSupply(java.util.List<ItemStack> samples,java.util.List<Integer> counts,ItemStack stack,int count){for(int i=0;i<samples.size();i++)if(ItemStack.isSameItemSameComponents(samples.get(i),stack)){counts.set(i,counts.get(i)+count);return;}samples.add(stack.copyWithCount(1));counts.add(count);}
     private static boolean reserveIngredients(java.util.List<net.minecraft.world.item.crafting.Ingredient> ingredients,
                                               int index, java.util.List<ItemStack> samples,
-                                              java.util.List<Integer> counts, int[] selected) {
+                                              java.util.List<Integer> counts, int[] selected,int batches,int[] budget) {
+        if(--budget[0]<0)return false;
         if (index == ingredients.size()) return true;
         var ingredient = ingredients.get(index);
         if (ingredient.isEmpty()) {
             selected[index] = -1;
-            return reserveIngredients(ingredients, index + 1, samples, counts, selected);
+            return reserveIngredients(ingredients, index + 1, samples, counts, selected,batches,budget);
         }
         for (int i = 0; i < samples.size(); i++) {
-            if (counts.get(i) <= 0 || !ingredient.test(samples.get(i))) continue;
-            counts.set(i, counts.get(i) - 1);
+            if (counts.get(i) < batches || samples.get(i).getMaxStackSize()<batches || !ingredient.test(samples.get(i))) continue;
+            counts.set(i, counts.get(i) - batches);
             selected[index] = i;
-            if (reserveIngredients(ingredients, index + 1, samples, counts, selected)) return true;
-            counts.set(i, counts.get(i) + 1);
+            if (reserveIngredients(ingredients, index + 1, samples, counts, selected,batches,budget)) return true;
+            counts.set(i, counts.get(i) + batches);
         }
         selected[index] = -1;
         return false;
@@ -506,6 +493,9 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
 
     @Override public void clicked(int slotId, int button, ClickType type, Player player) {
         if (!(player instanceof ServerPlayer server)) return;
+        if (slotId >= 0 && slotId < CelestialRepository.TYPES && lastRepositoryRevision != CelestialRepository.revision(server)) {
+            refresh(server); return;
+        }
         if (slotId >= CelestialRepository.TYPES && slotId < CelestialRepository.TYPES + 12) {
             if (slotId < CelestialRepository.TYPES + 10 && craftEnabled == 0) return;
             if (slotId >= CelestialRepository.TYPES + 10 && repairEnabled == 0) return;
@@ -545,12 +535,12 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             ItemStack hand = server.getMainHandItem();
             int moved = CelestialRepository.insertPage(server, activePage, hand);
             if (moved > 0) hand.shrink(moved);
-        } else if (type == ClickType.PICKUP && button == 0 && !showingVariants() && groupVariants[slotId] > 1) {
+        } else if (((type == ClickType.PICKUP && button == 0)||type == ClickType.QUICK_MOVE) && !showingVariants() && groupVariants[slotId] > 1) {
             // A collapsed multi-variant group opens instead of withdrawing a random variant.
             clickMenuButton(server, 100 + slotId);
             return;
         } else if ((type == ClickType.PICKUP && button == 0) || type == ClickType.QUICK_MOVE) {
-            ItemStack withdrawn = CelestialRepository.extractGroupVariant(server, visiblePhysicalPage[slotId], visiblePhysicalIndex[slotId], visibleVariantIndex[slotId], 64);
+            ItemStack withdrawn = CelestialRepository.extractGroupVariant(server, visiblePhysicalPage[slotId], visiblePhysicalIndex[slotId], visibleVariantIndex[slotId], type == ClickType.QUICK_MOVE ? display.getItem(slotId).getMaxStackSize() : 1);
             if (!withdrawn.isEmpty()) {
                 server.getInventory().add(withdrawn);
                 if (!withdrawn.isEmpty()) server.drop(withdrawn, false);

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_waxed_exposed_cut_copper_vertical_stairs"
+    }
+  ],
+  "result": {
+    "id": "minecraft:waxed_exposed_cut_copper_stairs",
+    "count": 1
+  }
+}

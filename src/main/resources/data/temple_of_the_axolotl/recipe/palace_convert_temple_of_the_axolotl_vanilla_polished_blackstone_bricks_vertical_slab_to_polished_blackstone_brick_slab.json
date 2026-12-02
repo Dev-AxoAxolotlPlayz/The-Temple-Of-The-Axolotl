@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_polished_blackstone_bricks_vertical_slab"
+    }
+  ],
+  "result": {
+    "id": "minecraft:polished_blackstone_brick_slab",
+    "count": 1
+  }
+}

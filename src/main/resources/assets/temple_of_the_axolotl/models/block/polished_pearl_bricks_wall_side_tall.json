@@ -4,8 +4,7 @@
   "ambientocclusion": true,
   "textures": {
     "particle": "temple_of_the_axolotl:block/polished_pearl_bricks",
-    "all": "temple_of_the_axolotl:block/polished_pearl_bricks",
-    "emissive": "temple_of_the_axolotl:block/polished_pearl_bricks_emissive"
+    "all": "temple_of_the_axolotl:block/polished_pearl_bricks"
   },
   "elements": [
     {
@@ -76,108 +75,6 @@
           ],
           "texture": "#all",
           "cullface": "down"
-        }
-      }
-    },
-    {
-      "from": [
-        4.982,
-        -0.018,
-        -0.018
-      ],
-      "to": [
-        11.018,
-        16.018,
-        8.018
-      ],
-      "shade": false,
-      "faces": {
-        "north": {
-          "uv": [
-            5,
-            0,
-            11,
-            16
-          ],
-          "texture": "#emissive",
-          "cullface": "north",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
-        },
-        "south": {
-          "uv": [
-            5,
-            0,
-            11,
-            16
-          ],
-          "texture": "#emissive",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            8,
-            16
-          ],
-          "texture": "#emissive",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
-        },
-        "east": {
-          "uv": [
-            8,
-            0,
-            16,
-            16
-          ],
-          "texture": "#emissive",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
-        },
-        "up": {
-          "uv": [
-            5,
-            0,
-            11,
-            8
-          ],
-          "texture": "#emissive",
-          "cullface": "up",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
-        },
-        "down": {
-          "uv": [
-            5,
-            8,
-            11,
-            16
-          ],
-          "texture": "#emissive",
-          "cullface": "down",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15,
-            "ambient_occlusion": false
-          }
         }
       }
     }

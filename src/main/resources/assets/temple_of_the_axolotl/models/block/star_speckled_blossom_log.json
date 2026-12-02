@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/star_speckled_blossom_log",
+    "end": "temple_of_the_axolotl:block/star_speckled_blossom_log_top"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_end_stone_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_end_stone_vertical_slab",
+    "count": 1
+  }
+}

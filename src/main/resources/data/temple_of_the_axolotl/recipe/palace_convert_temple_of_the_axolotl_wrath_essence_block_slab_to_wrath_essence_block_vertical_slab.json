@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:wrath_essence_block_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:wrath_essence_block_vertical_slab",
+    "count": 1
+  }
+}

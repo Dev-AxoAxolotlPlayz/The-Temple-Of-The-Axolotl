@@ -28,11 +28,13 @@ public record InventoryStorageOpenPayload(int destination) implements CustomPack
                     context.enqueueWork(() -> {
                         if (!(context.player() instanceof ServerPlayer player)) return;
                         if (packet.destination() == 0) {
+                            com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,3);
                             player.openMenu(new SimpleMenuProvider((id, inv, who) ->
                                     new CelestialRepositoryMenu(id, inv), Component.literal("Celestial Repository")));
                         } else if (packet.destination() == 1) {
                             TempleRewardMenus.open(player);
                         } else if (packet.destination() == 2) {
+                            com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,5);
                             TempleHudModules.open(player);
                         } else if (packet.destination() == 4 &&
                                 com.devaxo.templeoftheaxolotl.entity.ClucklesRegistry.get(player.serverLevel()).has(player.getUUID())) {

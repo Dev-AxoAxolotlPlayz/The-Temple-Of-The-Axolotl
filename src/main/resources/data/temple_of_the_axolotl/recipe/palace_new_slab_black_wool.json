@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_black_wool_slab",
+    "count": 2
+  }
+}

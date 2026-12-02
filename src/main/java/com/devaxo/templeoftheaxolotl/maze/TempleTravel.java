@@ -256,7 +256,7 @@ public final class TempleTravel {
         return dungeon.players().stream().noneMatch(p -> p.getTags().contains(TempleDimensionManager.IN_TEMPLE_TAG));
     }
 
-    /** Seal the portals immediately, then run the same deep-clean worker as /templefullreset. */
+    /** Seal the portals immediately, then run the same deep-clean worker as /tota dev templefullreset. */
     private static void sealSessionPortals(MinecraftServer server) {
         TemplePortalRegistry registry = TemplePortalRegistry.get(server.overworld());
         for (BlockPos portal : Set.copyOf(SESSION_PORTALS)) {
@@ -305,7 +305,7 @@ public final class TempleTravel {
 
     @SubscribeEvent
     public void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("tota_devportal")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("portal")
                 .requires(source -> source.hasPermission(2))
                 .executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
@@ -358,7 +358,7 @@ public final class TempleTravel {
                     ctx.getSource().sendSuccess(() -> Component.literal("Reusable test portal ready at " + created.toShortString()), false);
                     return 1;
                 }));
-        event.getDispatcher().register(Commands.literal("templeexit")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("templeexit")
                 .requires(source -> source.hasPermission(2)) // temporary developer test command
                 .executes(context -> {
                     ServerPlayer player = context.getSource().getPlayerOrException();

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_iron_block_stairs",
+    "count": 1
+  }
+}

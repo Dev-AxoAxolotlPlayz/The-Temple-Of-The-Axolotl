@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "operator": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

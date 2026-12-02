@@ -20,8 +20,8 @@ public final class EldritchWipe {
     private static Path marker(MinecraftServer s){return s.getWorldPath(LevelResource.ROOT).resolve("tota_eldritch_wipe.pending");}
     public static boolean pending(MinecraftServer s){return Files.isRegularFile(marker(s));}
     @SubscribeEvent public static void commands(RegisterCommandsEvent e){
-        e.getDispatcher().register(Commands.literal("tota_dev").requires(s->s.hasPermission(2)).then(Commands.literal("eldritchwaters").then(Commands.literal("wipe")
-            .executes(c->{c.getSource().sendFailure(Component.literal("Back up the world. Use /tota_dev eldritchwaters wipe confirm, then close the world or stop the server."));return 0;})
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(e,Commands.literal("tota_dev").requires(s->s.hasPermission(2)).then(Commands.literal("eldritchwaters").then(Commands.literal("wipe")
+            .executes(c->{c.getSource().sendFailure(Component.literal("Back up the world. Use /tota dev eldritchwaters wipe confirm, then close the world or stop the server."));return 0;})
             .then(Commands.literal("confirm").executes(c->{
                 var src=c.getSource();var server=src.getServer();var level=server.getLevel(EldritchWatersPortalBlock.DIMENSION);
                 if(level==null)return 0;

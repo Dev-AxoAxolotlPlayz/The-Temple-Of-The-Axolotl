@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "minecraft:block/cracked_nether_bricks",
+    "top": "minecraft:block/cracked_nether_bricks",
+    "bottom": "minecraft:block/cracked_nether_bricks",
+    "particle": "minecraft:block/cracked_nether_bricks"
+  }
+}

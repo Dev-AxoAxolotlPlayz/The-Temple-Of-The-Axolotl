@@ -25,12 +25,12 @@ public final class PearlVillageStructure extends Structure {
             if(floor<15 || floor>35) return Optional.empty(); // deep, submerged ocean only
             y=floor+14; // exact Watergate controller Y
         } else {
-            long hash=(long)x*341873128712L^(long)z*132897987541L;
+            long hash=(long)x*341873128712L^(long)z*132897987541L^context.seed();
             y=145+(int)(Math.floorMod(hash>>>9,17));
         }
         BlockPos locator=new BlockPos(x, variant==2 ? y : y+11, z); // Ruins: Watergate. Villages: pearl sphere center.
         return Optional.of(new GenerationStub(locator,builder->{
-            Random random=new Random((long)x*132897987541L^(long)z*341873128712L^0xABCD9811);
+            Random random=new Random((long)x*132897987541L^(long)z*341873128712L^0xABCD9811L^(variant==2?0L:context.seed()));
             int total=5+random.nextInt(6);
             int[][] slots={{0,0},{2,0},{-2,0},{0,2},{0,-2},{2,2},{-2,2},{2,-2},{-2,-2},{4,0}};
             for(int i=0;i<total;i++){

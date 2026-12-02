@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "temple_of_the_axolotl:vanilla_brown_wool_vertical_slab"
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:set_count",
+          "count": 2,
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "temple_of_the_axolotl:vanilla_brown_wool_vertical_slab",
+              "properties": {
+                "double": "true"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

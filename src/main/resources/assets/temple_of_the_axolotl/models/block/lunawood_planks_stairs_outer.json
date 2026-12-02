@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/lunawood_planks",
+    "top": "temple_of_the_axolotl:block/lunawood_planks",
+    "bottom": "temple_of_the_axolotl:block/lunawood_planks",
+    "particle": "temple_of_the_axolotl:block/lunawood_planks"
+  }
+}

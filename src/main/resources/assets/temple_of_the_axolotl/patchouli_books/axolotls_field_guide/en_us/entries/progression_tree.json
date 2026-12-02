@@ -1,0 +1,14 @@
+{
+  "name": "Temple Progression",
+  "category": "temple_of_the_axolotl:accessibility",
+  "icon": "minecraft:experience_bottle",
+  "pages": [
+    {
+      "type": "temple_of_the_axolotl:quest_controls"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Follow your journey through the Temple. Quests complete automatically; rewards are granted once. You can also open the tree with /tota quests."
+    }
+  ]
+}

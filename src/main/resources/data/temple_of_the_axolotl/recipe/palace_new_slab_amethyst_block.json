@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:vanilla_amethyst_block_slab",
+    "count": 2
+  }
+}

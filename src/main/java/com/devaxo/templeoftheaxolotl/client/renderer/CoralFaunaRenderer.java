@@ -10,7 +10,7 @@ import software.bernie.geckolib.renderer.GeoBlockRenderer;
 public final class CoralFaunaRenderer extends GeoBlockRenderer<CoralFaunaBlockEntity> {
     public CoralFaunaRenderer(BlockEntityRendererProvider.Context context){super(new CoralFaunaModel());}
     @Override public void render(CoralFaunaBlockEntity e,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        super.render(e,partial,pose,buffers,0x00F000F0,overlay);
+        super.render(e,partial,pose,buffers,e.lunar()?light:0x00F000F0,overlay);
     }
     @Override public boolean shouldRenderOffScreen(CoralFaunaBlockEntity e){return false;}
     @Override public AABB getRenderBoundingBox(CoralFaunaBlockEntity e){

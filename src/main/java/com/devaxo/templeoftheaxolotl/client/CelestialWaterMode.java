@@ -31,7 +31,7 @@ public final class CelestialWaterMode {
         return Boolean.parseBoolean(p.getProperty("celestialWater", "false"));
     }
 
-    private static void set(boolean value) {
+    public static void set(boolean value) {
         enabled = value;
         Properties p = new Properties();
         p.setProperty("celestialWater", Boolean.toString(value));
@@ -46,15 +46,19 @@ public final class CelestialWaterMode {
 
     @SubscribeEvent
     public static void commands(RegisterClientCommandsEvent event) {
-        event.getDispatcher().register(literal("tota")
-            .then(literal("celestialwater")
-                .then(literal("enable").executes(ctx -> { set(true); say("Celestial water enabled"); return 1; }))
-                .then(literal("disable").executes(ctx -> { set(false); say("Celestial water disabled"); return 1; }))
-                .then(literal("status").executes(ctx -> { say("Celestial water: " + (enabled ? "enabled" : "disabled")); return 1; })))
-            .then(literal("celestialskies")
-                .then(literal("enable").executes(ctx -> { CelestialAuroraMode.set(true); say("Auroras enabled"); return 1; }))
-                .then(literal("disable").executes(ctx -> { CelestialAuroraMode.set(false); say("Auroras disabled (moon, stars and clouds unchanged)"); return 1; }))
-                .then(literal("status").executes(ctx -> { say("Auroras: " + (CelestialAuroraMode.enabled() ? "enabled" : "disabled")); return 1; }))));
+        var access=literal("accessibility");
+        access.then(literal("celestialwaters")
+            .then(literal("enable").executes(ctx->{set(true);say("Celestial water enabled");return 1;}))
+            .then(literal("disable").executes(ctx->{set(false);say("Celestial water disabled");return 1;}))
+            .then(literal("status").executes(ctx->{say("Celestial water: "+enabled());return 1;}))
+            .then(net.minecraft.commands.Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx->{set(com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx,"enabled"));return 1;})));
+        access.then(literal("celestialskies")
+            .then(literal("enable").executes(ctx->{CelestialAuroraMode.set(true);say("Auroras enabled");return 1;}))
+            .then(literal("disable").executes(ctx->{CelestialAuroraMode.set(false);say("Auroras disabled");return 1;}))
+            .then(literal("status").executes(ctx->{say("Auroras: "+CelestialAuroraMode.enabled());return 1;}))
+            .then(net.minecraft.commands.Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx->{CelestialAuroraMode.set(com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx,"enabled"));return 1;})));
+        access.then(literal("firstPersonModel").then(net.minecraft.commands.Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx->{FirstPersonModelMode.set(com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx,"enabled"));return 1;})));
+        event.getDispatcher().register(literal("tota").then(access));
     }
     private static void say(String message) {
         Minecraft mc = Minecraft.getInstance();

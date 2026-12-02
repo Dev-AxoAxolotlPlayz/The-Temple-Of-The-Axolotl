@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:above_all_essence_bricks_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:above_all_essence_bricks_vertical_slab",
+    "count": 1
+  }
+}

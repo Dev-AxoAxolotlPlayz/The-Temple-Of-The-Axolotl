@@ -513,7 +513,7 @@ public class AxolotlAbsoluteEntity extends TamableAnimal
             this.fallDistance = 0;
             // A collision with the ground usually clamps vertical velocity to zero.
             // Checking for negative Y velocity misses that landing and leaves flight active.
-            if (this.onGround()) {
+            if (this.onGround() || (this.verticalCollisionBelow && this.getDeltaMovement().y <= 0.0D)) {
                 riderFlight = false;
                 this.entityData.set(RIDER_FLYING, false);
                 finishLanding();

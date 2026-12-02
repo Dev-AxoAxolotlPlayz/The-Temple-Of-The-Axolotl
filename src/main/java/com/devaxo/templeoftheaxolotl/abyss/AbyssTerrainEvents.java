@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 
-/** Experimental, deterministic post-load Abyss geology. Existing painted chunks require /tota abyss reset. */
+/** Experimental, deterministic post-load Abyss geology. Existing painted chunks require /tota dev abyss reset. */
 public final class AbyssTerrainEvents {
     private static final String[] BIOMES = {"abyssal_seafloor", "abyssal_sandbars", "abyssal_ravines", "abyssal_plateaus", "abyssal_coral_shelves", "abyssal_kelp_seas",
             "jellyfish_fields", "coral_bloom_isles", "bubble_groves", "atlantis_gardens"};
@@ -56,13 +56,60 @@ public final class AbyssTerrainEvents {
     // Chunk section writes bypass Level#setBlock; resend completed terrain to nearby clients.
     private final Map<Long, Long> pendingClientResync = new HashMap<>();
 
+    // Server lifetime seed, installed before level/chunk construction. No client seed state.
+    private static volatile long generationSeed;
+    private static volatile double phaseX,phaseZ;
+    @SubscribeEvent public void onServerAboutToStart(net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) {
+        generationSeed=event.getServer().getWorldData().worldGenOptions().seed() ^ 0x23A8B55D96F021CL;
+        phaseX=(hash(7,11,503)-.5)*18000.0;
+        phaseZ=(hash(19,23,601)-.5)*18000.0;
+        pending.clear();queued.clear();scanPending.clear();scanQueued.clear();vents.clear();activePlumes.clear();pendingClientResync.clear();lastNearbyScan=0;lastVentScan=0;
+        activePainter=this;
+    }
+    private record PaintPlan(int x,int z,byte[] cells) {
+        int get(int wx,int wz,int kind) {
+            int lx=wx-x,lz=wz-z;
+            if(lx<0||lx>=16||lz<0||lz>=16)return Integer.MIN_VALUE;
+            return Byte.toUnsignedInt(cells[(lx*16+lz)*4+kind]);
+        }
+    }
+    private static final ThreadLocal<PaintPlan> PLAN=new ThreadLocal<>();
+    private static int cached(int x,int z,int kind){PaintPlan plan=PLAN.get();return plan==null?Integer.MIN_VALUE:plan.get(x,z,kind);}
+    // Cache only procedural instructions; the dimension wipe never touches this folder.
+    private static PaintPlan loadPlan(ServerLevel level,ChunkPos cp) {
+        Path folder=level.getServer().getWorldPath(LevelResource.ROOT).resolve("tota_generation_cache").resolve("ethereal_abyss_v1_"+Long.toUnsignedString(generationSeed,16));
+        Path file=folder.resolve(cp.x+"_"+cp.z+".plan");
+        if(Files.isRegularFile(file))try{
+            byte[] bytes=Files.readAllBytes(file);
+            if(bytes.length==1032){
+                var buffer=java.nio.ByteBuffer.wrap(bytes);long checksum=buffer.getLong();byte[] data=new byte[1024];buffer.get(data);
+                java.util.zip.CRC32 crc=new java.util.zip.CRC32();crc.update(data);
+                if(crc.getValue()==checksum)return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
+            }
+        }catch(IOException ignored){ }
+        byte[] data=new byte[1024];
+        for(int lx=0;lx<16;lx++)for(int lz=0;lz<16;lz++){
+            int x=cp.getMinBlockX()+lx,z=cp.getMinBlockZ()+lz,i=(lx*16+lz)*4;
+            data[i]=(byte)biomeIndex(x,z);data[i+1]=(byte)upperBiomeIndex(x,z);
+            data[i+2]=(byte)(floor(x,z)+64);data[i+3]=(byte)(upperSeafloorTop(x,z)-100);
+        }
+        try{
+            Files.createDirectories(folder);java.util.zip.CRC32 crc=new java.util.zip.CRC32();crc.update(data);
+            byte[] bytes=java.nio.ByteBuffer.allocate(1032).putLong(crc.getValue()).put(data).array();
+            Path tmp=Files.createTempFile(folder,"plan-",".tmp");
+            try{Files.write(tmp,bytes);Files.move(tmp,file,java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
+            finally{Files.deleteIfExists(tmp);}
+        }catch(IOException ex){TempleOfTheAxolotl.LOGGER.warn("Abyss plan cache write failed for {}",cp,ex);}
+        return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
+    }
     public static double hash(int x, int z, long salt) {
-        long h = ((long)x * 341873128712L) ^ ((long)z * 132897987541L) ^ salt;
+        long h = ((long)x * 341873128712L) ^ ((long)z * 132897987541L) ^ salt ^ generationSeed;
         h ^= h >>> 33; h *= 0xff51afd7ed558ccdL; h ^= h >>> 33;
         h *= 0xc4ceb9fe1a85ec53L; h ^= h >>> 33;
         return ((h >>> 11) & ((1L << 53)-1)) / (double)(1L << 53);
     }
     private static double wave(double x, double z, double scale, double phase) {
+        x+=phaseX;z+=phaseZ;
         return Math.sin(x*scale + Math.sin(z*scale*.72+phase)*1.4 + phase)
              * Math.cos(z*scale*.73 - Math.sin(x*scale*.6)*.8);
     }
@@ -74,6 +121,7 @@ public final class AbyssTerrainEvents {
         return t*t*(3-2*t);
     }
     public static int biomeIndex(int x, int z) {
+        int cached=cached(x,z,0);if(cached!=Integer.MIN_VALUE)return cached+0;
         double v = field(x,z) + .23*wave(x,z,.006,3.2);
         if (v > .53) return 3;
         if (v > .28) return 4;
@@ -84,6 +132,7 @@ public final class AbyssTerrainEvents {
     }
     /** Smaller horizontal biome patches for the new continental shelf, independent of deep painting. */
     public static int upperBiomeIndex(int x, int z) {
+        int cached=cached(x,z,1);if(cached!=Integer.MIN_VALUE)return cached+0;
         // Wide thematic districts with local rocky/kelp pockets, rather than
         // assigning an unrelated biome to every few blocks.
         double district = .70 * wave(x,z,.011,2.14) + .30 * wave(x,z,.019,3.87);
@@ -104,6 +153,7 @@ public final class AbyssTerrainEvents {
      * its surface exposed. There are no floating cliff-side shell bottoms.
      */
     public static int upperSeafloorTop(int x, int z) {
+        int cached=cached(x,z,3);if(cached!=Integer.MIN_VALUE)return cached+100;
         double rolling = 2.6 * wave(x,z,.013,2.3) + 1.7 * wave(x,z,.031,1.2)
                 + .7 * wave(x,z,.075,1.4);
         double shelfSignal = .7 * wave(x,z,.043,1.33) + .3 * wave(x,z,.082,2.62);
@@ -143,6 +193,7 @@ public final class AbyssTerrainEvents {
         };
     }
     public static int floor(int x, int z) {
+        int cached=cached(x,z,2);if(cached!=Integer.MIN_VALUE)return cached-64;
         double v = field(x,z) + .23*wave(x,z,.006,3.2);
         double sandbar = smooth(.06,.50,v);
         double ravine = 1.0-smooth(-.66,-.23,v);
@@ -404,6 +455,10 @@ public final class AbyssTerrainEvents {
 
     /** Upgrade the older shelf layer without rerunning village/chest/entity population. */
     private void repaintUpperOnly(ServerLevel level,LevelChunk chunk,ChunkPos cp) {
+        PLAN.set(loadPlan(level,cp));
+        try{repaintUpperOnlyWithPlan(level,chunk,cp);}finally{PLAN.remove();}
+    }
+    private void repaintUpperOnlyWithPlan(ServerLevel level,LevelChunk chunk,ChunkPos cp) {
         int[][] islandBases=floatingIslandProtection(chunk,cp);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
@@ -426,6 +481,10 @@ public final class AbyssTerrainEvents {
     }
 
     private void paint(ServerLevel level,LevelChunk chunk,ChunkPos cp) {
+        PLAN.set(loadPlan(level,cp));
+        try{paintWithPlan(level,chunk,cp);}finally{PLAN.remove();}
+    }
+    private void paintWithPlan(ServerLevel level,LevelChunk chunk,ChunkPos cp) {
         int[][] islandBases=floatingIslandProtection(chunk,cp);
         var registry=level.registryAccess().registryOrThrow(Registries.BIOME);
         @SuppressWarnings("unchecked") Holder<Biome>[] holders=new Holder[BIOMES.length];
@@ -594,7 +653,7 @@ public final class AbyssTerrainEvents {
         }
     }
     @SubscribeEvent public void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("tota").then(Commands.literal("abyss")
+        com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("tota").then(Commands.literal("abyss")
                 .then(Commands.literal("reset").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     var server = ctx.getSource().getServer();
                     ServerLevel abyss = server.getLevel(AbyssTrialEvents.ABYSS);

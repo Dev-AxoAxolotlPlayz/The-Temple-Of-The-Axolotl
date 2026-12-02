@@ -111,7 +111,14 @@ public final class CelestialSkies {
 
     public static void renderSky(Matrix4f skyViewMatrix, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || !CelestialWaterMode.enabled()) return;
+        if (mc.level == null || mc.player == null) return;
+        // Reuse this existing sky-pass registration for the Realm's always-visible
+        // starfield; do NOT change the original Overworld Cosmic Sky visuals.
+        if (mc.level.dimension().equals(com.devaxo.templeoftheaxolotl.cosmic.CosmicRealmEvents.REALM)) {
+            CosmicFirmament.draw(skyViewMatrix,partialTick);
+            return;
+        }
+        if (!CelestialWaterMode.enabled()) return;
         boolean end = mc.level.dimension() == Level.END;
         if (!end && mc.level.dimension() != Level.OVERWORLD) return;
         if (!mc.level.getEntitiesOfClass(BossWrathEntity.class,

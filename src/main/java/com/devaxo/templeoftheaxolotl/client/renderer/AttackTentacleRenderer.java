@@ -7,8 +7,7 @@ import net.minecraft.client.renderer.culling.Frustum;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class AttackTentacleRenderer extends GeoEntityRenderer<AttackTentacleEntity> {
-    public AttackTentacleRenderer(EntityRendererProvider.Context context) { super(context, new AttackTentacleModel());
-        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this)); }
+    public AttackTentacleRenderer(EntityRendererProvider.Context context) { super(context, new AttackTentacleModel()); }
     @Override public boolean shouldRender(AttackTentacleEntity entity, Frustum frustum, double x, double y, double z) {
         return frustum.isVisible(entity.getBoundingBox().inflate(12));
     }

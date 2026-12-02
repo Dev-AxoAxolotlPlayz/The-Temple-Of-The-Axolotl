@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:vanilla_red_sandstone_vertical_stairs"
+    }
+  ],
+  "result": {
+    "id": "minecraft:red_sandstone_stairs",
+    "count": 1
+  }
+}

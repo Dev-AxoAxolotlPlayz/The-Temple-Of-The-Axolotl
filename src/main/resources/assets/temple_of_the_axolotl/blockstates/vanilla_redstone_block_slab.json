@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "temple_of_the_axolotl:block/vanilla_redstone_block_slab"
+    },
+    "type=top": {
+      "model": "temple_of_the_axolotl:block/vanilla_redstone_block_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/redstone_block"
+    }
+  }
+}

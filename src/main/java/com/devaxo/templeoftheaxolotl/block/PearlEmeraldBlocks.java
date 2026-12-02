@@ -43,6 +43,9 @@ public final class PearlEmeraldBlocks {
     static { shapes("polished_pearl", POLISHED_PEARL, false); }
     public static final DeferredBlock<Block> POLISHED_PEARL_BRICKS = cube("polished_pearl_bricks", false);
     static { shapes("polished_pearl_bricks", POLISHED_PEARL_BRICKS, false); }
+    public static final DeferredBlock<Block> CHISELED_ABYSSAL_SANDSTONE = sandstoneCube("chiseled_abyssal_sandstone");
+    public static final DeferredBlock<Block> CHISELED_PEARL = cube("chiseled_pearl", false);
+    public static final DeferredBlock<Block> CHISELED_POLISHED_EMERALD = cube("chiseled_polished_emerald", true);
     public static final DeferredBlock<Block> POLISHED_EMERALD = cube("polished_emerald", true);
     static { shapes("polished_emerald", POLISHED_EMERALD, true); }
     public static final DeferredBlock<Block> POLISHED_EMERALD_BRICKS = cube("polished_emerald_bricks", true);
@@ -113,7 +116,12 @@ public final class PearlEmeraldBlocks {
     }
     private static void creative(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            for (var item : ITEMS_BY_ID.values()) e.accept(item.get());
+            for (var entry : ITEMS_BY_ID.entrySet()) {
+                // Only Chiseled Pearl lacks approved character artwork.
+                // Chiseled Polished Emerald now displays the Merolotl carving.
+                if (entry.getKey().equals("chiseled_pearl")) continue;
+                e.accept(entry.getValue().get());
+            }
         }
     }
 }

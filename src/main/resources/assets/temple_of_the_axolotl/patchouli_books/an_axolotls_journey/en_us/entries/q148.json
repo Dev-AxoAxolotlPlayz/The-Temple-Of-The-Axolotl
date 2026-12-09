@@ -1,0 +1,17 @@
+{
+  "name": "Axolotl Allfather... I dont feel so good...",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:potion",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Axolotl Allfather... I dont feel so good...",
+      "text": "Get the Bends right before the Fallen Wrath boss fight"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "148"
+    }
+  ]
+}

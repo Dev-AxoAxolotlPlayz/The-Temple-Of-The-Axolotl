@@ -1,0 +1,17 @@
+{
+  "name": "Your entire Reef, right at your flipper tips.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:oowoo_wireless_networking",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Your entire Reef, right at your flipper tips.",
+      "text": "Access your network remotely"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "146"
+    }
+  ]
+}

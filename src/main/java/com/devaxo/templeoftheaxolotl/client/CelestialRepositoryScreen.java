@@ -25,9 +25,10 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
     private net.minecraft.client.gui.components.Button variantBackButton;
     @Override protected void init() {
         super.init();
-        oxygenButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("O2"), b -> setOxygenPage(!oxygenPage)).bounds(leftPos+133,topPos+149,21,15).build());
+        oxygenButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("O2"), b -> setOxygenPage(!oxygenPage)).bounds(leftPos+133,topPos+165,21,15).build());
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> click(7))
-            .bounds(leftPos+135,topPos+108,16,20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Deposit Inventory"))).build());
+            .bounds(leftPos+135,topPos+124,16,20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Deposit Inventory"))).build());
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("F"),b->{setOxygenPage(false);click(25);}).bounds(leftPos+134,topPos+103,20,15).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Gluttonous Pantry"))).build());
         String[] filters = {"All", "Ore", "Equipment", "Mob Drop", "Other"};
         for (int i = 0; i < filters.length; i++) {
             final int filter = i;
@@ -36,9 +37,9 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(filters[i]))).build());
         }
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("<"), b -> { setOxygenPage(false); click(8); })
-            .bounds(leftPos + 133, topPos + 132, 10, 15).build());
+            .bounds(leftPos + 133, topPos + 148, 10, 15).build());
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(">"), b -> { setOxygenPage(false); click(1); })
-            .bounds(leftPos + 144, topPos + 132, 10, 15).build());
+            .bounds(leftPos + 144, topPos + 148, 10, 15).build());
         variantBackButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("BACK"), b -> click(9))
             .bounds(leftPos + 86, topPos + 171, 45, 15)
             .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return to grouped storage"))).build());
@@ -107,7 +108,7 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
         g.fill(leftPos + x, topPos + y, leftPos + x + 16, topPos + y + 16, 0xDB0B1129);
     }
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        String name = switch (menu.tier()) {
+        String name = menu.pantry()?"Gluttonous Pantry":switch (menu.tier()) {
             case 5 -> "Netherite Repository";
             case 4 -> "Diamond Repository";
             case 3 -> "Gold Repository";
@@ -125,10 +126,10 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
         menu.setOxygenView(oxygenPage);
         variantBackButton.visible = !oxygenPage && menu.showingVariants();
         super.render(g, mx, my, partialTick);
-        ModuleIcons.glyph(g,leftPos+135,topPos+110, "arrow");
+        ModuleIcons.glyph(g,leftPos+135,topPos+126, "arrow");
         for (int i = 0; i < 5; i++) {
             int x = leftPos + 134, y = topPos + 23 + i * 16;
-            boolean selected = !oxygenPage && menu.activeFilter() == i;
+            boolean selected = !oxygenPage && !menu.pantry() && menu.activeFilter() == i;
             if (selected) {
                 g.fill(x+1,y+1,x+19,y+14,0xFF275367);
                 g.fill(x+1,y+1,x+19,y+2,0xFF50E9EF);
@@ -145,15 +146,16 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             String label=pct+"%";g.drawString(font,label,x+16-font.width(label)/2,y+88,0xFF5BF5FF,false);
             return;
         }
+        g.flush();
         for (int i = 0; i < 56; i++) {
             int count = menu.quantity(i);
             if (count <= 0) continue;
             int x = leftPos + 8 + (i % 7) * 18;
             int y = topPos + 26 + (i / 7) * 18;
-            String label = count >= 1000 ? String.format("%.1fk", count / 1000.0) : Integer.toString(count);
+            String label = com.devaxo.templeoftheaxolotl.repository.CompactQuantity.format(count);
             g.pose().pushPose();
-            g.pose().translate(x + 17, y + 13, 250);
-            g.pose().scale(0.57f, 0.57f, 1);
+            g.pose().translate(x + 17, y + 13, 500);
+            float countScale=Math.min(.57f,15f/Math.max(1,font.width(label)));g.pose().scale(countScale, countScale, 1);
             g.drawString(font, label, -font.width(label), 0, 0xFFFFFFFF, true);
             g.pose().popPose();
             if (menu.variantCount(i) > 1)

@@ -1,0 +1,17 @@
+{
+  "name": "Who gave the noodle an engineering degree?",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:gill_knowledge_medal",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Who gave the noodle an engineering degree?",
+      "text": "Craft Gill Knowledge"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "165"
+    }
+  ]
+}

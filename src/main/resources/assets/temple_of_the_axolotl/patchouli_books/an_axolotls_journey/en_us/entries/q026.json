@@ -1,0 +1,17 @@
+{
+  "name": "Finally... This thing has a purpose.",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "minecraft:golden_pickaxe",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Finally... This thing has a purpose.",
+      "text": "Craft/gain a golden pickaxe"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "26"
+    }
+  ]
+}

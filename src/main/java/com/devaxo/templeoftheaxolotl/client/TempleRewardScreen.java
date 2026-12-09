@@ -51,14 +51,18 @@ public final class TempleRewardScreen extends AbstractContainerScreen<TempleRewa
         if(autoDeposit!=null){autoDeposit.visible=menu.worldPage();autoDeposit.active=menu.worldPage();autoDeposit.setMessage(Component.literal("Auto-deposit: "+(menu.autoDeposit()?"ON":"OFF")));}
         renderBackground(graphics, mouseX, mouseY, partialTick);
         super.render(graphics, mouseX, mouseY, partialTick);
-        if(menu.worldPage()){
+        {
+            graphics.flush();
             for(int i=0;i<54;i++){
-                long n=menu.quantity(i);if(n<=1)continue;
+                long n=menu.worldPage()?menu.quantity(i):menu.getSlot(i).getItem().getCount();if(n<=1)continue;
                 int x=leftPos+8+(i%9)*18,y=topPos+40+(i/9)*18;
                 String qty=n<1000?Long.toString(n):n<1000000?(n/1000)+"k":n<1000000000?(n/1000000)+"m":(n/1000000000)+"b";
-                graphics.pose().pushPose();graphics.pose().translate(x+16-font.width(qty)*.65,y+11,250);graphics.pose().scale(.65f,.65f,1);graphics.drawString(font,qty,0,0,0xFFFFFFFF,true);graphics.pose().popPose();
+                graphics.pose().pushPose();
+                if(menu.worldPage()){float scale=Math.min(.65f,13f/Math.max(1,font.width(qty)));graphics.pose().translate(x+16-font.width(qty)*scale,y+16-8*scale,500);graphics.pose().scale(scale,scale,1);}
+                else {qty=Long.toString(n);graphics.pose().translate(x+17-font.width(qty),y+9,500);}
+                graphics.drawString(font,qty,0,0,0xFFFFFFFF,true);graphics.pose().popPose();
             }
-            if(hoveredSlot!=null&&hoveredSlot.hasItem()){
+            if(menu.worldPage()&&hoveredSlot!=null&&hoveredSlot.hasItem()){
                 var lines=new java.util.ArrayList<net.minecraft.network.chat.Component>();
                 lines.add(hoveredSlot.getItem().getHoverName());lines.add(Component.literal("Stored: "+menu.quantity(hoveredSlot.getContainerSlot())));lines.add(Component.literal("Click: stack | Shift: fill inventory"));
                 graphics.renderComponentTooltip(font,lines,mouseX,mouseY);return;

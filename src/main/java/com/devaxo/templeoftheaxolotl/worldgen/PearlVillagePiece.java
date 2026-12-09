@@ -47,6 +47,7 @@ public final class PearlVillagePiece extends StructurePiece {
         AbyssMerfolkVillages.paintWorldgenIsland((pos,state)->{
             if(chunkBox.isInside(pos))level.setBlock(pos,com.devaxo.templeoftheaxolotl.abyss.AbyssWorldgenWaterlogging.wet(state),2);
         },x,y,z,central,x>>4,z>>4,variant==1,variant==2);
+        if(central&&variant!=2&&new java.util.Random(level.getSeed()^center.asLong()^0x6c6f726541627973L).nextDouble()<.40){var lore=center.above(13);if(chunkBox.isInside(lore)&&!level.getBlockState(lore).is(ModBlocks.BROKEN_ABYSSAL_LORE_BLOCK.get()))level.setBlock(lore,ModBlocks.ABYSSAL_LORE_BLOCK.get().defaultBlockState(),2);}
         if(variant==2){
             if(central){
                 // Central platform and Watergate controller are the /locate position.

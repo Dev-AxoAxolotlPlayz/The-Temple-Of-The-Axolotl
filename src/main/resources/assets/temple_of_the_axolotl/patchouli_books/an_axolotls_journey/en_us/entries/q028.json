@@ -1,0 +1,17 @@
+{
+  "name": "Huh? wasn't this pink before?",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:refined_axolite_dust",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Huh? wasn't this pink before?",
+      "text": "Process and get your first refined axolite dust"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "28"
+    }
+  ]
+}

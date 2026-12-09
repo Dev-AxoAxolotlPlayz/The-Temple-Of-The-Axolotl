@@ -17,6 +17,8 @@ public final class RingMiningMode {
     }
     public static boolean isMining(ItemStack stack) { return read(stack,MINING); }
     public static boolean isMining(ServerPlayer p) { return isMining(p.getMainHandItem()); }
+    public static int treeMode(ItemStack s){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();return n.contains("tota_tree_mode")?Math.max(0,Math.min(2,n.getInt("tota_tree_mode"))):1;}
+    public static void setTreeMode(ServerPlayer p,int mode){var s=p.getMainHandItem();if(!s.is(ModItems.RING_OF_THE_ONE.get())||mode<0||mode>2)return;var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt("tota_tree_mode",mode);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));p.getInventory().setChanged();}
     public static boolean sustainable(ServerPlayer p) { return read(p.getMainHandItem(),FARM); }
     public static void migrate(ServerPlayer p) {
         ItemStack stack=p.getMainHandItem();

@@ -1,0 +1,17 @@
+{
+  "name": "That's a nice noodle you have there... SSS— OH NO.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:creeper_sense_medal",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "That's a nice noodle you have there... SSS— OH NO.",
+      "text": "Craft Creeper Sense"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "155"
+    }
+  ]
+}

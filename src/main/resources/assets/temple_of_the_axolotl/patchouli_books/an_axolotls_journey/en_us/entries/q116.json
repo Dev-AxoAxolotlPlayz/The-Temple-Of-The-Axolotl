@@ -1,0 +1,17 @@
+{
+  "name": "a hug in a metal glowy thingie",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:shorkolotl_hull",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "a hug in a metal glowy thingie",
+      "text": "Craft a shorkolotl hull"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "116"
+    }
+  ]
+}

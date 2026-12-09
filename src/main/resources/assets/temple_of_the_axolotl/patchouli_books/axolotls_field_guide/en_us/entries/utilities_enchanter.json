@@ -1,0 +1,19 @@
+{
+  "name": "Celestial Enchanter",
+  "category": "temple_of_the_axolotl:utilities",
+  "icon": "temple_of_the_axolotl:celestial_enchanter",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Insert equipment, select compatible enchantments, and adjust individual levels. Preview the result and raw XP cost before committing. Treasure enchantments are supported."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Celestial Anvil remains responsible for breaking natural level limits and creating incompatibility overrides. Existing upgraded levels are preserved. Removing enchantments does not refund XP."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Upgrade to the Cosmic Enchanter at a Celestial Anvil: Celestial Key, Diamond Block catalyst and 20,000 raw XP. Cosmic enchantments are 20,000 raw XP per level."
+    }
+  ]
+}

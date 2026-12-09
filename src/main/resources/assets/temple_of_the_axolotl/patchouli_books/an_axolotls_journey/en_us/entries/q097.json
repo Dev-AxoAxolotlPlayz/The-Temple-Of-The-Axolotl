@@ -1,0 +1,17 @@
+{
+  "name": "Bougie foil",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:gold_paper",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bougie foil",
+      "text": "Make golden paper"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "97"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Beware of what goes bump in the dark...",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:abyss_pressure_gauge",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Beware of what goes bump in the dark...",
+      "text": "Descend into the Lower Abyss"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "120"
+    }
+  ]
+}

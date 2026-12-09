@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:abyssal_thermocline",
-    "temple_of_the_axolotl:flowing_abyssal_thermocline"
+    "temple_of_the_axolotl:flowing_abyssal_thermocline",
+    "temple_of_the_axolotl:styx_water",
+    "temple_of_the_axolotl:flowing_styx_water",
+    "temple_of_the_axolotl:ambrosia",
+    "temple_of_the_axolotl:flowing_ambrosia"
   ]
 }

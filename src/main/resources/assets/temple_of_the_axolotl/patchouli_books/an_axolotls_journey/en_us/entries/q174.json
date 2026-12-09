@@ -1,0 +1,17 @@
+{
+  "name": "There's something strange in your mining neighborhood.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "There's something strange in your mining neighborhood.",
+      "text": "Have a noodle be a Haunted Driller"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "174"
+    }
+  ]
+}

@@ -51,7 +51,7 @@ public final class AbyssPressureEvents {
 
         // 0-25 safe; 26-50 warning; >50 helmet zone; >75 submarine zone.
         // Small, frequent true-damage hits overwhelm ordinary regeneration.
-        if (pressure <= 50.0 || AbyssalGillsProtection.protects(player, pressure)) return;
+        if (pressure <= 50.0 || EnvironmentalProtection.pressureProtects(player,pressure) || AbyssalGillsProtection.protects(player, pressure)) return;
         boolean crushZone = pressure > 75.0;
         int intervalTicks = (crushZone ? 2 : 4) * (com.devaxo.templeoftheaxolotl.item.AxolitePlating.pieces(player)==4?4:1);
         if (player.tickCount % intervalTicks != 0) return;

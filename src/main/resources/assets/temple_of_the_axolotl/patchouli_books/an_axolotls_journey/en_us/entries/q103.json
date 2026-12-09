@@ -1,0 +1,17 @@
+{
+  "name": "The Power of Serenity",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:black_axolotl_trophy",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Power of Serenity",
+      "text": "Make a Black Axolotl Trophy"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "103"
+    }
+  ]
+}

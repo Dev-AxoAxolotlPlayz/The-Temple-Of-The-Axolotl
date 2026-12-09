@@ -4,6 +4,8 @@
   "package": "com.devaxo.templeoftheaxolotl.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "PromiseExperienceMixin",
+    "PromiseExperienceRepairInvoker",
     "RingDisplayTransformInvoker",
     "AxoliteSmithingMixin",
     "AxoliteArrowStackAccessor",
@@ -19,11 +21,27 @@
     "RepositoryAirMixin",
     "MegolotlProjectileQueryMixin",
     "BulkOreSmeltingMixin",
-    "RingHarvestLootMixin"
+    "RingHarvestLootMixin",
+    "QuestSmithingTakeMixin",
+    "SaltwaterRemainderMixin",
+    "AxoliteTridentCraftMixin",
+    "CampfireKelpDriveMixin",
+    "FurnaceRecipeXpAccessor",
+    "EnhancementNameMixin",
+    "U8ArmorRecipeMixin",
+    "LimboStructuresMixin",
+    "RelogRawHealthMixin",
+    "LimboGravestoneStonecuttingMixin",
+    "UnderworldFoodMixin",
+    "SpectreRandomPositionMixin",
+    "SpectreMovementMixin",
+    "SpectreMoveControlMixin",
+    "UnderworldFireBlockMixin",
+    "UnderworldLavaFluidMixin",
+    "RecallPacketGuardMixin",
+    "SpectralElderGuardianMixin"
   ],
   "client": [
-    "LiquidBlockRendererCelestialWaterMixin",
-    "WaterShaderCameraMixin",
     "NightVisionNoFlickerMixin",
     "AbyssPressureNoHurtCameraMixin",
     "ShorkolotlCameraDistanceMixin",
@@ -49,7 +67,12 @@
     "VulkanEssentialScreenshotFallbackMixin",
     "VulkanEssentialBrushExportMixin",
     "RainParticleDensityMixin",
-    "PromisePlayerPoseInvoker"
+    "PromisePlayerPoseInvoker",
+    "GuiGraphicsTooltipMixin",
+    "LimboPostEffectInvoker",
+    "SpectralLivingRendererMixin",
+    "SpectralRenderLayerMixin",
+    "RecallScreenGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

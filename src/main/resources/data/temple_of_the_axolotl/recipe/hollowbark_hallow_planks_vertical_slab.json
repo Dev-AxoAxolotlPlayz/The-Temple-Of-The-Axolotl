@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:hollowbark_hallow_slab"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:hollowbark_hallow_planks_vertical_slab",
+    "count": 1
+  }
+}

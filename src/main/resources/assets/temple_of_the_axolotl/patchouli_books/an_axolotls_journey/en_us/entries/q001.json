@@ -1,0 +1,17 @@
+{
+  "name": "A First Glance",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:axolotls_field_guide",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A First Glance",
+      "text": "Open the Field Guide for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "1"
+    }
+  ]
+}

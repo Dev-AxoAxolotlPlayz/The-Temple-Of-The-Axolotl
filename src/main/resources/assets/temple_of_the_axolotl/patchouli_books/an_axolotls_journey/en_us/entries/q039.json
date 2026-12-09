@@ -1,0 +1,17 @@
+{
+  "name": "\"HOW IS THIS EASY ANYONE?? HELLO?\"",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "minecraft:oak_door",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "\"HOW IS THIS EASY ANYONE?? HELLO?\"",
+      "text": "Successfully find the Shallows Exit and exit safely"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "39"
+    }
+  ]
+}

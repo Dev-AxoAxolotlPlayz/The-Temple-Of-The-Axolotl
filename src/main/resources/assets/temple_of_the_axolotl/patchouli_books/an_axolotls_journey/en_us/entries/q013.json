@@ -1,0 +1,17 @@
+{
+  "name": "Now you a noodle medic?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:heart_of_the_sea",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Now you a noodle medic?",
+      "text": "have an abyssal axolotl cure your bends"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "13"
+    }
+  ]
+}

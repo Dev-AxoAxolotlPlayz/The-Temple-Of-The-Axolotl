@@ -1,0 +1,17 @@
+{
+  "name": "Oh. this would have been handier for swimming",
+  "category": "temple_of_the_axolotl:chapter_06",
+  "icon": "temple_of_the_axolotl:abyss_pressure_gauge",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Oh. this would have been handier for swimming",
+      "text": "Obtain and equip a pressure gauge"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "70"
+    }
+  ]
+}

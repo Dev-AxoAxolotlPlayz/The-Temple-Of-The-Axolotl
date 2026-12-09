@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "temple_of_the_axolotl:block/weeping_willow_planks"
+  }
+}

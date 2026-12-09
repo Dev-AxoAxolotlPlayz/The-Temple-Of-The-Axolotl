@@ -1,0 +1,59 @@
+{
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "north": "temple_of_the_axolotl:block/soulwood_leaves",
+    "south": "temple_of_the_axolotl:block/soulwood_leaves",
+    "east": "temple_of_the_axolotl:block/soulwood_leaves",
+    "west": "temple_of_the_axolotl:block/soulwood_leaves",
+    "up": "temple_of_the_axolotl:block/soulwood_leaves",
+    "down": "temple_of_the_axolotl:block/soulwood_leaves",
+    "particle": "temple_of_the_axolotl:block/soulwood_leaves",
+    "glow_north": "temple_of_the_axolotl:block/soulwood_leaves_glow",
+    "glow_south": "temple_of_the_axolotl:block/soulwood_leaves_glow",
+    "glow_east": "temple_of_the_axolotl:block/soulwood_leaves_glow",
+    "glow_west": "temple_of_the_axolotl:block/soulwood_leaves_glow",
+    "glow_up": "temple_of_the_axolotl:block/soulwood_leaves_glow",
+    "glow_down": "temple_of_the_axolotl:block/soulwood_leaves_glow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

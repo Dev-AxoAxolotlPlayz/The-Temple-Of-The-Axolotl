@@ -96,7 +96,7 @@ public class RingCombatEvents {
                         .registryOrThrow(Registries.ENCHANTMENT)
                         .getHolderOrThrow(EVENT_HORIZON);
 
-        return EnchantmentHelper.getEnchantmentsForCrafting(ring).getLevel(enchantment) > 0;
+        return ring.getEnchantmentLevel(enchantment) > 0;
     }
 
     @SubscribeEvent

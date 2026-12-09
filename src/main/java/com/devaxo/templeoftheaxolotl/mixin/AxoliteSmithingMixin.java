@@ -91,7 +91,9 @@ public abstract class AxoliteSmithingMixin {
         ItemStack output = cir.getReturnValue();
         if (output.isEmpty()) return;
         // Preserve custom name, lore, enchants, trims, repair cost and compatible mod components.
+        var correctTool=output.get(DataComponents.TOOL);
         output.applyComponents(input.base().getComponentsPatch());
+        if(correctTool!=null)output.set(DataComponents.TOOL,correctTool);
         if (upgrade) {
             int oldMax = input.base().getMaxDamage();
             int newMax = output.getMaxDamage();
@@ -115,8 +117,9 @@ public abstract class AxoliteSmithingMixin {
         if (key != null) {
             final int enchantmentLevel = level;
             registry.get(key).ifPresent(enchant ->
-                    output.enchant(enchant, Math.max(enchantmentLevel, output.getEnchantmentLevel(enchant))));
+                    output.enchant(enchant, Math.max(enchantmentLevel, net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(output).getLevel(enchant))));
         }
+        if(!upgrade)com.devaxo.templeoftheaxolotl.event.BlessingOfTheSeasEvents.apply(output,registries);
         cir.setReturnValue(output);
     }
 }

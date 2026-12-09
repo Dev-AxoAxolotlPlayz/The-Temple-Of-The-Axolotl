@@ -1,0 +1,25 @@
+{
+  "description": {
+    "translate": "enchantment.temple_of_the_axolotl.kelp_wrap"
+  },
+  "supported_items": "#minecraft:enchantable/armor",
+  "weight": 1,
+  "max_level": 5,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 40,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "armor"
+  ],
+  "effects": {},
+  "exclusive_set": [
+    "minecraft:mending",
+    "temple_of_the_axolotl:blessing_of_the_seas"
+  ]
+}

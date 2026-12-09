@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/weapon",
+    "#minecraft:enchantable/trident",
+    "#minecraft:enchantable/bow",
+    "#minecraft:enchantable/crossbow",
+    "temple_of_the_axolotl:ring_of_the_one",
+    "temple_of_the_axolotl:axoluthus_promise"
+  ]
+}

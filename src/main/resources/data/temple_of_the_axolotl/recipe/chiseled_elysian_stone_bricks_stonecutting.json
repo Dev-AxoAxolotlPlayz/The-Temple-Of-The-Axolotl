@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:elysian_stone_bricks"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:chiseled_elysian_stone_bricks",
+    "count": 1
+  }
+}

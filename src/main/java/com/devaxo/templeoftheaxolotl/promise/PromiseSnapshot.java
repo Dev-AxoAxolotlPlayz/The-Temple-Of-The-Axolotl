@@ -2,7 +2,9 @@ package com.devaxo.templeoftheaxolotl.promise;
 import java.util.*;
 import net.minecraft.world.phys.Vec3;
 /** Immutable, client-readable snapshot; only the server assigns anchors. */
-public record PromiseSnapshot(boolean equipped, boolean mobility, boolean mining, boolean combat, int upgrade, List<Contact> contacts) {
+public record PromiseSnapshot(boolean equipped, boolean mobility, boolean mining, boolean combat, int upgrade, List<Contact> contacts,int recallTick) {
+    public PromiseSnapshot(boolean equipped,boolean mobility,boolean mining,boolean combat,int upgrade,List<Contact> contacts){this(equipped,mobility,mining,combat,upgrade,contacts,-1);}
+    public float recallBlend(int arm,float partial){int order=(arm%4)*2+(arm>=4?1:0);return recallTick<0?-1:Math.max(0,Math.min(1,(recallTick+partial-order*6)/6f));}
     /**
      * The mining pair (arms 1/5) joins combat when Combat is enabled and Mining
      * is disabled. Mobility may borrow these arms only when both modes are off.
@@ -14,6 +16,7 @@ public record PromiseSnapshot(boolean equipped, boolean mobility, boolean mining
     public boolean enabled(int arm) {
         // A free combat/locomotion chain may temporarily help with mining.
         // Its contact, not its fixed role toggle, makes it visually active.
+        if(recallTick>=0)return recallBlend(arm,0)<1;
         if (target(arm) != null) return true;
         return switch (arm % 4) {
             case 0 -> combat;

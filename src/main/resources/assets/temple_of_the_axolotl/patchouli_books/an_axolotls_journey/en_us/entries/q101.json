@@ -1,0 +1,17 @@
+{
+  "name": "Im gonna pack this to-go",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:dream_bento_box",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Im gonna pack this to-go",
+      "text": "Make a bento box (triggerable by either making Dream bento or oasis bento)"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "101"
+    }
+  ]
+}

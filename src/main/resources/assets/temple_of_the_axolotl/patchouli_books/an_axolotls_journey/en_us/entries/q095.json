@@ -1,0 +1,17 @@
+{
+  "name": "Hook, Line, and Crafter....",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:crane_hook",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Hook, Line, and Crafter....",
+      "text": "Make a crane hook"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "95"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WEB",
+    "NDN",
+    "GCG"
+  ],
+  "key": {
+    "W": {
+      "item": "temple_of_the_axolotl:white_axolotl_trophy"
+    },
+    "E": {
+      "item": "temple_of_the_axolotl:cosmic_essence"
+    },
+    "B": {
+      "item": "temple_of_the_axolotl:black_axolotl_trophy"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    },
+    "D": {
+      "item": "minecraft:bedrock"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "C": {
+      "item": "temple_of_the_axolotl:axolite_chestplate",
+      "type": "temple_of_the_axolotl:u8_armor"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:axolotl_chestplate",
+    "count": 1
+  }
+}

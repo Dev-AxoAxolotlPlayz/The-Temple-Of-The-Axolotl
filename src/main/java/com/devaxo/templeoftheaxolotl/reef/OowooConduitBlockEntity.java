@@ -172,6 +172,14 @@ public final class OowooConduitBlockEntity extends BlockEntity {
         }
         if (server.getGameTime() % 10L == 0L || conduit.lastGraph==null) conduit.updateNetwork(server);
         powered = conduit.isPowered();
+        if(powered && server.getGameTime()%20==0){
+            var owner=server.getServer().getPlayerList().getPlayer(conduit.activeOwnerId());
+            if(owner!=null){
+                com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,135);
+                if(conduit.connectedReefCount()>0)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,137);
+                if(conduit.activeNoodleHasHoming())com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,147);
+            }
+        }
         boolean physicallyDocked = seated != null;
         if (state.getValue(OowooConduitBlock.ACTIVE) != powered
                 || state.getValue(OowooConduitBlock.DOCKED) != physicallyDocked) {

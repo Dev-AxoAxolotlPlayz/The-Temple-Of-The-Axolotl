@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "temple_of_the_axolotl:weeping_willow_logs"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:weeping_willow_planks",
+    "count": 4
+  }
+}

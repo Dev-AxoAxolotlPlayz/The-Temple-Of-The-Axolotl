@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:polished_allfather_essence",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:polished_allfather_essence"
+  },
   "result": {
     "id": "temple_of_the_axolotl:polished_allfather_essence_stairs",
     "count": 1

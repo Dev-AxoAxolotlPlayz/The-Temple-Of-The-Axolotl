@@ -1,0 +1,17 @@
+{
+  "name": "Is Sandy home?",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:abyssal_watergate",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Is Sandy home?",
+      "text": "Find a sandy treedom"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "126"
+    }
+  ]
+}

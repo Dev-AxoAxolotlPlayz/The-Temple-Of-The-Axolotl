@@ -1,0 +1,17 @@
+{
+  "name": "Professor Noodle",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Professor Noodle",
+      "text": "Have a noodle with all 5 innates slots active"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "179"
+    }
+  ]
+}

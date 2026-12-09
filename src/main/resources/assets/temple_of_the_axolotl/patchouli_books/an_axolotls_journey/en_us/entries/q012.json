@@ -1,0 +1,17 @@
+{
+  "name": "Wait... does this mean i dont have to place it always?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:crafting_table",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait... does this mean i dont have to place it always?",
+      "text": "insert a crafting table into the hud and craft in the repository gui"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "12"
+    }
+  ]
+}

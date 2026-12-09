@@ -1,0 +1,17 @@
+{
+  "name": "Who's a Gud noodle?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:chest",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Who's a Gud noodle?",
+      "text": "Complete your first fetch"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "11"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "temple_of_the_axolotl:block/scorched_pressure_plate_up"
+    },
+    "powered=true": {
+      "model": "temple_of_the_axolotl:block/scorched_pressure_plate_down"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Auto-Target",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Axolite trident$(br2)Enables guided targeting of thrown trident attacks, subject to the equipment homing toggle."
+    }
+  ]
+}

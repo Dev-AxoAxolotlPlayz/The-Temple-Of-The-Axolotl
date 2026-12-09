@@ -1,0 +1,17 @@
+{
+  "name": "Star Blasting the Unbreakable",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:ring_of_the_one",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Star Blasting the Unbreakable",
+      "text": "Acquire Supernova on the Ring of the One"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "108"
+    }
+  ]
+}

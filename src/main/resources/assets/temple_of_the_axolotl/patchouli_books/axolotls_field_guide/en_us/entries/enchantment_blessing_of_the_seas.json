@@ -1,0 +1,12 @@
+{
+  "name": "Blessing of the Seas",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Eligible gear$(br2)Repairs equipped gear in water or rain. Underwater, repair can be redirected to other damaged enchanted equipment. Incompatible with Mending and Kelp Wrap."
+    }
+  ]
+}

@@ -22,7 +22,7 @@ public final class ShallowsPortalBlock extends Block {
     private void activate(Level level, Player player, BlockPos pos) {
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             if (exit) ShallowsExpedition.exit(sp);
-            else ShallowsExpedition.enter(sp, pos);
+            else { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,35); ShallowsExpedition.enter(sp, pos); }
         }
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,

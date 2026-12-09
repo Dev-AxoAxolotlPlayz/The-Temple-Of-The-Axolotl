@@ -1,0 +1,20 @@
+{
+  "name": "Quest Map",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "minecraft:map",
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "temple_of_the_axolotl:quest_index",
+      "group": "10",
+      "side": "0",
+      "offset": "0"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_index",
+      "group": "10",
+      "side": "1",
+      "offset": "15"
+    }
+  ]
+}

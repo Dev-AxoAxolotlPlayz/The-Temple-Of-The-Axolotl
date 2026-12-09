@@ -1,0 +1,17 @@
+{
+  "name": "The Industrial Revolution and its consequences for noodle society.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:oowoo_blast_furnace",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Industrial Revolution and its consequences for noodle society.",
+      "text": "Make an OowoO Blast Furnace"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "143"
+    }
+  ]
+}

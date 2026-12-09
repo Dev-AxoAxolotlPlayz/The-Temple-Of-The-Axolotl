@@ -1,0 +1,17 @@
+{
+  "name": "You're My Friend Now",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:axolotl_bucket",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "You're My Friend Now",
+      "text": "catch your first axolotl in a bucket"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "14"
+    }
+  ]
+}

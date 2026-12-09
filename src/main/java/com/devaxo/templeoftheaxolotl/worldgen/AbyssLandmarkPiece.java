@@ -65,6 +65,9 @@ public final class AbyssLandmarkPiece extends StructurePiece {
         if(kind==0)galleon(level,clip,x,y,z);
         else if(kind==1)submarine(level,clip,x,y,z);
         else dome(level,clip,x,y,z);
+        long seed=level.getSeed()^center.asLong()^0x6c6f726541627973L;
+        if(kind==2||new java.util.Random(seed).nextDouble()<.40){BlockPos lore=kind==2?center.offset(1,2,0):kind==0?center.offset(0,7,2):center.offset(-3,1,0);if(clip.isInside(lore)&&!level.getBlockState(lore).is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.BROKEN_ABYSSAL_LORE_BLOCK.get()))level.setBlock(lore,com.devaxo.templeoftheaxolotl.registry.ModBlocks.ABYSSAL_LORE_BLOCK.get().defaultBlockState(),2);}
+
     }
     private static void galleon(WorldGenLevel level,BoundingBox clip,int x,int y,int z) {
         boolean rotate=h(x,z,409)>.5;
@@ -172,5 +175,10 @@ public final class AbyssLandmarkPiece extends StructurePiece {
                 put(level,clip,x+dx,y+2,z+dz,h(x+dx,z+dz,934)<.5?
                   Blocks.DANDELION.defaultBlockState():Blocks.POPPY.defaultBlockState());
         }
+        BlockPos reward=new BlockPos(x+1,y+3,z);
+        if(clip.isInside(reward)){level.setBlock(reward,Blocks.CHEST.defaultBlockState(),2);
+            if(level.getBlockEntity(reward) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest)
+                chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","chests/treedome_watergate")),level.getSeed()^reward.asLong());}
+
     }
 }

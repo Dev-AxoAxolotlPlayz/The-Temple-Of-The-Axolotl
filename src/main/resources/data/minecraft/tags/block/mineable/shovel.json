@@ -2,6 +2,21 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:celestial_sand",
-    "temple_of_the_axolotl:cosmic_sand"
+    "temple_of_the_axolotl:cosmic_sand",
+    "temple_of_the_axolotl:forsaken_grass",
+    "temple_of_the_axolotl:forsaken_soil",
+    "temple_of_the_axolotl:asphodel_grass",
+    "temple_of_the_axolotl:asphodel_soil",
+    "temple_of_the_axolotl:anguished_grass",
+    "temple_of_the_axolotl:anguished_soil",
+    "temple_of_the_axolotl:scorched_grass",
+    "temple_of_the_axolotl:scorched_soil",
+    "temple_of_the_axolotl:elysian_grass",
+    "temple_of_the_axolotl:elysian_soil",
+    "temple_of_the_axolotl:forsaken_sand",
+    "temple_of_the_axolotl:asphodel_sand",
+    "temple_of_the_axolotl:anguished_sand",
+    "temple_of_the_axolotl:scorched_sand",
+    "temple_of_the_axolotl:elysian_sand"
   ]
 }

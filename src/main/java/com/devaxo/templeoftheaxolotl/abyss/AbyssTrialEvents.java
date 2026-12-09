@@ -78,6 +78,12 @@ public final class AbyssTrialEvents {
                 JukeboxBlockEntity jb = player.serverLevel().getBlockEntity(jukebox) instanceof JukeboxBlockEntity musicBox ? musicBox : null;
                 boolean keyPlaying = jb != null && jb.getSongPlayer().isPlaying()
                         && jb.getTheItem().is(ModItems.DISC_COSMIC_SEAS.get());
+                if(keyPlaying)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,73);
+                boolean underworldPlaying = jb != null && jb.getSongPlayer().isPlaying() && jb.getTheItem().is(ModItems.DISC_BENEATH_SURFACE.get());
+                if(underworldPlaying || (player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity ug && ug.portalMode()==4)) {
+                    if(player.serverLevel().getBlockEntity(pos) instanceof WatergateEntity ug){ug.setProgress(14,255);ug.tickVisuals(underworldPlaying?4:0,underworldPlaying,player.serverLevel().getGameTime());boolean open=underworldPlaying&&ug.isPortalLit();if(state.getValue(WatergateBlock.READY)!=open)player.serverLevel().setBlock(pos,state.setValue(WatergateBlock.READY,open),3);if(open&&insidePortal(player,pos,facing)&&cooldowns.getOrDefault(player.getUUID(),0L)<=ticks){var ul=server.getLevel(com.devaxo.templeoftheaxolotl.grave.LimboRecovery.DIMENSION);if(ul!=null&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.arrive(player,ul))cooldowns.put(player.getUUID(),ticks+80);}}
+                    continue;
+                }
                 boolean cosmicPlaying = jb != null && jb.getSongPlayer().isPlaying()
                         && jb.getTheItem().is(ModItems.DISC_OUT_OF_REACH.get());
                 boolean ragePlaying = jb != null && jb.getSongPlayer().isPlaying()
@@ -114,6 +120,7 @@ public final class AbyssTrialEvents {
                     } else if (player.teleportTo(abyss,.5,202,.5,java.util.Set.of(),player.getYRot(),player.getXRot())) {
                         cooldowns.put(player.getUUID(),ticks+80);
                         giveAnchor(player);
+                        com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,74);
                         // Existing entrance action-bar wording is intentionally unchanged.
                         player.displayClientMessage(Component.literal("The Cosmic and the Seas awaken the Ethereal Abyss."),true);
                     }

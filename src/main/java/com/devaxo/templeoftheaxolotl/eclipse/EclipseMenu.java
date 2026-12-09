@@ -83,7 +83,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
     public int displayedCost() { return (costHigh << 16) | costLow; }
 
     private boolean promiseRecipe() {
-        return altar != null && altar.offerings.getItem(0).getCount()==1 && ((altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLUTHUS_PROMISE.get()) && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.KRAKEN_LIMB.get())) || (altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.CELESTIAL_MAGNET.get()) && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.STARDUST.get())));
+        return altar != null && altar.offerings.getItem(0).getCount()==1 && ((altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.ABYSSAL_GILLS.get()) && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.JELLY_MEMBRANE.get())) || (altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLUTHUS_PROMISE.get()) && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.KRAKEN_LIMB.get())) || ((altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.CELESTIAL_MAGNET.get()) || altar.offerings.getItem(0).is(com.devaxo.templeoftheaxolotl.item.ModItems.RING_OF_THE_ONE.get())) && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.STARDUST.get())));
     }
     /** Stage 2: enchantment merging; other transmutation recipes follow in stage 3. */
     private ItemStack enchantResult() {
@@ -91,6 +91,9 @@ public final class EclipseMenu extends AbstractContainerMenu {
         ItemStack left = altar.offerings.getItem(0);
         ItemStack right = altar.offerings.getItem(1);
         if (left.isEmpty() || right.isEmpty()) return ItemStack.EMPTY;
+        if(com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.recipe(left,right))return com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.upgrade(left);
+        if(left.getCount()==1 && left.is(com.devaxo.templeoftheaxolotl.workstation.Workstations.ENCHANTER_ITEM.get()) && right.is(com.devaxo.templeoftheaxolotl.item.ModItems.CELESTIAL_KEY.get()))return new ItemStack(com.devaxo.templeoftheaxolotl.workstation.Workstations.COSMIC_ENCHANTER_ITEM.get());
+        if(com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgradeRecipe(left,right))return com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgrade(left);
         if (com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.recipe(left, right))
             return com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.upgrade(left);
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(left)>0 && right.is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLITE_PLATING.get())) return com.devaxo.templeoftheaxolotl.item.AxolitePlating.plated(left)?ItemStack.EMPTY:com.devaxo.templeoftheaxolotl.item.AxolitePlating.apply(left);
@@ -108,34 +111,15 @@ public final class EclipseMenu extends AbstractContainerMenu {
             if(out.has(DataComponents.CUSTOM_NAME)){var custom=out.get(DataComponents.CUSTOM_NAME);if(custom!=null){var name=custom.copy(); if(n>0 && custom.getString().endsWith(" U"+n)) name=net.minecraft.network.chat.Component.literal(custom.getString().substring(0,custom.getString().length()-(" U"+n).length())).withStyle(custom.getStyle()); out.set(DataComponents.CUSTOM_NAME,name.append(" U"+(n+1)));}}
             tag.putInt("promise_upgrade",n+1);out.set(DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));return out;
         }
-        ItemEnchantments source = EnchantmentHelper.getEnchantmentsForCrafting(right);
-        if (source.isEmpty()) return ItemStack.EMPTY;
-        ItemStack output = left.copy();
-        output.setCount(1);
-        ItemEnchantments.Mutable merged = new ItemEnchantments.Mutable(EnchantmentHelper.getEnchantmentsForCrafting(output));
-        boolean changed = false;
-        for (Holder<Enchantment> enchantment : source.keySet()) {
-            int existing = merged.getLevel(enchantment);
-            int incoming = source.getLevel(enchantment);
-            int max = enchantment.value().getMaxLevel() + 1;
-            int next = Math.min(max, existing == incoming ? incoming + 1 : Math.max(existing, incoming));
-            if (next <= existing) continue;
-            boolean fortune = enchantment.is(Enchantments.FORTUNE);
-            boolean silk = enchantment.is(Enchantments.SILK_TOUCH);
-            boolean opposite = merged.keySet().stream().anyMatch(h ->
-                    (fortune && h.is(Enchantments.SILK_TOUCH)) || (silk && h.is(Enchantments.FORTUNE)));
-            if (opposite) continue;
-            merged.set(enchantment, next);
-            changed = true;
-        }
-        if (!changed) return ItemStack.EMPTY;
-        EnchantmentHelper.setEnchantments(output, merged.toImmutable());
-        return output;
+        return EnchantmentTransmutation.merge(left,right).output();
     }
 
     private int ritualCost() {
         if (inscription) return inscriptionCost();
         if (enchantResult().isEmpty()) return 0;
+        if(com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.recipe(altar.offerings.getItem(0),altar.offerings.getItem(1)))return com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.COST[com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.tier(altar.offerings.getItem(0))];
+        if(enchantResult().is(com.devaxo.templeoftheaxolotl.workstation.Workstations.COSMIC_ENCHANTER_ITEM.get()))return 20000;
+        if(com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgradeRecipe(altar.offerings.getItem(0),altar.offerings.getItem(1)))return 1000;
         int cosmicOxygenCost = com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.cost(
                 altar.offerings.getItem(0), altar.offerings.getItem(1));
         if (cosmicOxygenCost > 0) return cosmicOxygenCost;
@@ -146,31 +130,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
         if (overdriveBaseXp > 0) return (overdriveBaseXp + 1) / 2;
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(altar.offerings.getItem(0))>0 && altar.offerings.getItem(1).is(com.devaxo.templeoftheaxolotl.item.ModItems.AXOLITE_PLATING.get())) return 0;
         if(promiseRecipe())return com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.COST[com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.level(altar.offerings.getItem(0))];
-        ItemStack left = altar.offerings.getItem(0);
-        ItemStack right = altar.offerings.getItem(1);
-        ItemEnchantments incoming = EnchantmentHelper.getEnchantmentsForCrafting(right);
-        ItemEnchantments current = EnchantmentHelper.getEnchantmentsForCrafting(left);
-        long levels = 0;
-        for (Holder<Enchantment> enchantment : incoming.keySet()) {
-            int old = current.getLevel(enchantment);
-            int in = incoming.getLevel(enchantment);
-            int next = Math.min(enchantment.value().getMaxLevel() + 1, old == in ? in + 1 : Math.max(old, in));
-            if (next <= old) continue;
-            boolean fortune = enchantment.is(Enchantments.FORTUNE);
-            boolean silk = enchantment.is(Enchantments.SILK_TOUCH);
-            boolean opposite = current.keySet().stream().anyMatch(h ->
-                    (fortune && h.is(Enchantments.SILK_TOUCH)) || (silk && h.is(Enchantments.FORTUNE)));
-            if (!opposite) levels += (long) enchantment.value().getAnvilCost() * next;
-        }
-        // Incorporate vanilla prior-work penalties (already measured in levels).
-        levels += (long) left.getOrDefault(net.minecraft.core.component.DataComponents.REPAIR_COST, 0)
-                + right.getOrDefault(net.minecraft.core.component.DataComponents.REPAIR_COST, 0);
-        levels = Math.max(1L, levels);
-        // Minecraft cumulative XP from level zero; 50% raw-point discount rounded up.
-        long raw = levels <= 16 ? levels * levels + 6 * levels
-                : levels <= 31 ? (5 * levels * levels - 81 * levels + 720) / 2
-                : (9 * levels * levels - 325 * levels + 4440) / 2;
-        return (int) Math.max(1, Math.min(Integer.MAX_VALUE, (raw + 1) / 2));
+        return EnchantmentTransmutation.merge(altar.offerings.getItem(0),altar.offerings.getItem(1)).xp();
     }
 
     private int inscriptionCost() {
@@ -257,7 +217,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
         }
         if (id == 3) { // Withdraw the entire temporary balance.
             int amount = sessionXp;
-            if (amount > 0) { sessionXp = 0; player.giveExperiencePoints(amount); broadcastChanges(); }
+            if (amount > 0) { sessionXp = 0; com.devaxo.templeoftheaxolotl.event.ProgressionEnchantments.transfer(player,amount); broadcastChanges(); }
             return true;
         }
         if (id == 4 && !inscription) {
@@ -274,6 +234,11 @@ public final class EclipseMenu extends AbstractContainerMenu {
             altar.offerings.removeItem(0, 1);
             altar.offerings.removeItem(1, 1);
             if(!promise && !cosmicOxygen) altar.offerings.removeItem(2, 1); // Oxygen only consumes its family-specific reagent.
+            if(promise || cosmicOxygen){
+                int tier=promise?com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.level(result):com.devaxo.templeoftheaxolotl.cosmic.CosmicOxygenUpgrade.tier(result);
+                if(tier==1)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(server,53);
+                if(tier==8)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(server,54);
+            }
             altar.setChanged();
             broadcastChanges();
             return true;
@@ -286,7 +251,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
             refunded = true;
             int refund = sessionXp;
             sessionXp = 0;
-            if (refund > 0) player.giveExperiencePoints(refund);
+            if (refund > 0) com.devaxo.templeoftheaxolotl.event.ProgressionEnchantments.transfer(player,refund);
         }
         super.removed(player);
     }

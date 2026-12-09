@@ -26,7 +26,7 @@ public final class TempleDeathProtection {
    p.setHealth(p.getMaxHealth());p.clearFire();p.fallDistance=0;p.setAirSupply(p.getMaxAirSupply());
    if(p.level().dimension().equals(ShallowsExpedition.DIMENSION))ShallowsExpedition.exit(p);
    else if(p.level().dimension().equals(OriginTempleState.DIMENSION))OriginTempleTravel.rescueExit(p);
-   else TempleTravel.exit(p);
+   else if(TempleTravel.exit(p))com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,68);
   }
   if(!temple(p))p.getPersistentData().remove(PENDING);
  }

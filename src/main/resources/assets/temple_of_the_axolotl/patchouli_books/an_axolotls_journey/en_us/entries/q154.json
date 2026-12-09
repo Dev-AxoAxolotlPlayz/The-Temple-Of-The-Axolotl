@@ -1,0 +1,17 @@
+{
+  "name": "My noodle's first extracurricular activity!",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "My noodle's first extracurricular activity!",
+      "text": "Craft your first Training Medal Innate"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "154"
+    }
+  ]
+}

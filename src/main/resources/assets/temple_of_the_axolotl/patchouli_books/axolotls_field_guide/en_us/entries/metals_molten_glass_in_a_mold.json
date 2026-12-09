@@ -6,10 +6,11 @@
     {
       "type": "patchouli:spotlight",
       "item": "temple_of_the_axolotl:molten_glass_in_a_mold",
-      "text": "Combine one Molten Sand (left slot) and one Glass Mold (right slot) in an anvil for 1 XP level. Cool the resulting mold in the Annealing Kiln to obtain a pressure-treated acrylic panel."
+      "text": "Combine one Molten Sand and one Glass Mold in a shapeless crafting recipe. No anvil or experience is required. Cool the resulting mold in the Annealing Kiln to obtain a pressure-treated acrylic panel."
     },
     {
-      "type": "temple_of_the_axolotl:glass_molding_anvil"
+      "type": "patchouli:crafting",
+      "recipe": "temple_of_the_axolotl:molten_glass_in_a_mold"
     },
     {
       "type": "temple_of_the_axolotl:kiln_cooling"

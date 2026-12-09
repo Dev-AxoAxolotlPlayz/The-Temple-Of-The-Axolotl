@@ -497,8 +497,10 @@ public class AxolotlAllfatherEntity extends TamableAnimal
             if (stepHeight != null && stepHeight.getBaseValue() != 1.0D) {
                 stepHeight.setBaseValue(1.0D);
             }
-            this.setYRot(rider.getYRot());
-            this.setYHeadRot(rider.getYRot());
+            this.getNavigation().stop();
+            this.setYRot(net.minecraft.util.Mth.rotLerp(.35f,this.getYRot(),rider.getYRot()));
+            this.setYBodyRot(this.getYRot());
+            this.setYHeadRot(this.getYRot());
             this.setXRot(rider.getXRot() * 0.5F);
             float forward = rider.zza;
             float sideways = rider.xxa;
@@ -558,16 +560,29 @@ public class AxolotlAllfatherEntity extends TamableAnimal
         // Seat follows the Skull's authored reference anchor. It uses the
         // same local-to-world vehicle transform as Above All, never a chased
         // global bone point (which makes the rider slide when looking around).
-        double localX = 1.1D / 16.0D * MODEL_SCALE;
-        double localZ = -19.20696D / 16.0D * MODEL_SCALE;
+        double t=flightTicks+partialTick;
+        double headAngle=switch(getFlightState()){
+            case TAKING_OFF -> interpolateRootY(t,0,0,5,0,10,-25,27.5,-25,30,10,32.5,0,45,0);
+            case FLYING -> interpolateRootY(t%35,0,0,8.334,-2.5,19.166,2.5,35,0);
+            case LANDING -> interpolateRootY(t,0,0,5,20,20,5,40,0,50,0);
+            default -> 0D;
+        };
+        double rootAngle=getFlightState()==LANDING?interpolateRootY(t,0,0,20,17.5,30,0,50,0):0D;
+        // Authored Head and root pivots from axolotl_allfather.geo.json; root translation is applied once below.
+        Vec3 seat=rotateSeatX(new Vec3(1.1,19.81224,-19.20696),new Vec3(.8,10.7754,-10.50696),headAngle);
+        seat=rotateSeatX(seat,new Vec3(.8825,15.5807,-8.0438),rootAngle);
+        double localX = seat.x / 16.0D * MODEL_SCALE;
+        double localZ = seat.z / 16.0D * MODEL_SCALE;
         double yaw = Math.toRadians(this.getYRot());
         double x = Math.cos(yaw) * localX - Math.sin(yaw) * localZ;
         double z = Math.sin(yaw) * localX + Math.cos(yaw) * localZ;
         // The model's root is raised 13 model pixels in the flying clip;
         // match the rider rather than leaving them buried inside the torso.
         double visualLift = flightRootLift() * MODEL_SCALE;
-        return new Vec3(x, (19.81224D / 16.0D + 0.32D) * MODEL_SCALE + visualLift, z);
+        return new Vec3(x, (seat.y / 16.0D + 0.32D) * MODEL_SCALE + visualLift, z);
     }
+
+    private static Vec3 rotateSeatX(Vec3 point,Vec3 pivot,double degrees){double a=Math.toRadians(degrees),y=point.y-pivot.y,z=point.z-pivot.z;return new Vec3(point.x,pivot.y+y*Math.cos(a)-z*Math.sin(a),pivot.z+y*Math.sin(a)+z*Math.cos(a));}
 
     private int riderLaunchPower;
     private boolean riderFlight;
@@ -616,6 +631,13 @@ public class AxolotlAllfatherEntity extends TamableAnimal
         // Also enforce for entities loaded from older saves.
         if (!this.isInvulnerable()) this.setInvulnerable(true);
         super.tick();
+        if (!level().isClientSide && com.devaxo.templeoftheaxolotl.underworld.ElysiumSanctuary.isProxy(this)) {
+            // Sanctuary flight has no owner escort, attacks or work goals. Keep native flight animation state.
+            if(getFlightState()==GROUNDED&&onGround()&&tickCount%240==0&&random.nextInt(3)==0){setFlightState(FLYING);setNoGravity(true);setDeltaMovement(getDeltaMovement().add(0,.20,0));}
+            else if(getFlightState()==FLYING){double floor=com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.surface(blockPosition().getX(),blockPosition().getZ())+1;double targetY=floor+8+3*Math.sin(tickCount/35.0);if(tickCount%240>170){targetY=floor+.3;if(getY()<=floor+.5){setFlightState(GROUNDED);setNoGravity(false);}}
+              if(getFlightState()==FLYING){double yaw=getYRot()+Math.sin(tickCount/27.0)*2;setYRot((float)yaw);double rad=Math.toRadians(yaw);setDeltaMovement(-Math.sin(rad)*.13,Math.max(-.16,Math.min(.16,(targetY-getY())*.08)),Math.cos(rad)*.13);}}
+            return;
+        }
         // Aquatic pitch follows actual swimming velocity, independently of aerial flight.
         // The mounted Allfather retains its rider-controlled pitch instead.
         if (this.isInWater() && this.getControllingPassenger() == null) {

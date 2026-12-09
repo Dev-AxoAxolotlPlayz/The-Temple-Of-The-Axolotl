@@ -460,6 +460,13 @@ public class AxolotlAbsoluteEntity extends TamableAnimal
         // Also enforce for entities loaded from older saves.
         if (!this.isInvulnerable()) this.setInvulnerable(true);
         super.tick();
+        if (!level().isClientSide && com.devaxo.templeoftheaxolotl.underworld.ElysiumSanctuary.isProxy(this)) {
+            // Sanctuary flight has no owner escort, attacks or work goals. Keep native flight animation state.
+            if(getFlightState()==GROUNDED&&onGround()&&tickCount%240==0&&random.nextInt(3)==0){setFlightState(FLYING);setNoGravity(true);setDeltaMovement(getDeltaMovement().add(0,.20,0));}
+            else if(getFlightState()==FLYING){double floor=com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.surface(blockPosition().getX(),blockPosition().getZ())+1;double targetY=floor+8+3*Math.sin(tickCount/35.0);if(tickCount%240>170){targetY=floor+.3;if(getY()<=floor+.5){setFlightState(GROUNDED);setNoGravity(false);}}
+              if(getFlightState()==FLYING){double yaw=getYRot()+Math.sin(tickCount/27.0)*2;setYRot((float)yaw);double rad=Math.toRadians(yaw);setDeltaMovement(-Math.sin(rad)*.13,Math.max(-.16,Math.min(.16,(targetY-getY())*.08)),Math.cos(rad)*.13);}}
+            return;
+        }
         // Aquatic pitch follows actual swimming velocity, independently of aerial flight.
         // The mounted Above All retains its rider-controlled pitch instead.
         if (this.isInWater() && this.getControllingPassenger() == null) {

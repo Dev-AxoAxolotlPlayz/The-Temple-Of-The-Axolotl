@@ -1,0 +1,17 @@
+{
+  "name": "The Treasure of the Seas",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_trident",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Treasure of the Seas",
+      "text": "Combine all three trident parts to craft the Axolite Trident"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "50"
+    }
+  ]
+}

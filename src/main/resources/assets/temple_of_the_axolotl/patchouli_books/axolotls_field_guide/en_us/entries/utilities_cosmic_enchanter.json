@@ -1,0 +1,11 @@
+{
+  "name": "Cosmic Enchanter",
+  "icon": "temple_of_the_axolotl:cosmic_enchanter",
+  "category": "temple_of_the_axolotl:utilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Celestial Anvil: Celestial Enchanter + Celestial Key + Diamond Block catalyst; 20,000 raw XP. Cosmic enchantments cost 20,000 raw XP per level."
+    }
+  ]
+}

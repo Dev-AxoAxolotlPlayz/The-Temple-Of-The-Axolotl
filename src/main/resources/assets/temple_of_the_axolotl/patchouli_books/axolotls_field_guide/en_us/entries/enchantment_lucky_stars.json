@@ -1,0 +1,12 @@
+{
+  "name": "Lucky Stars",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Ring of the One$(br2)Grants independent chances for extra mob loot rolls when defeating enemies."
+    }
+  ]
+}

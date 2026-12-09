@@ -1,0 +1,17 @@
+{
+  "name": "Now to find where to go..",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "temple_of_the_axolotl:temple_seeker",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Now to find where to go..",
+      "text": "Craft an Axolite Compass"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "59"
+    }
+  ]
+}

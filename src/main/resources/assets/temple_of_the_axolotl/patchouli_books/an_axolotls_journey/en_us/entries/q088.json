@@ -1,0 +1,17 @@
+{
+  "name": "Metal Sticks",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:metal_rod",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Metal Sticks",
+      "text": "Make some metal rods"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "88"
+    }
+  ]
+}

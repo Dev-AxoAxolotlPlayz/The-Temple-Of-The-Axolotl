@@ -1,0 +1,17 @@
+{
+  "name": "I beat you with one flipper behind my back!",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:nether_star",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "I beat you with one flipper behind my back!",
+      "text": "Defeat Fallen Wrath with the bends"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "149"
+    }
+  ]
+}

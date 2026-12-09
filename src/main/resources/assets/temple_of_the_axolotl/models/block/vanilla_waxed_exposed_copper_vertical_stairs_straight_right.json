@@ -2,10 +2,10 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "side": "minecraft:block/waxed_exposed_copper",
-    "top": "minecraft:block/waxed_exposed_copper",
-    "bottom": "minecraft:block/waxed_exposed_copper",
-    "particle": "minecraft:block/waxed_exposed_copper"
+    "side": "minecraft:block/exposed_copper",
+    "top": "minecraft:block/exposed_copper",
+    "bottom": "minecraft:block/exposed_copper",
+    "particle": "minecraft:block/exposed_copper"
   },
   "elements": [
     {

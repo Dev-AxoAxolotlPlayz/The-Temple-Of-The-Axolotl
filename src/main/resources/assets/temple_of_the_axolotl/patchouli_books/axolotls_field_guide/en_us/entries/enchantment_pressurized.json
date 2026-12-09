@@ -1,0 +1,12 @@
+{
+  "name": "Pressurized",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Armor$(br2)Increases resistance to water pressure and extends protection from the Bends."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "In here with one eye open...",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "minecraft:closed_eyeblossom",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "In here with one eye open...",
+      "text": "Obtain an Open Eyeblossom and a Closed Eyeblossom"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "124"
+    }
+  ]
+}

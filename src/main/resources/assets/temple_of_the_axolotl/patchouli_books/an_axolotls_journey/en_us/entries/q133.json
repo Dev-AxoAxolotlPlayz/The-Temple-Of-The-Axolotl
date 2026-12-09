@@ -1,0 +1,17 @@
+{
+  "name": "From the depths, a foundation for greatness.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:coral_base",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "From the depths, a foundation for greatness.",
+      "text": "Make your first Coral Base"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "133"
+    }
+  ]
+}

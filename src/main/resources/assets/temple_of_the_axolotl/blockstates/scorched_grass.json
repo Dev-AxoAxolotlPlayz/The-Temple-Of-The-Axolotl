@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "temple_of_the_axolotl:block/scorched_grass_dormant"
+    },
+    "lit=true": {
+      "model": "temple_of_the_axolotl:block/scorched_grass"
+    }
+  }
+}

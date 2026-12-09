@@ -1,0 +1,17 @@
+{
+  "name": "Nom nom nom. teeth on a wheel",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:metal_gear",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nom nom nom. teeth on a wheel",
+      "text": "make some metal gears"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "93"
+    }
+  ]
+}

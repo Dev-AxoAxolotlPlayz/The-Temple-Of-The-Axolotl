@@ -41,8 +41,9 @@ public final class TempleSeekerEvents {
     @SubscribeEvent
     public void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        AxoliteCompassNavigation.validate(player,player.getMainHandItem());AxoliteCompassNavigation.validate(player,player.getOffhandItem());
         if (player.tickCount % 20 != 0) return;
-        if (player.serverLevel().dimension() != Level.OVERWORLD) return;
+        if (player.serverLevel().dimension() != Level.OVERWORLD) {for(var stack:player.getInventory().items)AxoliteCompassNavigation.validate(player,stack);AxoliteCompassNavigation.validate(player,player.getOffhandItem());return;}
         BlockPos locked = target(player);
         if (state(player) == 1 && locked != null) {
             double dx = locked.getX() + .5 - player.getX();
@@ -54,6 +55,8 @@ public final class TempleSeekerEvents {
             }
         }
         updateCompassStacks(player, state(player) == 1 ? locked : null);
+        for(var stack:player.getInventory().items) AxoliteCompassNavigation.validate(player,stack);
+        AxoliteCompassNavigation.validate(player,player.getOffhandItem());
     }
 
     public static void showDistance(ServerPlayer player) {
@@ -97,7 +100,7 @@ public final class TempleSeekerEvents {
     }
 
     public static void updateModuleStack(ServerPlayer player, ItemStack module) {
-        updateStack(module, state(player) == 1 ? target(player) : null);
+        AxoliteCompassNavigation.validate(player,module);
     }
 
     private static void updateCompassStacks(ServerPlayer player, BlockPos target) {
@@ -106,7 +109,7 @@ public final class TempleSeekerEvents {
     }
 
     private static void updateStack(ItemStack stack, BlockPos target) {
-        if (!stack.is(ModItems.TEMPLE_SEEKER.get())) return;
+        if (!stack.is(ModItems.TEMPLE_SEEKER.get()) || AxoliteCompassNavigation.modern(stack)) return;
         if (target == null) stack.remove(DataComponents.LODESTONE_TRACKER);
         else stack.set(DataComponents.LODESTONE_TRACKER,
                 new LodestoneTracker(Optional.of(GlobalPos.of(Level.OVERWORLD, target)), false));

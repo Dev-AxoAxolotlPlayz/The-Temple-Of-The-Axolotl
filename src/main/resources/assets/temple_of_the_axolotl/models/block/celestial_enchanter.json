@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/celestial_enchanter_side",
+    "top": "temple_of_the_axolotl:block/celestial_enchanter_top",
+    "bottom": "minecraft:block/quartz_block_bottom"
+  }
+}

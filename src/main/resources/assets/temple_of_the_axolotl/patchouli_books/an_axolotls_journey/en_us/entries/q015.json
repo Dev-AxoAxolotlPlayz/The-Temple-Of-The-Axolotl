@@ -1,0 +1,17 @@
+{
+  "name": "All my friends in one place",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:abyssal_companion_registry",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "All my friends in one place",
+      "text": "Craft and equip a Companion Registry"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "15"
+    }
+  ]
+}

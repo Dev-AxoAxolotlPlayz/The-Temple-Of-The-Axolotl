@@ -161,14 +161,13 @@ public final class BabyNoodleChat {
             }
             if (command.toLowerCase(Locale.ROOT).startsWith("fetch ")) {
                 String[] parts = command.substring(6).trim().split("\\s+");
-                if (parts.length == 2) {
+                if (parts.length == 2 && parts[1].matches("[0-9]+")) {
                     ResourceLocation requestedId = ResourceLocation.tryParse(parts[0].contains(":") ? parts[0] : "minecraft:" + parts[0]);
                     int amount;
                     try { amount = Integer.parseInt(parts[1]); } catch (NumberFormatException ex) { amount = 0; }
-                    if (requestedId == null || !requestedId.getNamespace().equals("minecraft")
-                            || !BuiltInRegistries.ITEM.containsKey(requestedId) || !eligible(requestedId.getPath())
+                    if (requestedId == null || !BuiltInRegistries.ITEM.containsKey(requestedId)
                             || amount < 1 || amount > 4096) {
-                        owner.sendSystemMessage(Component.literal("Fetch requires an unprocessed vanilla resource and an amount from 1 to 4096.")); return;
+                        owner.sendSystemMessage(Component.literal("Fetch requires a registered item ID and an amount from 1 to 4096.")); return;
                     }
                     if (a.busy()) { owner.sendSystemMessage(Component.literal(a.permanentName() + " is already on a mission.")); return; }
                     Item requestedItem = BuiltInRegistries.ITEM.get(requestedId);
@@ -193,8 +192,7 @@ public final class BabyNoodleChat {
                     else owner.sendSystemMessage(Component.literal("No diamond ore found in nearby loaded terrain, or the noodle is busy."));
                     return;
                 }
-                if (id == null || !id.getNamespace().equals("minecraft") || !BuiltInRegistries.ITEM.containsKey(id)
-                        || !eligible(id.getPath())) {
+                if (id == null || !BuiltInRegistries.ITEM.containsKey(id) || NoodleFetchRules.forbidden(BuiltInRegistries.ITEM.get(id))) {
                     owner.sendSystemMessage(Component.literal("That item is not eligible for Abyssal Axolotl recipe gathering.")); return;
                 }
 
@@ -219,6 +217,13 @@ public final class BabyNoodleChat {
                 if(!a.fetch(log, quantity))return;
                 owner.sendSystemMessage(Component.literal(a.permanentName() + " is gathering " + quantity + " " + log.getDescription().getString() + "!"));
                 return;
+            }
+            Matcher direct = GENERIC.matcher(command);
+            if(direct.matches()){
+                String requested=direct.group(2).trim().toLowerCase(Locale.ROOT).replace(' ','_');
+                ResourceLocation id=ResourceLocation.tryParse(requested.contains(":")?requested:"minecraft:"+requested);
+                if(id!=null&&!BuiltInRegistries.ITEM.containsKey(id)&&requested.endsWith("s"))id=ResourceLocation.tryParse(requested.contains(":")?requested.substring(0,requested.length()-1):"minecraft:"+requested.substring(0,requested.length()-1));
+                if(id!=null&&BuiltInRegistries.ITEM.containsKey(id)){int qty=direct.group(1)==null?1:safeCount(direct.group(1));a.fetch(BuiltInRegistries.ITEM.get(id),qty);return;}
             }
             var custom = customPlan(owner, a, command);
             if (custom != null && !custom.isEmpty()) {
@@ -259,7 +264,8 @@ public final class BabyNoodleChat {
                 output.merge(raw, count, Integer::sum);
                 return output.get(raw) <= 4096;
             }
-            if (!eligible(BuiltInRegistries.ITEM.getKey(item).getPath())) return false;
+            if (NoodleFetchRules.forbidden(item)) return false;
+            if(NoodleFetchRules.natural(item)){output.merge(item,count,Integer::sum);return output.get(item)<=4096;}
             net.minecraft.world.item.crafting.CraftingRecipe chosen = null;
             for (var holder : owner.serverLevel().getRecipeManager().getRecipes()) {
                 var recipe = holder.value();
@@ -269,7 +275,7 @@ public final class BabyNoodleChat {
                 }
             }
             if (chosen == null) {
-                if (!eligible(BuiltInRegistries.ITEM.getKey(item).getPath())) return false;
+                if (!NoodleFetchRules.natural(item)) return false;
                 output.merge(item, count, Integer::sum);
                 return output.get(item) <= 4096;
             }
@@ -280,7 +286,7 @@ public final class BabyNoodleChat {
                 Item selected = null;
                 for (var stack : ingredient.getItems()) {
                     ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-                    if (id.getNamespace().equals("minecraft") && eligible(id.getPath())) {
+                    if (!NoodleFetchRules.forbidden(stack.getItem()) && NoodleProgression.known(owner,stack.getItem())) {
                         selected = stack.getItem(); break;
                     }
                 }
@@ -307,7 +313,7 @@ public final class BabyNoodleChat {
             "leather", "feather", "string", "spider_eye", "rotten_flesh", "bone", "gunpowder", "slime_ball", "ender_pearl", "blaze_rod", "ghast_tear", "phantom_membrane", "rabbit_hide", "rabbit_foot", "ink_sac", "glow_ink_sac", "prismarine_shard", "prismarine_crystals", "nautilus_shell", "scute", "armadillo_scute", "turtle_scute", "honeycomb", "egg", "tropical_fish", "cod", "salmon", "pufferfish", "beef", "porkchop", "chicken", "mutton", "rabbit", "wool", "white_wool", "black_wool", "brown_wool", "gray_wool", "light_gray_wool", "pink_wool", "red_wool", "orange_wool", "yellow_wool", "lime_wool", "green_wool", "cyan_wool", "light_blue_wool", "blue_wool", "purple_wool", "magenta_wool", "brown_mushroom", "red_mushroom", "crimson_fungus", "warped_fungus", "crimson_roots", "warped_roots", "nether_sprouts", "shroomlight", "moss_block", "azalea", "flowering_azalea", "small_dripleaf", "big_dripleaf", "hanging_roots", "spore_blossom", "short_grass", "fern", "dead_bush", "stick", "oak_log", "spruce_log", "birch_log", "jungle_log", "acacia_log", "dark_oak_log", "mangrove_log", "cherry_log", "pale_oak_log");
 
     public static java.util.List<String> rawSuggestions() {
-        return BuiltInRegistries.ITEM.keySet().stream().filter(id -> id.getNamespace().equals("minecraft") && eligible(id.getPath()))
+        return BuiltInRegistries.ITEM.keySet().stream().filter(id -> !NoodleFetchRules.forbidden(id.getPath()))
                 .map(ResourceLocation::toString).sorted().toList();
     }
 

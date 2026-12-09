@@ -10,7 +10,11 @@ import software.bernie.geckolib.renderer.GeoBlockRenderer;
 public final class CoralFaunaRenderer extends GeoBlockRenderer<CoralFaunaBlockEntity> {
     public CoralFaunaRenderer(BlockEntityRendererProvider.Context context){super(new CoralFaunaModel());}
     @Override public void render(CoralFaunaBlockEntity e,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        super.render(e,partial,pose,buffers,e.lunar()?light:0x00F000F0,overlay);
+        pose.pushPose();
+        // Large fan occupies a positive-X/Z two-by-two footprint; rotate about its footprint center.
+        if(!e.lunar()&&e.size()==3){pose.translate(1,0,1);pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));pose.translate(-1,0,-1);}
+        else if(!e.lunar()) {pose.translate(.5,0,.5);pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));pose.translate(-.5,0,-.5);}
+        super.render(e,partial,pose,buffers,e.lunar()?light:0x00F000F0,overlay);pose.popPose();
     }
     @Override public boolean shouldRenderOffScreen(CoralFaunaBlockEntity e){return false;}
     @Override public AABB getRenderBoundingBox(CoralFaunaBlockEntity e){

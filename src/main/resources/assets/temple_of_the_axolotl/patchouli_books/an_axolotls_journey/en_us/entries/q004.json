@@ -1,0 +1,17 @@
+{
+  "name": "Waaait a minute. this a wheel.",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:compass",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Waaait a minute. this a wheel.",
+      "text": "Open the Celestial Quick Access Wheel for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "4"
+    }
+  ]
+}

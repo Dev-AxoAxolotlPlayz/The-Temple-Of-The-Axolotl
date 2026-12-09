@@ -19,6 +19,8 @@ public final class AxoliteTridentMode {
         var registry = p.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
         return stack.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).getLevel(registry.getHolderOrThrow(Enchantments.RIPTIDE))>0 ? 2 : 1;
     }
+    public static boolean homing(ItemStack s){return !s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getBoolean("tota_trident_no_homing");}
+    public static void toggleHoming(ServerPlayer p){var s=held(p);if(s.isEmpty()||state(p)!=1)return;var n=s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();n.putBoolean("tota_trident_no_homing",homing(s));s.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(n));p.getInventory().setChanged();}
     public static boolean toggle(ServerPlayer p) {
         var stack=held(p);
         if(stack.isEmpty() || p.isUsingItem() || AxoliteCondition.broken(stack)) return false;

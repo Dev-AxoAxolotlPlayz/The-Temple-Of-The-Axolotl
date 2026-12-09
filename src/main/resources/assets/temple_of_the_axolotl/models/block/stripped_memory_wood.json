@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "temple_of_the_axolotl:block/memory_stripped_log",
+    "side": "temple_of_the_axolotl:block/memory_stripped_log"
+  }
+}

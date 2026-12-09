@@ -27,6 +27,7 @@ public final class AbyssalCompanionRecovery {
     @SubscribeEvent public static void clonePlayer(PlayerEvent.Clone event) {
         if (!(event.getEntity() instanceof ServerPlayer replacement)) return;
         CompoundTag original = event.getOriginal().getPersistentData();
+        for(String k:java.util.List.of("tota_revival_claims","tota_revival_session"))if(original.contains(k))replacement.getPersistentData().put(k,original.getCompound(k).copy());
         String key = AbyssalCompanionRegistry.KEY;
         if (!original.contains(key, net.minecraft.nbt.Tag.TAG_COMPOUND)) return;
         // A copied registry is safer than retaining the old player's mutable tag.
@@ -67,7 +68,7 @@ public final class AbyssalCompanionRecovery {
 
     @SubscribeEvent public static void death(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            recallLoaded(player);
+            recallOnDeath(player);
         } else if (event.getEntity() instanceof WaifuAxoluthuEntity axo && axo.getBondedPlayer() != null) {
             if (axo.getServer() != null) {
                 ServerPlayer owner = axo.getServer().getPlayerList().getPlayer(axo.getBondedPlayer());
@@ -81,7 +82,7 @@ public final class AbyssalCompanionRecovery {
                 if (owner != null) AbyssalCompanionRegistry.defeatedPet(owner, pet);
                 else if (pet.hasCustomName() || pet instanceof AbyssalAxolotlEntity)
                     recordOffline(pet, pet.getOwnerUUID(),
-                            pet instanceof AbyssalAxolotlEntity ? "Abyssal" : "Normal", false);
+                            pet instanceof AbyssalAxolotlEntity a ? (a.isSpectral()?"Spectral":"Abyssal") : "Normal", false);
             }
         }
     }
@@ -98,7 +99,9 @@ public final class AbyssalCompanionRecovery {
                 owner.getUUID().equals(conduit.assignedOwnerId());
     }
 
-    private static void recallLoaded(ServerPlayer owner) {
+    public static void recallOnDeath(ServerPlayer owner){recallLoaded(owner,true);}
+    private static void recallLoaded(ServerPlayer owner){recallLoaded(owner,false);}
+    private static void recallLoaded(ServerPlayer owner,boolean death) {
         // Snapshot matches before removal: do not mutate the live entity collection
         // while iterating over it. Include Axoluthu as well as Abyssal Axolotls.
         java.util.List<Entity> companions = new java.util.ArrayList<>();
@@ -110,7 +113,7 @@ public final class AbyssalCompanionRecovery {
                 } else if (entity instanceof WaifuAxoluthuEntity axo
                         && owner.getUUID().equals(axo.getBondedPlayer())) {
                     companions.add(entity);
-                }
+                } else if(death&&entity instanceof TamableAnimal pet&&pet.isTame()&&owner.getUUID().equals(pet.getOwnerUUID())&&pet.hasCustomName()){companions.add(pet);}
             }
         }
         for (Entity entity : companions) {
@@ -118,11 +121,12 @@ public final class AbyssalCompanionRecovery {
             if (entity instanceof AbyssalAxolotlEntity axo) {
                 // A Noodle serving as a live Reef.IO controller is a world fixture,
                 // not a following companion. Keep its original entity and UUID.
-                if (isActivelyDocked(axo, owner)) continue;
+                if (isActivelyDocked(axo, owner)||!death&&axo.gardening()||axo.getPersistentData().getBoolean("tota_damned_companion")&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(owner)&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.session(owner).hasUUID("damnedCompanion")&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.session(owner).getUUID("damnedCompanion").equals(axo.getUUID())) continue;
                 AbyssalCompanionRegistry.recallLoaded(owner, axo);
             }
             else if (entity instanceof WaifuAxoluthuEntity axo)
                 AbyssalCompanionRegistry.recallAxoluthuOnLogout(owner, axo);
+            else if(death&&entity instanceof TamableAnimal pet)AbyssalCompanionRegistry.recallNamedOnDeath(owner,pet);
         }
     }
 }

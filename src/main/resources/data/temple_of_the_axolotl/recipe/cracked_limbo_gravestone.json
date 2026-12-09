@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:sealed_limbo_gravestone"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:cracked_limbo_gravestone",
+    "count": 1
+  }
+}

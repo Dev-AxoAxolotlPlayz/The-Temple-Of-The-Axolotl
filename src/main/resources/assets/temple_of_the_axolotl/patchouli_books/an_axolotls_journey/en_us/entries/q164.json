@@ -1,0 +1,17 @@
+{
+  "name": "Rock and stone, little noodle!",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:driller_medal",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Rock and stone, little noodle!",
+      "text": "Craft Driller"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "164"
+    }
+  ]
+}

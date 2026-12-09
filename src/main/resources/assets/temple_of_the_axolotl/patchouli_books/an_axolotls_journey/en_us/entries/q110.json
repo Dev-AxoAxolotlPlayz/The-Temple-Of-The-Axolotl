@@ -1,0 +1,17 @@
+{
+  "name": "The Power of the Unbreakable... Its only the beginning",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "minecraft:bedrock",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Power of the Unbreakable... Its only the beginning",
+      "text": "Acquire your first bedrock"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "110"
+    }
+  ]
+}

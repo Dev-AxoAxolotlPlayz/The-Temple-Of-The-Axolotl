@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "temple_of_the_axolotl:block/hollowbark_hallow_planks"
+  }
+}

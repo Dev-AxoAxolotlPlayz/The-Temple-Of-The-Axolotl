@@ -27,10 +27,7 @@ public final class CosmicSaplingBlock extends BushBlock implements BonemealableB
     }
     public CosmicSaplingBlock(boolean lunar,Properties props) {super(props);this.lunar=lunar;}
     @Override protected boolean mayPlaceOn(BlockState below, BlockGetter level, BlockPos pos) {
-        return below.is(Blocks.GRASS_BLOCK) || below.is(Blocks.DIRT) || below.is(Blocks.SAND)
-               
-                || below.is(CosmicFloraBlocks.CELESTIAL_SAND.get())
-                || below.is(CosmicFloraBlocks.COSMIC_SAND.get());
+        return below.isCollisionShapeFullBlock(level,pos);
     }
     @Override public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader level,BlockPos pos,BlockState state) {return true;}
     @Override public boolean isBonemealSuccess(Level level, RandomSource random,BlockPos pos,BlockState state) {return random.nextFloat()<0.45f;}
@@ -39,7 +36,7 @@ public final class CosmicSaplingBlock extends BushBlock implements BonemealableB
     }
     @Override protected boolean isRandomlyTicking(BlockState state) {return true;}
     @Override protected void randomTick(BlockState state,ServerLevel level,BlockPos pos,RandomSource random) {
-        if(level.getMaxLocalRawBrightness(pos.above())>=9 && random.nextInt(7)==0)
+        if(level.getBlockState(pos.below()).is(CosmicFloraBlocks.COSMIC_SAND.get()) && level.getMaxLocalRawBrightness(pos.above())>=9 && random.nextInt(7)==0)
             CosmicTrees.grow(level,pos,lunar,random);
     }
 }

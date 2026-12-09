@@ -1,0 +1,12 @@
+{
+  "name": "Kelp Wrap",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Armor$(br2)Increases incoming experience. Incompatible with Mending and Blessing of the Seas."
+    }
+  ]
+}

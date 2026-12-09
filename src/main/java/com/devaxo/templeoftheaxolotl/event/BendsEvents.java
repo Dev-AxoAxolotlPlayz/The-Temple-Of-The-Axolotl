@@ -30,6 +30,7 @@ public final class BendsEvents {
 
     public static void onPressureTier(Player player, int tier, boolean protectedByGills) {
         CompoundTag tag = player.getPersistentData();
+        if(EnvironmentalProtection.suppressExposure(player,tier)){tag.putBoolean(INITIALIZED,true);tag.putInt(EXPOSURE,0);return;}
         if (com.devaxo.templeoftheaxolotl.item.AxolitePlating.pieces(player)==4) { tag.putBoolean(INITIALIZED,true); tag.putInt(EXPOSURE,tier); return; }
         if (!tag.getBoolean(INITIALIZED)) {
             tag.putBoolean(INITIALIZED, true);

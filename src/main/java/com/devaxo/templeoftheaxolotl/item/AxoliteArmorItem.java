@@ -58,6 +58,8 @@ public final class AxoliteArmorItem extends ArmorItem implements GeoItem {
     }
 
 
+    @Override public boolean isValidRepairItem(ItemStack stack, ItemStack material) { return material.is(ModItems.REFINED_AXOLITE_DUST.get()) || super.isValidRepairItem(stack, material); }
+
     // R6 armor is a static Geo model rigged to the vanilla biped animation bones.
     // No independent animation controllers are necessary for normal armor movement.
     @Override

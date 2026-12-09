@@ -28,6 +28,8 @@ public final class PromiseUpgrade {
   CompoundTag tag=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();tag.putInt("promise_upgrade",n+1);s.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
   TempleHudModules.storeSlot(p,PromiseState.SLOT,s);
   if(!p.isCreative()){limb.shrink(1);p.giveExperiencePoints(-COST[n]);}
+  if(n==0)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,53);
+  if(n==7)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,54);
   p.sendSystemMessage(Component.literal("Promise upgraded to +"+(n+1)));
  }
 }

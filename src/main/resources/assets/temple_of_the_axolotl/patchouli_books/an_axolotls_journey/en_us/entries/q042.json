@@ -1,0 +1,17 @@
+{
+  "name": "Les go gambling!",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "temple_of_the_axolotl:tier_2_cracked_ominous_trap_stone",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Les go gambling!",
+      "text": "Open a cracked tier 2 or higher"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "42"
+    }
+  ]
+}

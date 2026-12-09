@@ -1,0 +1,17 @@
+{
+  "name": "The holy electrician.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The holy electrician.",
+      "text": "Have a noodle be a Heavenly Lamplighter"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "170"
+    }
+  ]
+}

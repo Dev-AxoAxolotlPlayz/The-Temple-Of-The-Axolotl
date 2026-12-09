@@ -125,6 +125,8 @@ public class BossWrathEntity extends PathfinderMob implements GeoEntity {
             if (player.isSpectator() || !player.isAlive()) continue;
             if (arena.intersects(player.getBoundingBox())) {
                 sanctumActivated = true;
+                var bends=player.getEffect(com.devaxo.templeoftheaxolotl.effect.ModEffects.THE_BENDS);
+                if(bends!=null && bends.getAmplifier()>=2)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,148);
                 bossBar.setVisible(true);
                 break;
             }

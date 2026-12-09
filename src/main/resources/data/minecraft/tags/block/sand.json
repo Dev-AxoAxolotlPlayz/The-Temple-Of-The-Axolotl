@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:forsaken_sand",
+    "temple_of_the_axolotl:asphodel_sand",
+    "temple_of_the_axolotl:anguished_sand",
+    "temple_of_the_axolotl:scorched_sand",
+    "temple_of_the_axolotl:elysian_sand"
+  ]
+}

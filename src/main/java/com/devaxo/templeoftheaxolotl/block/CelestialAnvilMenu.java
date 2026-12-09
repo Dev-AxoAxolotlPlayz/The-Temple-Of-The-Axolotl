@@ -57,9 +57,11 @@ public class CelestialAnvilMenu extends AnvilMenu {
         boolean changed = false;
 
         for (Holder<Enchantment> enchantment : rightEnchantments.keySet()) {
+            if (!left.is(net.minecraft.world.item.Items.ENCHANTED_BOOK) && !left.supportsEnchantment(enchantment)) continue;
+            if (merged.keySet().stream().anyMatch(other -> !other.equals(enchantment) && !Enchantment.areCompatible(other,enchantment))) continue;
             int existing = merged.getLevel(enchantment);
             int incoming = rightEnchantments.getLevel(enchantment);
-            int max = enchantment.value().getMaxLevel() + 1;
+            int max = enchantment.value().getMaxLevel() + (enchantment.unwrapKey().map(k->k.location().toString().equals("temple_of_the_axolotl:hellbound")).orElse(false)?2:1);
             int next = Math.min(max, existing == incoming ? incoming + 1 : Math.max(existing, incoming));
             if (next <= existing) continue;
 

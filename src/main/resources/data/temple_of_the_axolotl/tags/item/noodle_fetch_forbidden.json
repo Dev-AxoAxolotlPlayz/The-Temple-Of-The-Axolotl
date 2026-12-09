@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:axolite_ingot",
+    "minecraft:bedrock",
+    {
+      "id": "temple_of_the_axolotl:star_blasted_bedrock",
+      "required": false
+    }
+  ]
+}

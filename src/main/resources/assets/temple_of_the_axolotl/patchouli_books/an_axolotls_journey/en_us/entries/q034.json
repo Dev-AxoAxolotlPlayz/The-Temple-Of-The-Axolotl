@@ -1,0 +1,17 @@
+{
+  "name": "Oops... i think i broke it.",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "temple_of_the_axolotl:broken_lore_block",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Oops... i think i broke it.",
+      "text": "locate your first lore block and right click it"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "34"
+    }
+  ]
+}

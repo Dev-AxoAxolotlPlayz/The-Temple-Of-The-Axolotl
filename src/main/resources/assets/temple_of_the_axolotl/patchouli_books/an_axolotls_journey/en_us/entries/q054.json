@@ -1,0 +1,17 @@
+{
+  "name": "Oh my flippers hurt with how much it took",
+  "category": "temple_of_the_axolotl:chapter_04",
+  "icon": "temple_of_the_axolotl:axolite_pickaxe_tier_3",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Oh my flippers hurt with how much it took",
+      "text": "Upgrade any valid gear to U8"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "54"
+    }
+  ]
+}

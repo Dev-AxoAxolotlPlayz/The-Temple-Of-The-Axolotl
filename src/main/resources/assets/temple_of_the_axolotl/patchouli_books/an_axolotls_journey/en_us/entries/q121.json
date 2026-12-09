@@ -1,0 +1,17 @@
+{
+  "name": "Brattatatata",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:rivet",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Brattatatata",
+      "text": "Make a rivet"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "121"
+    }
+  ]
+}

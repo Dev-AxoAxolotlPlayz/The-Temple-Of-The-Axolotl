@@ -1,0 +1,17 @@
+{
+  "name": "Wait... this is so much bigger o-o",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:ender_pearl",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait... this is so much bigger o-o",
+      "text": "Enter the Temple of the Axolotl"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "62"
+    }
+  ]
+}

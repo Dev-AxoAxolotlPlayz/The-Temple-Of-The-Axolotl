@@ -1,0 +1,17 @@
+{
+  "name": "The power of the Cosmos... in my flippers.",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:yin_singularity",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The power of the Cosmos... in my flippers.",
+      "text": "Make a Yin Singularity"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "105"
+    }
+  ]
+}

@@ -46,7 +46,7 @@ public final class AbyssalCommandBookScreen extends Screen {
     }
     private static java.util.List<String> orderedCompanionIds() {
         java.util.List<String> ids = new java.util.ArrayList<>(roster.getAllKeys());
-        java.util.Map<String,Integer> order = java.util.Map.of("Abyssal",0,"Celestial",1,"Normal",2);
+        java.util.Map<String,Integer> order = java.util.Map.of("Abyssal",0,"Celestial",1,"Normal",2,"Spectral",3);
         ids.sort(java.util.Comparator.comparingInt((String id) ->
                 order.getOrDefault(roster.getCompound(id).getString("Category"), 0))
                 .thenComparing(id -> roster.getCompound(id).getString("Name"), String.CASE_INSENSITIVE_ORDER));
@@ -55,7 +55,7 @@ public final class AbyssalCommandBookScreen extends Screen {
     private int academyPage;
     private int companionPage;
     private int companionTab = 0;
-    private static final String[] COMPANION_TABS = {"Abyssal", "Celestial", "Normal"};
+    private static final String[] COMPANION_TABS = {"Abyssal", "Celestial", "Normal", "Spectral"};
     private java.util.List<String> visibleCompanionIds() {
         String category = COMPANION_TABS[companionTab];
         java.util.List<String> ids = new java.util.ArrayList<>();
@@ -263,12 +263,12 @@ public final class AbyssalCommandBookScreen extends Screen {
                 var entry = roster.getCompound(id);
                 String state = entry.getString("State");
                 boolean docked = entry.getBoolean("ReefDocked");
-                String action = docked ? "Undock" : state.equals("active") ? "Recall" : state.equals("stored") ? "Summon" : state.equals("pending") ? "Queued" : "Revive";
+                String action = docked ? "Undock" : state.equals("active") ? "Recall" : state.equals("stored") ? "Summon" : state.equals("pending") ? "Queued" : entry.contains("RevivalAction") ? entry.getString("RevivalAction") : "Awaiting Revival";
                 final int actionColor = state.equals("stored") ? 0xFF3176D1
                         : state.equals("revive") ? 0xFFC73945 : 0xFF777777;
                 addRenderableWidget(new CompanionActionButton(x + 235, y + 102 + i * 16,
                         77, 16, pirateButton(action), actionColor,
-                        !state.equals("pending"), () ->
+                        !state.equals("pending")&&!action.equals("Awaiting Revival"), () ->
                         net.neoforged.neoforge.network.PacketDistributor.sendToServer(
                                 new com.devaxo.templeoftheaxolotl.network.AbyssalCompanionActionPayload(id))));
             }
@@ -552,12 +552,13 @@ public final class AbyssalCommandBookScreen extends Screen {
     }
 
     // Registry-only display: the five slots are passive indicators, not item inventories.
-    private static final String[] INNATE_IDS={"creeper_sense","blink","impervious","devilish","angelic","berserker","tank","prospector","ghost"};
+    private static final String[] INNATE_IDS={"creeper_sense","blink","impervious","devilish","angelic","berserker","tank","prospector","ghost","gill_knowledge","green_flippers","driller"};
     private static String displayInnate(String id){
         return switch(id){case "creeper_sense" -> "Creeper Sense";
             case "blink" -> "Blink"; case "impervious" -> "Impervious";
             case "devilish" -> "Devilish"; case "angelic" -> "Angelic";
             case "berserker" -> "Berserker"; case "tank" -> "Tank";
+            case "driller" -> "Driller"; case "gill_knowledge" -> "Gill Knowledge"; case "green_flippers" -> "Green Flippers";
             case "prospector" -> "Prospector"; case "ghost" -> "Ghost";
             default -> "Untrained";};
     }
@@ -570,6 +571,9 @@ public final class AbyssalCommandBookScreen extends Screen {
             case "angelic" -> "Flight, fall safety and radiant particles";
             case "berserker" -> "+100% damage/speed; -20 max health";
             case "tank" -> "+50% damage, +100% HP, +30 armor, +20 toughness";
+            case "driller" -> "Drill: mine connected ore deposits";
+            case "gill_knowledge" -> "Crafted fetches cost XP and double cooldown";
+            case "green_flippers" -> "Garden: harvest +5 XP, bonemeal -2 XP";
             case "prospector" -> "15% chance to double a completed Fetch order";
             case "ghost" -> "Places soul lanterns; peaceful; slower Fetch";
             default -> "";};
@@ -583,6 +587,9 @@ public final class AbyssalCommandBookScreen extends Screen {
             case "angelic" -> net.minecraft.world.item.Items.GLOWSTONE;
             case "berserker" -> net.minecraft.world.item.Items.IRON_SWORD;
             case "tank" -> net.minecraft.world.item.Items.IRON_BLOCK;
+            case "driller" -> net.minecraft.world.item.Items.DIAMOND_PICKAXE;
+            case "gill_knowledge" -> net.minecraft.world.item.Items.WRITABLE_BOOK;
+            case "green_flippers" -> net.minecraft.world.item.Items.POISONOUS_POTATO;
             case "prospector" -> net.minecraft.world.item.Items.DIAMOND;
             case "ghost" -> net.minecraft.world.item.Items.SOUL_LANTERN;
             case "demi", "quasi_demi" -> com.devaxo.templeoftheaxolotl.item.ModItems.NOODLE_FUSED_DEMI_MEDAL.get();
@@ -633,7 +640,7 @@ public final class AbyssalCommandBookScreen extends Screen {
     private java.util.List<String> academyIds() {
         java.util.List<String> ids = new java.util.ArrayList<>();
         for (String id : orderedCompanionIds())
-            if ("Abyssal".equals(roster.getCompound(id).getString("Category"))
+            if (com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.noodleCategory(roster.getCompound(id).getString("Category"))
                     || academyCapacity(roster.getCompound(id))==10) ids.add(id);
         return ids;
     }
@@ -656,7 +663,7 @@ public final class AbyssalCommandBookScreen extends Screen {
         drawInk(g,max>0?String.format(java.util.Locale.ROOT,"Health: %.1f / %.1f HP",hp,max):"Health: awaiting live status",x+24,y+91,0xFF7B3E42,false);
         int capacity=academyCapacity(entry);
         drawInk(g,"Innate training - "+data.getInt("NoodleInnateSlots")+" / "+capacity+" slots",x+24,y+108,0xFF533B27,false);
-        if("Abyssal".equals(entry.getString("Category")))drawInk(g,"Lv. "+Math.max(1,entry.getInt("NoodleLevel"))+" | "+entry.getInt("NoodleXP")+" XP",x+190,y+91,0xFF533B27,false);
+        if(com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.noodleCategory(entry.getString("Category"))){int xp=entry.getInt("NoodleXP"),lv=com.devaxo.templeoftheaxolotl.entity.NoodleProgression.level(xp);drawInk(g,"Lv.: "+lv,x+190,y+91,0xFF533B27,false);drawInk(g,lv==50?"XP: "+xp+" (MAX)":"XP: "+com.devaxo.templeoftheaxolotl.entity.NoodleProgression.progress(xp)+" : "+com.devaxo.templeoftheaxolotl.entity.NoodleProgression.threshold(lv),x+190,y+101,0xFF533B27,false);}
         for(int i=0;i<capacity;i++){
             int sx=x+26+(i%5)*57,sy=y+124+(i/5)*26;
             String value=slots.get(i);
@@ -683,9 +690,13 @@ public final class AbyssalCommandBookScreen extends Screen {
         int academyOffset=capacity==10?26:0;
         drawInk(g,"Mastered: "+learned.size()+" innate abilities",x+24,y+155+academyOffset,0xFF60452D,false);
         java.util.List<String> synergy=new java.util.ArrayList<>();
+        if(learned.contains("driller")&&learned.contains("angelic")&&learned.contains("prospector"))synergy.add("Lucky Noodle Co. + Workaholic: Fortune V");
+        else if(learned.contains("driller")&&learned.contains("prospector"))synergy.add("Lucky Noodle Co.: Fortune III");
+        else if(learned.contains("driller")&&learned.contains("angelic"))synergy.add("Workaholic: Fortune IV, auto-smelt");
+        if(learned.contains("driller")&&learned.contains("ghost"))synergy.add("Haunted Driller: no line of sight");
         if(learned.contains("ghost")&&learned.contains("angelic"))synergy.add("Heavenly Lamplighter: aerial soul lanterns");
         if(learned.contains("ghost")&&learned.contains("prospector"))synergy.add("Phantom Prospector: 30% lucky finds");
-        if(learned.contains("devilish")&&learned.contains("prospector"))synergy.add("Infernal Prospector: smelt lucky finds");
+        if(learned.contains("devilish")&&learned.contains("prospector"))synergy.add("Infernal Prospector: smelt raw ores");
         drawInk(g,"Synergies:",x+24,y+169+academyOffset,0xFF713A48,false);
         if(synergy.isEmpty())drawInk(g,"None discovered",x+95,y+169+academyOffset,0xFF765B42,false);
         else for(int i=0;i<Math.min(2,synergy.size());i++)

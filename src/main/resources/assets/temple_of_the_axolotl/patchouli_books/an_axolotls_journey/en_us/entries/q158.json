@@ -1,0 +1,17 @@
+{
+  "name": "He has committed several war boops.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:devilish_medal",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "He has committed several war boops.",
+      "text": "Craft Devilish"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "158"
+    }
+  ]
+}

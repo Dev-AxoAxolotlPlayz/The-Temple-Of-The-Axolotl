@@ -64,4 +64,8 @@ public final class AbyssalChestBlock extends BaseEntityBlock {
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, AbyssalChestEntities.CHEST.get(), AbyssalChestEntity::serverTick);
     }
+    @Override public void setPlacedBy(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level,pos,state,placer,stack);
+        if (!level.isClientSide && placer instanceof net.minecraft.server.level.ServerPlayer p && level.getBlockEntity(pos) instanceof AbyssalChestEntity chest && chest.owner()==null) chest.setOwner(p.getUUID());
+    }
 }

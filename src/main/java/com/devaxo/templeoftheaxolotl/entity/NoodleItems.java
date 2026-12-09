@@ -12,7 +12,7 @@ public final class NoodleItems {
     public static ItemStack makeFilledBucket(AbyssalAxolotlEntity noodle) {
         CompoundTag entity = new CompoundTag();
         noodle.saveWithoutId(entity);
-        ItemStack stack = new ItemStack(ModItems.NOODLE_BUCKET.get());
+        ItemStack stack = new ItemStack(noodle.isSpectral()?ModItems.SPECTROLOTL_BUCKET.get():ModItems.NOODLE_BUCKET.get());
         CompoundTag data = new CompoundTag();
         data.put("Noodle", entity);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));

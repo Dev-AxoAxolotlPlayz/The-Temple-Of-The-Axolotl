@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "minecraft:block/waxed_oxidized_copper",
-    "top": "minecraft:block/waxed_oxidized_copper",
-    "bottom": "minecraft:block/waxed_oxidized_copper",
-    "particle": "minecraft:block/waxed_oxidized_copper"
+    "side": "minecraft:block/oxidized_copper",
+    "top": "minecraft:block/oxidized_copper",
+    "bottom": "minecraft:block/oxidized_copper",
+    "particle": "minecraft:block/oxidized_copper"
   },
   "elements": [
     {

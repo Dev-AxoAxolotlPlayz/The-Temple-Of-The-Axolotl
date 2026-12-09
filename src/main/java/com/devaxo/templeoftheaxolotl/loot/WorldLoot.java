@@ -27,7 +27,7 @@ public final class WorldLoot {
  public static void toggleAutoDeposit(ServerPlayer p){p.getPersistentData().putBoolean(AUTO_DEPOSIT,!autoDeposit(p));}
  private static final Map<UUID,Integer> CACHE_CURSOR=new HashMap<>();
  @SubscribeEvent public static void depositTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
-  if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%10!=0||!autoDeposit(p)||p.isSpectator())return;
+  if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%10!=0||!autoDeposit(p)||p.isSpectator()||com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(p))return;
   var cache=readCache(p);if(cache.empty())return;int start=CACHE_CURSOR.getOrDefault(p.getUUID(),0);boolean changed=false;
   for(int i=0;i<8;i++){int slot=(start+i)%CountedLoot.TYPES;var entry=cache.get(slot);if(entry==null)continue;
    if(cache.claimBounded(p,slot,0,4)>0){NoodleProgression.discover(p,entry.sample());changed=true;}}
@@ -41,6 +41,8 @@ public final class WorldLoot {
  public static boolean temple(ServerPlayer p){var key=p.level().dimension();return key.equals(com.devaxo.templeoftheaxolotl.maze.TempleDimensionManager.TEMPLE_DIMENSION)||key.equals(com.devaxo.templeoftheaxolotl.maze.OriginTempleState.DIMENSION)||key.equals(com.devaxo.templeoftheaxolotl.maze.ShallowsExpedition.DIMENSION)||key.equals(com.devaxo.templeoftheaxolotl.block.EldritchWatersPortalBlock.DIMENSION);}
  public static CountedLoot readCache(ServerPlayer p){return CountedLoot.read(p,p.getPersistentData().getList(CACHE,Tag.TAG_COMPOUND));}
  public static void saveCache(ServerPlayer p,CountedLoot loot){p.getPersistentData().put(CACHE,loot.save(p));}
+ public static void clearUnderworldCurrency(ServerPlayer p){var cache=readCache(p);purgeCurrency(cache);saveCache(p,cache);var batches=PENDING.get(p);if(batches!=null)for(var batch:batches)purgeCurrency(batch.loot());}
+ private static void purgeCurrency(CountedLoot loot){for(int i=0;i<CountedLoot.TYPES;i++){var entry=loot.get(i);if(entry!=null&&(entry.sample().is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.SOULDROP.get())||entry.sample().is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.DAMNED_GOLD_COIN.get())))loot.subtract(i,entry.quantity());}}
  public static boolean bundle(ItemStack stack){return stack.is(ModItems.WORLD_LOOT_BUNDLE.get());}
  private static CompoundTag data(ItemStack stack){return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();}
  public static boolean owner(ServerPlayer p,ItemStack stack){var t=data(stack);return t.hasUUID(OWNER)&&t.getUUID(OWNER).equals(p.getUUID());}
@@ -51,6 +53,9 @@ public final class WorldLoot {
   if(!eligible(p,item.getItem())||!TrapLootOwnershipEvents.canCollect(p,item)||item.getPersistentData().getBoolean("tota_noodle_fetch"))return false;
   enqueue(p,p.serverLevel(),item.position(),item.getItem(),physical(p));return true;
  }
+ public static int insertCache(ServerPlayer p,ItemStack stack){if(stack.isEmpty())return 0;var cache=readCache(p);long left=cache.insert(stack,stack.getCount());int moved=stack.getCount()-(int)left;if(moved>0)saveCache(p,cache);return moved;}
+ public static boolean canCache(ServerPlayer p,ItemStack stack){return readCache(p).insert(stack,stack.getCount())==0;}
+ public static boolean routeStack(ServerPlayer p,ItemStack s,Vec3 pos){if(!eligible(p,s))return false;enqueue(p,p.serverLevel(),pos,s,physical(p));return true;}
  public static void enqueuePhysical(ServerPlayer p,ItemStack s,Vec3 pos){enqueue(p,p.serverLevel(),pos,s,true);}
  private static void enqueue(ServerPlayer p,ServerLevel level,Vec3 pos,ItemStack s,boolean physical){
   if(s.isEmpty())return;var batches=PENDING.computeIfAbsent(p,k->new ArrayList<>());long remain=s.getCount();
@@ -81,7 +86,7 @@ public final class WorldLoot {
   for(int i=0;i<CountedLoot.TYPES;i++){var e=loot.get(i);if(e==null)continue;if(loot.claim(p,i,mode,true)>0){NoodleProgression.discover(p,e.sample());changed=true;}}
   if(loot.empty())item.discard();else if(changed)item.setItem(pack(p,loot));
  }
- public static ItemStack collectHeld(ServerPlayer p,ItemStack bag){if(!owner(p,bag)||p.isSpectator())return bag;var loot=readBundle(p,bag);for(int i=0;i<CountedLoot.TYPES;i++){var e=loot.get(i);if(e!=null&&loot.claim(p,i,1,true)>0)NoodleProgression.discover(p,e.sample());}return loot.empty()?ItemStack.EMPTY:pack(p,loot);}
+ public static ItemStack collectHeld(ServerPlayer p,ItemStack bag){if(!owner(p,bag)||p.isSpectator())return bag;var loot=readBundle(p,bag);var cache=readCache(p);for(int i=0;i<CountedLoot.TYPES;i++){var e=loot.get(i);if(e==null)continue;long moved=loot.claim(p,i,1,true);var remainder=loot.get(i);if(remainder!=null){long accepted=remainder.quantity()-cache.insert(remainder.sample(),remainder.quantity());loot.subtract(i,accepted);moved+=accepted;}if(moved>0)NoodleProgression.discover(p,e.sample());}saveCache(p,cache);return loot.empty()?ItemStack.EMPTY:pack(p,loot);}
  @SubscribeEvent public static void pickup(ItemEntityPickupEvent.Pre e){
   var item=e.getItemEntity();if(!bundle(item.getItem()))return;
   e.setCanPickup(net.neoforged.neoforge.common.util.TriState.FALSE);
@@ -98,7 +103,7 @@ public final class WorldLoot {
    if(accepted>0&&!item.getPersistentData().getBoolean("tota_noodle_fetch"))NoodleProgression.discover(p,item.getItem());
    if(stack.isEmpty()){item.discard();return;}
    // Preserve protected or fetch-marked entities; ordinary overflow joins a bundle.
-   if(eligible(p,stack)&&!item.getPersistentData().getBoolean("tota_noodle_fetch")&&!item.getPersistentData().hasUUID("tota_trap_loot_owner")){enqueuePhysical(p,stack,p.position());item.discard();return;}
+   if(eligible(p,stack)&&!item.getPersistentData().getBoolean("tota_noodle_fetch")&&!item.getPersistentData().hasUUID("tota_trap_loot_owner")){enqueue(p,p.serverLevel(),p.position(),stack,physical(p));item.discard();return;}
    if(accepted>0)item.setItem(stack);
   }
   if(item.isAlive()&&item.distanceToSqr(p)>.35){item.setPos(p.getX(),p.getY()+.1,p.getZ());item.setDeltaMovement(0,0,0);}
@@ -130,7 +135,7 @@ public final class WorldLoot {
  private static void flush(ServerPlayer p){var batches=PENDING.get(p);if(batches==null)return;var cache=readCache(p);boolean changed=false;
   for(var it=batches.iterator();it.hasNext();){var b=it.next();if(!b.physical()){
    for(int i=0;i<CountedLoot.TYPES;i++){var e=b.loot().get(i);if(e==null)continue;long remain=cache.insert(e.sample(),e.quantity());long moved=e.quantity()-remain;if(moved>0){b.loot().subtract(i,moved);changed=true;}}
-  }if(b.loot().empty()||flushPhysical(p,b))it.remove();}
+  }if(b.loot().empty()||(b.physical()&&flushPhysical(p,b)))it.remove();}
   if(changed)saveCache(p,cache);if(batches.isEmpty())PENDING.remove(p);
  }
  @SubscribeEvent public static void tick(ServerTickEvent.Post e){for(var p:List.copyOf(PENDING.keySet()))flush(p);}

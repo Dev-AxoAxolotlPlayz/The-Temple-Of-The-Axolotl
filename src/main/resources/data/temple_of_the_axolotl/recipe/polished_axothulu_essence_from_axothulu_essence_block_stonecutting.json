@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:axothulu_essence_block",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:axothulu_essence_block"
+  },
   "result": {
     "id": "temple_of_the_axolotl:polished_axothulu_essence",
     "count": 1

@@ -19,4 +19,6 @@ public final class ReefDashboardMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<ReefDashboardMenu>> DASHBOARD =
         MENUS.register("reef_dashboard", () -> IMenuTypeExtension.create((id, inv, data) ->
             new ReefDashboardMenu(id, inv, data.readBlockPos())));
+    public static final DeferredHolder<MenuType<?>, MenuType<ReefDashboardMenu>> WIRELESS =
+        MENUS.register("reef_wireless", () -> IMenuTypeExtension.create((id,inv,data)->new ReefDashboardMenu(id,inv,data.readBlockPos(),true)));
 }

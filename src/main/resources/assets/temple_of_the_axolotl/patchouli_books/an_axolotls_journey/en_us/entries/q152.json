@@ -1,0 +1,17 @@
+{
+  "name": "Fancy robes part 2",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:axolotl_leggings",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Fancy robes part 2",
+      "text": "Make a celestial leggings"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "152"
+    }
+  ]
+}

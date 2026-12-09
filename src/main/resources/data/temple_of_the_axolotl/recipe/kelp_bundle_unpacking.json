@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:kelp_bundle"
+    }
+  ],
+  "result": {
+    "id": "minecraft:kelp",
+    "count": 9
+  }
+}

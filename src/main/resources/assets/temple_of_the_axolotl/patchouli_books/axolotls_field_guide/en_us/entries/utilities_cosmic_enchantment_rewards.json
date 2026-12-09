@@ -1,0 +1,11 @@
+{
+  "name": "Cosmic Enchantment Rewards",
+  "icon": "minecraft:enchanted_book",
+  "category": "temple_of_the_axolotl:utilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cosmic Enchantments: Supernova, Lucky Stars, Event Horizon, Celestial Convergence, Above All's Grace, Celestial Grace. Obtain through the Cosmic Enchanter. Each level costs 20,000 raw XP."
+    }
+  ]
+}

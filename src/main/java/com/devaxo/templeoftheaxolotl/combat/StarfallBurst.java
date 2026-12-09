@@ -30,7 +30,7 @@ public final class StarfallBurst {
                 ResourceLocation.fromNamespaceAndPath("minecraft", enchantment));
         var holder = world.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(key).orElse(null);
         if (holder == null || weapon.isEmpty()) return 0;
-        return weapon.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(holder);
+        return weapon.getEnchantmentLevel(holder);
     }
     private record Pending(net.minecraft.resources.ResourceKey<Level> dimension, long due,
             Vec3 center, java.util.UUID ownerId, java.util.UUID primaryId, ItemStack weapon) {}
@@ -75,7 +75,7 @@ public final class StarfallBurst {
         for (Mob mob : world.getEntitiesOfClass(Mob.class, new AABB(center, center).inflate(5),
                 m -> !(m instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity)
                         && !(m instanceof com.devaxo.templeoftheaxolotl.entity.AttackTentacleEntity)
-                        && !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && !m.isAlliedTo(owner)
+                        && !com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.ghost(m) && !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(m) && m.isAlive() && !m.isAlliedTo(owner)
                         && !owner.isAlliedTo(m) && !(m instanceof TamableAnimal t && t.isTame()))) {
             double distance = mob.getBoundingBox().getCenter().distanceTo(center);
             float damage = (float) (8.0 * Math.max(0, 1 - distance / 5.0));

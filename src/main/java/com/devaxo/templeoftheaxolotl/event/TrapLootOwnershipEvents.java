@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 public final class TrapLootOwnershipEvents {
     private TrapLootOwnershipEvents() {}
     public static boolean canCollect(ServerPlayer player, ItemEntity item) {
+        if(item.getItem().is(com.devaxo.templeoftheaxolotl.item.ModItems.TEMPLE_LOOTBAG.get())){var owner=item.getItem().getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();if(owner.hasUUID("tota_lootbag_owner")&&!owner.getUUID("tota_lootbag_owner").equals(player.getUUID()))return false;}
         var data=item.getPersistentData();
         return !data.hasUUID("tota_trap_loot_owner") ||
                 player.getUUID().equals(data.getUUID("tota_trap_loot_owner"));

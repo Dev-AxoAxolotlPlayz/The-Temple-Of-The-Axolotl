@@ -141,6 +141,7 @@ public final class CelestialHud {
                 abilityY = graphics.guiHeight() - 49;
                 if (player.isUnderWater() || player.getAirSupply() < player.getMaxAirSupply()) abilityY -= 10;
             }
+            if(RecallClient.eligible){graphics.drawString(minecraft.font,"Call of the Seas: "+(RecallClient.cooldown>0?((RecallClient.cooldown+19)/20)+"s":"Ready"),abilityX,abilityY,0xFF9AEAFF,true);abilityY-=10;}
             if (chestplate) {
                 graphics.drawString(minecraft.font, eternalStatus, abilityX, abilityY, seconds>0?0xFFFFC292:0xFFA9F4CF, true);
                 abilityY -= 10;
@@ -154,6 +155,7 @@ public final class CelestialHud {
         record HudLine(String text, int color) {}
         var lines = new java.util.ArrayList<HudLine>();
         if (curse != null) lines.add(new HudLine("RNGesus Curse: " + (curse.getAmplifier() + 1), 0xFFFF9CA7));
+        double navigationAngle=Double.NaN;
         if (navigation.equipped()) {
             lines.add(new HudLine(navigation.heading(), 0xFFE1C5FF));
             if (navigation.arrived()) {
@@ -167,8 +169,8 @@ public final class CelestialHud {
                 double dz = navigation.z() + 0.5 - player.getZ();
                 long distance = Math.round(Math.hypot(dx, dz));
                 double relative = Math.toRadians(Math.toDegrees(Math.atan2(-dx, dz)) - player.getYRot());
-                String arrow = Math.cos(relative) > 0.707 ? "^" : Math.cos(relative) < -0.707 ? "v" : Math.sin(relative) > 0 ? "<" : ">";
-                lines.add(new HudLine("Compass: " + arrow + "  " + distance + " blocks", 0xFF9BE5DC));
+                navigationAngle=relative;
+                lines.add(new HudLine("Compass: " + distance + " blocks", 0xFF9BE5DC));
                 lines.add(new HudLine("X: " + navigation.x() + "  Z: " + navigation.z(), 0xFFD3D9F1));
             }
         }
@@ -196,15 +198,15 @@ public final class CelestialHud {
         if (instruments && graphics.guiWidth() / 2 >= minHalf) {
             boolean submerged = player.isUnderWater();
             double pressure = submerged ? com.devaxo.templeoftheaxolotl.event.TemplePressureScale.pressure(player) : 0.0;
-            if(showGauge) drawPressureDial(graphics, minecraft, graphics.guiWidth() / 2 - 113, graphics.guiHeight() - 35, pressure, submerged);
-            if(tank) drawTank(graphics,minecraft,graphics.guiWidth()/2-151,graphics.guiHeight()-35,navigation.oxygenTier(),navigation.oxygenPercent());
+            if(showGauge) drawPressureDial(graphics, minecraft, graphics.guiWidth() / 2 - 121, graphics.guiHeight() - 35, pressure, submerged);
+            if(tank) drawTank(graphics,minecraft,graphics.guiWidth()/2-159,graphics.guiHeight()-35,navigation.oxygenTier(),navigation.oxygenPercent());
         }
         boolean gaugeInSidebar = instruments && graphics.guiWidth() / 2 < minHalf;
         if (lines.isEmpty() && !gaugeInSidebar) return;
         int contentWidth = gaugeInSidebar ? (tank?71:33) : 0;
         for (HudLine entry : lines) contentWidth = Math.max(contentWidth, minecraft.font.width(entry.text()));
         int width = Math.min(contentWidth + 10, Math.max(44, graphics.guiWidth() - offsetX - 5));
-        int height = 8 + lines.size() * 12 + (gaugeInSidebar ? 48 : 0);
+        int height = 8 + lines.size() * 12 + (gaugeInSidebar ? 48 : 0) + (Double.isFinite(navigationAngle)?34:0);
         int x = right ? graphics.guiWidth() - width - offsetX : offsetX;
         int y = offsetY;
         graphics.fill(x, y, x + width, y + height, 0x990B0918);
@@ -214,12 +216,21 @@ public final class CelestialHud {
             graphics.drawString(minecraft.font, minecraft.font.plainSubstrByWidth(entry.text(), width - 10), x + 5, line, entry.color(), false);
             line += 12;
         }
+        if(Double.isFinite(navigationAngle)){drawNavigationDial(graphics,x+width/2,line+15,navigationAngle);line+=34;}
         if (gaugeInSidebar) {
             boolean submerged = player.isUnderWater();
             if(tank) drawTank(graphics,minecraft,x+21,line+17,navigation.oxygenTier(),navigation.oxygenPercent());
             if(showGauge) drawPressureDial(graphics, minecraft, x + (tank?59:21), line + 17, submerged ? com.devaxo.templeoftheaxolotl.event.TemplePressureScale.pressure(player) : 0.0, submerged);
         }
 
+    }
+    private static void drawNavigationDial(net.minecraft.client.gui.GuiGraphics g,int cx,int cy,double angle){
+        for(int dy=-14;dy<=14;dy++)for(int dx=-14;dx<=14;dx++){
+            int d=dx*dx+dy*dy;if(d<=196)g.fill(cx+dx,cy+dy,cx+dx+1,cy+dy+1,d<=144?0xFF101C32:0xFF8CB6C8);
+        }
+        for(int i=0;i<8;i++){double a=i*Math.PI/4;drawPixelLine(g,cx+(int)Math.round(Math.sin(a)*10),cy-(int)Math.round(Math.cos(a)*10),cx+(int)Math.round(Math.sin(a)*13),cy-(int)Math.round(Math.cos(a)*13),0xFFBCEBFF);}
+        int dx=(int)Math.round(-Math.sin(angle)*10),dy=(int)Math.round(-Math.cos(angle)*10);
+        drawPixelLine(g,cx,cy,cx-dx/2,cy-dy/2,0xFF536F80);drawPixelLine(g,cx,cy,cx+dx,cy+dy,0xFF59E5CE);g.fill(cx-1,cy-1,cx+2,cy+2,0xFFE8FFFF);
     }
     private static void drawTank(net.minecraft.client.gui.GuiGraphics g,Minecraft mc,int cx,int cy,int tier,int percent){
         int outline=0xFF8CB6C8; int color=switch(tier){case 2->0xFFD3D3D3;case 3->0xFFE8BC38;case 4->0xFF46D8DE;case 5->0xFF51434F;default->0xFF647D91;};

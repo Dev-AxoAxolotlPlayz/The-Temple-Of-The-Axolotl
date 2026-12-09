@@ -1,0 +1,17 @@
+{
+  "name": "Wait. this aint the right ore...",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:raw_axolite_dust",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait. this aint the right ore...",
+      "text": "Gain your first raw axolite dust"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "27"
+    }
+  ]
+}

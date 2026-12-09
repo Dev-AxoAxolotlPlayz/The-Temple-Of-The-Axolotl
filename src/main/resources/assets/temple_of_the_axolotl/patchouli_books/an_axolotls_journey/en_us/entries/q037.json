@@ -1,0 +1,17 @@
+{
+  "name": "HOW IS THIS ON EASY MODE",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "minecraft:iron_sword",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "HOW IS THIS ON EASY MODE",
+      "text": "Kill your first sentinel"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "37"
+    }
+  ]
+}

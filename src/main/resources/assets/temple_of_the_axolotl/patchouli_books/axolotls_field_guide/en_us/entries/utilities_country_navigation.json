@@ -1,0 +1,15 @@
+{
+  "name": "Axolite Compass",
+  "icon": "temple_of_the_axolotl:temple_seeker",
+  "category": "temple_of_the_axolotl:utilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Home follows your Overworld spawn, scaled Nether coordinates, Cosmic origin or End fountain. No Home target in the Ethereal Abyss."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Special destinations locate a structure then validate its actual portal or intact lore block. Arrival within five blocks returns to Home. A sapling, diamond block and 1000 XP points unlock biome search."
+    }
+  ]
+}

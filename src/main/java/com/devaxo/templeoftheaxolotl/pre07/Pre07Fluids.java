@@ -43,4 +43,17 @@ public final class Pre07Fluids {
  public static final DeferredItem<Item> DILUTED_BUCKET=ITEMS.register("diluted_ichor_bucket",()->new DrinkableDilutedIchorBucket(DILUTED.get(),new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
  private static BaseFlowingFluid.Properties pureProps(){return new BaseFlowingFluid.Properties(PURE_TYPE,PURE,PURE_FLOWING).block(PURE_BLOCK).bucket(PURE_BUCKET).slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(30);}
  private static BaseFlowingFluid.Properties dilutedProps(){return new BaseFlowingFluid.Properties(DILUTED_TYPE,DILUTED,DILUTED_FLOWING).block(DILUTED_BLOCK).bucket(DILUTED_BUCKET).slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(30);}
+
+ public static final DeferredHolder<FluidType,FluidType> STYX_TYPE=TYPES.register("styx_water_type",()->new FluidType(FluidType.Properties.create().density(1000).viscosity(1000).canSwim(true).canDrown(true).canConvertToSource(true)) { @Override public boolean supportsBoating(net.minecraft.world.entity.vehicle.Boat boat){return true;} });
+ public static final DeferredHolder<FluidType,FluidType> AMBROSIA_TYPE=TYPES.register("ambrosia_type",()->new FluidType(FluidType.Properties.create().density(1000).viscosity(1000).canSwim(true).canDrown(true).canConvertToSource(true)) {});
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Source> STYX=FLUIDS.register("styx_water",()->new BaseFlowingFluid.Source(styxProps()));
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Flowing> STYX_FLOWING=FLUIDS.register("flowing_styx_water",()->new BaseFlowingFluid.Flowing(styxProps()));
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Source> AMBROSIA=FLUIDS.register("ambrosia",()->new BaseFlowingFluid.Source(ambrosiaProps()));
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Flowing> AMBROSIA_FLOWING=FLUIDS.register("flowing_ambrosia",()->new BaseFlowingFluid.Flowing(ambrosiaProps()));
+ public static final DeferredBlock<LiquidBlock> STYX_BLOCK=BLOCKS.register("styx_water",()->new LiquidBlock(STYX.get(),BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable()));
+ public static final DeferredBlock<LiquidBlock> AMBROSIA_BLOCK=BLOCKS.register("ambrosia",()->new com.devaxo.templeoftheaxolotl.underworld.AmbrosiaFluidBlock(AMBROSIA.get(),BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable()));
+ public static final DeferredItem<Item> STYX_BUCKET=ITEMS.register("styx_water_bucket",()->new BucketItem(STYX.get(),new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+ public static final DeferredItem<Item> AMBROSIA_BOTTLE=ITEMS.register("ambrosia_bottle",()->new com.devaxo.templeoftheaxolotl.underworld.AmbrosiaBottle(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
+ private static BaseFlowingFluid.Properties styxProps(){return new BaseFlowingFluid.Properties(STYX_TYPE,STYX,STYX_FLOWING).block(STYX_BLOCK).bucket(STYX_BUCKET).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);}
+ private static BaseFlowingFluid.Properties ambrosiaProps(){return new BaseFlowingFluid.Properties(AMBROSIA_TYPE,AMBROSIA,AMBROSIA_FLOWING).block(AMBROSIA_BLOCK).bucket(()->Items.AIR).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);}
 }

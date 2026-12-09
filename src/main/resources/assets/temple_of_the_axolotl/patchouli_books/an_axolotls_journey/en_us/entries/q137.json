@@ -1,0 +1,17 @@
+{
+  "name": "An ocean of possibilities, all neatly stored.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:coral_reef",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "An ocean of possibilities, all neatly stored.",
+      "text": "Make your first Coral Reef Drive and connect it to your network"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "137"
+    }
+  ]
+}

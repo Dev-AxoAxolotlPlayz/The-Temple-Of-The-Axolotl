@@ -1,0 +1,15 @@
+{
+  "name": "Gluttonous Pantry",
+  "icon": "minecraft:bread",
+  "category": "temple_of_the_axolotl:utilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Store food in the Repository food tab. Gluttonous eats ONLY from the Pantry, whose stack capacity scales with your Repository."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hunger: least wasted food points. Health recovery: highest saturation. Ties: earliest slot. Ordinary Repository stacks sort by quantity; Pantry slot order stays fixed."
+    }
+  ]
+}

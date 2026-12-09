@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SIS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:cracked_stone_bricks"
+    },
+    "I": {
+      "item": "temple_of_the_axolotl:elysian_iron_ingot"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:cracked_elysian_stone_bricks",
+    "count": 8
+  }
+}

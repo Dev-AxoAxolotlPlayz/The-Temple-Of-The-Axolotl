@@ -1,0 +1,17 @@
+{
+  "name": "Sproinngggg",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:spring",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sproinngggg",
+      "text": "Make some springs"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "89"
+    }
+  ]
+}

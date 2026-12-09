@@ -71,7 +71,7 @@ public final class CelestialGrindstoneMenu extends AbstractContainerMenu {
             case 1->machine.setWhitelist(!machine.whitelist());
             case 2->{
                 int value=machine.takeExperience();
-                if(value>0)player.giveExperiencePoints(value);
+                if(value>0)com.devaxo.templeoftheaxolotl.event.ProgressionEnchantments.transfer(player,value);
             }
             default->{return false;}
         }

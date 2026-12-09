@@ -47,7 +47,7 @@ public class MerolotlEntity extends PathfinderMob implements GeoEntity, RangedAt
     public MerolotlEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); this.moveControl = new AquaticMoveControl(this); }
 
     @Override protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
-        return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
+        return new net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation(this, level);
     }
     @Override protected int increaseAirSupply(int air) { return getMaxAirSupply(); }
     @Override public void travel(Vec3 input) {
@@ -66,7 +66,8 @@ public class MerolotlEntity extends PathfinderMob implements GeoEntity, RangedAt
             Vec3 delta = new Vec3(wantedX - swimmer.getX(), wantedY - swimmer.getY(), wantedZ - swimmer.getZ());
             if (delta.lengthSqr() < 0.09D) { swimmer.setSpeed(0); return; }
             Vec3 direction = delta.normalize();
-            if (direction.y > 0 && swimmer.level().getFluidState(swimmer.blockPosition().above()).isEmpty()) {
+            if (direction.y > 0 && swimmer.level().getFluidState(swimmer.blockPosition().above()).isEmpty()
+                    && !swimmer.level().getFluidState(net.minecraft.core.BlockPos.containing(wantedX,wantedY,wantedZ)).isEmpty()) {
                 direction = new Vec3(direction.x, 0, direction.z).normalize();
             }
             Vec3 desired = direction.scale(Math.max(0.08D, speedModifier * 0.23D));

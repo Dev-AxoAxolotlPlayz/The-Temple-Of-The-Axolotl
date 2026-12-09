@@ -1,0 +1,17 @@
+{
+  "name": "Should i be reading this??",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:diary_of_an_axolotl",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Should i be reading this??",
+      "text": "Craft a strange diary with a book and a heart of the seas"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "45"
+    }
+  ]
+}

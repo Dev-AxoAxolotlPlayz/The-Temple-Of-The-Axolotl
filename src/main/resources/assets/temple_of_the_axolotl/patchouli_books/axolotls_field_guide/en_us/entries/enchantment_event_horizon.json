@@ -1,0 +1,12 @@
+{
+  "name": "Event Horizon",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Ring of the One$(br2)Grants life steal and a chance to execute low-health enemies; protected bosses are excluded from execution."
+    }
+  ]
+}

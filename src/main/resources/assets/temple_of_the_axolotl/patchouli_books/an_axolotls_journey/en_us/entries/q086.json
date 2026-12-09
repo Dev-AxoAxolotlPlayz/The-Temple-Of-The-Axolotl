@@ -1,0 +1,17 @@
+{
+  "name": "Yay its holdin the hot goo.",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:molten_glass_in_a_mold",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Yay its holdin the hot goo.",
+      "text": "anvil craft your first Molten Glass in a Mold"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "86"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:axolite_helmet",
+    "temple_of_the_axolotl:axolite_chestplate",
+    "temple_of_the_axolotl:axolite_leggings",
+    "temple_of_the_axolotl:axolite_boots",
+    "temple_of_the_axolotl:axolite_pickaxe",
+    "temple_of_the_axolotl:axolite_pickaxe_tier_2",
+    "temple_of_the_axolotl:axolite_pickaxe_tier_3",
+    "temple_of_the_axolotl:axolite_axe",
+    "temple_of_the_axolotl:axolite_hoe",
+    "temple_of_the_axolotl:axolite_shovel",
+    "temple_of_the_axolotl:axolite_sword",
+    "temple_of_the_axolotl:axolite_trident"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Double Flipper Trouble",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Double Flipper Trouble",
+      "text": "Have a noodle with 2 or more synergies"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "177"
+    }
+  ]
+}

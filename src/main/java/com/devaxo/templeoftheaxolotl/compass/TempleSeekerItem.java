@@ -12,6 +12,10 @@ import net.minecraft.world.level.Level;
 public final class TempleSeekerItem extends CompassItem {
     public TempleSeekerItem(Properties properties) { super(properties); }
 
+    public static boolean upgraded(ItemStack stack) { return stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getBoolean("tota_biome_search"); }
+    public static boolean upgradeRecipe(ItemStack left,ItemStack right) { return left.getItem() instanceof TempleSeekerItem && left.getCount()==1 && !upgraded(left) && right.is(net.minecraft.tags.ItemTags.SAPLINGS); }
+    public static ItemStack upgrade(ItemStack left) { var out=left.copy();var tag=out.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();tag.putBoolean("tota_biome_search",true);out.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));return out; }
+    @Override public Component getName(ItemStack stack) { return upgraded(stack)?super.getName(stack).copy().withStyle(style->style.withColor(0x28C5A2)):super.getName(stack); }
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -22,11 +26,7 @@ public final class TempleSeekerItem extends CompassItem {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            if (TempleSeekerEvents.refresh(serverPlayer)) {
-                serverPlayer.displayClientMessage(Component.literal("Temple Seeker locked onto a temple."), true);
-            } else {
-                serverPlayer.displayClientMessage(Component.literal("No available temple found within the search area."), true);
-            }
+            AxoliteCompassNavigation.open(serverPlayer,hand==InteractionHand.OFF_HAND?AxoliteCompassNavigation.OFFHAND:serverPlayer.getInventory().selected);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

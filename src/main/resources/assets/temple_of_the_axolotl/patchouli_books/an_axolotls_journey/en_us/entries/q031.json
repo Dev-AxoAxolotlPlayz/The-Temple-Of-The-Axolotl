@@ -1,0 +1,17 @@
+{
+  "name": "ooo fancy iron pick",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_pickaxe",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "ooo fancy iron pick",
+      "text": "get an axolite pickaxe"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "31"
+    }
+  ]
+}

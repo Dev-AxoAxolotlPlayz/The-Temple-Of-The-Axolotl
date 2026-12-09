@@ -1,0 +1,8 @@
+{
+  "sound_event": "temple_of_the_axolotl:disc_reunion",
+  "description": {
+    "translate": "item.temple_of_the_axolotl.disc_reunion"
+  },
+  "length_in_seconds": 264.144,
+  "comparator_output": 13
+}

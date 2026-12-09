@@ -35,6 +35,7 @@ public class PalacePaintingItem extends BlockItem {
         return InteractionResult.FAIL;
       }placed++;
    }
+   if(level instanceof net.minecraft.server.level.ServerLevel server)GalleryProgress.placed(server,root,face,canvas.artwork());
    level.playSound(null,root,SoundEvents.PAINTING_PLACE,SoundSource.BLOCKS,1f,1f);
    if(ctx.getPlayer()==null||!ctx.getPlayer().getAbilities().instabuild)ctx.getItemInHand().shrink(1);
    return InteractionResult.CONSUME;

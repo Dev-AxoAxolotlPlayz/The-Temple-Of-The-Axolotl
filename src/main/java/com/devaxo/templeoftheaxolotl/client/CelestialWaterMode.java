@@ -20,38 +20,79 @@ import static net.minecraft.commands.Commands.literal;
 @EventBusSubscriber(modid = "temple_of_the_axolotl", value = Dist.CLIENT)
 public final class CelestialWaterMode {
     private static final Path CONFIG = Path.of("config", "tota-water.properties");
-    private static volatile boolean enabled = read();
+    public static final String PACK_ID = "mod/temple_of_the_axolotl:resourcepacks/starry_seas";
+    private static boolean initialSync;
     private CelestialWaterMode() {}
-    public static boolean enabled() { return enabled; }
 
-    private static boolean read() {
+    // The selected built-in resource pack is the authoritative accessibility state.
+    // Legacy properties are read only once so old installations retain their choice.
+    private static Properties legacy() {
         Properties p = new Properties();
         try (var in = Files.newInputStream(CONFIG)) { p.load(in); }
-        catch (IOException ignored) { return false; }
-        return Boolean.parseBoolean(p.getProperty("celestialWater", "false"));
+        catch (IOException ignored) {}
+        return p;
     }
-
-    public static void set(boolean value) {
-        enabled = value;
-        Properties p = new Properties();
+    public static boolean enabled() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc != null && mc.getResourcePackRepository() != null
+                && mc.getResourcePackRepository().getSelectedIds().contains(PACK_ID);
+    }
+    private static void markMigrated(boolean value) {
+        Properties p = legacy();
         p.setProperty("celestialWater", Boolean.toString(value));
+        p.setProperty("nativePackMigrated", "true");
         try {
             Files.createDirectories(CONFIG.getParent());
-            try (var out = Files.newOutputStream(CONFIG)) { p.store(out, "Temple of the Axolotl client celestial water"); }
-        } catch (IOException ignored) {}
-        // Rebuild once to replace the water-only vertex marker in cached meshes.
+            try (var out = Files.newOutputStream(CONFIG)) { p.store(out, "TOTA Starry Seas migration"); }
+        } catch (IOException ex) {
+            com.devaxo.templeoftheaxolotl.TempleOfTheAxolotl.LOGGER.warn("Could not save Starry Seas migration", ex);
+        }
+    }
+    @SubscribeEvent
+    public static void initialPackSelection(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        if (initialSync) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.levelRenderer != null) mc.levelRenderer.allChanged();
+        if (mc.getOverlay() != null || mc.options == null || mc.getResourcePackRepository() == null) return;
+        var repo = mc.getResourcePackRepository();
+        if (!repo.isAvailable(PACK_ID)) return;
+        initialSync = true;
+        Properties old = legacy();
+        if (!Boolean.parseBoolean(old.getProperty("nativePackMigrated", "false"))) {
+            // Honor any already-selected pack and explicit old preference. New clients default on.
+            set(enabled() || Boolean.parseBoolean(old.getProperty("celestialWater", "true")));
+        }
+    }
+    public static boolean set(boolean value) {
+        Minecraft mc = Minecraft.getInstance();
+        var repo = mc.getResourcePackRepository();
+        if (repo == null || !repo.isAvailable(PACK_ID)) {
+            say("Starry Seas resource pack unavailable; check the installation.");
+            return false;
+        }
+        if (enabled() == value) { markMigrated(value); return true; }
+        // Preserve all other selected packs and persist through Minecraft's options.
+        var selected = new java.util.ArrayList<>(repo.getSelectedIds());
+        selected.remove(PACK_ID);
+        if (value) selected.add(PACK_ID);
+        repo.setSelected(selected);
+        var saved = new java.util.ArrayList<>(mc.options.resourcePacks);
+        saved.remove(PACK_ID);
+        if (value) saved.add(PACK_ID);
+        mc.options.resourcePacks = saved;
+        mc.options.save();
+        markMigrated(value);
+        mc.reloadResourcePacks();
+        return true;
     }
 
     @SubscribeEvent
     public static void commands(RegisterClientCommandsEvent event) {
         var access=literal("accessibility");
         access.then(literal("celestialwaters")
-            .then(literal("enable").executes(ctx->{set(true);say("Celestial water enabled");return 1;}))
-            .then(literal("disable").executes(ctx->{set(false);say("Celestial water disabled");return 1;}))
+            .then(literal("enable").executes(ctx->{if(!set(true))return 0;say("Starry Seas enabled; reloading textures");return 1;}))
+            .then(literal("disable").executes(ctx->{if(!set(false))return 0;say("Vanilla water restored; reloading textures");return 1;}))
             .then(literal("status").executes(ctx->{say("Celestial water: "+enabled());return 1;}))
-            .then(net.minecraft.commands.Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx->{set(com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx,"enabled"));return 1;})));
+            .then(net.minecraft.commands.Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx->{return set(com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx,"enabled"))?1:0;})));
         access.then(literal("celestialskies")
             .then(literal("enable").executes(ctx->{CelestialAuroraMode.set(true);say("Auroras enabled");return 1;}))
             .then(literal("disable").executes(ctx->{CelestialAuroraMode.set(false);say("Auroras disabled");return 1;}))

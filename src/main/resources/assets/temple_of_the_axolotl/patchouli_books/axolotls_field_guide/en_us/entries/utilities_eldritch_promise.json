@@ -1,0 +1,15 @@
+{
+  "name": "Eldritch Promise",
+  "icon": "temple_of_the_axolotl:axoluthus_promise",
+  "category": "temple_of_the_axolotl:utilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Eldritch automatic mining targets visible ores while mining or combat tentacles are active and not fighting; virtual Fortune III mining. Connected Eldritch veins have no total block cap."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Land locomotion and both swim modes gain 2x speed. Shaped mining can select zero offsets even at U8."
+    }
+  ]
+}

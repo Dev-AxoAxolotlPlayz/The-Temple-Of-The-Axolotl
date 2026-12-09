@@ -1,0 +1,17 @@
+{
+  "name": "Reality Bends for the Stars",
+  "category": "temple_of_the_axolotl:chapter_04",
+  "icon": "temple_of_the_axolotl:celestial_anvil",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Reality Bends for the Stars",
+      "text": "Craft/obtain a celestial anvil"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "52"
+    }
+  ]
+}

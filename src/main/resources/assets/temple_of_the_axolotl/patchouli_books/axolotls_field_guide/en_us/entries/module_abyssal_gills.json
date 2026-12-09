@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "temple_of_the_axolotl:abyssal_gills",
       "text": "Slot 10: Toggleable protection rated for pressure up to 75%. Does not protect beyond that threshold. Found in floor 4 treasure chests and sanctum boss reward loot."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Upgrade using Jelly Membranes at the Celestial Anvil. Odd tiers extend breathing; even tiers remove the underwater mining penalty and add +2 / +5 / +10 / +17 mining efficiency, cumulative through U8."
     }
   ]
 }

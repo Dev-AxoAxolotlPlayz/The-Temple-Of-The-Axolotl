@@ -1,0 +1,12 @@
+{
+  "name": "Eternal Void",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Tridents$(br2)Creates an area attack around the trident impact, reaching nearby eligible enemies."
+    }
+  ]
+}

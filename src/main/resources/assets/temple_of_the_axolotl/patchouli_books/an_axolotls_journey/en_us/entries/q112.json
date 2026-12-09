@@ -1,0 +1,17 @@
+{
+  "name": "Bubble Power",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:air_jet_thruster",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bubble Power",
+      "text": "Craft your first air jet thruster"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "112"
+    }
+  ]
+}

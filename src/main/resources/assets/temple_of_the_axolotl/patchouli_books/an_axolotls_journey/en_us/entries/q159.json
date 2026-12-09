@@ -1,0 +1,17 @@
+{
+  "name": "Biblically accurate baby noodle.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:angelic_medal",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Biblically accurate baby noodle.",
+      "text": "Craft Angelic"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "159"
+    }
+  ]
+}

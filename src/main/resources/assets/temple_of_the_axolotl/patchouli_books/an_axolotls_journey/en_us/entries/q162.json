@@ -1,0 +1,17 @@
+{
+  "name": "Child labor? No. Noodle enrichment activities.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:prospector_medal",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Child labor? No. Noodle enrichment activities.",
+      "text": "Craft Prospector"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "162"
+    }
+  ]
+}

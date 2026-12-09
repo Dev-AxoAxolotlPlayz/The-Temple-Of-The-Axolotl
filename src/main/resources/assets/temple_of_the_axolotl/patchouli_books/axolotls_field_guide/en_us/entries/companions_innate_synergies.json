@@ -28,6 +28,26 @@
       "type": "patchouli:text",
       "title": "Synergies Stack",
       "text": "A companion with Ghost, Angelic, Devilish, and Prospector can activate Heavenly Lamplighter, Phantom Prospector, and Infernal Prospector together. The Registry heart-circle tooltip lists every active synergy. The five Innate slots are unchanged."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lucky Noodle Co.",
+      "text": "$(l)Driller + Prospector$()$(br2)Driller uses Fortune III."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Haunted Driller",
+      "text": "$(l)Driller + Ghost$()$(br2)Driller can detect and extract ores without line of sight."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Workaholic",
+      "text": "$(l)Driller + Angelic$()$(br2)Fortune IV, automatic smelting of suitable ores, and lantern placement. Cannot Attack or Guard."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fortune Stacking",
+      "text": "$(l)Driller + Prospector + Angelic$()$(br2)Fortune V. Fortune applies before automatic smelting. Mining loot is delivered to the World Loot Cache."
     }
   ]
 }

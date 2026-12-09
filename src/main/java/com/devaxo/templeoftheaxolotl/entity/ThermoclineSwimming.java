@@ -20,7 +20,7 @@ public final class ThermoclineSwimming {
         return licensed(mob) && isThermocline(mob.level().getFluidState(mob.blockPosition()));
     }
     public static boolean inSwimmingFluid(PathfinderMob mob) {
-        return mob.isInWater() || inThermocline(mob);
+        return mob.isInWater() || inThermocline(mob) || (mob instanceof AbyssalAxolotlEntity a && a.isSpectral() && (mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX.get())||mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX_FLOWING.get())));
     }
     public static boolean isNavigable(PathfinderMob mob, BlockPos pos) {
         var fluid = mob.level().getFluidState(pos);

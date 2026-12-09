@@ -2,31 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PCP",
-    "SXS",
-    "GEL"
+    "SAS",
+    "GCG",
+    "SGS"
   ],
   "key": {
-    "P": {
-      "item": "minecraft:prismarine_shard"
-    },
-    "C": {
-      "item": "minecraft:prismarine_crystals"
-    },
     "S": {
-      "item": "minecraft:chiseled_stone_bricks"
+      "item": "temple_of_the_axolotl:stardust"
     },
-    "X": {
-      "item": "minecraft:compass"
+    "A": {
+      "item": "temple_of_the_axolotl:axolite_ingot"
     },
     "G": {
-      "item": "minecraft:gold_block"
+      "item": "minecraft:gold_ingot"
     },
-    "E": {
-      "item": "minecraft:emerald_block"
-    },
-    "L": {
-      "item": "minecraft:sea_lantern"
+    "C": {
+      "item": "minecraft:compass"
     }
   },
   "result": {

@@ -552,7 +552,7 @@ public final class OriginMazeCommands {
                 // Do not inspect or clear the inventory here: ordinary dungeon loot
                 // must remain an unopened, lazy loot table until first player access.
                 // The NBT templates contain empty treasure containers.
-                container.setLootTable(key, level.random.nextLong());
+                if(state.is(Blocks.BARREL))container.getPersistentData().putBoolean(com.devaxo.templeoftheaxolotl.workstation.DungeonFoodBarrels.MARK,true);container.setLootTable(key, level.random.nextLong());
                 TempleOfTheAxolotl.LOGGER.debug("Temple lazy loot assigned: {} at {} (module {} size {})",
                         table, pos, task.pos(), task.size());
             }

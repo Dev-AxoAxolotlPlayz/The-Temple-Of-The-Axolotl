@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:wrath_essence_bricks",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:wrath_essence_bricks"
+  },
   "result": {
     "id": "temple_of_the_axolotl:wrath_essence_bricks_wall",
     "count": 1

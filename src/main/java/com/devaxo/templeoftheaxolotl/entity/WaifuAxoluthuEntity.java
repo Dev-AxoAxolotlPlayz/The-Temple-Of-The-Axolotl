@@ -710,6 +710,7 @@ public class WaifuAxoluthuEntity extends PathfinderMob implements GeoEntity {
     }
     @Override public void tick() {
         super.tick();
+        if (!level().isClientSide && com.devaxo.templeoftheaxolotl.underworld.ElysiumSanctuary.isProxy(this)) return;
         if (level().isClientSide || !(level() instanceof ServerLevel server)) return;
 
         if(entityData.get(ACTION)!=ACTION_NONE && tickCount>=actionUntil)finishAction();

@@ -1,0 +1,17 @@
+{
+  "name": "Get some neon underglows in here",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:glow_strip",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Get some neon underglows in here",
+      "text": "Craft some glow strips"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "118"
+    }
+  ]
+}

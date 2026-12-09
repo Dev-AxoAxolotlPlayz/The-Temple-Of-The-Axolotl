@@ -34,7 +34,7 @@ public class TrialTrapSpawnerEntity extends BlockEntity {
    if(!block.getValue(TrialTrapSpawnerBlock.SPENT))level.setBlock(pos,block.setValue(TrialTrapSpawnerBlock.SPENT,true),3);
    return;
   }
-  var players=level.getEntitiesOfClass(ServerPlayer.class,new AABB(pos).inflate(3),p->!p.isSpectator()&&!p.isCreative()&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=9);
+  var players=level.getEntitiesOfClass(ServerPlayer.class,new AABB(pos).inflate(5),p->!p.isSpectator()&&!p.isCreative()&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=25);
   if(players.isEmpty())return;
   ServerPlayer player=players.get(0);
   int floor=Math.max(1,Math.min(10,com.devaxo.templeoftheaxolotl.traps.TempleProgress.floor(player)));
@@ -160,6 +160,7 @@ public class TrialTrapSpawnerEntity extends BlockEntity {
  }
  private static void configure(ServerLevel level,Monster mob,BlockPos pos,int floor,int layer,boolean armor){
   mob.moveTo(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5,level.random.nextFloat()*360,0);
+  mob.getPersistentData().putLong("tota_sentinel_origin",pos.asLong());
   mob.getPersistentData().putInt("tota_sentinel_floor",floor);
   mob.getPersistentData().putInt("tota_sentinel_layer",layer);
   mob.getPersistentData().putBoolean("tota_sentinel_reward",true);

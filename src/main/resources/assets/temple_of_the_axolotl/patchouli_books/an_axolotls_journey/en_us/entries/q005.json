@@ -1,0 +1,17 @@
+{
+  "name": "Ooo fancy stuff.",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "minecraft:comparator",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ooo fancy stuff.",
+      "text": "Open HUD Module gui for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "5"
+    }
+  ]
+}

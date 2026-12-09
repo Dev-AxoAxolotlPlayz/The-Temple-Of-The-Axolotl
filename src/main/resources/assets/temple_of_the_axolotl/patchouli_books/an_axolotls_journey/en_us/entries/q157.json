@@ -1,0 +1,17 @@
+{
+  "name": "The indestructible object is, in fact, friend-shaped.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:impervious_medal",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The indestructible object is, in fact, friend-shaped.",
+      "text": "Craft Impervious"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "157"
+    }
+  ]
+}

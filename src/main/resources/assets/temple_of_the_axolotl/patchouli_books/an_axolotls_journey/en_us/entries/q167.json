@@ -1,0 +1,17 @@
+{
+  "name": "Balance? who cares...",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:demi_medal",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Balance? who cares...",
+      "text": "Craft an Empty Demi-Medal"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "167"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "I thought we were making glass...",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:pressure_treated_acrylic_panel",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "I thought we were making glass...",
+      "text": "Cool down the Molten Glass into Pressure treated Acrylic"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "87"
+    }
+  ]
+}

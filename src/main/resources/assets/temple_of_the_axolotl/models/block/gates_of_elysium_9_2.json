@@ -1,0 +1,12 @@
+{
+  "textures": {
+    "stone": "temple_of_the_axolotl:block/elysian_pillar",
+    "gold": "temple_of_the_axolotl:block/elysian_iron_block",
+    "panel": "temple_of_the_axolotl:block/elysian_wall_panel",
+    "cap": "temple_of_the_axolotl:block/elysian_wall_topper",
+    "particle": "temple_of_the_axolotl:block/elysian_iron_block"
+  },
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": true,
+  "elements": []
+}

@@ -21,7 +21,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     private static final int TAB_RAIL_WIDTH = 27;
     private static final int EXPANDED_WIDTH = 474;
     private static final int DASHBOARD_HEIGHT = 246;
-    private static final int STORAGE_X = 122;
+    private int storageX(){return menu.wireless()?0:122;}
     private static final int MACHINE_X = CORE_WIDTH + 3;
 
     private EditBox searchBox;
@@ -29,7 +29,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     private Button targetButton, restockButton, quickWithdrawButton, clearGridButton;
     private ChestModeSlider chestIoSlider;
     private final Button[] storageButtons = new Button[3];
-    private final Button[] machineTabs = new Button[9];
+    private final Button[] machineTabs = new Button[ReefDashboardNetwork.WorkstationKind.values().length];
     private final Button[] machineOpen = new Button[2];
     private Button machinePrevious, machineNext;
 
@@ -40,8 +40,8 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
 
     public ReefDashboardScreen(ReefDashboardMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = CORE_WIDTH;
-        imageHeight = DASHBOARD_HEIGHT;
+        imageWidth = menu.wireless()?202:CORE_WIDTH;
+        imageHeight = DASHBOARD_HEIGHT+(menu.wireless()?28:0);
         inventoryLabelY = 157;
         titleLabelX = 130;
         titleLabelY = 22;
@@ -70,24 +70,24 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     private void syncLayout() {
         // Reserving space only for the visible UI allows the Dashboard to remain
         // centered when collapsed, even if the user switches monitor/GUI scale.
-        int wantedWidth = panelOpen() ? EXPANDED_WIDTH
+        int wantedWidth = menu.wireless()?202:panelOpen() ? EXPANDED_WIDTH
                 : hasWorkstations() ? CORE_WIDTH + TAB_RAIL_WIDTH : CORE_WIDTH;
         if (imageWidth != wantedWidth) {
             imageWidth = wantedWidth;
             leftPos = (width - imageWidth) / 2;
             topPos = (height - imageHeight) / 2;
         }
-        if (searchBox != null) searchBox.setPosition(leftPos + STORAGE_X + 8, topPos + 4);
-        if (sortButton != null) sortButton.setPosition(leftPos + STORAGE_X + 125, topPos + 4);
-        if (directionButton != null) directionButton.setPosition(leftPos + STORAGE_X + 174, topPos + 4);
+        if (searchBox != null) searchBox.setPosition(leftPos + storageX() + 8, topPos + 4);
+        if (sortButton != null) sortButton.setPosition(leftPos + storageX() + 125, topPos + 4);
+        if (directionButton != null) directionButton.setPosition(leftPos + storageX() + 174, topPos + 4);
         if (clearGridButton != null) clearGridButton.setPosition(leftPos + 96, topPos + 11);
         if (targetButton != null) targetButton.setPosition(leftPos + 8, topPos + 149);
         if (restockButton != null) restockButton.setPosition(leftPos + 8, topPos + 176);
-        if (quickWithdrawButton != null) quickWithdrawButton.setPosition(leftPos + 8, topPos + 203);
+        if (quickWithdrawButton != null){quickWithdrawButton.setPosition(leftPos + 8, topPos + (menu.wireless()?248:203));}
         if (chestIoSlider != null) chestIoSlider.setPosition(leftPos + 8, topPos + 226);
-        if (storageButtons[0] != null) storageButtons[0].setPosition(leftPos + STORAGE_X + 177, topPos + 39);
-        if (storageButtons[1] != null) storageButtons[1].setPosition(leftPos + STORAGE_X + 177, topPos + 121);
-        if (storageButtons[2] != null) storageButtons[2].setPosition(leftPos + STORAGE_X + 177, topPos + 59);
+        if (storageButtons[0] != null) storageButtons[0].setPosition(leftPos + storageX() + 177, topPos + 39);
+        if (storageButtons[1] != null) storageButtons[1].setPosition(leftPos + storageX() + 177, topPos + 121);
+        if (storageButtons[2] != null) storageButtons[2].setPosition(leftPos + storageX() + 177, topPos + 59);
         if (machinePrevious != null) machinePrevious.setPosition(leftPos + 361, topPos + 166);
         if (machineNext != null) machineNext.setPosition(leftPos + 444, topPos + 166);
         for (int row = 0; row < machineOpen.length; row++)
@@ -97,7 +97,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
 
     @Override protected void init() {
         super.init();
-        searchBox = new EditBox(font, leftPos + STORAGE_X + 8, topPos + 4, 113, 16,
+        searchBox = new EditBox(font, leftPos + storageX() + 8, topPos + 4, 113, 16,
                 Component.literal("Search Reef.IO"));
         searchBox.setMaxLength(40);
         searchBox.setHint(Component.literal("Search..."));
@@ -119,22 +119,26 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
 
         // These controls occupy the intentionally empty lower-left area of
         // the compact dashboard; no extra width or permanent panel needed.
+        if(!menu.wireless()){
         clearGridButton = addRenderableWidget(Button.builder(Component.literal("×"), b -> send(402))
                 .bounds(0, 0, 15, 15).build());
-        clearGridButton.setTooltip(tip("Clear crafting grid: inventory first, then storage; never delete overflow"));
+        clearGridButton.setTooltip(tip("Clear grid: network, then inventory; keep overflow"));
         targetButton = addRenderableWidget(Button.builder(Component.empty(), b -> send(400))
                 .bounds(0, 0, 102, 20).build());
         restockButton = addRenderableWidget(Button.builder(Component.empty(), b -> send(401))
                 .bounds(0, 0, 102, 20).build());
+        }
         quickWithdrawButton = addRenderableWidget(Button.builder(Component.literal("Withdraw page"), b -> send(403))
                 .bounds(0, 0, 102, 20).build());
         quickWithdrawButton.setTooltip(tip("Withdraw this Reef.IO storage page to inventory, until full"));
         // Discrete three-position slider: INPUT (left) / OFF (center) / OUTPUT (right).
         // Direct selection is essential: selecting OFF from INPUT must never route
         // through OUTPUT and accidentally pull items out of the Reef.IO network.
+        if(!menu.wireless()){
         chestIoSlider = addRenderableWidget(new ChestModeSlider());
         chestIoSlider.setTooltip(tip("Abyssal Chests: left INPUT, middle OFF, right OUTPUT. Click or drag."));
 
+        }
         storageButtons[0] = addRenderableWidget(Button.builder(Component.literal("▲"), b -> send(0))
                 .bounds(0, 0, 18, 18).build());
         storageButtons[1] = addRenderableWidget(Button.builder(Component.literal("▼"), b -> send(1))
@@ -142,12 +146,12 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
         storageButtons[2] = addRenderableWidget(Button.builder(Component.literal("↩"), b -> send(2))
                 .bounds(0, 0, 18, 58).build());
 
-        // Create all nine buttons, but show and place only *detected* types.
+        // Create all workstation buttons, but show and place only *detected* types.
         // The selected button remains clickable, so it doubles as Collapse.
         for (var kind : ReefDashboardNetwork.WorkstationKind.values()) {
             int index = kind.ordinal();
             machineTabs[index] = addRenderableWidget(Button.builder(Component.literal(kind.symbol),
-                    b -> send(300 + index)).bounds(0, 0, 21, 21).build());
+                    b -> send(300 + index)).bounds(0, 0, 21, 19).build());
         }
         machinePrevious = addRenderableWidget(Button.builder(Component.literal("<"), b -> send(310))
                 .bounds(0, 0, 20, 18).build());
@@ -196,7 +200,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
             // The active tab is deliberately still interactive: click to close.
             tab.active = tab.visible;
             if (tab.visible) {
-                tab.setPosition(leftPos + MACHINE_X, topPos + 30 + visibleIndex * 24);
+                tab.setPosition(leftPos + MACHINE_X, topPos + 30 + visibleIndex * 20);
                 tab.setTooltip(tip(ReefDashboardNetwork.WorkstationKind.values()[i].label
                         + " (" + count + ")" + (active == i ? " — click to collapse" : " — open")));
                 visibleIndex++;
@@ -251,6 +255,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     }
 
     @Override protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        if(menu.wireless()){g.fill(leftPos,topPos,leftPos+202,topPos+imageHeight,0xFF152F42);for(int i=0;i<90;i++){var slot=menu.slots.get(i);slotBackground(g,slot.x,slot.y);}return;}
         // Compact core is always visible, without the unused permanent right panel.
         g.fill(leftPos, topPos, leftPos + CORE_WIDTH, topPos + DASHBOARD_HEIGHT, 0xFF0B1929);
         g.fill(leftPos + 4, topPos + 8, leftPos + 112, topPos + 137, 0xFF124A61);
@@ -269,15 +274,15 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
         if (hasWorkstations()) {
             // This strip houses only the currently connected workstation tabs.
             g.fill(leftPos + CORE_WIDTH, topPos + 5,
-                    leftPos + CORE_WIDTH + TAB_RAIL_WIDTH, topPos + 198, 0xFF173D54);
+                    leftPos + CORE_WIDTH + TAB_RAIL_WIDTH, topPos + 235, 0xFF173D54);
             int active = menu.machineKind();
             int position = 0;
             for (int i = 0; i < machineTabs.length; i++) {
                 if (menu.machineCount(i) <= 0) continue;
                 if (active == i) {
-                    int y = 30 + position * 24;
+                    int y = 30 + position * 20;
                     g.fill(leftPos + CORE_WIDTH + 1, topPos + y - 1,
-                            leftPos + CORE_WIDTH + 26, topPos + y + 22, 0xFF47C6E2);
+                            leftPos + CORE_WIDTH + 26, topPos + y + 20, 0xFF47C6E2);
                 }
                 position++;
             }
@@ -308,6 +313,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        if(menu.wireless()){g.drawString(font,"Reef.IO Wireless",8,23,0xFFB7F7FF,false);g.drawString(font,playerInventoryTitle,8,157,0xFFB7F7FF,false);return;}
         g.drawString(font, "Crafting", 25, 14, 0xFFB7F7FF, false);
         g.drawString(font, "Craft controls", 12, 136, 0xFFB7F7FF, false);
         g.drawString(font, "Output", 16, 91, 0xFFB7F7FF, false);
@@ -334,7 +340,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
-        if (mouseX >= leftPos + STORAGE_X && mouseX < leftPos + STORAGE_X + 197
+        if (mouseX >= leftPos + storageX() && mouseX < leftPos + storageX() + 197
                 && mouseY >= topPos + 22 && mouseY < topPos + 151) {
             if (deltaY > 0) send(0);
             else if (deltaY < 0) send(1);
@@ -352,6 +358,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g, mouseX, mouseY, partialTick);
         super.render(g, mouseX, mouseY, partialTick);
+        for(int i=0;i<45;i++){var slot=menu.slots.get(i);var st=slot.getItem();var data=st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);if(data==null)continue;int count=data.copyTag().getInt("tota_reef_display_quantity");if(count<=0)continue;String label=com.devaxo.templeoftheaxolotl.repository.CompactQuantity.format(count);g.pose().pushPose();float scale=Math.min(.72f,15f/Math.max(1,font.width(label)));g.pose().translate(leftPos+slot.x+17,topPos+slot.y+16-8*scale,300);g.pose().scale(scale,scale,1);g.drawString(font,label,-font.width(label),0,0xFFFFFFFF,true);g.pose().popPose();}
         renderTooltip(g, mouseX, mouseY);
     }
 
@@ -449,5 +456,9 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
             }
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
+    }
+    @Override public boolean mouseClicked(double x,double y,int button) {
+        if(searchBox!=null&&!searchBox.isMouseOver(x,y)) searchBox.setFocused(false);
+        return super.mouseClicked(x,y,button);
     }
 }

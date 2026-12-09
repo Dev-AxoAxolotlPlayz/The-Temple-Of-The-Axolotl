@@ -1,0 +1,17 @@
+{
+  "name": "Wait... I got pockets?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:celestial_repository_module",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait... I got pockets?",
+      "text": "Open the repository for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "3"
+    }
+  ]
+}

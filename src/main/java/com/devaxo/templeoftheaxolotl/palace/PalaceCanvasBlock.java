@@ -67,6 +67,7 @@ public final class PalaceCanvasBlock extends Block {
         super.onRemove(s,level,p,replacement,moving);
         if(level.isClientSide || replacement.is(this) || REMOVING.get())return;
         BlockPos root=origin(p,s);Direction face=s.getValue(FACING);
+        if(level instanceof ServerLevel server)GalleryProgress.removed(server,root);
         REMOVING.set(true);
         try {
             for(int x=0;x<width();x++)for(int y=0;y<3;y++){

@@ -1,0 +1,17 @@
+{
+  "name": "HE MUNCHED ME.. HOW DARE HE!",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:nether_star",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "HE MUNCHED ME.. HOW DARE HE!",
+      "text": "Defeat Fallen Wrath and get extracted safely"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "67"
+    }
+  ]
+}

@@ -22,6 +22,17 @@ public class EclipseAltarBlock extends AnvilBlock implements EntityBlock {
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new EclipseAltarEntity(pos, state);
     }
+    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof EclipseAltarEntity altar) {
+            net.minecraft.world.Containers.dropContents(server,pos,altar.offerings);
+            net.minecraft.world.Containers.dropContents(server,pos,altar.inscriptionOfferings);
+            int xp = altar.getXpPoints();
+            altar.setXpPoints(0);
+            if (xp > 0) net.minecraft.world.entity.ExperienceOrb.award(server,net.minecraft.world.phys.Vec3.atCenterOf(pos),xp);
+        }
+        super.onRemove(state,level,pos,next,moving);
+    }
     public static void open(ServerPlayer player, BlockPos pos, boolean inscription) {
         if (!(player.level().getBlockEntity(pos) instanceof EclipseAltarEntity)) return;
         player.openMenu(new MenuProvider() {

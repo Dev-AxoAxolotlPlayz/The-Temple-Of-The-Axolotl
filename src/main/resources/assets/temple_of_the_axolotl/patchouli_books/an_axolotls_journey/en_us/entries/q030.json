@@ -1,0 +1,17 @@
+{
+  "name": "This is great. but could be greater",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_chestplate",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "This is great. but could be greater",
+      "text": "upgrade your iron armor into axolite"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "30"
+    }
+  ]
+}

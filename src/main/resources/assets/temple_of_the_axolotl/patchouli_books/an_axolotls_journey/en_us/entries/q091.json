@@ -1,0 +1,17 @@
+{
+  "name": "The heart of the machines",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:machining_block",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The heart of the machines",
+      "text": "make a machining block"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "91"
+    }
+  ]
+}

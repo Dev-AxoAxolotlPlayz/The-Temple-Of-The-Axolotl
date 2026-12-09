@@ -1,0 +1,17 @@
+{
+  "name": "Wait... this helmet's alive o-o",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:axolotl_absolute",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait... this helmet's alive o-o",
+      "text": "Make a celestial helmet"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "150"
+    }
+  ]
+}

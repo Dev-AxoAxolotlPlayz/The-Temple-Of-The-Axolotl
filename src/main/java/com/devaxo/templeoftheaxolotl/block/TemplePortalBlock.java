@@ -48,7 +48,7 @@ public class TemplePortalBlock extends Block {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (state.getValue(ORIGIN))
                 serverPlayer.displayClientMessage(net.minecraft.network.chat.Component.literal("A Celestial Key is required."), true);
-            else TempleTravel.enter(serverPlayer, pos);
+            else {com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(serverPlayer,61);TempleTravel.enter(serverPlayer, pos);}
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

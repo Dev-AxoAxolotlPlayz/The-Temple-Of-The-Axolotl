@@ -17,7 +17,7 @@ import org.joml.Matrix4f;
 import java.util.Random;
 
 /** Celestial currents on a world-oriented sky hemisphere, not a fullscreen tint.
- * Keeps the existing Starry Seas shader untouched. The sky uses its layered wave
+ * Independent of the native Starry Seas resource pack. The sky uses layered wave
  * mathematics and a separate geometry pass, with white stars instead of teal ones.
  */
 public final class CelestialSkies {
@@ -118,7 +118,7 @@ public final class CelestialSkies {
             CosmicFirmament.draw(skyViewMatrix,partialTick);
             return;
         }
-        if (!CelestialWaterMode.enabled()) return;
+        if (!CelestialAuroraMode.enabled()) return;
         boolean end = mc.level.dimension() == Level.END;
         if (!end && mc.level.dimension() != Level.OVERWORLD) return;
         if (!mc.level.getEntitiesOfClass(BossWrathEntity.class,

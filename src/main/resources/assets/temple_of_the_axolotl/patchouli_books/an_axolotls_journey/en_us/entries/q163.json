@@ -1,0 +1,17 @@
+{
+  "name": "Who left the noodle in the spirit realm?",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:ghost_medal",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Who left the noodle in the spirit realm?",
+      "text": "Craft Ghost"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "163"
+    }
+  ]
+}

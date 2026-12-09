@@ -1,0 +1,17 @@
+{
+  "name": "Hmm. this guy dropped this...",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "temple_of_the_axolotl:tier_1_ominous_trap_stone",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Hmm. this guy dropped this...",
+      "text": "Get your first Ominous Trap Stone"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "38"
+    }
+  ]
+}

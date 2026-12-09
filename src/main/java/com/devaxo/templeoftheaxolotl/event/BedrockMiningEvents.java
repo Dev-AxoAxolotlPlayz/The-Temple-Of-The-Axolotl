@@ -225,7 +225,7 @@ public class BedrockMiningEvents {
                 || !player.mayInteract(level, pos)
                 || !SupernovaEvents.hasSupernova(player)) return;
         if (level.removeBlock(pos, false) && !player.isCreative()) {
-            Block.popResource(level, pos, new ItemStack(Blocks.BEDROCK));
+            var drop=new ItemStack(Blocks.BEDROCK);if(!com.devaxo.templeoftheaxolotl.loot.WorldLoot.routeStack(player,drop,net.minecraft.world.phys.Vec3.atCenterOf(pos)))Block.popResource(level,pos,drop);
         }
     }
 

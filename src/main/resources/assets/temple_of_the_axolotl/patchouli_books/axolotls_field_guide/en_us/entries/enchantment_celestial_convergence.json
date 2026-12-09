@@ -1,0 +1,12 @@
+{
+  "name": "Celestial Convergence",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Ring of the One$(br2)Applies disintegration and temporary stun effects to vulnerable targets. Protected targets resist the debuffs."
+    }
+  ]
+}

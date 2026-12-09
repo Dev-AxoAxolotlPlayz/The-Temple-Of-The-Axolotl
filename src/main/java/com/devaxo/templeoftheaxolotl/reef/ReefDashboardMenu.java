@@ -40,13 +40,13 @@ public final class ReefDashboardMenu extends ChestMenu {
     private static final int REMOTE_START = 100;
     private static final int MACHINE_ROWS = 2;
     private static final int MACHINE_SLOT_COUNT = MACHINE_ROWS * 3;
-    // DataSlots: selected machine type, machine page, nine per-type counts,
+    // DataSlots: selected machine type, machine page, ten per-type counts,
     // two rows of burn/cooking/total progress, output destination and auto-refill.
     // All settings are synchronized server -> client.
-    private final SimpleContainerData workshopData = new SimpleContainerData(20);
-    private static final int SHIFT_DESTINATION_DATA = 17; // 0: inventory, 1: Reef.IO
-    private static final int AUTO_RESTOCK_DATA = 18;      // 0: off, 1: on
-    private static final int CHEST_IO_MODE_DATA = 19;    // -2: no chests, -1: mixed, 0/1/2: off/input/output
+    private final SimpleContainerData workshopData = new SimpleContainerData(21);
+    private static final int SHIFT_DESTINATION_DATA = 18; // 0: inventory, 1: Reef.IO
+    private static final int AUTO_RESTOCK_DATA = 19;      // 0: off, 1: on
+    private static final int CHEST_IO_MODE_DATA = 20;    // -2: no chests, -1: mixed, 0/1/2: off/input/output
     private final CraftingContainer craftingGrid = new TransientCraftingContainer(this, 3, 3);
     private final ResultContainer craftingResult = new ResultContainer();
     private final SimpleContainer[] remoteMirrors = {new SimpleContainer(3), new SimpleContainer(3)};
@@ -73,20 +73,26 @@ public final class ReefDashboardMenu extends ChestMenu {
     private int lastNetworkHash;
     private final Player viewer;
     private boolean refreshing;
-    private RepositoryItemGroups.Key expandedKey;
+    private record ExactKey(net.minecraft.world.item.Item item) {}
+    private ExactKey expandedKey;
+    private final boolean wireless;
+    public boolean wireless(){return wireless;}
     private final List<GroupEntry> groups = new ArrayList<>();
     private final List<Entry> visible = new ArrayList<>();
-    private record GroupEntry(RepositoryItemGroups.Key key, ItemStack icon, int total, List<Entry> variants) {}
+    private record GroupEntry(ExactKey key, ItemStack icon, int total, List<Entry> variants) {}
 
-    private record DriveLocation(BlockPos reefPos, int socket) {}
+    private record DriveLocation(String dimension, BlockPos reefPos, int socket) {}
     private record Entry(UUID frequency, ItemStack sample, int quantity) {}
 
     public ReefDashboardMenu(int id, Inventory inventory, BlockPos dashboard) {
-        this(id, inventory, dashboard, new SimpleContainer(54));
+        this(id, inventory, dashboard, false);
+    }
+    public ReefDashboardMenu(int id, Inventory inventory, BlockPos dashboard, boolean wireless){this(id,inventory,dashboard,new SimpleContainer(54),wireless);
     }
 
-    private ReefDashboardMenu(int id, Inventory inventory, BlockPos dashboard, SimpleContainer display) {
-        super(ReefDashboardMenuTypes.DASHBOARD.get(), id, inventory, display, 6);
+    private ReefDashboardMenu(int id, Inventory inventory, BlockPos dashboard, SimpleContainer display, boolean wireless) {
+        super((wireless?ReefDashboardMenuTypes.WIRELESS:ReefDashboardMenuTypes.DASHBOARD).get(), id, inventory, display, 6);
+        this.wireless=wireless;
         this.dashboard = dashboard.immutable();
         this.viewer = inventory.player;
         this.display = display;
@@ -94,7 +100,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         // Preserve exact indices 0..89; the slot-zero routing fix must survive.
         for (int i = 0; i < 90; i++) {
             Slot original = slots.get(i);
-            int x = original.x + 122;
+            int x = original.x + (wireless?0:122);
             int y = original.y + (i >= 54 ? 28 : 21);
             Slot moved = i < 54 ? new Slot(display, i, x, y) {
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
@@ -103,6 +109,7 @@ public final class ReefDashboardMenu extends ChestMenu {
             moved.index = i;
             slots.set(i, moved);
         }
+        if(!wireless){
         for (int i = 0; i < 9; i++)
             addSlot(new Slot(craftingGrid, i, 31 + i % 3 * 18, 32 + i / 3 * 18));
         addSlot(new ResultSlot(inventory.player, craftingGrid, craftingResult, 0, 49, 107) {
@@ -121,6 +128,7 @@ public final class ReefDashboardMenu extends ChestMenu {
             for (int slot = 0; slot < 3; slot++)
                 addSlot(new LiveFurnaceSlot(row, slot, 373 + (slot == 1 ? 0 : slot == 2 ? 52 : 0),
                         45 + row * 69 + (slot == 1 ? 23 : 0)));
+        }
         // Both client and server start with no active workstation panel. The
         // synchronized DataSlot will carry selection changes from the server.
         workshopData.set(0, -1);
@@ -132,7 +140,7 @@ public final class ReefDashboardMenu extends ChestMenu {
             pinStations(owner);
             updateWorkshop(owner);
             refresh(owner);
-            recomputeRecipe(owner);
+            if(!wireless)recomputeRecipe(owner);
         }
     }
 
@@ -141,8 +149,8 @@ public final class ReefDashboardMenu extends ChestMenu {
     public int chestIoMode() { return workshopData.get(CHEST_IO_MODE_DATA); }
     public int machineKind() { return workshopData.get(0); }
     public int machinePage() { return workshopData.get(1); }
-    public int machineCount(int kind) { return kind >= 0 && kind < 9 ? workshopData.get(2 + kind) : 0; }
-    public int machineProgress(int row, int part) { return workshopData.get(11 + row * 3 + part); }
+    public int machineCount(int kind) { return kind >= 0 && kind < kinds().length ? workshopData.get(2 + kind) : 0; }
+    public int machineProgress(int row, int part) { return workshopData.get(12 + row * 3 + part); }
     public static ReefDashboardNetwork.WorkstationKind[] kinds() {
         return ReefDashboardNetwork.WorkstationKind.values();
     }
@@ -153,6 +161,7 @@ public final class ReefDashboardMenu extends ChestMenu {
     }
 
     private void pinStations(ServerPlayer owner) {
+        if(wireless)return;
         var list = matchingStations(owner);
         for (int row = 0; row < MACHINE_ROWS; row++) {
             int at = machinePage * MACHINE_ROWS + row;
@@ -174,6 +183,7 @@ public final class ReefDashboardMenu extends ChestMenu {
     }
 
     private void updateWorkshop(ServerPlayer owner) {
+        if(wireless)return;
         var chests = ReefDashboardNetwork.connectedChests(owner, dashboard);
         int collectiveMode = -2;
         for (var chest : chests) {
@@ -201,7 +211,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         workshopData.set(0, machineKind);
         workshopData.set(1, machinePage);
         for (int row = 0; row < MACHINE_ROWS; row++) {
-            int base = 11 + row * 3;
+            int base = 12 + row * 3;
             var furnace = currentFurnace(owner, row);
             if (furnace == null) {
                 workshopData.set(base, 0); workshopData.set(base + 1, 0); workshopData.set(base + 2, 0);
@@ -281,7 +291,9 @@ public final class ReefDashboardMenu extends ChestMenu {
      * enchantments/components) must match exactly when withdrawn.
      */
     public boolean fillFromNetwork(ServerPlayer owner, net.minecraft.resources.ResourceLocation recipeId) {
+        if (wireless)return false;
         if (owner.containerMenu != this || !stillValid(owner)) return false;
+        if(java.util.stream.IntStream.range(0,9).anyMatch(i->!craftingGrid.getItem(i).isEmpty()))clearCraftingGrid(owner);
         for (int i = 0; i < 9; i++) if (!craftingGrid.getItem(i).isEmpty()) return false;
 
         var found = owner.serverLevel().getRecipeManager().byKey(recipeId);
@@ -431,8 +443,8 @@ public final class ReefDashboardMenu extends ChestMenu {
         LinkedHashMap<UUID, OowooConduitBlockEntity> result = new LinkedHashMap<>();
         for (var endpoint : networks(owner)) {
             if (result.containsKey(endpoint.frequency())) continue;
-            if (owner.level().getBlockEntity(endpoint.conduitPos()) instanceof OowooConduitBlockEntity conduit
-                    && conduit.isPowered()) result.put(endpoint.frequency(), conduit);
+            var conduit=conduitFor(owner,endpoint);
+            if (conduit!=null && conduit.isPowered()) result.put(endpoint.frequency(), conduit);
         }
         return result;
     }
@@ -488,7 +500,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         refresh(owner);
     }
 
-    /** Return grid items to player first, then network, without deleting overflow. */
+    /** Network first, player inventory second; retain overflow. */
     private void clearCraftingGrid(ServerPlayer owner) {
         if (owner.containerMenu != this || !stillValid(owner)) return;
         updatingRecipe = true;
@@ -498,13 +510,13 @@ public final class ReefDashboardMenu extends ChestMenu {
                 ItemStack held = craftingGrid.getItem(cell);
                 if (held.isEmpty()) continue;
                 ItemStack remainder = held.copy();
-                owner.getInventory().add(remainder);
                 for (var conduit : authorizedStorage(owner).values()) {
                     if (remainder.isEmpty()) break;
                     remainder.shrink(ReefStorageAccess.depositBulk(owner, conduit,
                             remainder.copyWithCount(1), remainder.getCount()));
                 }
-                // If both destinations are full, leave the unreturned portion
+                if (!remainder.isEmpty()) owner.getInventory().add(remainder);
+                // If all destinations are full, leave the unreturned portion
                 // in the actual grid: the X button must never void items.
                 craftingGrid.setItem(cell, remainder);
                 if (!remainder.isEmpty()) gridHasOverflow = true;
@@ -546,7 +558,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         int start = page * ITEMS_PER_PAGE;
         int end = Math.min(start + ITEMS_PER_PAGE, visible.size());
         if (expandedKey != null) {
-            available.addAll(visible.subList(start, end));
+            for(Entry variant:visible.subList(start,end))for(GroupEntry group:groups)if(group.key().equals(expandedKey))for(Entry entry:group.variants())if(ItemStack.isSameItemSameComponents(entry.sample(),variant.sample()))available.add(entry);
         } else {
             List<GroupEntry> matching = matchedGroups();
             for (int i = start; i < Math.min(end, matching.size()); i++)
@@ -607,6 +619,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         var level = owner.serverLevel();
         BlockPos position = station.pos();
         var kind = station.kind();
+        if(kind==ReefDashboardNetwork.WorkstationKind.OOWOO_FURNACE||kind==ReefDashboardNetwork.WorkstationKind.OOWOO_BLAST_FURNACE){if(level.getBlockEntity(position) instanceof com.devaxo.templeoftheaxolotl.furnace.OowooFurnaceEntity f)f.openRemote(owner,dashboard);return;}
         owner.openMenu(new SimpleMenuProvider((id, inv, player) -> {
             ContainerLevelAccess access = ContainerLevelAccess.create(level, position);
             return switch (kind) {
@@ -640,14 +653,18 @@ public final class ReefDashboardMenu extends ChestMenu {
     }
 
     @Override public boolean stillValid(Player player) {
+        if(wireless)return !(player instanceof ServerPlayer owner)||!networks(owner).isEmpty();
         return player.level().getBlockState(dashboard).getBlock() instanceof ReefDashboardBlock
                 && player.distanceToSqr(dashboard.getX() + .5, dashboard.getY() + .5, dashboard.getZ() + .5) <= 64;
     }
 
     private List<ReefDashboardNetwork.Endpoint> networks(ServerPlayer owner) {
-        return ReefDashboardNetwork.connected(owner, dashboard);
+        if(!wireless)return ReefDashboardNetwork.connected(owner, dashboard);
+        var result=new ArrayList<ReefDashboardNetwork.Endpoint>();
+        for(var f:ReefFrequencyRegistry.get(owner.serverLevel()).forOwner(owner.getUUID())){var c=ReefWirelessAccess.verified(owner,f.noodleId());if(c!=null)result.add(new ReefDashboardNetwork.Endpoint(f.noodleId(),c.getBlockPos(),c.network().reefs().size(),0));}return result;
     }
 
+    private OowooConduitBlockEntity conduitFor(ServerPlayer owner,ReefDashboardNetwork.Endpoint e){return wireless?ReefWirelessAccess.verified(owner,e.frequency()):owner.level().getBlockEntity(e.conduitPos()) instanceof OowooConduitBlockEntity c?c:null;}
     private void refresh(ServerPlayer owner) {
         if (!stillValid(owner)) return;
         refreshing = true;
@@ -662,14 +679,14 @@ public final class ReefDashboardMenu extends ChestMenu {
         long usedBytes = 0L, capacityBytes = 0L;
         int usedTypes = 0, capacityTypes = 0;
         for (var endpoint : endpoints) {
-            if (!(owner.level().getBlockEntity(endpoint.conduitPos()) instanceof OowooConduitBlockEntity conduit)) continue;
+            var conduit=conduitFor(owner,endpoint);if(conduit==null)continue;
             for (BlockPos reefPos : conduit.network().reefs()) {
-                if (!(owner.level().getBlockEntity(reefPos) instanceof CoralReefBlockEntity reef)) continue;
+                if (!(conduit.getLevel().getBlockEntity(reefPos) instanceof CoralReefBlockEntity reef)) continue;
                 for (int socket = 0; socket < CoralReefBlockEntity.SOCKETS; socket++) {
                     ItemStack drive = reef.getDrive(socket);
                     ReefDriveTier tier = ReefDriveTier.of(drive);
                     if (tier == null || !ReefDriveStorage.canAccess(drive, owner.getUUID())) continue;
-                    if (!visitedDrives.add(new DriveLocation(reefPos.immutable(), socket))) continue;
+                    if (!visitedDrives.add(new DriveLocation(conduit.getLevel().dimension().location().toString(),reefPos.immutable(), socket))) continue;
                     capacityBytes += tier.byteCapacity();
                     capacityTypes += tier.uniqueTypes();
                     for (RepositoryItemGroups.Variant variant : ReefDriveStorage.contents(drive, owner.level().registryAccess())) {
@@ -681,8 +698,8 @@ public final class ReefDashboardMenu extends ChestMenu {
                 }
             }
         }
-        Map<RepositoryItemGroups.Key, List<Entry>> grouped = new LinkedHashMap<>();
-        for (Entry entry : entries) grouped.computeIfAbsent(RepositoryItemGroups.key(entry.sample()), k -> new ArrayList<>()).add(entry);
+        Map<ExactKey, List<Entry>> grouped = new LinkedHashMap<>();
+        for (Entry entry : entries) grouped.computeIfAbsent(new ExactKey(entry.sample().getItem()), k -> new ArrayList<>()).add(entry);
         groups.clear();
         for (var group : grouped.entrySet()) {
             long total = 0;
@@ -711,14 +728,13 @@ public final class ReefDashboardMenu extends ChestMenu {
         // authorization checks always refer to the same set of entries.
         List<GroupEntry> matchingGroups = new ArrayList<>();
         for (GroupEntry group : groups) {
-            if (searchQuery.isEmpty() || group.icon().getHoverName().getString()
-                    .toLowerCase(java.util.Locale.ROOT).contains(searchQuery)) matchingGroups.add(group);
+            if (searchQuery.isEmpty() || group.variants().stream().anyMatch(v->v.sample().getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(searchQuery))) matchingGroups.add(group);
         }
         visible.clear();
         if (expandedKey == null) {
             for (GroupEntry group : matchingGroups) visible.add(new Entry(group.variants().get(0).frequency(), group.icon(), group.total()));
         } else {
-            visible.addAll(grouped.get(expandedKey));
+            visible.addAll(exactVariants(grouped.get(expandedKey)));
         }
         int maxPage = visible.isEmpty() ? 0 : (visible.size() - 1) / ITEMS_PER_PAGE;
         page = Math.min(page, maxPage);
@@ -727,11 +743,12 @@ public final class ReefDashboardMenu extends ChestMenu {
             Entry entry = visible.get(page * ITEMS_PER_PAGE + i);
             ItemStack icon = entry.sample().copyWithCount(1);
             boolean collapsed = expandedKey == null;
-            int variants = collapsed ? matchingGroups.get(page * ITEMS_PER_PAGE + i).variants().size() : 1;
+            int variants = collapsed ? exactVariants(matchingGroups.get(page * ITEMS_PER_PAGE + i).variants()).size() : 1;
             icon.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-                    Component.literal(entry.sample().getHoverName().getString() + " x" + entry.quantity()
-                            + (collapsed && variants > 1 ? " | " + variants + " variants (click to expand)" : ""))
+                    Component.literal(entry.sample().getHoverName().getString() + " x" + entry.quantity() + (variants>1?" ["+variants+" variants >]":"")
+                            )
                             .withStyle(style -> style.withItalic(false)));
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,icon,t->t.putInt("tota_reef_display_quantity",entry.quantity()));
             display.setItem(i, icon);
         }
         ItemStack previous = new ItemStack(Items.ARROW);
@@ -794,21 +811,15 @@ public final class ReefDashboardMenu extends ChestMenu {
             refresh(owner);
             int index = page * ITEMS_PER_PAGE + slotId;
             if (index >= visible.size()) return;
-            if (expandedKey == null && matchedGroups().get(index).variants().size() > 1) {
-                expandedKey = matchedGroups().get(index).key();
-                page = 0;
-                refresh(owner);
-                return;
-            }
+            if(expandedKey==null){var group=matchedGroups().get(index);if(exactVariants(group.variants()).size()>1){expandedKey=group.key();page=0;refresh(owner);return;}}
             Entry entry = visible.get(index);
-            var endpoint = networks(owner).stream().filter(e -> e.frequency().equals(entry.frequency())).findFirst();
-            if (endpoint.isEmpty()) return;
-            if (!(owner.level().getBlockEntity(endpoint.get().conduitPos()) instanceof OowooConduitBlockEntity conduit)) return;
+            var connections=authorizedStorage(owner);
             // Shift-click a storage item to place one actual item directly into
             // the next empty crafting-grid slot. Never create a ghost copy.
-            if (type == ClickType.QUICK_MOVE) {
+            if (!wireless && type == ClickType.QUICK_MOVE) {
                 for (int grid = 0; grid < 9; grid++) if (craftingGrid.getItem(grid).isEmpty()) {
-                    ItemStack ingredient = ReefStorageAccess.withdraw(owner, conduit, entry.sample(), 1);
+                    ItemStack ingredient = ItemStack.EMPTY;
+                    for(var conduit:connections.values()){ingredient=ReefStorageAccess.withdraw(owner,conduit,entry.sample(),1);if(!ingredient.isEmpty())break;}
                     if (!ingredient.isEmpty()) craftingGrid.setItem(grid, ingredient);
                     refresh(owner);
                     return;
@@ -826,13 +837,15 @@ public final class ReefDashboardMenu extends ChestMenu {
             }
             requested = Math.min(requested, available);
             if (requested > 0) {
+                for(var conduit:connections.values()){if(requested<=0)break;
                 ItemStack extracted = ReefStorageAccess.withdraw(owner, conduit, entry.sample(), requested);
+                requested-=extracted.getCount();
                 if (!extracted.isEmpty()) {
                     ItemStack remainder = extracted.copy();
                     owner.getInventory().add(remainder);
                     // In case inventory changed during action, put the remainder back.
-                    if (!remainder.isEmpty()) ReefStorageAccess.deposit(owner, conduit, remainder);
-                }
+                    if (!remainder.isEmpty()) {int returned=ReefStorageAccess.deposit(owner, conduit, remainder);remainder.shrink(returned);if(!remainder.isEmpty())owner.drop(remainder,false);}
+                }}
             }
             refresh(owner);
             return;
@@ -845,6 +858,7 @@ public final class ReefDashboardMenu extends ChestMenu {
     /** Mouse wheel and buttons use the normal server-validated menu-button packet. */
     @Override public boolean clickMenuButton(Player player, int buttonId) {
         if (!(player instanceof ServerPlayer owner) || !stillValid(owner)) return false;
+        if(wireless && ((buttonId>=300&&buttonId<=402)||(buttonId>=404&&buttonId<=407)))return false;
         if (buttonId == 0) page = Math.max(0, page - 1);
         else if (buttonId == 1) page = Math.min(maxPage(), page + 1);
         else if (buttonId == 2) { expandedKey = null; page = 0; }
@@ -872,7 +886,7 @@ public final class ReefDashboardMenu extends ChestMenu {
                     + (requestedMode == 1 ? "INPUT" : requestedMode == 2 ? "OUTPUT" : "OFF")
                     + " (" + chests.size() + " connected)"), true);
         }
-        else if (buttonId >= 300 && buttonId < 309) {
+        else if (buttonId >= 300 && buttonId < 310) {
             int requested = buttonId - 300;
             if (workshopData.get(2 + requested) <= 0) return false;
             // Clicking the currently open tab collapses the entire workstation
@@ -908,11 +922,16 @@ public final class ReefDashboardMenu extends ChestMenu {
         return true;
     }
 
+    private static List<Entry> exactVariants(List<Entry> entries){
+        List<Entry> result=new ArrayList<>();
+        for(Entry e:entries){int index=-1;for(int i=0;i<result.size();i++)if(ItemStack.isSameItemSameComponents(result.get(i).sample(),e.sample())){index=i;break;}
+            if(index<0)result.add(e);else{Entry old=result.get(index);result.set(index,new Entry(old.frequency(),old.sample(),(int)Math.min(Integer.MAX_VALUE,(long)old.quantity()+e.quantity())));}}
+        return result;
+    }
     private List<GroupEntry> matchedGroups() {
         List<GroupEntry> result = new ArrayList<>();
         for (GroupEntry group : groups) {
-            if (searchQuery.isEmpty() || group.icon().getHoverName().getString()
-                    .toLowerCase(java.util.Locale.ROOT).contains(searchQuery)) result.add(group);
+            if (searchQuery.isEmpty() || group.variants().stream().anyMatch(v->v.sample().getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(searchQuery))) result.add(group);
         }
         return result;
     }

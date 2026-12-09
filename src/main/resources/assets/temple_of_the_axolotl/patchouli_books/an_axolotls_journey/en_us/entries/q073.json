@@ -1,0 +1,17 @@
+{
+  "name": "The Sea... She calls to me...",
+  "category": "temple_of_the_axolotl:chapter_06",
+  "icon": "minecraft:jukebox",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Sea... She calls to me...",
+      "text": "find a way to light the portal in the center (trigger is inserting the Cosmic and the Seas disc)"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "73"
+    }
+  ]
+}

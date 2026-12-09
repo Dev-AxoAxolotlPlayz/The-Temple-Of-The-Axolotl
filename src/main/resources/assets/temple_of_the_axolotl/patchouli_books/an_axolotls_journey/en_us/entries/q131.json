@@ -1,0 +1,17 @@
+{
+  "name": "A little light in an ocean of darkness.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:angler_bulb",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A little light in an ocean of darkness.",
+      "text": "Get your first Angler Bulb"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "131"
+    }
+  ]
+}

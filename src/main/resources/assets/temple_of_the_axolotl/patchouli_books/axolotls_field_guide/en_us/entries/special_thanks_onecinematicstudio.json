@@ -1,0 +1,15 @@
+{
+  "name": "ONECinematicStudio",
+  "category": "temple_of_the_axolotl:special_thanks",
+  "icon": "temple_of_the_axolotl:disc_reunion",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Special thanks to ONECinematicStudio for the incredible orchestral music that gives the Temple, the cosmic seas, the Underworld, and the Realm of the Cosmic their musical identity. Ten of our fourteen credited compositions are their work. Original music remains the property of its respective rights holders. $(br2)Thank you for sharing your music with us! $(br2) — DevAxo"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Underworld: The Forgotten Kingdom, Shadow of the Forsaken, Whisper of the Willows, The Iron Gate, and The Eternal Compass. Reunion uses The Jungle Citadel. Source: Pixabay; see the packaged music credits for all track links."
+    }
+  ]
+}

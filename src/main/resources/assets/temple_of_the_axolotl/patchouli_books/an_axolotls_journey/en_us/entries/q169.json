@@ -1,0 +1,19 @@
+{
+  "name": "What in the Axolotl Allfather's name is this...",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:quasi_medal",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "What in the Axolotl Allfather's name is this...",
+      "text": "Figure out how to make a Quasi Medal"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "169"
+    }
+  ],
+  "advancement": "temple_of_the_axolotl:quests/q169",
+  "secret": true
+}

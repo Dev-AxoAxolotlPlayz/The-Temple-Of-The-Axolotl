@@ -1,0 +1,52 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "north": "temple_of_the_axolotl:block/scorched_grass_side",
+    "south": "temple_of_the_axolotl:block/scorched_grass_side",
+    "east": "temple_of_the_axolotl:block/scorched_grass_side",
+    "west": "temple_of_the_axolotl:block/scorched_grass_side",
+    "up": "temple_of_the_axolotl:block/scorched_grass",
+    "down": "temple_of_the_axolotl:block/scorched_soil",
+    "particle": "temple_of_the_axolotl:block/scorched_grass_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "KelpDrive Chest",
+  "category": "temple_of_the_axolotl:utilities",
+  "icon": "temple_of_the_axolotl:kelpdrive_chest",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft with 1 Axolite Ingot, 2 chests and 1 hopper. Two 27-slot banks separate ingredients from outputs. Push and Pull can be enabled independently."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place above a furnace, blast furnace or smoker, or below a campfire or soul campfire. Fuel is supplied manually. The Annealing Kiln is not supported."
+    }
+  ]
+}

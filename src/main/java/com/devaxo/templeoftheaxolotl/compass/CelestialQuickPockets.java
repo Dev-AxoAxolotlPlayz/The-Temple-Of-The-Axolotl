@@ -73,6 +73,12 @@ public final class CelestialQuickPockets {
         return state;
     }
 
+    public static List<ItemStack> storedItems(ServerPlayer player) {
+        List<ItemStack> out = new ArrayList<>();
+        for (Pocket pocket : load(player).pockets) for (ItemStack stack : pocket.stacks) out.add(stack.copy());
+        return out;
+    }
+
     private static CompoundTag write(ServerPlayer player, State state) {
         CompoundTag root = new CompoundTag();
         root.putBoolean("Locked", state.locked);
@@ -112,9 +118,16 @@ public final class CelestialQuickPockets {
             a.set(DataComponents.DAMAGE, 0);
             b.set(DataComponents.DAMAGE, 0);
         }
+        normalizeMode(a);normalizeMode(b);
         return ItemStack.isSameItemSameComponents(a, b);
     }
 
+    private static void normalizeMode(ItemStack s){
+        boolean ring=s.is(com.devaxo.templeoftheaxolotl.item.ModItems.RING_OF_THE_ONE.get());boolean trident=com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.isAxoliteFamily(s);if(!ring&&!trident)return;
+        var data=s.get(DataComponents.CUSTOM_DATA);if(data!=null){var n=data.copyTag();for(String key:ring?java.util.List.of("tota_ring_mining","tota_sustainable_farming","tota_tree_mode"):java.util.List.of("tota_trident_no_homing"))n.remove(key);if(n.isEmpty())s.remove(DataComponents.CUSTOM_DATA);else s.set(DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(n));}
+        if(ring)s.remove(DataComponents.TOOL);
+        if(trident)net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(s,m->m.removeIf(h->h.is(net.minecraft.world.item.enchantment.Enchantments.LOYALTY)||h.is(net.minecraft.world.item.enchantment.Enchantments.RIPTIDE)));
+    }
     /** Insert as many of an item as fit; never exceed six actual sub-stacks. */
     private static ItemStack insert(Pocket pocket, ItemStack stack) {
         ItemStack remainder = stack.copy();

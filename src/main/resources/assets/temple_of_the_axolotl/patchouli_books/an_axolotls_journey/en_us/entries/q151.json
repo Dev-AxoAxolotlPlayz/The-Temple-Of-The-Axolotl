@@ -1,0 +1,17 @@
+{
+  "name": "Fancy robes..",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:axolotl_chestplate",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Fancy robes..",
+      "text": "Make a celestial chestplate"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "151"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Yummi rice",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:bowl_of_rice",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Yummi rice",
+      "text": "make an uncooked rice bowl and cook it"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "18"
+    }
+  ]
+}

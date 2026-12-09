@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "temple_of_the_axolotl:block/lunawood_door_bottom",
+    "top": "temple_of_the_axolotl:block/lunawood_door_top"
+  },
+  "render_type": "minecraft:cutout"
+}

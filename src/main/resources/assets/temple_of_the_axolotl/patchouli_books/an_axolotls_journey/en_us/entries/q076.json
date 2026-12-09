@@ -1,0 +1,17 @@
+{
+  "name": "after All that... finally. i got it..",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "temple_of_the_axolotl:temple_lootbag",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "after All that... finally. i got it..",
+      "text": "Claim your first Lootbag"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "76"
+    }
+  ]
+}

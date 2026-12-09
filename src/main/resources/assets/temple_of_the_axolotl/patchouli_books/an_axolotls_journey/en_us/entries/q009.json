@@ -1,0 +1,17 @@
+{
+  "name": "Baby Noodle Academy Is in Session",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Baby Noodle Academy Is in Session",
+      "text": "Get your first training medal"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "9"
+    }
+  ]
+}

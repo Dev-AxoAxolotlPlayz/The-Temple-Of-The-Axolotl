@@ -33,6 +33,7 @@ public final class ModBlocks {
             event.accept(CELESTIAL_GRINDSTONE_ITEM.get());
             event.accept(CORAL_REEF_ITEM.get());
             event.accept(REEF_DASHBOARD_ITEM.get());
+            event.accept(OOWOO_PRINTER_ITEM.get());
             event.accept(DIVINE_CLUSTER_ITEM.get());
             event.accept(ABYSSAL_CHEST_ITEM.get());
             event.accept(SHALLOWS_PORTAL_ITEM.get());
@@ -50,7 +51,7 @@ public final class ModBlocks {
 
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.block.AbyssalChestBlock> ABYSSAL_CHEST =
             BLOCKS.register("abyssal_chest", () -> new com.devaxo.templeoftheaxolotl.block.AbyssalChestBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.ENDER_CHEST).strength(2.5f)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).sound(net.minecraft.world.level.block.SoundType.STONE).strength(2.5f).noOcclusion().lightLevel(s->7).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredItem<BlockItem> ABYSSAL_CHEST_ITEM = ITEMS.register("abyssal_chest",
             () -> new BlockItem(ABYSSAL_CHEST.get(), new Item.Properties()));
 
@@ -61,7 +62,7 @@ public final class ModBlocks {
                             .noCollission().noOcclusion().instabreak().noLootTable()
                             .lightLevel(state -> 4)));
 
-    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.grave.GravePotBlock> PEARLESCENT_GRAVE = BLOCKS.register("pearlescent_grave", () -> new com.devaxo.templeoftheaxolotl.grave.GravePotBlock(BlockBehaviour.Properties.of().strength(-1,3600000).noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    public static final DeferredBlock<com.devaxo.templeoftheaxolotl.grave.GravePotBlock> PEARLESCENT_GRAVE = BLOCKS.register("pearlescent_grave", () -> new com.devaxo.templeoftheaxolotl.grave.GravePotBlock(BlockBehaviour.Properties.of().strength(-1,3600000).forceSolidOn().noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
 
     // Axolite: two variants with a shared Golden Pickaxe harvesting restriction.
     public static final DeferredBlock<Block> AXOLITE_ORE = BLOCKS.register("axolite_ore", () ->
@@ -73,9 +74,15 @@ public final class ModBlocks {
     public static final DeferredItem<BlockItem> AXOLITE_ORE_ITEM = ITEMS.register("axolite_ore", () -> new BlockItem(AXOLITE_ORE.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> DEEPSLATE_AXOLITE_ORE_ITEM = ITEMS.register("deepslate_axolite_ore", () -> new BlockItem(DEEPSLATE_AXOLITE_ORE.get(), new Item.Properties()));
 
+    public static final DeferredBlock<Block> OOWOO_PRINTER = BLOCKS.register("oowoo_printer", () -> new com.devaxo.templeoftheaxolotl.reef.OowooPrinterBlock(BlockBehaviour.Properties.of().strength(4.0F).mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN)));
+    public static final DeferredItem<BlockItem> OOWOO_PRINTER_ITEM = ITEMS.register("oowoo_printer", () -> new BlockItem(OOWOO_PRINTER.get(), new Item.Properties()));
+    public static final DeferredBlock<Block> OOWOO_FURNACE = BLOCKS.register("oowoo_furnace", () -> new com.devaxo.templeoftheaxolotl.furnace.OowooFurnaceBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN).strength(3.5F)));
+    public static final DeferredItem<BlockItem> OOWOO_FURNACE_ITEM = ITEMS.register("oowoo_furnace", () -> new BlockItem(OOWOO_FURNACE.get(), new Item.Properties()));
+    public static final DeferredBlock<Block> OOWOO_BLAST_FURNACE = BLOCKS.register("oowoo_blast_furnace", () -> new com.devaxo.templeoftheaxolotl.furnace.OowooFurnaceBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN).strength(3.5F)));
+    public static final DeferredItem<BlockItem> OOWOO_BLAST_FURNACE_ITEM = ITEMS.register("oowoo_blast_furnace", () -> new BlockItem(OOWOO_BLAST_FURNACE.get(), new Item.Properties()));
     // Stage-one Annealing Kiln: placeable cyan workstation shell; inventory/processing follows in next phase.
     public static final DeferredBlock<Block> ANNEALING_KILN = BLOCKS.register("annealing_kiln",
-            () -> new com.devaxo.templeoftheaxolotl.kiln.AnnealingKilnBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN).strength(3.5F).requiresCorrectToolForDrops()));
+            () -> new com.devaxo.templeoftheaxolotl.kiln.AnnealingKilnBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN).strength(3.5F)));
     public static final DeferredItem<BlockItem> ANNEALING_KILN_ITEM = ITEMS.register("annealing_kiln",
             () -> new BlockItem(ANNEALING_KILN.get(), new Item.Properties()));
 
@@ -111,7 +118,7 @@ public final class ModBlocks {
 
     public static final DeferredBlock<Block> ABYSSAL_TORCH = BLOCKS.register("abyssal_torch",
             () -> new com.devaxo.templeoftheaxolotl.block.AbyssalTorchBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).strength(2.5F).noOcclusion().lightLevel(state -> 15)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE).sound(net.minecraft.world.level.block.SoundType.DEEPSLATE).strength(2.5F).noOcclusion().lightLevel(state -> 15)));
 
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.abyss.WatergateBlock> ABYSSAL_WATERGATE =
             BLOCKS.register("abyssal_watergate", () -> new com.devaxo.templeoftheaxolotl.abyss.WatergateBlock(
@@ -134,7 +141,7 @@ public final class ModBlocks {
     /** Placeable dark Celestial Anvil; vanilla anvil interaction and geometry. */
     public static final DeferredBlock<Block> CELESTIAL_ANVIL_BLOCK =
             BLOCKS.register("celestial_anvil", () -> new com.devaxo.templeoftheaxolotl.eclipse.EclipseAltarBlock(
-                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(5.0F, 1200.0F).requiresCorrectToolForDrops().lightLevel(state -> 3)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(5.0F, 1200.0F).lightLevel(state -> 3)));
 
     // One-use lore sources: the intact version transforms into the globally depleted variant.
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.lore.LoreBlock> LORE_BLOCK =
@@ -180,14 +187,14 @@ public final class ModBlocks {
     // Independent workstation: a normal 3x3 crafting table plus canonical reverse crafting.
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.celestial.CelestialTableBlock> CELESTIAL_TABLE =
             BLOCKS.register("celestial_table", () -> new com.devaxo.templeoftheaxolotl.celestial.CelestialTableBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).requiresCorrectToolForDrops().strength(3.5f)));
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).strength(3.5f)));
     public static final DeferredItem<BlockItem> CELESTIAL_TABLE_ITEM = ITEMS.register("celestial_table",
             () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CELESTIAL_TABLE.get(),new Item.Properties(),"celestial_table"));
 
     // V32 Reef.IO foundation blocks (functional block entities and seating follow in later stages).
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.StarryPedestalBlock> STARRY_PEDESTAL =
             BLOCKS.register("starry_pedestal", () -> new com.devaxo.templeoftheaxolotl.reef.StarryPedestalBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRYING_OBSIDIAN).requiresCorrectToolForDrops().strength(4f).noOcclusion().lightLevel(s->0)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).sound(net.minecraft.world.level.block.SoundType.STONE).strength(4f).noOcclusion().lightLevel(s->0)));
     public static final DeferredItem<BlockItem> STARRY_PEDESTAL_ITEM = ITEMS.register("starry_pedestal",
             () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(STARRY_PEDESTAL.get(),new Item.Properties(),"starry_pedestal"));
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.AquariumCableBlock> AQUARIUM_CABLE =
@@ -205,33 +212,33 @@ public final class ModBlocks {
             () -> new BlockItem(AQUARIUM_BLOCK.get(), new Item.Properties()));
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneBlock> CELESTIAL_GRINDSTONE =
             BLOCKS.register("celestial_grindstone", () -> new com.devaxo.templeoftheaxolotl.reef.CelestialGrindstoneBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRINDSTONE).requiresCorrectToolForDrops().strength(4f)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).sound(net.minecraft.world.level.block.SoundType.STONE).strength(4f).noOcclusion()));
     public static final DeferredItem<BlockItem> CELESTIAL_GRINDSTONE_ITEM = ITEMS.register("celestial_grindstone",
             () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CELESTIAL_GRINDSTONE.get(),new Item.Properties(),"celestial_grindstone"));
     public static final DeferredBlock<Block> OOWOO_CONDUIT = BLOCKS.register("oowoo_conduit", () -> new com.devaxo.templeoftheaxolotl.reef.OowooConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).strength(3.0F).noOcclusion()));
     public static final DeferredItem<BlockItem> OOWOO_CONDUIT_ITEM = ITEMS.register("oowoo_conduit", () -> new BlockItem(OOWOO_CONDUIT.get(), new Item.Properties()));
     public static final DeferredBlock<Block> REEF_DASHBOARD = BLOCKS.register("reef_dashboard", () ->
             new com.devaxo.templeoftheaxolotl.reef.ReefDashboardBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.CRYING_OBSIDIAN).strength(3.0f)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).sound(net.minecraft.world.level.block.SoundType.STONE).strength(3.0f).lightLevel(s->10)));
     public static final DeferredItem<BlockItem> REEF_DASHBOARD_ITEM = ITEMS.register("reef_dashboard", () ->
             new BlockItem(REEF_DASHBOARD.get(), new Item.Properties()));
 
-    public static final DeferredBlock<Block> CORAL_REEF = BLOCKS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.reef.CoralReefBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRAIN_CORAL_BLOCK).strength(3.0F).noOcclusion()));
+    public static final DeferredBlock<Block> CORAL_REEF = BLOCKS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.reef.CoralReefBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_PINK).sound(net.minecraft.world.level.block.SoundType.CORAL_BLOCK).strength(3.0F).noOcclusion()));
     public static final DeferredItem<BlockItem> CORAL_REEF_ITEM = ITEMS.register("coral_reef", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CORAL_REEF.get(), new Item.Properties(), "coral_reef_cute"));
-    public static final DeferredBlock<Block> DIVINE_CLUSTER = BLOCKS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.reef.DivineClusterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).strength(3.0F).noOcclusion()));
+    public static final DeferredBlock<Block> DIVINE_CLUSTER = BLOCKS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.reef.DivineClusterBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE).sound(net.minecraft.world.level.block.SoundType.AMETHYST_CLUSTER).strength(3.0F).noOcclusion().lightLevel(s->5)));
     public static final DeferredItem<BlockItem> DIVINE_CLUSTER_ITEM = ITEMS.register("divine_cluster", () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(DIVINE_CLUSTER.get(), new Item.Properties(), "divine_cluster_cute"));
 
     // Celestial Palace: one placement starts a staged chain of nested NBT structures.
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedBlock> CELESTIAL_PALACE_SEED =
             BLOCKS.register("celestial_palace_seed", () -> new com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).strength(3.0f)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.QUARTZ).sound(net.minecraft.world.level.block.SoundType.STONE).strength(3.0f)));
     public static final DeferredItem<BlockItem> CELESTIAL_PALACE_SEED_ITEM = ITEMS.register("celestial_palace_seed",
             () -> new BlockItem(CELESTIAL_PALACE_SEED.get(), new Item.Properties()));
 
     // Independent test structure: compact palace, front-center construction marker.
     public static final DeferredBlock<com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedTwoBlock> CELESTIAL_PALACE_SEED_TWO =
             BLOCKS.register("celestial_palace_seed_two", () -> new com.devaxo.templeoftheaxolotl.worldgen.CelestialPalaceSeedTwoBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).strength(3.0f)));
+                    BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.QUARTZ).sound(net.minecraft.world.level.block.SoundType.STONE).strength(3.0f)));
     public static final DeferredItem<BlockItem> CELESTIAL_PALACE_SEED_TWO_ITEM = ITEMS.register("celestial_palace_seed_two",
             () -> new BlockItem(CELESTIAL_PALACE_SEED_TWO.get(), new Item.Properties()));
 

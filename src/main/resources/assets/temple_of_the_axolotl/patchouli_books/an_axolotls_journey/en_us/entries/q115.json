@@ -1,0 +1,17 @@
+{
+  "name": "flippers up!",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:flipper_stabilizer",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "flippers up!",
+      "text": "Craft your first flipper stabilizer"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "115"
+    }
+  ]
+}

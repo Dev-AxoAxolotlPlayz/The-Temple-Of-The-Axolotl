@@ -1,0 +1,17 @@
+{
+  "name": "Varoom.. or.. Glub Glub Blub...",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:shorkolotl_100_item",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Varoom.. or.. Glub Glub Blub...",
+      "text": "Assemble the Shorkolotl-100"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "119"
+    }
+  ]
+}

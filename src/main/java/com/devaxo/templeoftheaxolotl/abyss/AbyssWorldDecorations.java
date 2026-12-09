@@ -290,6 +290,7 @@ public final class AbyssWorldDecorations {
             setWater(chunk,cp,x+dx*3,yy+2,z+dz*3,Blocks.SEA_LANTERN.defaultBlockState());
         }
     }
+    public static java.util.List<BlockPos> loreJellyfishCandidates(BlockPos origin,int radius){var found=new java.util.ArrayList<BlockPos>();for(int gx=Math.floorDiv(origin.getX()-radius,18);gx<=Math.floorDiv(origin.getX()+radius,18);gx++)for(int gz=Math.floorDiv(origin.getZ()-radius,18);gz<=Math.floorDiv(origin.getZ()+radius,18);gz++){int x=gx*18+2+(int)(h(gx,gz,101)*13),z=gz*18+2+(int)(h(gx,gz,102)*13),y=top(x,z);if(y>110&&y<=150&&h(gx,gz,103)<=.87&&biome(x,z)==6&&h(x,z,1637)<=.30&&h(x,z,163)>=.42&&h(x,z,774123)<.05)found.add(new BlockPos(x,y+9,z));}found.sort(java.util.Comparator.comparingDouble(b->b.distSqr(origin)));return found;}
     private static void jellyfishGarden(LevelChunk chunk,ChunkPos cp,int x,int z) {
         int y=top(x,z);
         // Sparse coral specimens, not 8 GeckoLib block entities per 18-block
@@ -302,6 +303,7 @@ public final class AbyssWorldDecorations {
         }
         if(h(x,z,163)<.42)return;
         int cy=y+10;
+        if(h(x,z,774123)<.05)setWater(chunk,cp,x,cy-1,z,com.devaxo.templeoftheaxolotl.registry.ModBlocks.ABYSSAL_LORE_BLOCK.get().defaultBlockState());
         // Preserve the approved translucent jellyfish bell construction.
         for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++) {
             int d=dx*dx+dz*dz;

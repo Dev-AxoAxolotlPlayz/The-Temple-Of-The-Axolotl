@@ -1,0 +1,17 @@
+{
+  "name": "awww these are cute slippers...",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:axolotl_boots",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "awww these are cute slippers...",
+      "text": "Make a celestial boots"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "153"
+    }
+  ]
+}

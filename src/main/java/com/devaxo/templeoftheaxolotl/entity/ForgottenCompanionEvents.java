@@ -130,10 +130,13 @@ public final class ForgottenCompanionEvents {
         ghost.getPersistentData().putUUID(ORIGINAL, record.getUUID("Original"));
         ghost.getPersistentData().putUUID(OWNER, owner.getUUID());
         ghost.moveTo(owner.getX() + 2, owner.getY(), owner.getZ() + 2, owner.getYRot(), 0);
+        record.putUUID("Ghost", ghost.getUUID());
+        data.update(record);
         if (level.addFreshEntity(ghost)) {
-            record.putUUID("Ghost", ghost.getUUID());
-            data.update(record);
             owner.sendSystemMessage(Component.literal("A forgotten companion has returned. It will not let midnight pass without a name and an apology."));
+        } else {
+            record.remove("Ghost");
+            data.update(record);
         }
     }
 
@@ -157,7 +160,10 @@ public final class ForgottenCompanionEvents {
             return;
         }
         String name = event.getItemStack().getHoverName().getString().trim();
-        if (name.isEmpty()) return;
+        if (!validName(name)) {
+            player.sendSystemMessage(Component.literal("They deserve more than that..."));
+            return;
+        }
         record.putString("Name", name);
         record.putString("Stage", "apology");
         data.update(record);
@@ -166,13 +172,21 @@ public final class ForgottenCompanionEvents {
         player.sendSystemMessage(Component.literal("The ghost recognizes its name. Say: I'm sorry " + name + ". You were the best"));
     }
 
+    static boolean validName(String name) {
+        String normalized = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFKC);
+        if (normalized.codePoints().anyMatch(c -> !(Character.isLetterOrDigit(c) || Character.isSpaceChar(c) || c == '\'' || c == 0x2019 || c == '-' || Character.getType(c) == Character.NON_SPACING_MARK))) return false;
+        long letters=normalized.codePoints().filter(Character::isLetter).count();
+        long distinct=normalized.codePoints().filter(Character::isLetter).map(Character::toLowerCase).distinct().count();
+        return letters>=3 && distinct>=2;
+    }
+
     @SubscribeEvent public static void apology(ServerChatEvent event) {
         ServerPlayer player = event.getPlayer();
         ForgottenCompanionData data = ForgottenCompanionData.get(player.serverLevel());
         String spoken = event.getRawText().trim().replaceAll("\\s+", " ");
         for (CompoundTag record : data.forOwner(player.getUUID())) {
             if (!"apology".equals(record.getString("Stage"))) continue;
-            String expected = "I'm sorry " + record.getString("Name") + ". You were the best";
+            String expected = ("I'm sorry " + record.getString("Name") + ". You were the best").trim().replaceAll("\\s+", " ");
             if (!spoken.equalsIgnoreCase(expected)) continue;
             record.putString("Stage", "resolved");
             data.update(record);

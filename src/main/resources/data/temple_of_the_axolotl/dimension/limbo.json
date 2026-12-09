@@ -1,0 +1,22 @@
+{
+  "type": "temple_of_the_axolotl:limbo",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "temple_of_the_axolotl:underworld",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "height": 1,
+          "block": "minecraft:bedrock"
+        },
+        {
+          "height": 108,
+          "block": "minecraft:stone"
+        }
+      ]
+    }
+  }
+}

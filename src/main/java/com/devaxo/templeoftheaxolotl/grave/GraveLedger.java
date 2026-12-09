@@ -13,5 +13,6 @@ public final class GraveLedger extends SavedData {
  public CompoundTag at(BlockPos pos){return records.get(pos.asLong());}
  public void add(BlockPos pos,CompoundTag record){records.put(pos.asLong(),record);setDirty();}
  public void remove(BlockPos pos){records.remove(pos.asLong());setDirty();}
+ public Collection<CompoundTag> all(){return List.copyOf(records.values());}
  public Collection<CompoundTag> owned(UUID owner){return records.values().stream().filter(v->v.getUUID("owner").equals(owner)).toList();}
 }

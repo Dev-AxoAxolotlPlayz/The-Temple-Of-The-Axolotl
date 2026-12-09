@@ -1,0 +1,17 @@
+{
+  "name": "Kelp? Bleh.. just XP balls.",
+  "category": "temple_of_the_axolotl:chapter_04",
+  "icon": "temple_of_the_axolotl:celestial_anvil",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Kelp? Bleh.. just XP balls.",
+      "text": "equip a celestial anvil as a module"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "56"
+    }
+  ]
+}

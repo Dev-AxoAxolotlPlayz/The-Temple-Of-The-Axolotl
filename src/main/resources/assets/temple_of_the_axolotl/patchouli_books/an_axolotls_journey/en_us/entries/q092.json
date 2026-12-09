@@ -1,0 +1,17 @@
+{
+  "name": "Get some space, ya flipper...",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:washer",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Get some space, ya flipper...",
+      "text": "make some washers"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "92"
+    }
+  ]
+}

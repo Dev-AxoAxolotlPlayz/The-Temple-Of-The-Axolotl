@@ -30,6 +30,7 @@ public final class ModItems {
     public static final DeferredItem<Item> GHOSTFISH_SCALE = basic("ghostfish_scale", 64);
     public static final DeferredItem<Item> ANGLER_BULB = basic("angler_bulb", 64);
     public static final DeferredItem<Item> ANEMONE_BUNDLE = basic("anemone_bundle", 64);
+    public static final DeferredItem<Item> KELP_BUNDLE = basic("kelp_bundle", 64);
     public static final DeferredItem<Item> CORAL_BASE = basic("coral_base", 64);
     public static final DeferredItem<Item> TROPICAL_FISH_DRIVE = basic("tropical_fish_drive", 1);
     public static final DeferredItem<Item> JELLYFISH_DRIVE = basic("jellyfish_drive", 1);
@@ -40,6 +41,7 @@ public final class ModItems {
     // Baby Noodle programmable companion items.
     public static final DeferredItem<Item> NOODLE_BUCKET = ITEMS.register("abyssal_axolotl_bucket", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleBucketItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SPECTROLOTL_BUCKET=ITEMS.register("spectrolotl_bucket",()->new com.devaxo.templeoftheaxolotl.entity.NoodleBucketItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> NOODLE_STARTER = ITEMS.register("baby_noodle_starter_bundle", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleStarterItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> ABYSSAL_CHARM = ITEMS.register("abyssal_charm", () ->
@@ -66,7 +68,7 @@ public final class ModItems {
     public static final java.util.Map<String, DeferredItem<Item>> NOODLE_INNATE_MEDALS = registerInnateMedals();
     private static java.util.Map<String, DeferredItem<Item>> registerInnateMedals() {
         java.util.Map<String, DeferredItem<Item>> medals = new java.util.LinkedHashMap<>();
-        for (String trait : java.util.List.of("creeper_sense", "blink", "impervious", "devilish", "angelic", "berserker", "tank", "prospector", "ghost", "homing")) {
+        for (String trait : java.util.List.of("creeper_sense", "blink", "impervious", "devilish", "angelic", "berserker", "tank", "prospector", "ghost", "homing", "gill_knowledge", "green_flippers","driller")) {
             medals.put(trait, ITEMS.register(trait + "_medal", () ->
                     new com.devaxo.templeoftheaxolotl.entity.NoodleMedalItem(new Item.Properties().stacksTo(1))));
         }
@@ -75,7 +77,7 @@ public final class ModItems {
 
     // Axolite metal: future smithing-template ingredient.
     public static final DeferredItem<Item> STARDUST = basic("stardust", 64);
-    public static final DeferredItem<net.minecraft.world.item.TridentItem> AXOLITE_TRIDENT = ITEMS.register("axolite_trident", () -> new net.minecraft.world.item.TridentItem(new Item.Properties().durability(250).attributes(
+    public static final DeferredItem<net.minecraft.world.item.TridentItem> AXOLITE_TRIDENT = ITEMS.register("axolite_trident", () -> new AxoliteRepairTrident(new Item.Properties().durability(250).attributes(
             net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
                     new net.minecraft.world.entity.ai.attributes.AttributeModifier(
@@ -174,6 +176,8 @@ public final class ModItems {
     public static final DeferredItem<TempleLootbagItem> TEMPLE_LOOTBAG =
             ITEMS.register("temple_lootbag", () -> new TempleLootbagItem(new Item.Properties().stacksTo(1)));
 
+    public static final DeferredItem<LimboGravestoneItem> SEALED_LIMBO_GRAVE=ITEMS.register("sealed_limbo_gravestone",()->new LimboGravestoneItem(new Item.Properties()));
+    public static final DeferredItem<LimboGravestoneItem> CRACKED_LIMBO_GRAVE=ITEMS.register("cracked_limbo_gravestone",()->new LimboGravestoneItem(new Item.Properties()));
     public static final DeferredItem<Item> GRAVE_KEY = ITEMS.register("pearlescent_grave_key", () -> new Item(new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<WorldLootBundleItem> WORLD_LOOT_BUNDLE = ITEMS.register("world_loot_bundle", () -> new WorldLootBundleItem(new Item.Properties()));
 
@@ -185,6 +189,7 @@ public final class ModItems {
     public static final DeferredItem<Item> DISC_BENEATH_SURFACE = ITEMS.register("disc_beneath_surface", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_beneath_surface")))));
     public static final DeferredItem<Item> DISC_OUT_OF_REACH = ITEMS.register("disc_out_of_reach", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_out_of_reach")))));
     public static final DeferredItem<Item> DISC_RAGE = ITEMS.register("disc_rage", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_rage")))));
+    public static final DeferredItem<Item> DISC_REUNION = ITEMS.register("disc_reunion", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_reunion")))));
     public static final DeferredItem<Item> DISC_DOMINION = ITEMS.register("disc_dominion", () -> new Item(new Item.Properties().stacksTo(1).jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "disc_dominion")))));
 
     // Patch 08-D1.5.2: dedicated equipment modules.
@@ -202,7 +207,7 @@ public final class ModItems {
     public static final DeferredItem<Item> ABYSS_PRESSURE_GAUGE = basic("abyss_pressure_gauge", 1);
     public static final DeferredItem<Item> KRAKEN_LIMB = basic("kraken_limb", 64);
     public static final DeferredItem<Item> AXOLUTHUS_PROMISE = ITEMS.register("axoluthus_promise", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> ABYSSAL_GILLS = basic("abyssal_gills", 1);
+    public static final DeferredItem<Item> ABYSSAL_GILLS = ITEMS.register("abyssal_gills",()->new UpgradeModuleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> ABYSSAL_LANTERN = basic("abyssal_lantern", 1);
     public static final DeferredItem<Item> CELESTIAL_MAGNET = ITEMS.register("celestial_magnet", () -> new UpgradeModuleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> LOGISTICS_MAESTRO = basic("logistics_maestro", 1);
@@ -238,6 +243,7 @@ public final class ModItems {
                 .nutrition(nutrition)
                 .saturationModifier(saturation);
 
+        if (id.equals("bowl_of_rice")) return ITEMS.register(id, () -> new RiceBowlItem(new Item.Properties().stacksTo(maxStackSize).food(builder.build())));
         if (alwaysEdible) {
             builder.alwaysEdible();
         }
@@ -781,6 +787,7 @@ public final class ModItems {
         output.accept(GHOSTFISH_SCALE.get());
         output.accept(ANGLER_BULB.get());
         output.accept(ANEMONE_BUNDLE.get());
+        output.accept(KELP_BUNDLE.get());
         output.accept(CORAL_BASE.get());
         output.accept(TROPICAL_FISH_DRIVE.get());
         output.accept(JELLYFISH_DRIVE.get());
@@ -807,6 +814,7 @@ public final class ModItems {
         output.accept(DISC_BENEATH_SURFACE.get());
         output.accept(DISC_OUT_OF_REACH.get());
         output.accept(DISC_RAGE.get());
+        output.accept(DISC_REUNION.get());
         output.accept(DISC_DOMINION.get());
         output.accept(YIN_SINGULARITY.get());
         output.accept(YANG_SINGULARITY.get());

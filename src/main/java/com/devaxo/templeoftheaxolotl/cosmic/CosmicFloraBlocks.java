@@ -52,7 +52,10 @@ public final class CosmicFloraBlocks {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)
                 .lightLevel(s -> lunar ? MoonPhaseLights.level() : 0);
     }
+    public static final WoodType LUNAWOOD=WoodType.register(new WoodType(TempleOfTheAxolotl.MODID+":lunawood",BlockSetType.CHERRY));
+    public static final WoodType BLOSSOMWOOD=WoodType.register(new WoodType(TempleOfTheAxolotl.MODID+":star_speckled_blossom",BlockSetType.CHERRY));
     private static void family(String prefix, boolean lunar) {
+        WoodType signWood=lunar?LUNAWOOD:BLOSSOMWOOD;
         // Use vanilla wood behavior (including doors, gates and redstone), custom textures and IDs.
         DeferredBlock<Block> log = block(prefix+"_log", () -> new RotatedPillarBlock(woodProps(lunar)));
         block(prefix+"_wood", () -> new RotatedPillarBlock(woodProps(lunar)));
@@ -69,10 +72,10 @@ public final class CosmicFloraBlocks {
         block(prefix+"_button", () -> new ButtonBlock(BlockSetType.CHERRY,30,woodProps(lunar).noCollission()));
         block(prefix+"_leaves", () -> new LeavesBlock(leafProps(lunar)));
         block(prefix+"_sapling", () -> new CosmicSaplingBlock(lunar,saplingProps(lunar)));
-        DeferredBlock<StandingSignBlock> standing = BLOCKS.register(prefix+"_sign", () -> new StandingSignBlock(WoodType.CHERRY, woodProps(lunar).noOcclusion()));
-        DeferredBlock<WallSignBlock> wall = BLOCKS.register(prefix+"_wall_sign", () -> new WallSignBlock(WoodType.CHERRY, woodProps(lunar).noOcclusion()));
-        DeferredBlock<CeilingHangingSignBlock> hanging = BLOCKS.register(prefix+"_hanging_sign", () -> new CeilingHangingSignBlock(WoodType.CHERRY, woodProps(lunar).noOcclusion()));
-        DeferredBlock<WallHangingSignBlock> wallHanging = BLOCKS.register(prefix+"_wall_hanging_sign", () -> new WallHangingSignBlock(WoodType.CHERRY, woodProps(lunar).noOcclusion()));
+        DeferredBlock<StandingSignBlock> standing = BLOCKS.register(prefix+"_sign", () -> new StandingSignBlock(signWood, woodProps(lunar).noOcclusion()));
+        DeferredBlock<WallSignBlock> wall = BLOCKS.register(prefix+"_wall_sign", () -> new WallSignBlock(signWood, woodProps(lunar).noOcclusion()));
+        DeferredBlock<CeilingHangingSignBlock> hanging = BLOCKS.register(prefix+"_hanging_sign", () -> new CeilingHangingSignBlock(signWood, woodProps(lunar).noOcclusion()));
+        DeferredBlock<WallHangingSignBlock> wallHanging = BLOCKS.register(prefix+"_wall_hanging_sign", () -> new WallHangingSignBlock(signWood, woodProps(lunar).noOcclusion()));
         BY_NAME.put(prefix+"_sign",standing); BY_NAME.put(prefix+"_wall_sign",wall);
         BY_NAME.put(prefix+"_hanging_sign",hanging); BY_NAME.put(prefix+"_wall_hanging_sign",wallHanging);
         CREATIVE.put(prefix+"_sign",ITEMS.register(prefix+"_sign",() -> new SignItem(new Item.Properties().stacksTo(16),standing.get(),wall.get())));

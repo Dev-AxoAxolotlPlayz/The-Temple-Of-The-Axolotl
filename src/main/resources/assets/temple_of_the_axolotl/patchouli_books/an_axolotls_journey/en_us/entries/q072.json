@@ -1,0 +1,17 @@
+{
+  "name": "Atlantis? Wha happened?",
+  "category": "temple_of_the_axolotl:chapter_06",
+  "icon": "minecraft:prismarine_bricks",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Atlantis? Wha happened?",
+      "text": "Stumble upon/seek out an Merolotl Ruins"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "72"
+    }
+  ]
+}

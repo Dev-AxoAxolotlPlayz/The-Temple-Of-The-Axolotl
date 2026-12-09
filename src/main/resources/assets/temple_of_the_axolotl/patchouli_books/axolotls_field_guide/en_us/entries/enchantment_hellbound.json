@@ -1,0 +1,12 @@
+{
+  "name": "Hellbound",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Boots$(br2)Temporarily solidifies lava sources underfoot and clears flowing lava nearby. Toggle using Armor Toggles. Incompatible with Frost Walker."
+    }
+  ]
+}

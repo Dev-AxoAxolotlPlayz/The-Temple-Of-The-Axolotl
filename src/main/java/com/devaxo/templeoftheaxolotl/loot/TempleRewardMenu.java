@@ -30,8 +30,8 @@ public final class TempleRewardMenu extends AbstractContainerMenu {
   data.set(1+4*REWARD_SLOTS,WorldLoot.autoDeposit(owner)?1:0);
   if(worldPage()){var tag=owner.getPersistentData().get(WorldLoot.CACHE);if(!force&&tag==lastCache)return;lastCache=tag;
    var cache=WorldLoot.readCache(owner);for(int i=0;i<REWARD_SLOTS;i++){var e=cache.get(i);snapshot.setItem(i,e==null?ItemStack.EMPTY:e.sample().copy());setQuantity(i,e==null?0:e.quantity());}
-  }else{var tag=owner.getPersistentData().get("tota_dungeon_rewards_v1");if(!force&&tag==lastTemple)return;lastTemple=tag;
-   var stacks=DungeonRewardInventory.read(owner);for(int i=0;i<REWARD_SLOTS;i++){snapshot.setItem(i,stacks.get(i).copy());setQuantity(i,0);}
+  }else{var tag=owner.getPersistentData().get("tota_dungeon_rewards_v1");lastTemple=tag;
+   var stacks=DungeonRewardInventory.read(owner);var sealed=DungeonRewardInventory.sealedGrave(owner);if(!sealed.isEmpty()){int at=REWARD_SLOTS-1;for(int i=0;i<REWARD_SLOTS;i++)if(stacks.get(i).isEmpty()){at=i;break;}stacks.set(at,sealed);}for(int i=0;i<REWARD_SLOTS;i++){snapshot.setItem(i,stacks.get(i).copy());setQuantity(i,0);}
   }
  }
  @Override public void broadcastChanges(){refresh(false);super.broadcastChanges();}

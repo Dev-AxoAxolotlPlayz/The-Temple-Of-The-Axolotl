@@ -21,6 +21,7 @@ public final class CompanionTargetWhitelist {
     public static boolean valid(TamableAnimal companion, LivingEntity candidate) {
         if (candidate == null || !candidate.isAlive() || candidate == companion
                 || candidate == companion.getOwner() || protectedTarget(candidate)) return false;
+        if (com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.ghost(candidate)) return companion instanceof AbyssalAxolotlEntity noodle && noodle.isSpectral() && candidate.getPersistentData().getBoolean(com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.GHOST) && candidate.getPersistentData().getInt(com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.REGION)>0;
         if (candidate instanceof TamableAnimal pet && pet.isTame()) return false;
         if (candidate instanceof Player player && (player.isCreative() || player.isSpectator())) return false;
         return !companion.isAlliedTo(candidate) && companion.canAttack(candidate);
@@ -29,6 +30,7 @@ public final class CompanionTargetWhitelist {
     /** Nearby automatic hostility; angry neutral mobs must be angry at this owner. */
     public static boolean auto(TamableAnimal companion, LivingEntity candidate, LivingEntity owner) {
         if (owner == null || !valid(companion, candidate)) return false;
+        if (com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.ghost(candidate)) return true;
         if (candidate instanceof NeutralMob neutral) return neutral.isAngryAt(owner);
         return candidate instanceof Enemy
                 || candidate instanceof AxoleviathanEntity

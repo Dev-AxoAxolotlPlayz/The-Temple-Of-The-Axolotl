@@ -45,7 +45,7 @@ public final class AbyssExtractionAnchorBlock extends BaseEntityBlock implements
         if (!(server.getBlockEntity(pos) instanceof AbyssExtractionAnchorEntity anchor) || !anchor.isOwner(sp.getUUID())) {
             sp.displayClientMessage(Component.literal("This extraction anchor belongs to another explorer."),true); return InteractionResult.SUCCESS;
         }
-        if (AbyssTrialEvents.extract(sp)) server.removeBlock(pos,false);
+        if (AbyssTrialEvents.extract(sp)){server.removeBlock(pos,false);com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,75);}
         return InteractionResult.SUCCESS;
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

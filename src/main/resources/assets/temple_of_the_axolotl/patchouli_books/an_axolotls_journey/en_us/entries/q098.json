@@ -1,0 +1,17 @@
+{
+  "name": "It has gold on it. it has to be better.",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:golden_tropical_fish_sushi",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "It has gold on it. it has to be better.",
+      "text": "Make Golden Tropical Fish Sushi"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "98"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Ooo Sparkly green boi..",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:emerald_block",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ooo Sparkly green boi..",
+      "text": "climb to the summit and click the emerald"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "61"
+    }
+  ]
+}

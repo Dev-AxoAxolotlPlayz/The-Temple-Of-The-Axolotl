@@ -27,6 +27,14 @@ public final class CelestialMusicSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ATLANTEAN_DISAGREE = song("atlantean_disagree");
     public static final DeferredHolder<SoundEvent, SoundEvent> ATLANTEAN_HURT = song("atlantean_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> ATLANTEAN_DEATH = song("atlantean_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SHORES = song("music_shores_of_the_lost");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ASPHODEL = song("music_asphodel_meadows");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOURNING = song("music_fields_of_mourning");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TARTARUS = song("music_tartarus");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELYSIUM = song("music_elysium");
+    public static final DeferredHolder<SoundEvent, SoundEvent> REUNION = song("music_reunion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> REUNION_DISC = song("disc_reunion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SHALLOWS = song("music_shallows");
     private static DeferredHolder<SoundEvent, SoundEvent> song(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, name)));
     }

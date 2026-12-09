@@ -23,6 +23,7 @@ public final class ReefDriveStorage {
     private static CompoundTag getRoot(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound(ROOT);
     }
+    public static boolean storageEligible(ItemStack stack){return ReefDriveTier.of(stack)==null||getRoot(stack).getList("Items",Tag.TAG_COMPOUND).isEmpty();}
     public static UUID owner(ItemStack drive) {
         CompoundTag data = getRoot(drive);
         return data.hasUUID("Owner") ? data.getUUID("Owner") : null;
@@ -39,7 +40,7 @@ public final class ReefDriveStorage {
             CompoundTag entry = entries.getCompound(index);
             ItemStack sample = ItemStack.parseOptional(lookup, entry.getCompound("Stack"));
             int quantity = entry.getInt("Quantity");
-            if (sample.isEmpty() || quantity < 1 || ReefDriveTier.of(sample) != null) continue;
+            if (sample.isEmpty() || quantity < 1) continue;
             contents.add(new RepositoryItemGroups.Variant(sample.copyWithCount(1), quantity));
         }
         return contents;

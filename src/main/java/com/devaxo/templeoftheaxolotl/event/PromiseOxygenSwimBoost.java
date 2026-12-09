@@ -69,6 +69,10 @@ public final class PromiseOxygenSwimBoost {
         }
 
         if (swimming == null) return;
+        var eldritchId=ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID,"promise_eldritch_swim");
+        boolean eldritch=player.isAlive()&&!player.isSpectator()&&player.isSwimming()&&PromiseState.installed(player)&&PromiseState.settings(player).getBoolean("mobility")&&com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.overdrive(player)==4;
+        if(eldritch&&!swimming.hasModifier(eldritchId))swimming.addTransientModifier(new AttributeModifier(eldritchId,1.0D,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        else if(!eldritch&&swimming.hasModifier(eldritchId))swimming.removeModifier(eldritchId);
         boolean hasBoost = swimming.hasModifier(SPEED_ID);
         if (boost && !hasBoost) {
             swimming.addTransientModifier(new AttributeModifier(

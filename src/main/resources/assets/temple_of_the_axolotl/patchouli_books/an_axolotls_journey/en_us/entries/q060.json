@@ -1,0 +1,17 @@
+{
+  "name": "Why so tall o-o?",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:prismarine",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Why so tall o-o?",
+      "text": "Stumble across/seek out a temple"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "60"
+    }
+  ]
+}

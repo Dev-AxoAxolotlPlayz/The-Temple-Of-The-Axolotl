@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:polished_wrath_essence",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:polished_wrath_essence"
+  },
   "result": {
     "id": "temple_of_the_axolotl:polished_wrath_essence_slab",
     "count": 2

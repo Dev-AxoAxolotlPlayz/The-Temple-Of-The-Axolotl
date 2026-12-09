@@ -1,0 +1,17 @@
+{
+  "name": "Grip Strength Check :3",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:handheld_hydraulic_press",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Grip Strength Check :3",
+      "text": "Make/Obtain a Handheld Hydraulic Press"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "78"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Celestial Grace",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Celestial armor$(br2)Combines defensive protection effects on celestial armor."
+    }
+  ]
+}

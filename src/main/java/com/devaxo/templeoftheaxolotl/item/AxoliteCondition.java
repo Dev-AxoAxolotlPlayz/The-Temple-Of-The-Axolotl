@@ -62,6 +62,13 @@ public final class AxoliteCondition {
     }
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if(player.tickCount%100==0&&player.level().dimension().equals(net.minecraft.world.level.Level.NETHER)&&!player.isCreative()&&!player.isSpectator()){
+            var seen=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<ItemStack,Boolean>());
+            for(var slot:net.minecraft.world.entity.EquipmentSlot.values()){var stack=player.getItemBySlot(slot);if(!seen.add(stack)||!managed(stack)||!stack.isDamageableItem()||broken(stack))continue;
+                if(com.devaxo.templeoftheaxolotl.event.ProgressionEnchantments.level(player,stack,"gillfrost")>0&&player.getRandom().nextInt(5)==0)continue;
+                stack.setDamageValue(Math.min(stack.getMaxDamage()-1,stack.getDamageValue()+1));
+            }
+        }
         if (player.tickCount % 5 != 0) return;
         var inv = player.getInventory();
         for (int i=0; i<inv.getContainerSize(); i++) reconcile(inv.getItem(i));

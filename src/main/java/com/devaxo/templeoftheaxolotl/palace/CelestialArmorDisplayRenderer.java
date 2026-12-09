@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class CelestialArmorDisplayRenderer implements BlockEntityRenderer<CelestialArmorDisplayEntity> {
  private static final ResourceLocation STONE=ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","textures/entity/celestial_armor_mannequin.png");
  private final HumanoidModel<LivingEntity> mannequin;
+ private net.minecraft.world.entity.decoration.ArmorStand display;
  private final HumanoidModel<LivingEntity> outer;
  private final HumanoidModel<LivingEntity> inner;
  public CelestialArmorDisplayRenderer(BlockEntityRendererProvider.Context ctx){
@@ -34,32 +35,20 @@ public final class CelestialArmorDisplayRenderer implements BlockEntityRenderer<
    pose.scale(-0.79f,-0.79f,0.79f);
    mannequin.setAllVisible(true);
    mannequin.renderToBuffer(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(STONE)),light,OverlayTexture.NO_OVERLAY,0xffffffff);
-   for(int i=0;i<4;i++){
-     ItemStack stack=be.getArmor(i);
-     EquipmentSlot slot=switch(i){case 0->EquipmentSlot.HEAD;case 1->EquipmentSlot.CHEST;case 2->EquipmentSlot.LEGS;default->EquipmentSlot.FEET;};
-     if(stack.isEmpty() || !(stack.getItem() instanceof ArmorItem armor))continue;
-     HumanoidModel<LivingEntity> model=slot==EquipmentSlot.LEGS?inner:outer;
-     model.setAllVisible(false);
-     switch(slot){
-      case HEAD -> {model.head.visible=true;model.hat.visible=true;}
-      case CHEST -> {model.body.visible=true;model.leftArm.visible=true;model.rightArm.visible=true;}
-      case LEGS -> {model.body.visible=true;model.leftLeg.visible=true;model.rightLeg.visible=true;}
-      case FEET -> {model.leftLeg.visible=true;model.rightLeg.visible=true;}
-      default -> {}
-     }
-     for(var layer:armor.getMaterial().value().layers()){
-       // Respect NeoForge armor texture overrides (including Axolite's dedicated texture).
-       // Custom GeckoLib armor mesh geometry still needs an in-game renderer check.
-       var tex=layer.texture(slot==EquipmentSlot.LEGS);
-       try {
-         ResourceLocation override=armor.getArmorTexture(stack,null,slot,layer,slot==EquipmentSlot.LEGS);
-         if(override!=null)tex=override;
-       } catch (RuntimeException unavailableWithoutWearer) {
-         // Some third-party armor requires a living wearer. Use its normal material layer.
-       }
-       model.renderToBuffer(pose,buffer.getBuffer(RenderType.armorCutoutNoCull(tex)),light,OverlayTexture.NO_OVERLAY,0xffffffff);
-     }
+   pose.popPose();
+   if(be.getLevel()==null)return;
+   if(display==null||display.level()!=be.getLevel()){
+     display=new net.minecraft.world.entity.decoration.ArmorStand(be.getLevel(),0,0,0);
+     display.setInvisible(true);display.setNoGravity(true);
    }
+   for(int i=0;i<4;i++){
+     EquipmentSlot slot=switch(i){case 0->EquipmentSlot.HEAD;case 1->EquipmentSlot.CHEST;case 2->EquipmentSlot.LEGS;default->EquipmentSlot.FEET;};
+     ItemStack stack=be.getArmor(i);if(!ItemStack.matches(display.getItemBySlot(slot),stack))display.setItemSlot(slot,stack.copy());
+   }
+   float yaw=state.getValue(CelestialArmorDisplayBlock.FACING).toYRot();
+   display.setYRot(yaw);display.yRotO=yaw;display.yBodyRot=yaw;display.yBodyRotO=yaw;display.yHeadRot=yaw;display.yHeadRotO=yaw;
+   pose.pushPose();pose.translate(.5,.22,.5);pose.scale(.79f,.79f,.79f);
+   net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().render(display,0,0,0,yaw,partial,pose,buffer,light);
    pose.popPose();
  }
  @Override public boolean shouldRenderOffScreen(CelestialArmorDisplayEntity be){return false;}

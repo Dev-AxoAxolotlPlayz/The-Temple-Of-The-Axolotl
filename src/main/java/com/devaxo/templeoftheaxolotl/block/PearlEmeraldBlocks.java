@@ -92,7 +92,7 @@ public final class PearlEmeraldBlocks {
     // Proper 3-tier animated GeckoLib coral flora; old static anemone blocks
     // remain registered so existing worlds do not lose saved block IDs.
     private static BlockBehaviour.Properties faunaProps(){return BlockBehaviour.Properties.of()
-            .noOcclusion().strength(.5f).noLootTable();}
+            .noOcclusion().strength(.5f);}
     public static final DeferredBlock<CoralFaunaBlock> SMALL_CORAL_FLORA = BLOCKS.register("small_coral_flora",
             () -> new CoralFaunaBlock(faunaProps(),1));
     static { registerItem("small_coral_flora",SMALL_CORAL_FLORA); }

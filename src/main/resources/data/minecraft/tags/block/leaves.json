@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:star_speckled_blossom_leaves",
-    "temple_of_the_axolotl:lunawood_leaves"
+    "temple_of_the_axolotl:lunawood_leaves",
+    "temple_of_the_axolotl:hollowbark_hallow_leaves",
+    "temple_of_the_axolotl:memory_leaves",
+    "temple_of_the_axolotl:weeping_willow_leaves",
+    "temple_of_the_axolotl:soulwood_leaves"
   ]
 }

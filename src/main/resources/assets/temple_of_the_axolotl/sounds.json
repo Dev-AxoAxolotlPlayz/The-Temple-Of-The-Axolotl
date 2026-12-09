@@ -152,5 +152,70 @@
     "sounds": [
       "temple_of_the_axolotl:atlantean_disagree"
     ]
+  },
+  "music_shores_of_the_lost": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_shores_of_the_lost",
+        "stream": true
+      }
+    ]
+  },
+  "music_asphodel_meadows": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_asphodel_meadows",
+        "stream": true
+      }
+    ]
+  },
+  "music_fields_of_mourning": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_fields_of_mourning",
+        "stream": true
+      }
+    ]
+  },
+  "music_tartarus": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_tartarus",
+        "stream": true
+      }
+    ]
+  },
+  "music_elysium": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:music_elysium",
+        "stream": true
+      }
+    ]
+  },
+  "disc_reunion": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:disc_reunion",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_reunion": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:disc_reunion",
+        "stream": true
+      }
+    ]
+  },
+  "music_shallows": {
+    "sounds": [
+      {
+        "name": "temple_of_the_axolotl:disc_beneath_surface",
+        "stream": true
+      }
+    ]
   }
 }

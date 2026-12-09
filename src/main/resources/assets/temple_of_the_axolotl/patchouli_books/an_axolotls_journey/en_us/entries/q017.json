@@ -1,0 +1,17 @@
+{
+  "name": "Ooo. now to cook this",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:uncooked_rice",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ooo. now to cook this",
+      "text": "shuck your first Rice grain"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "17"
+    }
+  ]
+}

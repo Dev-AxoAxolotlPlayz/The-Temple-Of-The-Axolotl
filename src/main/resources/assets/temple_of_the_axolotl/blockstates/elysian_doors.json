@@ -1,0 +1,2836 @@
+{
+  "variants": {
+    "facing=north,part=0,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_0",
+      "y": 0
+    },
+    "facing=east,part=0,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_0",
+      "y": 90
+    },
+    "facing=south,part=0,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_0",
+      "y": 180
+    },
+    "facing=west,part=0,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_0",
+      "y": 270
+    },
+    "facing=north,part=0,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_1",
+      "y": 0
+    },
+    "facing=east,part=0,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_1",
+      "y": 90
+    },
+    "facing=south,part=0,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_1",
+      "y": 180
+    },
+    "facing=west,part=0,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_1",
+      "y": 270
+    },
+    "facing=north,part=0,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_2",
+      "y": 0
+    },
+    "facing=east,part=0,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_2",
+      "y": 90
+    },
+    "facing=south,part=0,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_2",
+      "y": 180
+    },
+    "facing=west,part=0,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_2",
+      "y": 270
+    },
+    "facing=north,part=0,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_3",
+      "y": 0
+    },
+    "facing=east,part=0,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_3",
+      "y": 90
+    },
+    "facing=south,part=0,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_3",
+      "y": 180
+    },
+    "facing=west,part=0,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_0_3",
+      "y": 270
+    },
+    "facing=north,part=1,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_0",
+      "y": 0
+    },
+    "facing=east,part=1,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_0",
+      "y": 90
+    },
+    "facing=south,part=1,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_0",
+      "y": 180
+    },
+    "facing=west,part=1,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_0",
+      "y": 270
+    },
+    "facing=north,part=1,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_1",
+      "y": 0
+    },
+    "facing=east,part=1,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_1",
+      "y": 90
+    },
+    "facing=south,part=1,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_1",
+      "y": 180
+    },
+    "facing=west,part=1,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_1",
+      "y": 270
+    },
+    "facing=north,part=1,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_2",
+      "y": 0
+    },
+    "facing=east,part=1,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_2",
+      "y": 90
+    },
+    "facing=south,part=1,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_2",
+      "y": 180
+    },
+    "facing=west,part=1,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_2",
+      "y": 270
+    },
+    "facing=north,part=1,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_3",
+      "y": 0
+    },
+    "facing=east,part=1,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_3",
+      "y": 90
+    },
+    "facing=south,part=1,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_3",
+      "y": 180
+    },
+    "facing=west,part=1,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_1_3",
+      "y": 270
+    },
+    "facing=north,part=2,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_0",
+      "y": 0
+    },
+    "facing=east,part=2,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_0",
+      "y": 90
+    },
+    "facing=south,part=2,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_0",
+      "y": 180
+    },
+    "facing=west,part=2,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_0",
+      "y": 270
+    },
+    "facing=north,part=2,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_1",
+      "y": 0
+    },
+    "facing=east,part=2,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_1",
+      "y": 90
+    },
+    "facing=south,part=2,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_1",
+      "y": 180
+    },
+    "facing=west,part=2,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_1",
+      "y": 270
+    },
+    "facing=north,part=2,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_2",
+      "y": 0
+    },
+    "facing=east,part=2,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_2",
+      "y": 90
+    },
+    "facing=south,part=2,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_2",
+      "y": 180
+    },
+    "facing=west,part=2,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_2",
+      "y": 270
+    },
+    "facing=north,part=2,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_3",
+      "y": 0
+    },
+    "facing=east,part=2,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_3",
+      "y": 90
+    },
+    "facing=south,part=2,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_3",
+      "y": 180
+    },
+    "facing=west,part=2,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_2_3",
+      "y": 270
+    },
+    "facing=north,part=3,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_0",
+      "y": 0
+    },
+    "facing=east,part=3,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_0",
+      "y": 90
+    },
+    "facing=south,part=3,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_0",
+      "y": 180
+    },
+    "facing=west,part=3,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_0",
+      "y": 270
+    },
+    "facing=north,part=3,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_1",
+      "y": 0
+    },
+    "facing=east,part=3,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_1",
+      "y": 90
+    },
+    "facing=south,part=3,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_1",
+      "y": 180
+    },
+    "facing=west,part=3,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_1",
+      "y": 270
+    },
+    "facing=north,part=3,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_2",
+      "y": 0
+    },
+    "facing=east,part=3,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_2",
+      "y": 90
+    },
+    "facing=south,part=3,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_2",
+      "y": 180
+    },
+    "facing=west,part=3,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_2",
+      "y": 270
+    },
+    "facing=north,part=3,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_3",
+      "y": 0
+    },
+    "facing=east,part=3,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_3",
+      "y": 90
+    },
+    "facing=south,part=3,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_3",
+      "y": 180
+    },
+    "facing=west,part=3,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_3_3",
+      "y": 270
+    },
+    "facing=north,part=4,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_0",
+      "y": 0
+    },
+    "facing=east,part=4,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_0",
+      "y": 90
+    },
+    "facing=south,part=4,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_0",
+      "y": 180
+    },
+    "facing=west,part=4,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_0",
+      "y": 270
+    },
+    "facing=north,part=4,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_1",
+      "y": 0
+    },
+    "facing=east,part=4,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_1",
+      "y": 90
+    },
+    "facing=south,part=4,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_1",
+      "y": 180
+    },
+    "facing=west,part=4,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_1",
+      "y": 270
+    },
+    "facing=north,part=4,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_2",
+      "y": 0
+    },
+    "facing=east,part=4,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_2",
+      "y": 90
+    },
+    "facing=south,part=4,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_2",
+      "y": 180
+    },
+    "facing=west,part=4,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_2",
+      "y": 270
+    },
+    "facing=north,part=4,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_3",
+      "y": 0
+    },
+    "facing=east,part=4,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_3",
+      "y": 90
+    },
+    "facing=south,part=4,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_3",
+      "y": 180
+    },
+    "facing=west,part=4,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_4_3",
+      "y": 270
+    },
+    "facing=north,part=5,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_0",
+      "y": 0
+    },
+    "facing=east,part=5,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_0",
+      "y": 90
+    },
+    "facing=south,part=5,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_0",
+      "y": 180
+    },
+    "facing=west,part=5,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_0",
+      "y": 270
+    },
+    "facing=north,part=5,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_1",
+      "y": 0
+    },
+    "facing=east,part=5,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_1",
+      "y": 90
+    },
+    "facing=south,part=5,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_1",
+      "y": 180
+    },
+    "facing=west,part=5,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_1",
+      "y": 270
+    },
+    "facing=north,part=5,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_2",
+      "y": 0
+    },
+    "facing=east,part=5,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_2",
+      "y": 90
+    },
+    "facing=south,part=5,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_2",
+      "y": 180
+    },
+    "facing=west,part=5,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_2",
+      "y": 270
+    },
+    "facing=north,part=5,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_3",
+      "y": 0
+    },
+    "facing=east,part=5,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_3",
+      "y": 90
+    },
+    "facing=south,part=5,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_3",
+      "y": 180
+    },
+    "facing=west,part=5,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_5_3",
+      "y": 270
+    },
+    "facing=north,part=6,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_0",
+      "y": 0
+    },
+    "facing=east,part=6,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_0",
+      "y": 90
+    },
+    "facing=south,part=6,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_0",
+      "y": 180
+    },
+    "facing=west,part=6,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_0",
+      "y": 270
+    },
+    "facing=north,part=6,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_1",
+      "y": 0
+    },
+    "facing=east,part=6,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_1",
+      "y": 90
+    },
+    "facing=south,part=6,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_1",
+      "y": 180
+    },
+    "facing=west,part=6,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_1",
+      "y": 270
+    },
+    "facing=north,part=6,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_2",
+      "y": 0
+    },
+    "facing=east,part=6,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_2",
+      "y": 90
+    },
+    "facing=south,part=6,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_2",
+      "y": 180
+    },
+    "facing=west,part=6,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_2",
+      "y": 270
+    },
+    "facing=north,part=6,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_3",
+      "y": 0
+    },
+    "facing=east,part=6,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_3",
+      "y": 90
+    },
+    "facing=south,part=6,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_3",
+      "y": 180
+    },
+    "facing=west,part=6,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_6_3",
+      "y": 270
+    },
+    "facing=north,part=7,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_0",
+      "y": 0
+    },
+    "facing=east,part=7,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_0",
+      "y": 90
+    },
+    "facing=south,part=7,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_0",
+      "y": 180
+    },
+    "facing=west,part=7,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_0",
+      "y": 270
+    },
+    "facing=north,part=7,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_1",
+      "y": 0
+    },
+    "facing=east,part=7,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_1",
+      "y": 90
+    },
+    "facing=south,part=7,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_1",
+      "y": 180
+    },
+    "facing=west,part=7,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_1",
+      "y": 270
+    },
+    "facing=north,part=7,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_2",
+      "y": 0
+    },
+    "facing=east,part=7,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_2",
+      "y": 90
+    },
+    "facing=south,part=7,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_2",
+      "y": 180
+    },
+    "facing=west,part=7,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_2",
+      "y": 270
+    },
+    "facing=north,part=7,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_3",
+      "y": 0
+    },
+    "facing=east,part=7,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_3",
+      "y": 90
+    },
+    "facing=south,part=7,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_3",
+      "y": 180
+    },
+    "facing=west,part=7,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_7_3",
+      "y": 270
+    },
+    "facing=north,part=8,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_0",
+      "y": 0
+    },
+    "facing=east,part=8,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_0",
+      "y": 90
+    },
+    "facing=south,part=8,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_0",
+      "y": 180
+    },
+    "facing=west,part=8,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_0",
+      "y": 270
+    },
+    "facing=north,part=8,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_1",
+      "y": 0
+    },
+    "facing=east,part=8,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_1",
+      "y": 90
+    },
+    "facing=south,part=8,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_1",
+      "y": 180
+    },
+    "facing=west,part=8,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_1",
+      "y": 270
+    },
+    "facing=north,part=8,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_2",
+      "y": 0
+    },
+    "facing=east,part=8,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_2",
+      "y": 90
+    },
+    "facing=south,part=8,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_2",
+      "y": 180
+    },
+    "facing=west,part=8,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_2",
+      "y": 270
+    },
+    "facing=north,part=8,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_3",
+      "y": 0
+    },
+    "facing=east,part=8,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_3",
+      "y": 90
+    },
+    "facing=south,part=8,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_3",
+      "y": 180
+    },
+    "facing=west,part=8,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_8_3",
+      "y": 270
+    },
+    "facing=north,part=9,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=9,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=9,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=9,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=9,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=9,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=9,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=9,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=9,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=9,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=9,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=9,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=9,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=9,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=9,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=9,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=10,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=10,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=10,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=10,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=10,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=10,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=10,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=10,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=10,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=10,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=10,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=10,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=10,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=10,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=10,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=10,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=11,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=11,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=11,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=11,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=11,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=11,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=11,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=11,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=11,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=11,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=11,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=11,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=11,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=11,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=11,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=11,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=12,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=12,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=12,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=12,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=12,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=12,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=12,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=12,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=12,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=12,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=12,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=12,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=12,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=12,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=12,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=12,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=13,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=13,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=13,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=13,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=13,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=13,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=13,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=13,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=13,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=13,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=13,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=13,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=13,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=13,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=13,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=13,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=14,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=14,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=14,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=14,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=14,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=14,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=14,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=14,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=14,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=14,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=14,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=14,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=14,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=14,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=14,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=14,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=15,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=15,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=15,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=15,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=15,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=15,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=15,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=15,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=15,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=15,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=15,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=15,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=15,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=15,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=15,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=15,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=16,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=16,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=16,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=16,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=16,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=16,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=16,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=16,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=16,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=16,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=16,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=16,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=16,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=16,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=16,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=16,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=17,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=17,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=17,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=17,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=17,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=17,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=17,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=17,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=17,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=17,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=17,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=17,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=17,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=17,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=17,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=17,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=18,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=18,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=18,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=18,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=18,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=18,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=18,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=18,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=18,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=18,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=18,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=18,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=18,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=18,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=18,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=18,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=19,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=19,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=19,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=19,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=19,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=19,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=19,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=19,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=19,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=19,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=19,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=19,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=19,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=19,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=19,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=19,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=20,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=20,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=20,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=20,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=20,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=20,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=20,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=20,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=20,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=20,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=20,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=20,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=20,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=20,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=20,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=20,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=21,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=21,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=21,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=21,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=21,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=21,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=21,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=21,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=21,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=21,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=21,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=21,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=21,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=21,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=21,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=21,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=22,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=22,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=22,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=22,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=22,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=22,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=22,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=22,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=22,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=22,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=22,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=22,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=22,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=22,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=22,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=22,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=23,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=23,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=23,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=23,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=23,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=23,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=23,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=23,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=23,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=23,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=23,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=23,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=23,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=23,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=23,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=23,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=24,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=24,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=24,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=24,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=24,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=24,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=24,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=24,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=24,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=24,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=24,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=24,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=24,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=24,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=24,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=24,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=25,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=25,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=25,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=25,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=25,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=25,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=25,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=25,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=25,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=25,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=25,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=25,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=25,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=25,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=25,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=25,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=26,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=26,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=26,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=26,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=26,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=26,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=26,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=26,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=26,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=26,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=26,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=26,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=26,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=26,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=26,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=26,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=27,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=27,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=27,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=27,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=27,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=27,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=27,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=27,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=27,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=27,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=27,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=27,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=27,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=27,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=27,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=27,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=28,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=28,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=28,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=28,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=28,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=28,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=28,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=28,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=28,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=28,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=28,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=28,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=28,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=28,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=28,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=28,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=29,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=29,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=29,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=29,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=29,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=29,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=29,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=29,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=29,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=29,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=29,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=29,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=29,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=29,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=29,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=29,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=30,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=30,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=30,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=30,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=30,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=30,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=30,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=30,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=30,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=30,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=30,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=30,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=30,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=30,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=30,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=30,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=31,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=31,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=31,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=31,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=31,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=31,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=31,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=31,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=31,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=31,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=31,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=31,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=31,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=31,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=31,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=31,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=32,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=32,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=32,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=32,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=32,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=32,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=32,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=32,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=32,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=32,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=32,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=32,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=32,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=32,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=32,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=32,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=33,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=33,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=33,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=33,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=33,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=33,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=33,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=33,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=33,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=33,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=33,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=33,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=33,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=33,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=33,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=33,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=34,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=34,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=34,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=34,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=34,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=34,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=34,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=34,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=34,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=34,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=34,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=34,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=34,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=34,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=34,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=34,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=35,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=35,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=35,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=35,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=35,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=35,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=35,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=35,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=35,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=35,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=35,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=35,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=35,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=35,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=35,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=35,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=36,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=36,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=36,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=36,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=36,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=36,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=36,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=36,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=36,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=36,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=36,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=36,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=36,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=36,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=36,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=36,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=37,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=37,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=37,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=37,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=37,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=37,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=37,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=37,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=37,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=37,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=37,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=37,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=37,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=37,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=37,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=37,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=38,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=38,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=38,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=38,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=38,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=38,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=38,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=38,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=38,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=38,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=38,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=38,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=38,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=38,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=38,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=38,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=39,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=39,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=39,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=39,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=39,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=39,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=39,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=39,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=39,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=39,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=39,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=39,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=39,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=39,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=39,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=39,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=40,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=40,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=40,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=40,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=40,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=40,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=40,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=40,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=40,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=40,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=40,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=40,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=40,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=40,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=40,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=40,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=41,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=41,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=41,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=41,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=41,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=41,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=41,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=41,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=41,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=41,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=41,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=41,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=41,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=41,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=41,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=41,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=42,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=42,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=42,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=42,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=42,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=42,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=42,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=42,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=42,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=42,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=42,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=42,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=42,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=42,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=42,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=42,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=43,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=43,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=43,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=43,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=43,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=43,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=43,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=43,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=43,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=43,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=43,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=43,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=43,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=43,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=43,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=43,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=44,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=44,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=44,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=44,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=44,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=44,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=44,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=44,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=44,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=44,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=44,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=44,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=44,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=44,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=44,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=44,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=45,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=45,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=45,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=45,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=45,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=45,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=45,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=45,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=45,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=45,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=45,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=45,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=45,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=45,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=45,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=45,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=46,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=46,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=46,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=46,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=46,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=46,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=46,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=46,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=46,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=46,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=46,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=46,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=46,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=46,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=46,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=46,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=47,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=47,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=47,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=47,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=47,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=47,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=47,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=47,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=47,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=47,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=47,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=47,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=47,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=47,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=47,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=47,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=48,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=48,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=48,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=48,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=48,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=48,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=48,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=48,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=48,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=48,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=48,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=48,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=48,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=48,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=48,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=48,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=49,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=49,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=49,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=49,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=49,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=49,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=49,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=49,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=49,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=49,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=49,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=49,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=49,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=49,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=49,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=49,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=50,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=50,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=50,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=50,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=50,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=50,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=50,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=50,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=50,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=50,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=50,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=50,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=50,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=50,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=50,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=50,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=51,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=51,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=51,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=51,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=51,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=51,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=51,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=51,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=51,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=51,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=51,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=51,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=51,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=51,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=51,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=51,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=52,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=52,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=52,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=52,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=52,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=52,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=52,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=52,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=52,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=52,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=52,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=52,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=52,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=52,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=52,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=52,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=53,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=53,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=53,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=53,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=53,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=53,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=53,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=53,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=53,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=53,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=53,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=53,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=53,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=53,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=53,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=53,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=54,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=54,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=54,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=54,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=54,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=54,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=54,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=54,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=54,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=54,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=54,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=54,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=54,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=54,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=54,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=54,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=55,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=55,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=55,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=55,step=0": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=55,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=55,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=55,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=55,step=1": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=55,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=55,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=55,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=55,step=2": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=north,part=55,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=east,part=55,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=south,part=55,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    },
+    "facing=west,part=55,step=3": {
+      "model": "temple_of_the_axolotl:block/elysian_doors_unused"
+    }
+  }
+}

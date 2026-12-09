@@ -1,0 +1,17 @@
+{
+  "name": "This an ingot or a fish tank?",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_ingot",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "This an ingot or a fish tank?",
+      "text": "craft your first axolite ingot"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "29"
+    }
+  ]
+}

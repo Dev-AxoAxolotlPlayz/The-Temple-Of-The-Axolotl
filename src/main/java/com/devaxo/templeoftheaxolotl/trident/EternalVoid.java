@@ -15,7 +15,7 @@ public final class EternalVoid {
         var key = ResourceKey.create(Registries.ENCHANTMENT,
                 ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl", "eternal_void"));
         var holder = world.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(key).orElse(null);
-        return holder == null ? 0 : stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(holder);
+        return holder == null ? 0 : stack.getEnchantmentLevel(holder);
     }
     public static double radius(int level) {
         return switch (level) { case 1 -> 5; case 2 -> 7; case 3 -> 9; case 4 -> 12; default -> level >= 5 ? 20 : 0; };

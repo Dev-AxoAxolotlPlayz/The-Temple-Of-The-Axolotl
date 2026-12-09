@@ -1,0 +1,17 @@
+{
+  "name": "Im a little crane arm, short and stout",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:boom_truss_block",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Im a little crane arm, short and stout",
+      "text": "make a boom truss"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "90"
+    }
+  ]
+}

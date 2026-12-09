@@ -31,6 +31,7 @@ public final class CelestialRepository {
     private CelestialRepository() {}
     private static final String REVISION_KEY = "tota_repository_revision";
     public static long revision(ServerPlayer player) { return player.getPersistentData().getLong(REVISION_KEY); }
+    public static void markChanged(ServerPlayer player){changed(player);}
     private static void changed(ServerPlayer player) { player.getPersistentData().putLong(REVISION_KEY, revision(player) + 1); }
 
     public record Entry(ItemStack sample, int quantity) {
@@ -133,7 +134,7 @@ public final class CelestialRepository {
     public static ItemStack extractSecond(ServerPlayer p, int i, int n) { return extractPage(p, 1, i, n); }
 
     public static int insertPage(ServerPlayer player, int page, ItemStack offered) {
-        if (offered.isEmpty() || page < 0 || page >= pages(player)) return 0;
+        if (offered.isEmpty() || !com.devaxo.templeoftheaxolotl.reef.ReefDriveStorage.storageEligible(offered) || page < 0 || page >= pages(player)) return 0;
         int remaining = offered.getCount();
         int start = tier(player) >= 4 ? 0 : page;
         int end = tier(player) >= 4 ? pages(player) : page + 1;

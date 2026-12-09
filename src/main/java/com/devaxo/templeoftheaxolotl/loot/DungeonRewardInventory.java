@@ -15,11 +15,13 @@ public final class DungeonRewardInventory {
     private DungeonRewardInventory() {}
     public static final int SLOTS = 54;
     private static final String KEY = "tota_dungeon_rewards_v1";
+    private static final String BOSS_OVERFLOW="tota_dungeon_boss_overflow_v1";
+    private static final String LIMBO_LOCKED="tota_limbo_locked_rewards";
     private static final String BINDING = "tota_reward_run_v2";
 
     /** Binding is held outside the ItemStacks; no security tags can leak into awarded loot. */
     public static void bind(ServerPlayer player, java.util.UUID templeId, long seed) {
-        if (occupied(player) != 0) throw new IllegalStateException("Cannot rebind nonempty rewards");
+        if (expeditionOccupied(player) != 0) throw new IllegalStateException("Cannot rebind nonempty rewards");
         CompoundTag record = new CompoundTag();
         record.putUUID("temple", templeId);
         record.putUUID("run", java.util.UUID.randomUUID());
@@ -100,9 +102,23 @@ public final class DungeonRewardInventory {
         return true;
     }
 
+    public static void addBossRewards(ServerPlayer player,java.util.List<ItemStack> generated){
+        var overflow=player.getPersistentData().getList(BOSS_OVERFLOW,Tag.TAG_COMPOUND);
+        for(var reward:generated)if(!reward.isEmpty()&&!add(player,reward))overflow.add(reward.save(player.registryAccess()));
+        player.getPersistentData().put(BOSS_OVERFLOW,overflow);
+        if(!overflow.isEmpty())player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Additional boss reward stacks secured in locked overflow: "+overflow.size()));
+    }
+    public static void confiscate(ServerPlayer p,CompoundTag entry){var list=p.getPersistentData().getList(LIMBO_LOCKED,Tag.TAG_COMPOUND);list.add(entry.copy());p.getPersistentData().put(LIMBO_LOCKED,list);}
+    public static ListTag takeLimboLocked(ServerPlayer p){var list=p.getPersistentData().getList(LIMBO_LOCKED,Tag.TAG_COMPOUND).copy();p.getPersistentData().remove(LIMBO_LOCKED);return list;}
+    public static ItemStack sealedGrave(ServerPlayer p){var list=p.getPersistentData().getList(LIMBO_LOCKED,Tag.TAG_COMPOUND);return list.isEmpty()?ItemStack.EMPTY:com.devaxo.templeoftheaxolotl.item.LimboGravestoneItem.pack(p,list);}
+
+    public static int expeditionOccupied(ServerPlayer p){return occupied(p)-p.getPersistentData().getList(LIMBO_LOCKED,Tag.TAG_COMPOUND).size();}
     /** Failure removes staged dungeon rewards, not any items already owned. */
     public static void fail(ServerPlayer player) {
+        player.getPersistentData().remove(com.devaxo.templeoftheaxolotl.loot.DungeonRewardDevCommands.EARLY_EXIT);
         player.getPersistentData().remove(KEY);
+        player.getPersistentData().remove(BOSS_OVERFLOW);
+        player.getPersistentData().remove(LIMBO_LOCKED);
         player.getPersistentData().remove(BINDING);
     }
 
@@ -111,7 +127,9 @@ public final class DungeonRewardInventory {
         NonNullList<ItemStack> items = read(player);
         java.util.List<ItemStack> rewards = new java.util.ArrayList<>();
         for (ItemStack item : items) if (!item.isEmpty()) rewards.add(item.copy());
-        if (rewards.isEmpty()) return;
+        var overflow=player.getPersistentData().getList(BOSS_OVERFLOW,Tag.TAG_COMPOUND);for(int i=0;i<overflow.size();i++){var stack=ItemStack.parseOptional(player.registryAccess(),overflow.getCompound(i));if(!stack.isEmpty())rewards.add(stack);}
+        var sealed=sealedGrave(player);if(!sealed.isEmpty())rewards.add(sealed);
+        if (rewards.isEmpty()){fail(player);return;}
         ItemStack bag = com.devaxo.templeoftheaxolotl.item.TempleLootbagItem.pack(player, rewards);
         // Full inventory must not silently eat the reward. Deliver on the ground
         // after teleport if necessary; the staging record is cleared only on delivery.
@@ -122,6 +140,8 @@ public final class DungeonRewardInventory {
                     player.serverLevel(), player.getX(), player.getY() + 0.5, player.getZ(),
                     delivery.isEmpty() ? bag.copy() : delivery.copy());
             entity.setPickUpDelay(0);
+            entity.setUnlimitedLifetime();
+            entity.getPersistentData().putUUID("tota_trap_loot_owner",player.getUUID());
             if (!player.serverLevel().addFreshEntity(entity)) {
                 player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                         "Temple reward could not be delivered; staging retained."));
@@ -136,11 +156,13 @@ public final class DungeonRewardInventory {
     public static int occupied(ServerPlayer player) {
         int count = 0;
         for (ItemStack item : read(player)) if (!item.isEmpty()) count++;
-        return count;
+        return count+player.getPersistentData().getList(BOSS_OVERFLOW,Tag.TAG_COMPOUND).size()+player.getPersistentData().getList(LIMBO_LOCKED,Tag.TAG_COMPOUND).size();
     }
 
     /** Keep reward data through vanilla death/respawn player-object replacement. */
     public static void copyFrom(ServerPlayer previous, ServerPlayer replacement) {
+        if(previous.getPersistentData().contains(LIMBO_LOCKED))replacement.getPersistentData().put(LIMBO_LOCKED,previous.getPersistentData().get(LIMBO_LOCKED).copy());
+        if(previous.getPersistentData().contains(BOSS_OVERFLOW))replacement.getPersistentData().put(BOSS_OVERFLOW,previous.getPersistentData().get(BOSS_OVERFLOW).copy());
         if (previous.getPersistentData().contains(KEY))
             replacement.getPersistentData().put(KEY, previous.getPersistentData().get(KEY).copy());
         if (previous.getPersistentData().contains(BINDING))

@@ -1,0 +1,17 @@
+{
+  "name": "Nah Nah. Run it back.",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "minecraft:totem_of_undying",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nah Nah. Run it back.",
+      "text": "Die in a dungeon for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "43"
+    }
+  ]
+}

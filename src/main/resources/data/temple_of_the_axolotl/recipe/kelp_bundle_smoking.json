@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:kelp_bundle"
+  },
+  "result": {
+    "id": "minecraft:dried_kelp_block",
+    "count": 1
+  },
+  "experience": 0.9,
+  "cookingtime": 100
+}

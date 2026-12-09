@@ -108,7 +108,9 @@ public final class CelestialOverdrive {
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
+        if(AxoliteCondition.broken(stack))return;
         int stage = level(stack);
+        if(stack.is(ModItems.RING_OF_THE_ONE.get())){int u=com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.level(stack);if(u>0){event.addModifier(Attributes.ENTITY_INTERACTION_RANGE,bonus("ring_upgrade_entity",u),EquipmentSlotGroup.MAINHAND);event.addModifier(Attributes.BLOCK_INTERACTION_RANGE,bonus("ring_upgrade_block",u),EquipmentSlotGroup.MAINHAND);}}
         if (stage == 0 || !eligible(stack)) return;
         if (stack.is(ModItems.COSMIC_TRIDENT.get()) || stack.is(ModItems.AXOLITE_TRIDENT.get())) {
             event.addModifier(Attributes.ATTACK_SPEED, bonus("trident_speed", stage * 0.5), EquipmentSlotGroup.MAINHAND);

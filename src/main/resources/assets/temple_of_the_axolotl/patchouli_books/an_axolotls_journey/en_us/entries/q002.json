@@ -1,0 +1,17 @@
+{
+  "name": "OOO! A Goodie Bag?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:baby_noodle_starter_bundle",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "OOO! A Goodie Bag?",
+      "text": "Open the starter bundle"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "2"
+    }
+  ]
+}

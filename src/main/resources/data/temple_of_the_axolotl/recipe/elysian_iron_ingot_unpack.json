@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:elysian_iron_block"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:elysian_iron_ingot",
+    "count": 9
+  }
+}

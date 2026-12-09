@@ -41,6 +41,7 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
 
     @Unique private final java.util.Set<java.util.UUID> tota$visited = new java.util.HashSet<>();
     @Unique private boolean tota$eligible(ThrownTrident e, Mob mob) {
+        if(com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.ghost(mob))return false;
         var owner=e.getOwner();
         return !com.devaxo.templeoftheaxolotl.combat.InnateProtection.villager(mob) && !(mob instanceof com.devaxo.templeoftheaxolotl.entity.AxoCthuluEntity) && mob.isAlive() && mob.isPickable() && mob != owner && !tota$visited.contains(mob.getUUID())
             && (owner == null || (!owner.isAlliedTo(mob) && !mob.isAlliedTo(owner)))
@@ -264,7 +265,7 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
             boolean retained=com.devaxo.templeoftheaxolotl.trident.PersistentTridents.marked(e);
             if(retained){
                 if(!(e.getOwner() instanceof Player owner)||!owner.isAlive()||!com.devaxo.templeoftheaxolotl.trident.PersistentTridents.valid(e,owner,weapon)) {e.discard();ci.cancel();return;}
-                if(dealtDamage || e.isNoPhysics() || e.getPersistentData().getBoolean(com.devaxo.templeoftheaxolotl.trident.PersistentTridents.RECALL))tota$return(e);
+                if(e.getPersistentData().getBoolean(com.devaxo.templeoftheaxolotl.trident.PersistentTridents.RECALL))tota$return(e);else if(dealtDamage||e.isNoPhysics()||e.tickCount>200){tota$endRetainedHit(e);ci.cancel();return;}
             }
             int voidLevel = com.devaxo.templeoftheaxolotl.trident.EternalVoid.level(e.level(), weapon);
             if (voidLevel > 0 && e.getY() <= -63.0 && !tota$voidRescued) {
@@ -371,7 +372,7 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
                     }
                 }
                 if(tota$range<0) tota$range=tota$homingRadius(e);
-                if(!tota$returning && !dealtDamage) {
+                if(!tota$returning && !dealtDamage && com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.homing(weapon)) {
                     // Scan only every four ticks, steer cached target every tick.
                     Vec3 pos=e.position();
                     double radius=tota$range;
@@ -400,7 +401,7 @@ public abstract class AxoliteTridentSyncMixin implements AxoliteTridentVisualSta
                                 : aim.normalize();
                             e.setDeltaMovement(direction.scale(Math.min(speed,Math.max(.55,aim.length()*.85))));
                         }
-                    } else if(++tota$idleTicks>=100) tota$return(e);
+                    } else if(++tota$idleTicks>=100){if(retained){tota$endRetainedHit(e);ci.cancel();return;}tota$return(e);}
                 }
                 // Gravity stays disabled during outbound flight AND innate Loyalty return.
                 if(!e.isNoGravity()) e.setNoGravity(true);

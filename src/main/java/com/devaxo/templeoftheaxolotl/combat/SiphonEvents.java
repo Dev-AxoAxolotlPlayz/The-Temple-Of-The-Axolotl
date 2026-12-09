@@ -20,6 +20,7 @@ public final class SiphonEvents {
     private static final ThreadLocal<Strike> SECONDARY = new ThreadLocal<>();
     /** Server-thread context for lightning, Starfall, and other secondary strikes. */
     public static boolean isSecondaryDamage() { return SECONDARY.get() != null; }
+    public static ItemStack secondaryWeapon(net.minecraft.world.entity.LivingEntity owner){var s=SECONDARY.get();return s!=null&&s.owner()==owner?s.weapon():ItemStack.EMPTY;}
     public static boolean secondary(net.minecraft.world.entity.player.Player owner, ItemStack weapon, java.util.function.BooleanSupplier hit) {
         if (!(owner instanceof ServerPlayer p)) return hit.getAsBoolean();
         Strike old=SECONDARY.get();
@@ -41,7 +42,7 @@ public final class SiphonEvents {
         var key=ResourceKey.create(Registries.ENCHANTMENT,ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","siphon"));
         var holder=p.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(key).orElse(null);
         if(holder==null || weapon.isEmpty()) return;
-        int level=Math.min(4,weapon.getOrDefault(DataComponents.ENCHANTMENTS,ItemEnchantments.EMPTY).getLevel(holder));
+        int level=weapon.getEnchantmentLevel(holder);
         if(level<=0 || p.getRandom().nextFloat()>=.05f*level) return;
         if(p.getRandom().nextBoolean()) {
             if(p.getHealth()<p.getMaxHealth()) p.heal(2f);

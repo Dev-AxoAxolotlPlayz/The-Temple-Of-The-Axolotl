@@ -1,0 +1,17 @@
+{
+  "name": "Yaay now i can have one at home :D",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:abyssal_watergate",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Yaay now i can have one at home :D",
+      "text": "Obtain a personal Watergate Portal from the Treedom"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "127"
+    }
+  ]
+}

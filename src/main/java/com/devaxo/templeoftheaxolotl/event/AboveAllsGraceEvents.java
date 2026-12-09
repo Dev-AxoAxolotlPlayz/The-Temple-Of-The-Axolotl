@@ -62,7 +62,7 @@ public final class AboveAllsGraceEvents {
 
         var grace = registry.getOrThrow(GRACE_KEY);
 
-        return EnchantmentHelper.getEnchantmentsForCrafting(boots).getLevel(grace) > 0;
+        return boots.getEnchantmentLevel(grace) > 0;
     }
 
     @SubscribeEvent

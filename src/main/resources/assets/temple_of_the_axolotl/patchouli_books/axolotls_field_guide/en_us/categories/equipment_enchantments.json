@@ -1,0 +1,7 @@
+{
+  "name": "Custom Enchantments",
+  "description": "A guide to every enchantment from Temple of the Axolotl.",
+  "icon": "minecraft:enchanted_book",
+  "parent": "temple_of_the_axolotl:equipment",
+  "sortnum": 10
+}

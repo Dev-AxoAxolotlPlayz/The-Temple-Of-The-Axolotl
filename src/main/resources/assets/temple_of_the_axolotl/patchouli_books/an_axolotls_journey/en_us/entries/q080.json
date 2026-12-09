@@ -1,0 +1,17 @@
+{
+  "name": "Plate and a plate and a plate and a plate again",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:malleable_sheetmetal",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Plate and a plate and a plate and a plate again",
+      "text": "Make Malleable Sheetmetal"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "80"
+    }
+  ]
+}

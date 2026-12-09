@@ -1,0 +1,17 @@
+{
+  "name": "This.. seems wrong.. but its shiny",
+  "category": "temple_of_the_axolotl:chapter_04",
+  "icon": "temple_of_the_axolotl:cosmic_essence",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "This.. seems wrong.. but its shiny",
+      "text": "obtain cosmic essence"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "51"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
       "model": "temple_of_the_axolotl:block/vanilla_waxed_copper_block_slab_top"
     },
     "type=double": {
-      "model": "minecraft:block/waxed_copper_block"
+      "model": "minecraft:block/copper_block"
     }
   }
 }

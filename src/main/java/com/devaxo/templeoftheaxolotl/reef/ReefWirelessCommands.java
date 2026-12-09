@@ -30,9 +30,10 @@ public final class ReefWirelessCommands {
             player.sendSystemMessage(Component.literal("Reef.IO: No powered, loaded frequency available. Check module slot 13 and Homing for other dimensions."));
             return;
         }
+        com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,146);
         player.openMenu(new SimpleMenuProvider(
-                (id, inv, who) -> ChestMenu.sixRows(id, inv, new ReefWirelessInventory(player, frequency)),
-                Component.literal("Reef.IO — Wireless Storage")));
+                (id, inv, who) -> new ReefDashboardMenu(id,inv,net.minecraft.core.BlockPos.ZERO,true),
+                Component.literal("Reef.IO — Wireless Storage")),buf->buf.writeBlockPos(net.minecraft.core.BlockPos.ZERO));
     }
     @SubscribeEvent public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("tota").then(Commands.literal("reef")
@@ -40,7 +41,8 @@ public final class ReefWirelessCommands {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     UUID frequency = firstOnline(player);
                     if (frequency == null) { player.sendSystemMessage(Component.literal("Equip OowoO Wireless Networking in module slot 13. A powered, loaded owned frequency is required (Homing for other dimensions).")); return 0; }
-                    player.openMenu(new SimpleMenuProvider((id, inv, who) -> ChestMenu.sixRows(id, inv, new ReefWirelessInventory(player, frequency)), Component.literal("Reef.IO — Wireless Storage")));
+                    com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,146);
+        player.openMenu(new SimpleMenuProvider((id, inv, who) -> new ReefDashboardMenu(id,inv,net.minecraft.core.BlockPos.ZERO,true), Component.literal("Reef.IO — Wireless Storage")),buf->buf.writeBlockPos(net.minecraft.core.BlockPos.ZERO));
                     return 1;
                 }))
                 .then(Commands.literal("deposit").executes(ctx -> {

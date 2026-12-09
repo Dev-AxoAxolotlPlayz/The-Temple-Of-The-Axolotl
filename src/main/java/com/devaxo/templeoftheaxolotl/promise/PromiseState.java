@@ -15,7 +15,12 @@ public final class PromiseState {
     private static final String RECEIVED = "tota_promise_received", SETTINGS = "tota_promise_settings", DELIVERY = "tota_promise_delivery";
     private PromiseState() {}
     public static boolean installed(ServerPlayer p) { return TempleHudModules.getSlot(p,SLOT).is(ModItems.AXOLUTHUS_PROMISE.get()); }
-    public static CompoundTag settings(ServerPlayer p) { return p.getPersistentData().getCompound(SETTINGS); }
+    public static CompoundTag settings(ServerPlayer p) { var s=p.getPersistentData().getCompound(SETTINGS);if(!s.contains("miningMode")){s.putInt("miningMode",s.getBoolean("mining")?(s.getBoolean("veinMining")?3:1):0);s.putBoolean("limitbreaker",false);set(p,s);}if(installed(p)&&!shapeValid(p,s)){int cap=Math.max(1,PromiseUpgrade.reach(p)*3/4);for(String k:java.util.List.of("left","right","above","below"))s.putInt(k,Math.max(0,Math.min(cap-1,s.getInt(k))));s.putInt("right",Math.min(s.getInt("right"),cap-1-s.getInt("left")));s.putInt("below",Math.min(s.getInt("below"),cap-1-s.getInt("above")));s.putInt("depth",Math.max(1,Math.min(cap,s.getInt("depth"))));while(volume(s)>budget(p)){String k=java.util.List.of("depth","right","left","above","below").stream().max(java.util.Comparator.comparingInt(s::getInt)).orElse("depth");if(s.getInt(k)<=(k.equals("depth")?1:0))break;s.putInt(k,s.getInt(k)-1);}set(p,s);}return s; }
+    public static void miningMode(CompoundTag s,int mode){s.putInt("miningMode",mode);s.putBoolean("mining",mode!=0);s.putBoolean("veinMining",mode==3);}
+    public static long volume(CompoundTag s){return (1L+s.getInt("left")+s.getInt("right"))*(1L+s.getInt("above")+s.getInt("below"))*Math.max(1,s.getInt("depth"));}
+    public static int budget(ServerPlayer p){return PromiseUpgrade.width(p)*PromiseUpgrade.height(p)*PromiseUpgrade.depth(p);}
+    public static boolean shapeValid(ServerPlayer p,CompoundTag s){for(String key:java.util.List.of("left","right","above","below","depth"))if(s.getInt(key)<0||s.getInt(key)>budget(p))return false;int cap=Math.max(1,PromiseUpgrade.reach(p)*3/4);return 1L+s.getInt("left")+s.getInt("right")<=cap&&1L+s.getInt("above")+s.getInt("below")<=cap&&Math.max(1,s.getInt("depth"))<=cap&&volume(s)<=budget(p);}
+
     public static void set(ServerPlayer p, CompoundTag value) { p.getPersistentData().put(SETTINGS,value.copy()); }
     public static boolean gift(ServerPlayer p) {
         if (p.getPersistentData().getBoolean(RECEIVED)) return false;

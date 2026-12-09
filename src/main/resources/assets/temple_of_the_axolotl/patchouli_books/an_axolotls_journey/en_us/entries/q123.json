@@ -1,0 +1,17 @@
+{
+  "name": "The Grass could be Greener, i suppose.",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "minecraft:open_eyeblossom",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Grass could be Greener, i suppose.",
+      "text": "Find a pale gardens"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "123"
+    }
+  ]
+}

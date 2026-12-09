@@ -1,0 +1,12 @@
+{
+  "name": "Alchemical",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Eligible weapons$(br2)Attacks have a chance to inflict a random harmful effect, with repeated applications able to increase its strength. Major bosses and tamed companions are protected."
+    }
+  ]
+}

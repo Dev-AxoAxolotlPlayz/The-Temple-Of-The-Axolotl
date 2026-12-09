@@ -10,9 +10,13 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEntity> {
     private net.minecraft.world.phys.Vec3 renderedSnoot;
     public AbyssalAxolotlRenderer(EntityRendererProvider.Context context) {
-        super(context, new AbyssalAxolotlModel());
-        addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
+        this(context,true);
     }
+    protected AbyssalAxolotlRenderer(EntityRendererProvider.Context context, boolean glow) {
+        super(context, glow?new AbyssalAxolotlModel():new com.devaxo.templeoftheaxolotl.client.model.SpectrolotlModel());
+        if(glow)addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
+    }
+    @Override public net.minecraft.client.renderer.RenderType getRenderType(AbyssalAxolotlEntity entity,net.minecraft.resources.ResourceLocation texture,MultiBufferSource buffers,float partialTick){return entity.isSpectral()?net.minecraft.client.renderer.RenderType.entityCutoutNoCull(texture):super.getRenderType(entity,texture,buffers,partialTick);}
     @Override
     public void preRender(PoseStack poseStack, AbyssalAxolotlEntity animatable, software.bernie.geckolib.cache.object.BakedGeoModel model, MultiBufferSource bufferSource, com.mojang.blaze3d.vertex.VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
         // GeoEntityRenderer applies yaw but not the entity's X rotation to the full model.
@@ -26,6 +30,7 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
         }
         poseStack.scale(0.45f, 0.45f, 0.45f);
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
+
     }
     @Override
     public void render(AbyssalAxolotlEntity entity, float entityYaw, float partialTick,
@@ -33,9 +38,10 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
         renderedSnoot = null;
         super.render(entity, entityYaw, partialTick, poseStack, buffers, packedLight);
         var target = entity.activeLaserTarget();
-        if (target == null || renderedSnoot == null) return;
+        var drill = entity.drillBeamTarget();
+        if ((target == null && drill == null) || renderedSnoot == null) return;
         var center = entity.getPosition(partialTick);
-        var endpoint = target.getPosition(partialTick).add(0, target.getBbHeight() * 0.5, 0).subtract(center);
+        var endpoint = (drill != null ? net.minecraft.world.phys.Vec3.atCenterOf(drill) : target.getPosition(partialTick).add(0, target.getBbHeight() * 0.5, 0)).subtract(center);
         var bv = poseStack.last().pose().transformPosition(new org.joml.Vector3f((float)endpoint.x, (float)endpoint.y, (float)endpoint.z));
         var to = new net.minecraft.world.phys.Vec3(bv.x(), bv.y(), bv.z());
         var from = renderedSnoot;
@@ -66,6 +72,7 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
         AABB visualBounds = entity.getBoundingBox().inflate(horizontal, vertical, horizontal);
         var target = entity.activeLaserTarget();
         if (target != null) visualBounds = visualBounds.minmax(target.getBoundingBox());
+        if(entity.drillBeamTarget()!=null)visualBounds=visualBounds.minmax(new AABB(entity.drillBeamTarget()));
         return frustum.isVisible(visualBounds);
     }
 }

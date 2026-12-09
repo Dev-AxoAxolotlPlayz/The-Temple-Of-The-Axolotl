@@ -1,0 +1,12 @@
+{
+  "name": "Treecapitator",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Axes$(br2)Harvests connected tree blocks rather than only the struck block. The Ring has its separate treecapitator controls."
+    }
+  ]
+}

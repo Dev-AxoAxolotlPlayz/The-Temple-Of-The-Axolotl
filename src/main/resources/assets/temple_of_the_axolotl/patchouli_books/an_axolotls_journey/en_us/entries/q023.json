@@ -1,0 +1,17 @@
+{
+  "name": "Ooo.. now we getting somewhere",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:tropical_fish_fillet",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ooo.. now we getting somewhere",
+      "text": "make your first fillet"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "23"
+    }
+  ]
+}

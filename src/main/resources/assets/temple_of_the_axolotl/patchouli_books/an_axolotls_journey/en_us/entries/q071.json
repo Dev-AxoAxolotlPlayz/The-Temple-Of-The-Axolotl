@@ -1,0 +1,17 @@
+{
+  "name": "An axolotl's statement is so true to fashion",
+  "category": "temple_of_the_axolotl:chapter_06",
+  "icon": "temple_of_the_axolotl:abyssal_gills",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "An axolotl's statement is so true to fashion",
+      "text": "Obtain and equip a pair of gills"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "71"
+    }
+  ]
+}

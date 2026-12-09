@@ -26,6 +26,8 @@ public final class AbyssalLecternInteraction {
         var level = event.getLevel();
         var state = level.getBlockState(pos);
         if (!state.is(Blocks.LECTERN) || !(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern)) return;
+        if(event.getEntity() instanceof ServerPlayer player&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.isLimbo(level)&&pos.equals(com.devaxo.templeoftheaxolotl.underworld.UnderworldJourney.revivalLectern(player.serverLevel()))){com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.openShrine(player);AbyssalCompanionRegistry.sync(player);PacketDistributor.sendToPlayer(player,new CelestialRadialOpenBookPayload(2));event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);return;}
+        if(event.getEntity() instanceof ServerPlayer player)com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.closeShrine(player);
         ItemStack held = event.getEntity().getMainHandItem();
         if (!state.getValue(LecternBlock.HAS_BOOK) && held.is(ModItems.ABYSSAL_COMPANION_REGISTRY.get())) {
             if (!level.isClientSide && event.getEntity() instanceof ServerPlayer player) {

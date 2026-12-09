@@ -1,0 +1,17 @@
+{
+  "name": "Whoops.. Shoulda used a furnace...",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:molten_sand",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Whoops.. Shoulda used a furnace...",
+      "text": "Blast sand to make it molten"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "84"
+    }
+  ]
+}

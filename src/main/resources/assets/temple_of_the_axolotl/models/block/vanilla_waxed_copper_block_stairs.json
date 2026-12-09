@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/stairs",
   "textures": {
-    "side": "minecraft:block/waxed_copper_block",
-    "top": "minecraft:block/waxed_copper_block",
-    "bottom": "minecraft:block/waxed_copper_block",
-    "particle": "minecraft:block/waxed_copper_block"
+    "side": "minecraft:block/copper_block",
+    "top": "minecraft:block/copper_block",
+    "bottom": "minecraft:block/copper_block",
+    "particle": "minecraft:block/copper_block"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "temple_of_the_axolotl:elysian_stone_bricks"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:elysian_stone_brick_slab",
+    "count": 6
+  }
+}

@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:star_speckled_blossom_door",
-    "temple_of_the_axolotl:lunawood_door"
+    "temple_of_the_axolotl:lunawood_door",
+    "temple_of_the_axolotl:hollowbark_hallow_door",
+    "temple_of_the_axolotl:memory_door",
+    "temple_of_the_axolotl:weeping_willow_door",
+    "temple_of_the_axolotl:scorched_door",
+    "temple_of_the_axolotl:soulwood_door"
   ]
 }

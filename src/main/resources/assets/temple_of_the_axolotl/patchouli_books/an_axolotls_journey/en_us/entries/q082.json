@@ -1,0 +1,17 @@
+{
+  "name": "Hmmm this aint the same as regular plating...",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:axolite_plating",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Hmmm this aint the same as regular plating...",
+      "text": "Press an Axolite ingot and make an axolite plating"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "82"
+    }
+  ]
+}

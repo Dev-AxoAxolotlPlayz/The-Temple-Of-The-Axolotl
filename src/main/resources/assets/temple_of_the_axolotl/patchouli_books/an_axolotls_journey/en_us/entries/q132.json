@@ -1,0 +1,17 @@
+{
+  "name": "The base of the Abyss... Coveted by the few.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:anemone_bundle",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The base of the Abyss... Coveted by the few.",
+      "text": "Make your first Anemone Bundle"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "132"
+    }
+  ]
+}

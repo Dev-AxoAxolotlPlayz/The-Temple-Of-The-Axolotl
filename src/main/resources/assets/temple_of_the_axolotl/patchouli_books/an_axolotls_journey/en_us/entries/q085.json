@@ -1,0 +1,17 @@
+{
+  "name": "Maybe this'll help with the hot stuff",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:glass_mold",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Maybe this'll help with the hot stuff",
+      "text": "Craft your first glass mold"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "85"
+    }
+  ]
+}

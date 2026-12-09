@@ -2,10 +2,10 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "side": "minecraft:block/smooth_sandstone",
-    "top": "minecraft:block/smooth_sandstone",
-    "bottom": "minecraft:block/smooth_sandstone",
-    "particle": "minecraft:block/smooth_sandstone"
+    "side": "minecraft:block/sandstone_top",
+    "top": "minecraft:block/sandstone_top",
+    "bottom": "minecraft:block/sandstone_top",
+    "particle": "minecraft:block/sandstone_top"
   },
   "elements": [
     {

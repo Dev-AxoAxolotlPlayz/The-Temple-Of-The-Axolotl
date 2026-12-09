@@ -21,7 +21,7 @@ public class NoodleCommandBookItem extends Item {
             }
         } else if (player instanceof net.minecraft.server.level.ServerPlayer server) {
             if(!stack.is(com.devaxo.templeoftheaxolotl.item.ModItems.ABYSSAL_COMPANION_REGISTRY.get()))com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(server,8);
-            NoodleTraining.syncBooks(server);
+            com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.closeShrine(server);NoodleTraining.syncBooks(server);AbyssalCompanionRegistry.sync(server);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

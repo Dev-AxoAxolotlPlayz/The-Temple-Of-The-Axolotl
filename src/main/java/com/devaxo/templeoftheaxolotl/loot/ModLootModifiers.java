@@ -19,5 +19,6 @@ public final class ModLootModifiers {
     public static final Supplier<MapCodec<MineshaftCosmicEssenceModifier>> MINESHAFT_ESSENCE =
             SERIALIZERS.register("mineshaft_cosmic_essence", () -> MineshaftCosmicEssenceModifier.CODEC);
 
+    public static final Supplier<MapCodec<KelpWrapLootModifier>> KELP_WRAP=SERIALIZERS.register("kelp_wrap_treasure",()->KelpWrapLootModifier.CODEC);
     private ModLootModifiers() {}
 }

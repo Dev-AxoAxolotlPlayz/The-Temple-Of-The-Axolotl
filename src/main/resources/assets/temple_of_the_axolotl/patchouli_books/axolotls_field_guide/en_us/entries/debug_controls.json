@@ -5,6 +5,21 @@
   "pages": [
     {
       "type": "temple_of_the_axolotl:debug_controls"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dimension resets",
+      "text": "$(bold)/tota dev abyss reset$() — Ethereal Abyss.$(br2)$(bold)/tota dev cosmic reset$() — Realm of the Cosmic.$(br2)$(bold)/tota dev underworld reset$() — Underworld.$(br2)These destructive OP-only actions evacuate visitors and queue a wipe on clean shutdown. Close the world or stop the server, then reopen. Back up first. Underworld reset is blocked while deceased souls are online. Player progression and other dimensions are not wiped."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Underworld tests",
+      "text": "$(bold)/tota dev underworld keys$() — all trial keys.$(br)$(bold)/tota dev underworld souls$() — reclaim lost fragments.$(br)$(bold)/tota dev underworld complete$() — both.$(br)$(bold)/tota dev underworld solution$() — show current solution."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Force trial variant",
+      "text": "$(bold)/tota dev underworld trial 1 hell$()$(br2)Replace 1 with 2 or 3; choose standard, advanced or hell. Changes the current death session for testing. OP-only."
     }
   ],
   "advancement": "temple_of_the_axolotl:internal/debug_guide",

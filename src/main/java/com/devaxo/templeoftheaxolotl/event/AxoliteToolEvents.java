@@ -87,6 +87,7 @@ public final class AxoliteToolEvents {
                 } else {
                     float roll=level.random.nextFloat();
                     if (roll<0.01F) reward=ModItems.STARDUST.get();
+                    else if (roll>=0.99F) reward=ModItems.RAW_AXOLITE_DUST.get();
                     else if (roll<0.06F) {
                         net.minecraft.world.item.Item[] choices={Items.DIAMOND,Items.EMERALD,Items.IRON_INGOT,Items.GOLD_INGOT};
                         reward=choices[level.random.nextInt(choices.length)];
@@ -100,7 +101,7 @@ public final class AxoliteToolEvents {
                 }
                 int count=!nether && (reward==Items.GOLD_NUGGET || reward==Items.IRON_NUGGET)
                         ? 1+level.random.nextInt(3) : 1;
-                Block.popResource(level,pos,new ItemStack(reward,count));
+                var rare=new ItemStack(reward,count); if(com.devaxo.templeoftheaxolotl.promise.PromiseActions.acting(player)&&com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(player)==0)com.devaxo.templeoftheaxolotl.loot.WorldLoot.transfer(player,rare,0,false);if(!rare.isEmpty()&&!com.devaxo.templeoftheaxolotl.loot.WorldLoot.routeStack(player,rare,net.minecraft.world.phys.Vec3.atCenterOf(pos))) Block.popResource(level,pos,rare);
             }
         }
     }

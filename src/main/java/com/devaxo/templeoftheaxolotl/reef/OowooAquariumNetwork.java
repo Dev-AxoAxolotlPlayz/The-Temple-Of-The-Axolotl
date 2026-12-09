@@ -3,6 +3,7 @@ package com.devaxo.templeoftheaxolotl.reef;
 import com.devaxo.templeoftheaxolotl.registry.ModBlocks;
 import com.devaxo.templeoftheaxolotl.brewing.CosmicBrewingRegistries;
 import com.devaxo.templeoftheaxolotl.block.AbyssalChestEntity;
+import com.devaxo.templeoftheaxolotl.workstation.Workstations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -25,20 +26,21 @@ public final class OowooAquariumNetwork {
         if(!loaded(level,machinePos))return false;
         Direction direction = null;
         for(Direction d:Direction.values())if(machinePos.relative(d).equals(cablePos)){direction=d;break;}
-        if(direction==null || !port(direction))return false;
+        if(direction==null || (!port(direction)&&!freeEndpoint(level,machinePos)))return false;
         BlockState block=level.getBlockState(machinePos);
         if(block.is(ModBlocks.CORAL_REEF.get()))return direction==Direction.DOWN;
         if(block.is(ModBlocks.OOWOO_CONDUIT.get()))return direction!=Direction.UP;
         return channelDevice(level,machinePos);
     }
+    private static boolean freeEndpoint(ServerLevel level,BlockPos p){var s=level.getBlockState(p);return s.is(ModBlocks.REEF_DASHBOARD.get())||s.is(ModBlocks.ABYSSAL_CHEST.get())||s.is(Workstations.DRIVE.get());}
     public static boolean channelDevice(ServerLevel level,BlockPos p){
         if(!loaded(level,p))return false;
         BlockState s=level.getBlockState(p);
         return s.is(ModBlocks.STARRY_PEDESTAL.get()) || s.is(ModBlocks.CORAL_REEF.get()) || s.is(ModBlocks.REEF_DASHBOARD.get())
-            || s.is(ModBlocks.ABYSSAL_CHEST.get()) || s.is(ModBlocks.DIVINE_CLUSTER.get())
+            || s.is(ModBlocks.ABYSSAL_CHEST.get()) || s.is(Workstations.DRIVE.get()) || s.is(ModBlocks.DIVINE_CLUSTER.get())
             || s.is(CosmicBrewingRegistries.STAND.get())
             || s.is(ModBlocks.CELESTIAL_GRINDSTONE.get())
-            || s.is(ModBlocks.CELESTIAL_ANVIL_BLOCK.get())
+            || s.is(ModBlocks.CELESTIAL_ANVIL_BLOCK.get()) || s.is(ModBlocks.OOWOO_PRINTER.get())
             || ReefDashboardNetwork.WorkstationKind.identify(s)!=null;
     }
     /**
@@ -46,7 +48,7 @@ public final class OowooAquariumNetwork {
      * Every distinct, LIVE powered Conduit contributes four machine channels,
      * of which at most two can be Reefs. Unoccupied Conduits do not grant capacity.
      * Reefs and processing workstations are counted by unique BlockPos, never by cable faces.
-     * Reef Dashboards and Abyssal Chests are free I/O/access endpoints.
+     * Reef Dashboards, Abyssal Chests and KelpDrives are free I/O/access endpoints.
      */
     public record Graph(Map<BlockPos,Integer> cables,Set<BlockPos> reefs,
             Set<BlockPos> workstations,Set<BlockPos> freeEndpoints,
@@ -79,6 +81,7 @@ public final class OowooAquariumNetwork {
         for(Direction d:Direction.values()){
             if(!port(d))continue;
             BlockPos next=controller.relative(d);
+            if(loaded(level,next)&&freeEndpoint(level,next)){workstations.add(next.immutable());freeEndpoints.add(next.immutable());}
             if(cable(level,next)&&!distances.containsKey(next)){
                 distances.put(next.immutable(),1);queue.add(next.immutable());
             }
@@ -101,9 +104,7 @@ public final class OowooAquariumNetwork {
                     else if(channelDevice(level,other)){
                         BlockPos endpoint=other.immutable();
                         workstations.add(endpoint);
-                        BlockState endpointState=level.getBlockState(other);
-                        if(endpointState.is(ModBlocks.REEF_DASHBOARD.get())
-                                || endpointState.is(ModBlocks.ABYSSAL_CHEST.get()))
+                        if(freeEndpoint(level,other))
                             freeEndpoints.add(endpoint);
                     }
                 }
@@ -141,6 +142,7 @@ public final class OowooAquariumNetwork {
         ArrayDeque<BlockPos> queue=new ArrayDeque<>();Set<BlockPos> seen=new HashSet<>(),result=new HashSet<>();
         for(Direction direction:Direction.values()){
             BlockPos next=machine.relative(direction);
+            if(loaded(level,next)&&freeEndpoint(level,machine)&&level.getBlockEntity(next) instanceof OowooConduitBlockEntity&&port(direction.getOpposite()))result.add(next.immutable());
             if(accepts(level,machine,next) && cable(level,next) && seen.add(next.immutable()))queue.add(next.immutable());
         }
         while(!queue.isEmpty() && seen.size()<=MAX_VISITS){

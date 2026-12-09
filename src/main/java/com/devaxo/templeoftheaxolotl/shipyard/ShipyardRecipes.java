@@ -16,6 +16,8 @@ public final class ShipyardRecipes {
  public record Assembly(String id, String[] pattern, Item output) {}
  public static List<Assembly> all() {
    return List.of(
+     new Assembly("gates_of_elysium", new String[]{".SSSSSSS.", "SSGGGGGSS", "SGBBBBBGS", "SGBBBBBGS", "SGBBBBBGS", "SGBBBBBGS", "SGBBBBBGS", "SGBBBBBGS", "........."}, com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.get("gates_of_elysium").asItem()),
+     new Assembly("oowoo_printer", new String[]{"PPPPPPPPP","PSSSSSSSP","PSAGGGASP","PSGDDDGSP","PSGDFDGSP","PSGDDDGSP","PSAGGGASP","PSSSSSSSP","PPPPPPPPP"}, ModBlocks.OOWOO_PRINTER_ITEM.get()),
      new Assembly("divine_cluster", new String[]{".........", "....S....", "...DSD...", "...DOD...", ".D.DSD.D.", "DSDDSDDSD", "DSDDHDDSD", ".DSHSHSD.", "..DSSSD.."}, ModBlocks.DIVINE_CLUSTER_ITEM.get()),
      new Assembly("oowoo_conduit", new String[]{"SSWIIIWSS", "SSWWWWWSS", "WWEKKKEWW", "IWGDDDGWI", "IWGDHDGWI", "IWGDDDGWI", "WWEKKKEWW", "SSWWWWWSS", "SSWIIIWSS"}, ModBlocks.OOWOO_CONDUIT_ITEM.get()),
      new Assembly("cockpit_glass", new String[]{".........", ".LLLLLLL.", "PRRRRRRRP", "PMAAAAAMP", "PMAAAAAMP", "PMAAAAAMP", "PRRRRRRRP", ".LLLLLLL.", "........."}, ModItems.COCKPIT_GLASS.get()),
@@ -52,6 +54,8 @@ public final class ShipyardRecipes {
    };
  }
  public static Item ingredientFor(String recipeId, char c) {
+   if (recipeId.equals("gates_of_elysium")) return switch(c){case 'S' -> com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.get("elysian_stone_bricks").asItem();case 'G' -> com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.get("elysian_iron_block").asItem();case 'B' -> com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.get("elysian_iron_bars").asItem();default -> Items.AIR;};
+   if(recipeId.equals("oowoo_printer")) return switch(c){case 'P'->ModItems.REINFORCED_IRON_PLATING.get();case 'S'->ModItems.STARDUST.get();case 'A'->ModItems.CELESTIAL_KEY.get();case 'G'->ModItems.METAL_GEAR.get();case 'D'->ModItems.MACHINING_BLOCK.get();case 'F'->ModBlocks.CELESTIAL_TABLE_ITEM.get();default->Items.AIR;};
    if (recipeId.equals("divine_cluster")) return switch (c) {
      case 'S' -> ModItems.SHARD_OF_DIVINITY.get();
      case 'D' -> ModItems.STARDUST.get();

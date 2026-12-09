@@ -1,0 +1,12 @@
+{
+  "name": "Gillfrost",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Axolite gear$(br2)Protects against extreme Nether heat, magma damage and some Nether-induced durability loss, with temporary heat protection powered by food."
+    }
+  ]
+}

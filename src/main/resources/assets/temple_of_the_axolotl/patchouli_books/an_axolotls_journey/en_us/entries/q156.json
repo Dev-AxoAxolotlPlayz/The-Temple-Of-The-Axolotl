@@ -1,0 +1,17 @@
+{
+  "name": "Now you see noodle... Now you don't.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:blink_medal",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Now you see noodle... Now you don't.",
+      "text": "Craft Blink"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "156"
+    }
+  ]
+}

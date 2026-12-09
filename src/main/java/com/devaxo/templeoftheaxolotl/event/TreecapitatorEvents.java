@@ -29,8 +29,8 @@ public final class TreecapitatorEvents {
     private static final ResourceKey<Enchantment> KEY = ResourceKey.create(Registries.ENCHANTMENT,
             ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "treecapitator"));
     private static final Map<UUID, Harvest> ACTIVE = new HashMap<>();
-    private static final int[] LIMITS = {0,10,30,50,150};
-    private static final int[] SPEEDS = {0,2,3,5,10};
+    private static final int[] LIMITS = {0,10,30,50,150,250};
+    private static final int[] SPEEDS = {0,2,3,5,10,15};
     private record Harvest(UUID player, ResourceLocation dimension, List<BlockPos> positions,
                            List<ItemStack> drops, int speed, int index) {
         Harvest advance(int next) { return new Harvest(player,dimension,positions,drops,speed,next); }
@@ -45,12 +45,13 @@ public final class TreecapitatorEvents {
         if (!(tool.getItem() instanceof AxeItem) && !tool.is(ModItems.RING_OF_THE_ONE.get())) return 0;
         Holder<Enchantment> enchant = player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
                 .getHolder(KEY).orElse(null);
-        return enchant == null ? 0 : Math.min(4,tool.getEnchantmentLevel(enchant));
+        return enchant == null ? 0 : Math.min(LIMITS.length-1,tool.getEnchantmentLevel(enchant));
     }
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)
+        if (com.devaxo.templeoftheaxolotl.entity.NoodleHarvestContext.active() || event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel world) || ACTIVE.containsKey(player.getUUID())) return;
+        if(com.devaxo.templeoftheaxolotl.combat.RingBoomerangCombat.inFlight(player))return;
         int enchantLevel=level(player);
         if (enchantLevel == 0 || !isLog(event.getState())) return;
         BlockPos origin=event.getPos();

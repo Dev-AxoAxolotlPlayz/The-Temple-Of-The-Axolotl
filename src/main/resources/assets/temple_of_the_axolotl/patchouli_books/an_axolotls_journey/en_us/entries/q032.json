@@ -1,0 +1,17 @@
+{
+  "name": "wait. this better now?",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_pickaxe_tier_2",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "wait. this better now?",
+      "text": "get an upgraded axolite pickaxe"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "32"
+    }
+  ]
+}

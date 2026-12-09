@@ -1,0 +1,17 @@
+{
+  "name": "Half awake.. Half Asleep... Something Slumbers Deep Within",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:ring_of_the_one",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Half awake.. Half Asleep... Something Slumbers Deep Within",
+      "text": "Craft the Ring of the One"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "106"
+    }
+  ]
+}

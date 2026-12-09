@@ -1,0 +1,17 @@
+{
+  "name": "aight. no way this has more",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_pickaxe_tier_3",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "aight. no way this has more",
+      "text": "get an enhanced axolite pickaxe"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "33"
+    }
+  ]
+}

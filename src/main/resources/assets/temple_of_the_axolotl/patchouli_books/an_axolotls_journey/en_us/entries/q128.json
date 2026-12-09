@@ -1,0 +1,17 @@
+{
+  "name": "A shocking discovery!",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:jellyfish_stinger",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A shocking discovery!",
+      "text": "Get your first Jellyfish Stinger"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "128"
+    }
+  ]
+}

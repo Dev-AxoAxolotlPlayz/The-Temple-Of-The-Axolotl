@@ -31,6 +31,7 @@ public final class TempleLootbagItem extends Item {
             entry.put("stack", reward.save(player.registryAccess()));
             list.add(entry);
         }
+        data.putUUID("tota_lootbag_owner",player.getUUID());
         data.put(CONTENTS, list);
         bag.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
         return bag;
@@ -53,6 +54,8 @@ public final class TempleLootbagItem extends Item {
         ItemStack bag = user.getItemInHand(hand);
         if (level.isClientSide || !(user instanceof ServerPlayer player))
             return InteractionResultHolder.sidedSuccess(bag, level.isClientSide);
+        var ownership=bag.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        if(ownership.hasUUID("tota_lootbag_owner")&&!ownership.getUUID("tota_lootbag_owner").equals(player.getUUID()))return InteractionResultHolder.fail(bag);
         List<ItemStack> remaining = new ArrayList<>();
         int claimed = 0;
         for (ItemStack original : contents(player, bag)) {
@@ -69,6 +72,7 @@ public final class TempleLootbagItem extends Item {
             bag.set(DataComponents.CUSTOM_DATA, updated.get(DataComponents.CUSTOM_DATA));
             player.displayClientMessage(Component.literal("Claimed " + claimed + " items. Free inventory space to claim the rest."), true);
         }
+        if(claimed>0)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,76);
         player.getInventory().setChanged();
         return InteractionResultHolder.sidedSuccess(bag, false);
     }

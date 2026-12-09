@@ -1,0 +1,17 @@
+{
+  "name": "This looks sus",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:grain",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "This looks sus",
+      "text": "punch vegetation until you Obtain Rice Grains"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "16"
+    }
+  ]
+}

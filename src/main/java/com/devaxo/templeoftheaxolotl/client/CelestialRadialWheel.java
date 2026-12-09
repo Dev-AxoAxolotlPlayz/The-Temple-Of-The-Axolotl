@@ -31,7 +31,7 @@ import java.util.List;
 public final class CelestialRadialWheel extends Screen {
     public static final KeyMapping OPEN = new KeyMapping("key.temple_of_the_axolotl.celestial_radial", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_C, "key.categories.temple_of_the_axolotl");
-    private static final String[] NAMES = {"Night Vision", "Conduit Power", "Mining", "Magnet", "Diary", "Field Guide", "Book of Axoluthu", "Companion Registry", "Abyssal Lantern", "Trident Mode", "Sustainable Farming", "Axoluthu's Promise", "Reef.IO Wireless"};
+    private static final String[] NAMES = {"Armor Toggles", "Conduit Power", "Equipment Toggles", "Magnet", "Diary", "Field Guide", "Book of Axoluthu", "Companion Registry", "Abyssal Lantern", "Trident Mode", "Sustainable Farming", "Axoluthu's Promise", "Reef.IO Wireless"};
     // From 12 o'clock, clockwise: the top of the inner ring is reserved for three GUI shortcuts.
     private static final double[] POCKET_DEGREES = {-70, -100, -125, -155, 180, 155, 125, 100, 70};
     private static final String[] GUI_NAMES = {"Repository", "Lootbag", "HUD"};
@@ -44,6 +44,7 @@ public final class CelestialRadialWheel extends Screen {
     private boolean hoveringLock, hoveringCancel, hoveringReturnAll;
 
     public static void receiveState(int flags) { moduleFlags = flags; }
+    public static int toggleFlags(){return moduleFlags;}
     public static void receivePockets(CompoundTag state) {
         pocketData = state == null ? new CompoundTag() : state.copy();
         snapshotReceived = true;
@@ -70,11 +71,11 @@ public final class CelestialRadialWheel extends Screen {
     /** Only actual equipped actions are rendered. Existing action IDs remain unchanged. */
     private static List<Integer> activeActions() {
         List<Integer> result = new ArrayList<>();
-        for (int i = 0; i < 4; i++) if ((moduleFlags & (1 << (10 + i))) != 0) result.add(i);
+        if((moduleFlags&((1<<10)|(1<<11)|(1<<20)))!=0)result.add(0);result.add(2);if((moduleFlags&(1<<13))!=0)result.add(3);
         for (int i = 4; i <= 7; i++) if ((moduleFlags & (1 << i)) != 0) result.add(i);
         if ((moduleFlags & 512) != 0) result.add(8);
-        if ((moduleFlags & (1 << 14)) != 0) result.add(9);
-        if ((moduleFlags & (1 << 16)) != 0) result.add(10);
+        
+        
         if ((moduleFlags & (1 << 18)) != 0) result.add(11);
         if ((moduleFlags & (1 << 19)) != 0) result.add(12);
         return result;
@@ -119,6 +120,7 @@ public final class CelestialRadialWheel extends Screen {
         return decode(slot.getCompound("Template"));
     }
 
+    private static boolean compassAvailable(){var mc=Minecraft.getInstance();return com.devaxo.templeoftheaxolotl.compass.TempleNavigationClient.current().heading().equals("AXOLITE NAVIGATION")&&com.devaxo.templeoftheaxolotl.compass.TempleNavigationClient.current().equipped()||mc.player!=null&&(mc.player.getOffhandItem().is(ModItems.TEMPLE_SEEKER.get())||mc.player.getInventory().items.stream().anyMatch(s->s.is(ModItems.TEMPLE_SEEKER.get())));}
     private void updateHover(double mx, double my) {
         int cx = width / 2, cy = height / 2;
         selectedOuter = -1; selectedPocket = -1; selectedGui = -1;
@@ -129,7 +131,7 @@ public final class CelestialRadialWheel extends Screen {
         hoveringReturnAll = within(mx, my, cx + 103, cy + 113, 11);
         if (hoveringCancel || hoveringLock || hoveringReturnAll) return;
         for (int i = 0; i < 3; i++) {
-            if (within(mx, my, cx + (i - 1) * 27, cy - 49, 11)) { selectedGui = i; return; }
+            if (within(mx, my, cx + (i - 1) * 27, cy - (i == 1 ? 61 : 49), 11)) { selectedGui = i; return; }
         }
         for (int i = 0; i < 9; i++) {
             if (within(mx, my, pocketX(cx,i), pocketY(cy,i), 10)) { selectedPocket = i; return; }
@@ -190,7 +192,7 @@ public final class CelestialRadialWheel extends Screen {
 
         // Repository, Lootbag, HUD: actual GUI buttons, not pockets or decorative filters.
         for (int i = 0; i < 3; i++) {
-            int x = cx + (i - 1) * 27, y = cy - 49;
+            int x = cx + (i - 1) * 27, y = cy - (i == 1 ? 61 : 49);
             g.fill(x - 11, y - 11, x + 11, y + 11, selectedGui == i ? 0xEE386B86 : 0xEE2E3847);
             g.renderOutline(x - 11, y - 11, 22, 22, 0xFFB6BDC8);
             ItemStack stack = switch (i) {
@@ -211,17 +213,22 @@ public final class CelestialRadialWheel extends Screen {
             g.fill(x - 8, y - 8, x + 8, y + 8, reserved ? 0xBB23313C : 0xFF303744);
             if (!icon.isEmpty()) {
                 g.renderFakeItem(icon, x - 8, y - 8);
+                g.flush(); g.pose().pushPose(); g.pose().translate(0,0,500);
                 if (count > 0) {
                     String label = Integer.toString(count);
                     g.drawString(font, label, x + 10 - font.width(label), y + 3, 0xFFFFFFFF, true);
                 } else if (heldAt(i) >= 0) {
                     g.drawString(font, "*", x + 6, y + 3, 0xFF88FFF1, true);
                 }
+                g.pose().popPose(); g.flush();
             }
         }
 
         g.fill(cx - 27, cy - 17, cx + 27, cy + 17, hoveringCancel ? 0xEE255879 : 0xEE142638);
         ModuleIcons.glyph(g, cx - 8, cy - 8, "cancel");
+        g.fill(cx-12,cy-42,cx+12,cy-20,0xDD203F51);
+        g.renderOutline(cx-12,cy-42,24,22,0xFF74E5D4);
+        g.renderFakeItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK),cx-8,cy-39);
         boolean locked = pocketData.getBoolean("Locked");
         g.fill(cx - 12, cy + 20, cx + 12, cy + 42, hoveringLock ? 0xDD355B74 : 0xBB1B303D);
         drawLock(g, cx, cy + 30, locked);
@@ -232,11 +239,16 @@ public final class CelestialRadialWheel extends Screen {
                 hoveringReturnAll ? 0xEE347D8B : 0xDD203F51);
         g.renderOutline(returnX - 12, returnY - 11, 24, 22, 0xFF74E5D4);
         g.drawCenteredString(font, "ALL", returnX, returnY - 4, 0xFFFFFFFF);
+        if(RecallClient.ready&&RecallClient.cooldown==0&&!RecallClient.active()){g.fill(cx-115,cy-124,cx-91,cy-102,0xDD203F51);g.renderOutline(cx-115,cy-124,24,22,0xFF74E5D4);for(int h=0;h<6;h++)g.fill(cx-104-h,cy-121+h,cx-101+h,cy-120+h,0xFFB9F5FF);g.fill(cx-109,cy-115,cx-96,cy-106,0xFFB9F5FF);g.fill(cx-104,cy-111,cx-100,cy-106,0xFF203F51);}
+        if(compassAvailable()){g.fill(cx-115,cy+102,cx-91,cy+124,0xDD203F51);g.renderOutline(cx-115,cy+102,24,22,0xFF74E5D4);g.renderFakeItem(new ItemStack(ModItems.TEMPLE_SEEKER.get()),cx-111,cy+105);}
         super.render(g, mx, my, partial);
 
-        if (selectedOuter >= 0) {
+        if(RecallClient.ready&&RecallClient.cooldown==0&&!RecallClient.active()&&mx>=cx-115&&mx<cx-91&&my>=cy-124&&my<cy-102){g.renderTooltip(font,Component.literal("Call of the Seas"),mx,my);}
+        else if (mx>=cx-12&&mx<cx+12&&my>=cy-42&&my<cy-20) {
+            g.renderTooltip(font, Component.literal("Open Quest Menu"),mx,my);
+        } else if (selectedOuter >= 0) {
             boolean on = (moduleFlags & (1 << (selectedOuter == 10 ? 17 : selectedOuter))) != 0;
-            String status = selectedOuter == 9 ? ((moduleFlags & (1 << 15)) != 0 ? "Riptide X" : "Loyalty V")
+            String status = selectedOuter==0||selectedOuter==2 ? "OPEN" : selectedOuter == 9 ? ((moduleFlags & (1 << 15)) != 0 ? "Riptide X" : "Loyalty V")
                     : selectedOuter < 4 || selectedOuter == 8 || selectedOuter == 10 ? (on ? "ON" : "OFF") : "READY";
             g.renderTooltip(font, Component.literal(NAMES[selectedOuter] + ": " + status), mx, my);
         } else if (selectedGui >= 0) {
@@ -266,6 +278,9 @@ public final class CelestialRadialWheel extends Screen {
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
         updateHover(mouseX, mouseY);
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (mouseX>=width/2-12&&mouseX<width/2+12&&mouseY>=height/2-42&&mouseY<height/2-20) { PacketDistributor.sendToServer(new InventoryStorageOpenPayload(3)); return true; }
+            if(RecallClient.ready&&RecallClient.cooldown==0&&!RecallClient.active()&&within(mouseX,mouseY,width/2-103,height/2-113,11)){PacketDistributor.sendToServer(new CelestialRadialActionPayload(13));onClose();return true;}
+            if(compassAvailable()&&within(mouseX,mouseY,width/2-103,height/2+113,11)){PacketDistributor.sendToServer(new com.devaxo.templeoftheaxolotl.network.AxoliteCompassPayload.Request(-3,true,false,""));return true;}
             if (hoveringCancel) { onClose(); return true; }
             if (hoveringLock) {
                 PacketDistributor.sendToServer(new CelestialQuickPocketsActionPayload(CelestialQuickPockets.TOGGLE_LOCK, -1));
@@ -285,6 +300,7 @@ public final class CelestialRadialWheel extends Screen {
                 return true;
             }
             if (selectedOuter >= 0) {
+                if(selectedOuter==0||selectedOuter==2){minecraft.setScreen(new EquipmentToggleScreen(selectedOuter==0));return true;}
                 PacketDistributor.sendToServer(new CelestialRadialActionPayload(selectedOuter));
                 // Deliberately DO NOT close on toggle; opened book/dashboard screens replace the wheel themselves.
                 return true;

@@ -1,0 +1,23 @@
+{
+  "name": "Progression Enchantments",
+  "category": "temple_of_the_axolotl:utilities",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Alchemical: 5% chance per effective level on damage, harmful effects for five seconds, stacking up to effective level. Natural maximum III."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Kelp Wrap: +5% XP per effective level per armor piece, rounded up. Natural maximum V. Master librarians and Stronghold/End City treasure sources."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tsunami: +2 maximum HP per effective level per armor piece. Natural maximum III. Eldritch Overdrive grants +1 effective enchantment level without changing stored levels."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Blessing of the Seas: water/rain durability repair. Natural I, overclocked II, Eldritch effective III; 1/100, 2/75, 3/50 durability per tick interval."
+    }
+  ]
+}

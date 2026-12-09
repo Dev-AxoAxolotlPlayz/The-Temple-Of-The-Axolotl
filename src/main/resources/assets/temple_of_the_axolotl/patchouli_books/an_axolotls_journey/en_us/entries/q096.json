@@ -1,0 +1,17 @@
+{
+  "name": "One Flippering Big Crafting Table....",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:shipyard_crane",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "One Flippering Big Crafting Table....",
+      "text": "Make a shipyard crane"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "96"
+    }
+  ]
+}

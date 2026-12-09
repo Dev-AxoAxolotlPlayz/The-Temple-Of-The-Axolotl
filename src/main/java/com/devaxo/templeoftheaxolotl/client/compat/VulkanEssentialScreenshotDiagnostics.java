@@ -32,6 +32,7 @@ public final class VulkanEssentialScreenshotDiagnostics {
     private static String previousScreen = "<unknown>";
     private static boolean initialized;
     private static boolean announced;
+    private static String transition="";
 
     private VulkanEssentialScreenshotDiagnostics() {}
 
@@ -54,6 +55,9 @@ public final class VulkanEssentialScreenshotDiagnostics {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
+        if(!net.neoforged.fml.ModList.get().isLoaded("vulkanmod"))return;
+        Minecraft current=Minecraft.getInstance();String now=screenName(current)+" focus="+current.isWindowActive()+" paused="+current.isPaused()+" window="+current.getWindow().getWidth()+"x"+current.getWindow().getHeight();
+        if(!now.equals(transition)){LOG.info("COMPAT-05: render transition {} -> {}",transition,now);transition=now;}
         if (!VulkanEssentialSafety.isCompatPairLoaded()) return;
         if (!announced) {
             LOG.info("COMPAT-04: Vulkan + Essential screenshot/focus diagnostics active; "

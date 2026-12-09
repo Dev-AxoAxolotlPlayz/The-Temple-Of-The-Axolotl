@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "textures": {
+    "texture": "temple_of_the_axolotl:block/scorched_planks"
+  }
+}

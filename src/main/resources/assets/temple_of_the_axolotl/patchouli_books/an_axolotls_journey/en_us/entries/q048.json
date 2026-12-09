@@ -1,0 +1,17 @@
+{
+  "name": "hmm. fancy stick",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_hilt",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "hmm. fancy stick",
+      "text": "make a axolite handle"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "48"
+    }
+  ]
+}

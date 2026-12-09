@@ -81,10 +81,14 @@ public final class AbyssTerrainEvents {
         Path file=folder.resolve(cp.x+"_"+cp.z+".plan");
         if(Files.isRegularFile(file))try{
             byte[] bytes=Files.readAllBytes(file);
-            if(bytes.length==1032){
+            if(bytes.length==1052){
+                var buffer=java.nio.ByteBuffer.wrap(bytes);int version=buffer.getInt();long seed=buffer.getLong();int x=buffer.getInt(),z=buffer.getInt();long checksum=buffer.getLong();byte[] data=new byte[1024];buffer.get(data);
+                var crc=new java.util.zip.CRC32();crc.update(data);
+                if(version==2&&seed==generationSeed&&x==cp.x&&z==cp.z&&crc.getValue()==checksum)return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
+            }else if(bytes.length==1032){
                 var buffer=java.nio.ByteBuffer.wrap(bytes);long checksum=buffer.getLong();byte[] data=new byte[1024];buffer.get(data);
                 java.util.zip.CRC32 crc=new java.util.zip.CRC32();crc.update(data);
-                if(crc.getValue()==checksum)return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
+                if(crc.getValue()==checksum){writePlan(folder,file,cp,data);return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);}
             }
         }catch(IOException ignored){ }
         byte[] data=new byte[1024];
@@ -93,14 +97,17 @@ public final class AbyssTerrainEvents {
             data[i]=(byte)biomeIndex(x,z);data[i+1]=(byte)upperBiomeIndex(x,z);
             data[i+2]=(byte)(floor(x,z)+64);data[i+3]=(byte)(upperSeafloorTop(x,z)-100);
         }
+        writePlan(folder,file,cp,data);
+        return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
+    }
+    private static void writePlan(Path folder,Path file,ChunkPos cp,byte[] data){
         try{
             Files.createDirectories(folder);java.util.zip.CRC32 crc=new java.util.zip.CRC32();crc.update(data);
-            byte[] bytes=java.nio.ByteBuffer.allocate(1032).putLong(crc.getValue()).put(data).array();
+            byte[] bytes=java.nio.ByteBuffer.allocate(1052).putInt(2).putLong(generationSeed).putInt(cp.x).putInt(cp.z).putLong(crc.getValue()).put(data).array();
             Path tmp=Files.createTempFile(folder,"plan-",".tmp");
             try{Files.write(tmp,bytes);Files.move(tmp,file,java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
             finally{Files.deleteIfExists(tmp);}
         }catch(IOException ex){TempleOfTheAxolotl.LOGGER.warn("Abyss plan cache write failed for {}",cp,ex);}
-        return new PaintPlan(cp.getMinBlockX(),cp.getMinBlockZ(),data);
     }
     public static double hash(int x, int z, long salt) {
         long h = ((long)x * 341873128712L) ^ ((long)z * 132897987541L) ^ salt ^ generationSeed;

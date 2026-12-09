@@ -51,7 +51,13 @@ public final class ReefFrequencyStorage {
     }
     /** Safe distribution over physical drive budgets, with first-deposit permanent owner binding. */
     public int insertValidatedBulk(UUID noodleId, ItemStack sample, int quantity) {
-        if (sample == null || sample.isEmpty() || quantity <= 0 || ReefDriveTier.of(sample) != null) return 0;
+        return insertValidatedBulk(noodleId, sample, quantity, false);
+    }
+    public int simulateInsert(UUID noodleId, ItemStack sample, int quantity) {
+        return insertValidatedBulk(noodleId, sample, quantity, true);
+    }
+    private int insertValidatedBulk(UUID noodleId, ItemStack sample, int quantity, boolean simulate) {
+        if (sample == null || sample.isEmpty() || quantity <= 0 || !ReefDriveStorage.storageEligible(sample)) return 0;
         int remaining = quantity;
         for (Location location : locations(noodleId)) {
             if (remaining <= 0) break;
@@ -79,6 +85,7 @@ public final class ReefFrequencyStorage {
             }
             if (lo <= 0) continue;
             if (!merged) contents.add(new RepositoryItemGroups.Variant(sample.copyWithCount(1), lo));
+            if (simulate) { remaining -= lo; continue; }
             ReefDriveStorage.rewrite(drive,location.owner(), contents,location.level().registryAccess());
             if (location.reef().storeDriveData(location.slot(), drive)) remaining -= lo;
         }

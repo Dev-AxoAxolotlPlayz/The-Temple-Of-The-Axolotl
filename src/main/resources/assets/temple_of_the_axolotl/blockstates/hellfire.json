@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "temple_of_the_axolotl:block/hellfire_lower"
+    },
+    "half=upper,surge=false": {
+      "model": "temple_of_the_axolotl:block/hellfire_upper"
+    },
+    "half=upper,surge=true": {
+      "model": "temple_of_the_axolotl:block/hellfire_upper_surge"
+    }
+  }
+}

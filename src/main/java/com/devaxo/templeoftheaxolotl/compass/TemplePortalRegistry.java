@@ -39,6 +39,7 @@ public final class TemplePortalRegistry extends SavedData {
         return tag;
     }
 
+    public boolean isConsumedExact(BlockPos pos){return consumed.contains(pos.asLong());}
     public boolean isConsumed(BlockPos pos) {
         // Structure locator returns the jigsaw start, whereas the saved location
         // is the actual portal block near the center of its 49x49 footprint.

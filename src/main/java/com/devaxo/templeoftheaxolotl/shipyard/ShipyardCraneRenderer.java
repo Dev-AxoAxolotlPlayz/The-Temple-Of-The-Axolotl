@@ -11,6 +11,7 @@ import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 public class ShipyardCraneRenderer extends GeoBlockRenderer<ShipyardCraneBlockEntity>{
  private Shorkolotl100Entity miniature;
+ @Override public net.minecraft.client.renderer.RenderType getRenderType(ShipyardCraneBlockEntity block,net.minecraft.resources.ResourceLocation texture,MultiBufferSource buffers,float partialTick){return net.minecraft.client.renderer.RenderType.entityCutoutNoCull(texture);}
  public ShipyardCraneRenderer(BlockEntityRendererProvider.Context c){super(new ShipyardCraneModel());}
  @Override public void render(ShipyardCraneBlockEntity be,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
   pose.pushPose();

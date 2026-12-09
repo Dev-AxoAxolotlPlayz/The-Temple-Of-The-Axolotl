@@ -1,0 +1,12 @@
+{
+  "name": "Wrath's Pounce",
+  "category": "temple_of_the_axolotl:equipment_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Equipment:$() Celestial boots$(br2)Enables an additional jump in midair."
+    }
+  ]
+}

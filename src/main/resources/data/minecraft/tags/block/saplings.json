@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:star_speckled_blossom_sapling",
-    "temple_of_the_axolotl:lunawood_sapling"
+    "temple_of_the_axolotl:lunawood_sapling",
+    "temple_of_the_axolotl:hollowbark_hallow_sapling",
+    "temple_of_the_axolotl:memory_sapling",
+    "temple_of_the_axolotl:weeping_willow_sapling",
+    "temple_of_the_axolotl:scorched_sapling",
+    "temple_of_the_axolotl:soulwood_sapling"
   ]
 }

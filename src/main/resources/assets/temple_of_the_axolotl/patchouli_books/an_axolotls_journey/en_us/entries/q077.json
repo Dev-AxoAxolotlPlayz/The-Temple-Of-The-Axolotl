@@ -1,0 +1,17 @@
+{
+  "name": "Wait... this was in my pocket?",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "temple_of_the_axolotl:shard_of_divinity",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait... this was in my pocket?",
+      "text": "Get a shard of divinity"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "77"
+    }
+  ]
+}

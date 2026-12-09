@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:molten_sand"
+    },
+    {
+      "item": "temple_of_the_axolotl:glass_mold"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:molten_glass_in_a_mold",
+    "count": 1
+  }
+}

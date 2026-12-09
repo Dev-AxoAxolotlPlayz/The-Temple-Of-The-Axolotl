@@ -1,0 +1,17 @@
+{
+  "name": "Nooo.. now i need to find another one :(",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:totem_of_undying",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nooo.. now i need to find another one :(",
+      "text": "Die in an temple and get ejected once"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "68"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "wait. does this make it better?",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "temple_of_the_axolotl:tier_2_ominous_trap_stone",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "wait. does this make it better?",
+      "text": "combine 8 of 1 trap stone to upgrade it"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "41"
+    }
+  ]
+}

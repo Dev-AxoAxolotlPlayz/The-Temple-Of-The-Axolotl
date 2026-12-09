@@ -1,0 +1,17 @@
+{
+  "name": "Who ya gonna call? Storage support!",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:ghostfish_drive",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Who ya gonna call? Storage support!",
+      "text": "Make a Ghostfish Drive"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "140"
+    }
+  ]
+}

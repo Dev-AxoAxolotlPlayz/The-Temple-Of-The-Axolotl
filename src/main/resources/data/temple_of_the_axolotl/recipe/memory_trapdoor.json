@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "temple_of_the_axolotl:memory_planks"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:memory_trapdoor",
+    "count": 2
+  }
+}

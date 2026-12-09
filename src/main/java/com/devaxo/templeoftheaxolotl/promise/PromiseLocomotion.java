@@ -26,7 +26,7 @@ public final class PromiseLocomotion {
         final Map<PromiseAnchorPlanner.Candidate,Integer> slots=new HashMap<>();
         int lastSync=-1000;
         double altitude=Double.NaN;
-        boolean suspended, engaged, lastUp, activationHeld, swimming;
+        boolean suspended, engaged, lastUp, activationHeld, swimming; boolean hoverGravity, previousGravity;
     }
     @SubscribeEvent public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("tota").then(Commands.literal("promise")
@@ -41,7 +41,7 @@ public final class PromiseLocomotion {
      * Swimming is special: those chains are all actively stroking even without anchors.
      */
     static Set<Integer> occupiedArms(ServerPlayer p) {
-        if (!PromiseState.settings(p).getBoolean("mobility")) return Set.of();
+        if (!permitted(p)||!PromiseState.settings(p).getBoolean("mobility")) return Set.of();
         if (p.isInWater() && p.isSwimming()) {
             // Combat uses arms 0/4 and may recruit 1/5 even while swimming.
             // Swimming may borrow 1/5 only when Mining and Combat are both off.
@@ -64,6 +64,7 @@ public final class PromiseLocomotion {
         if(e.getEntity() instanceof ServerPlayer p && !p.onGround() && PromiseState.installed(p)
                 && !occupiedArms(p).isEmpty() && !p.isSwimming()) e.setNewSpeed(e.getNewSpeed()*5f);
     }
+    public static boolean permitted(ServerPlayer p){return !com.devaxo.templeoftheaxolotl.grave.LimboRecovery.isLimbo(p.level())||com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.trialArea(p.blockPosition().getX(),p.blockPosition().getZ())&&!p.isPassenger();}
     private static boolean active(ServerPlayer p) { var settings=PromiseState.settings(p); return settings.getBoolean("mobility") || settings.getBoolean("mining") || settings.getInt("combat")!=0; }
     private static boolean valid(ServerPlayer p, PromiseAnchorPlanner.Candidate a,int reach) {
         var l=p.serverLevel(); var b=a.block(); var outside=b.relative(a.face());
@@ -71,10 +72,14 @@ public final class PromiseLocomotion {
             && PromiseAnchorPlanner.inCube(p.position().add(0,1,0),a.contact(),reach)
             && l.getBlockState(b).isFaceSturdy(l,b,a.face()) && l.getBlockState(outside).getCollisionShape(l,outside).isEmpty();
     }
+    public static void releaseHover(ServerPlayer p){State s=STATES.get(p);if(s!=null&&s.hoverGravity){p.setNoGravity(s.previousGravity);s.hoverGravity=false;}if(p.getPersistentData().contains("tota_hover_prior_gravity")){p.setNoGravity(p.getPersistentData().getBoolean("tota_hover_prior_gravity"));p.getPersistentData().remove("tota_hover_prior_gravity");}}
+    @SubscribeEvent public static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p){releaseHover(p);STATES.remove(p);}}
+    @SubscribeEvent public static void login(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p)releaseHover(p);}
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        if (!PromiseState.installed(p) || !PromiseState.settings(p).getBoolean("mobility") || p.isSpectator() || p.getAbilities().flying || p.isFallFlying() || p.isPassenger()) {
-            if(STATES.remove(p)!=null) {
+        if(PromiseRecall.active(p)){STATES.remove(p);return;}
+        if (!permitted(p) || !PromiseState.installed(p) || !PromiseState.settings(p).getBoolean("mobility") || p.isSpectator() || p.getAbilities().flying || p.isFallFlying() || p.isPassenger()) {
+            releaseHover(p);if(STATES.remove(p)!=null) {
                 var packet=new com.devaxo.templeoftheaxolotl.network.PromiseSyncPayload(p.getUUID(),PromiseSnapshot.EMPTY);
                 for(ServerPlayer viewer:p.serverLevel().players()) if(viewer.distanceToSqr(p)<16384)
                     net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(viewer,packet);
@@ -89,6 +94,7 @@ public final class PromiseLocomotion {
             return;
         }
         State s=STATES.computeIfAbsent(p,k->new State());
+        releaseHover(p);
         if(s.level!=p.level()){s.level=p.level();s.anchors.clear();s.slots.clear();s.cursor=0;s.nextArm=0;s.lastTransfer=-1000;s.altitude=Double.NaN;s.suspended=false;s.engaged=false;s.lastUp=false;s.activationHeld=false;}
         int reach=PromiseUpgrade.reach(p);
         Vec3 origin=p.position().add(0,1,0), v=p.getDeltaMovement();
@@ -169,13 +175,15 @@ public final class PromiseLocomotion {
             }
             if(!s.anchors.isEmpty()){
                 if(!Double.isFinite(s.altitude))s.altitude=p.getY();
+                if(!hover&&!up&&!down&&p.onGround())s.altitude=p.getY();
                 if(up&&!down)s.altitude+=.22+.05*PromiseUpgrade.overdrive(p);else if(down&&!up)s.altitude-=.22+.05*PromiseUpgrade.overdrive(p);
                 // Never clamp altitude to anchor reach: that turns the limb into a rigid tether.
                 double verticalCap=.28+.05*PromiseUpgrade.overdrive(p);
                 double y=Math.max(-verticalCap,Math.min(verticalCap,(s.altitude-p.getY())*.32));
+                if(!hover&&!up&&!down&&p.onGround())y=v.y;
                 Vec3 horizontal=new Vec3(v.x,0,v.z).add(input.scale(.045));
                 // +1 block/s horizontal mobility per Overdrive stage (20 ticks/s).
-                double speed=(p.isSprinting()?.40:.25)+.05*PromiseUpgrade.overdrive(p);
+                double speed=((p.isSprinting()?.40:.25)+.05*PromiseUpgrade.overdrive(p))*(PromiseUpgrade.overdrive(p)==4?2:1);
                 if(horizontal.length()>speed)horizontal=horizontal.normalize().scale(speed);
                 if(input.lengthSqr()<.001)horizontal=horizontal.scale(.85);
                 Vec3 next=new Vec3(horizontal.x,y,horizontal.z);
@@ -186,7 +194,7 @@ public final class PromiseLocomotion {
                     || !PromiseAnchorPlanner.inCube(origin.add(v),a.contact(),reach));
                 s.slots.keySet().retainAll(s.anchors);
                 if(s.anchors.isEmpty())s.altitude=Double.NaN;
-                else {p.fallDistance=0;p.setDeltaMovement(next);p.hurtMarked=true;}
+                else {p.fallDistance=0;if(hover&&!up&&!down&&input.lengthSqr()<.001){double correction=s.altitude-p.getY();if(Math.abs(correction)<.35&&p.level().noCollision(p,p.getBoundingBox().move(0,correction,0))){p.setPos(p.getX(),s.altitude,p.getZ());next=new Vec3(next.x,0,next.z);s.previousGravity=p.isNoGravity();s.hoverGravity=true;p.getPersistentData().putBoolean("tota_hover_prior_gravity",s.previousGravity);p.setNoGravity(true);}}if(!hover&&!up&&!down&&!p.onGround()&&Math.abs(s.altitude-p.getY())<.12){next=new Vec3(next.x,0,next.z);s.previousGravity=p.isNoGravity();s.hoverGravity=true;p.getPersistentData().putBoolean("tota_hover_prior_gravity",s.previousGravity);p.setNoGravity(true);}p.setDeltaMovement(next);p.hurtMarked=true;}
             }else s.altitude=Double.NaN;
         }else{s.anchors.clear();s.altitude=Double.NaN;}
         if(p.tickCount-s.lastSync>=1){

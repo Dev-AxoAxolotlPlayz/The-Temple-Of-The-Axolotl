@@ -1,0 +1,17 @@
+{
+  "name": "Five more minutes daaad! Im Explorriiing",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:abyssal_gills",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Five more minutes daaad! Im Explorriiing",
+      "text": "Gather at least 10 jelly membranes to upgrade Abyssal Gills to U8"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "122"
+    }
+  ]
+}

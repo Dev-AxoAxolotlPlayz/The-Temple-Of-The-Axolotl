@@ -88,6 +88,7 @@ public final class TempleHudModules {
     }
 
     public static void open(ServerPlayer player) {
+        if(com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(player))return;
         player.openMenu(new SimpleMenuProvider(
                 (id, playerInventory, who) -> new CelestialModulesMenu(id, playerInventory),
                 Component.literal("Celestial Modules")
@@ -302,10 +303,7 @@ public final class TempleHudModules {
                         && pos != null
                         && pos.dimension().equals(
                         player.level().dimension()
-                )
-                        && player.level()
-                        .dimension()
-                        .equals(Level.OVERWORLD);
+                );
 
         var tank=getSlot(player,3);
         var external = ExternalNavigation.target(module);
@@ -317,12 +315,12 @@ public final class TempleHudModules {
                         externalActive ? external.valid() : valid,
                         externalActive ? external.x() : valid ? pos.pos().getX() : 0,
                         externalActive ? external.z() : valid ? pos.pos().getZ() : 0,
-                        active && TempleSeekerEvents.arrived(player),
-                        active && TempleSeekerEvents.unavailable(player),
+                        active && !AxoliteCompassNavigation.modern(module) && TempleSeekerEvents.arrived(player),
+                        active && !AxoliteCompassNavigation.modern(module) && TempleSeekerEvents.unavailable(player),
                         getSlot(player, 1).is(Items.COMPASS),
                         getSlot(player, 2).is(Items.CLOCK),
                         getSlot(player, 9).is(ModItems.ABYSS_PRESSURE_GAUGE.get()),
-                        externalActive ? external.heading() : "TEMPLE NAVIGATION", external.label(),
+                        externalActive ? external.heading() : "AXOLITE NAVIGATION", externalActive ? external.label() : AxoliteCompassNavigation.label(module),
                         com.devaxo.templeoftheaxolotl.item.AxolitePlating.plated(tank)?com.devaxo.templeoftheaxolotl.item.AxolitePlating.tier(tank):0,
                         com.devaxo.templeoftheaxolotl.item.AxolitePlating.percent(tank)
                 )

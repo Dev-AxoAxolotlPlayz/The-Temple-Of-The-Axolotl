@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G G",
+    "C C",
+    "GCG"
+  ],
+  "key": {
+    "G": {
+      "item": "temple_of_the_axolotl:glow_strip"
+    },
+    "C": {
+      "item": "minecraft:cyan_stained_glass_pane"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:aquarium_block",
+    "count": 1
+  }
+}

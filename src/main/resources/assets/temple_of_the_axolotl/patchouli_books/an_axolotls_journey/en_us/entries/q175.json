@@ -1,0 +1,17 @@
+{
+  "name": "The noodle has rejected work-life balance.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The noodle has rejected work-life balance.",
+      "text": "Have a noodle be a Workaholic"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "175"
+    }
+  ]
+}

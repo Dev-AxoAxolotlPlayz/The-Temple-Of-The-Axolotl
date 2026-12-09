@@ -1,0 +1,17 @@
+{
+  "name": "AAH! A NOODLE!",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:abyssal_charm",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "AAH! A NOODLE!",
+      "text": "Right Click the Abyssal Charm"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "6"
+    }
+  ]
+}

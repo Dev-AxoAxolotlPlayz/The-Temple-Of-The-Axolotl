@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/weeping_willow_log",
+    "end": "temple_of_the_axolotl:block/weeping_willow_log_top"
+  }
+}

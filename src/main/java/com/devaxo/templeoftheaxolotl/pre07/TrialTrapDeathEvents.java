@@ -18,6 +18,7 @@ public final class TrialTrapDeathEvents {
   var killer=event.getSource().getEntity();
   if(killer instanceof net.minecraft.server.level.ServerPlayer player) {
    drop.getPersistentData().putUUID("tota_trap_loot_owner",player.getUUID());
+   if(level.dimension().equals(com.devaxo.templeoftheaxolotl.maze.ShallowsExpedition.DIMENSION))com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,37);
   } else {
    // No credited player: do not create an unrestricted exclusive reward.
    return;

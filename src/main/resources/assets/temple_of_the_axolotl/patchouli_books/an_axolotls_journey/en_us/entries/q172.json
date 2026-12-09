@@ -1,0 +1,17 @@
+{
+  "name": "Smelted with love and questionable amounts of hellfire.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Smelted with love and questionable amounts of hellfire.",
+      "text": "Have a noodle be an Infernal Prospector"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "172"
+    }
+  ]
+}

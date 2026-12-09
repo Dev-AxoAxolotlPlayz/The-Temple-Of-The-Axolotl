@@ -1,0 +1,17 @@
+{
+  "name": "Hmm. this seems suspicious",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "minecraft:ender_eye",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Hmm. this seems suspicious",
+      "text": "Find your first Shallows Portal structure"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "35"
+    }
+  ]
+}

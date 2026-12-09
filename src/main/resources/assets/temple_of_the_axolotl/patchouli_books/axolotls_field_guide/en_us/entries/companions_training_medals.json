@@ -61,8 +61,33 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Driller",
+      "text": "$(l)Smithing$()$(br)Diamond Pickaxe + Training Medal + Redstone Block.$(br2)Use /hey \"<name>\" drill to assign mining assistance. Driller searches for reachable ore, extracts connected ore and sends drops to the World Loot Cache. Line of sight normally applies. See Innate Synergies for Fortune and other upgrades."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gill Knowledge",
+      "text": "$(l)Smithing$()$(br)Book and Quill + Training Medal + Nether Star.$(br2)Enables eligible crafted-item Fetch orders from survival-discovered recipes. Shapeless recipes cost 10 XP per occupied slot; shaped recipes cost 20 XP per occupied slot. Stonecutting costs 5 XP per output item."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Crafting Fetch",
+      "text": "Gill Knowledge uses complete recipe operations, not fractional outputs. It respects the Fetch blacklist and costs twice the usual fetch cooldown. Orders that cannot be afforded are refused. Spending companion XP can reduce its level; check the diploma and capacity."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Green Flippers",
+      "text": "$(l)Smithing$()$(br)Poisonous Potato + Training Medal + Composter.$(br2)Stand near a composter and use /hey \"<name>\" garden. The noodle tends a 9x9 garden centered on the composter, with one action every 40 ticks."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gardening",
+      "text": "Mature supported crops are harvested and replanted for +5 companion XP. Bonemeal on immature supported crops costs 2 XP. Empty and unsupported plots are skipped. Harvests follow the existing loot delivery rules."
+    },
+    {
+      "type": "patchouli:text",
       "title": "Demi Medal",
-      "text": "$(l)Make an Empty Demi Medal$()$(br)Template: Nether Star$(br)Base: Training Medal$(br)Addition: Nether Star$(br2)Then fuse:$(br)Template: Empty Demi Medal$(br)Base: Specialized Innate Medal$(br)Addition: A different, compatible Innate Medal$(br2)All three inputs are consumed. The filled Demi carries both abilities and uses 2 Innate slots."
+      "text": "$(l)Make an Empty Demi Medal$()$(br)Template: Nether Star$(br)Base: Training Medal$(br)Addition: Nether Star$(br2)Then fuse:$(br)Template: Empty Demi Medal$(br)Base: Specialized Innate Medal$(br)Addition: A different, compatible Innate Medal$(br2)All three inputs are consumed. The filled Demi carries both abilities and uses 3 Innate slots."
     },
     {
       "type": "patchouli:text",
@@ -72,7 +97,7 @@
     {
       "type": "patchouli:text",
       "title": "Compatibility",
-      "text": "The five-slot capacity always applies. A single Innate costs 1 slot; a filled Demi costs 2; a Quasi costs 4. Synergies activate from Innates learned by the same companion, whether applied separately or through fusion. See Innate Synergies for special combinations."
+      "text": "The five-slot capacity always applies. A single Innate costs 1 slot; a filled Demi costs 3; a Quasi costs 3. The prefix indicates the number of fused Innates, not the slot cost. Synergies activate from Innates learned by the same companion, whether applied separately or through fusion. See Innate Synergies for special combinations."
     },
     {
       "type": "patchouli:text",

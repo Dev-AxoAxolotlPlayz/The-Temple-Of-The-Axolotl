@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "temple_of_the_axolotl:raw_axolite_dust",
+    "temple_of_the_axolotl:refined_axolite_dust",
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:gold_nugget"
+  ]
+}

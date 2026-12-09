@@ -1,0 +1,17 @@
+{
+  "name": "Wait QwQ I wasn't ready yet!",
+  "category": "temple_of_the_axolotl:chapter_03",
+  "icon": "minecraft:ender_pearl",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait QwQ I wasn't ready yet!",
+      "text": "Right click and enter the Shallows"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "36"
+    }
+  ]
+}

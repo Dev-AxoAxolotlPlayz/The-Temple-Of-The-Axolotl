@@ -58,6 +58,7 @@ public class ModEntities {
             ENTITY_TYPES.register("abyssal_axolotl", () -> EntityType.Builder.of(AbyssalAxolotlEntity::new, MobCategory.CREATURE)
                     .sized(1.0f, 0.8f).clientTrackingRange(10).build("abyssal_axolotl"));
 
+    public static final DeferredHolder<EntityType<?>,EntityType<AbyssalAxolotlEntity>> SPECTROLOTL=ENTITY_TYPES.register("spectrolotl",()->EntityType.Builder.of(AbyssalAxolotlEntity::new,MobCategory.CREATURE).sized(1.0f,.8f).clientTrackingRange(10).build("spectrolotl"));
     public static final DeferredHolder<EntityType<?>,EntityType<AxoleviathanEntity>> AXOLEVIATHAN=ENTITY_TYPES.register("axoleviathan",()->EntityType.Builder.of(AxoleviathanEntity::new,MobCategory.MONSTER).sized(3f,3f).clientTrackingRange(20).build("axoleviathan"));
     public static final DeferredHolder<EntityType<?>, EntityType<Shorkolotl100Entity>> SHORKOLOTL_100 =
             ENTITY_TYPES.register("shorkolotl_100", () -> EntityType.Builder
@@ -215,5 +216,7 @@ public class ModEntities {
                             AbyssBestiarySpecies.YETI_CRAB.category)
                     .sized(AbyssBestiarySpecies.YETI_CRAB.hitboxWidth(), AbyssBestiarySpecies.YETI_CRAB.hitboxHeight())
                     .clientTrackingRange(24).build("yeti_crab"));
+    public static final DeferredHolder<EntityType<?>,EntityType<com.devaxo.templeoftheaxolotl.underworld.CharonEntity>> CHARON=ENTITY_TYPES.register("charon",()->EntityType.Builder.of(com.devaxo.templeoftheaxolotl.underworld.CharonEntity::new,MobCategory.MISC).sized(1.1F,4.0F).clientTrackingRange(12).noSave().build("charon"));
+    public static final DeferredHolder<EntityType<?>,EntityType<com.devaxo.templeoftheaxolotl.underworld.CharonFerryEntity>> CHARON_FERRY=ENTITY_TYPES.register("charon_ferry",()->EntityType.Builder.of(com.devaxo.templeoftheaxolotl.underworld.CharonFerryEntity::new,MobCategory.MISC).sized(2.2F,.8F).clientTrackingRange(12).updateInterval(1).noSave().build("charon_ferry"));
 }
 

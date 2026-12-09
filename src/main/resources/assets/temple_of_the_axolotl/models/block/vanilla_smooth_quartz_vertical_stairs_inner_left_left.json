@@ -2,10 +2,10 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "side": "minecraft:block/smooth_quartz",
-    "top": "minecraft:block/smooth_quartz",
-    "bottom": "minecraft:block/smooth_quartz",
-    "particle": "minecraft:block/smooth_quartz"
+    "side": "minecraft:block/quartz_block_bottom",
+    "top": "minecraft:block/quartz_block_bottom",
+    "bottom": "minecraft:block/quartz_block_bottom",
+    "particle": "minecraft:block/quartz_block_bottom"
   },
   "elements": [
     {

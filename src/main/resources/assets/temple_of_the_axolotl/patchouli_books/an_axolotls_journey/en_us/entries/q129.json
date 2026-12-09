@@ -1,0 +1,17 @@
+{
+  "name": "Even the dead leave something behind.",
+  "category": "temple_of_the_axolotl:chapter_11",
+  "icon": "temple_of_the_axolotl:ghostfish_scale",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Even the dead leave something behind.",
+      "text": "Get your first Ghostfish Scale"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "129"
+    }
+  ]
+}

@@ -62,6 +62,7 @@ public final class CosmicRealmEvents {
                     if(ready && player.level()==overworld && !player.isSpectator()
                             && cooldown.getOrDefault(player.getUUID(),0L)<=ticks
                             && insidePortal(player,pos,direction)) {
+                        if(com.devaxo.templeoftheaxolotl.guide.DeveloperDimensionReset.cosmicPending(event.getServer()))continue;
                         makeSafeArrival(realm);
                         if(player.teleportTo(realm,.5,36.0,.5,Set.of(),player.getYRot(),player.getXRot())) {
                             cooldown.put(player.getUUID(),ticks+100);

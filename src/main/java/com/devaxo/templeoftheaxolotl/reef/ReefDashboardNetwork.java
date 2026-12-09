@@ -22,12 +22,14 @@ public final class ReefDashboardNetwork {
         BLAST_FURNACE("Blasting", "B"), STONECUTTER("Stonecutters", "C"),
         GRINDSTONE("Grindstones", "G"), SMITHING("Smithing Tables", "T"),
         ANVIL("Anvils", "A"), CELESTIAL_GRINDSTONE("Celestial Grindstones", "⚒"),
-        COSMIC_BREWING("Cosmic Brewing", "✦");
+        COSMIC_BREWING("Cosmic Brewing", "✦"), OOWOO_FURNACE("OowoO Furnaces", "O"), OOWOO_BLAST_FURNACE("OowoO Blast Furnaces", "B");
         public final String label;
         public final String symbol;
         WorkstationKind(String label, String symbol) { this.label = label; this.symbol = symbol; }
         public boolean cooks() { return this == FURNACE || this == SMOKER || this == BLAST_FURNACE; }
         public static WorkstationKind identify(net.minecraft.world.level.block.state.BlockState block) {
+            if (block.is(ModBlocks.OOWOO_FURNACE.get()))return OOWOO_FURNACE;
+            if (block.is(ModBlocks.OOWOO_BLAST_FURNACE.get()))return OOWOO_BLAST_FURNACE;
             if (block.is(ModBlocks.CELESTIAL_GRINDSTONE.get()))return CELESTIAL_GRINDSTONE;
             if (block.is(com.devaxo.templeoftheaxolotl.brewing.CosmicBrewingRegistries.STAND.get()))return COSMIC_BREWING;
             if (block.is(net.minecraft.world.level.block.Blocks.FURNACE)) return FURNACE;

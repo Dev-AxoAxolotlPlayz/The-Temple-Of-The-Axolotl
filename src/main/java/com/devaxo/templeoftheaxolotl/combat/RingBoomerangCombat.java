@@ -49,11 +49,12 @@ public final class RingBoomerangCombat {
     public static boolean recall(ServerPlayer player) {
         Flight f = ACTIVE.get(player.getUUID());
         if (f == null || f.visual.level() != player.level()) return false;
-        f.returning = true;
+        f.returning = true; f.chaining=false;
         HELD.remove(player.getUUID()); RECALLED.add(player.getUUID());
         return true;
     }
 
+    static void treeBreak(ServerPlayer p){var f=ACTIVE.get(p.getUUID());if(f!=null&&!f.returning&&RingMiningMode.treeMode(p.getMainHandItem())==2){f.remaining=f.reach+3;f.age=0;f.stuck=0;f.chaining=true;}}
     public static boolean inFlight(ServerPlayer player) { return ACTIVE.containsKey(player.getUUID()); }
 
     private static final class Flight {
@@ -66,6 +67,7 @@ public final class RingBoomerangCombat {
         double remaining;
         boolean returning;
         int age, stuck;
+        boolean chaining;
         float heading;
         final Map<UUID,Long> lastHit = new HashMap<>();
         Flight(ServerPlayer player, int duration) {
@@ -77,7 +79,9 @@ public final class RingBoomerangCombat {
             speed = Math.max(0.05, 2 * reach / duration);
             visual = new Display.ItemDisplay(EntityType.ITEM_DISPLAY, player.serverLevel());
             CompoundTag tag = new CompoundTag();
-            tag.put("item", ring.copyWithCount(1).save(player.registryAccess()));
+            var flightStack=ring.copyWithCount(1);
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,flightStack,t->t.putBoolean("tota_ring_flight_visual",true));
+            tag.put("item", flightStack.save(player.registryAccess()));
             tag.putString("item_display", "fixed");
             tag.putInt("teleport_duration", 1);
             visual.load(tag);
@@ -114,6 +118,7 @@ public final class RingBoomerangCombat {
             f = new Flight(player,duration); ACTIVE.put(id,f); state(player,true); NEXT_THROW.put(id,now+duration);
         }
         f.age++;
+        if(!f.returning&&f.chaining){if(RingMiningMode.treeMode(player.getMainHandItem())!=2){f.chaining=false;}else if(RingTreeHarvest.pending(player)){f.remaining=f.reach+3;orient(f,f.direction);return;}else{var aim=nearestHarvest(player,level,f.previous,f.reach,Vec3.ZERO,true);f.chaining=false;f.age=0;f.stuck=0;f.remaining=f.reach+3;if(aim==null)f.returning=true;else f.direction=aim;}}
         if (f.returning) {
             Vec3 hand = player.getEyePosition().add(0,-.25,0);
             double distance = f.previous.distanceTo(hand);
@@ -133,9 +138,10 @@ public final class RingBoomerangCombat {
                 if (!level.getChunkSource().hasChunk(net.minecraft.core.BlockPos.containing(start).getX() >> 4, net.minecraft.core.BlockPos.containing(start).getZ() >> 4) || !level.getChunkSource().hasChunk(net.minecraft.core.BlockPos.containing(end).getX() >> 4, net.minecraft.core.BlockPos.containing(end).getZ() >> 4)) { f.returning=true; break; }
                 var wall=level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player));
                 // Harvest the actual swept cells, never an endpoint beyond a solid wall.
-                RingVegetation.clear(player,net.minecraft.core.BlockPos.containing(start));
-                if (wall.getType()==HitResult.Type.MISS) RingVegetation.clear(player,net.minecraft.core.BlockPos.containing(end));
-                else RingVegetation.clear(player,wall.getBlockPos());
+                boolean harvested=harvest(player,net.minecraft.core.BlockPos.containing(start));
+                var center=net.minecraft.core.BlockPos.containing(start);for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){var q=center.offset(dx,0,dz);if(!level.hasChunk(q.getX()>>4,q.getZ()>>4))continue;var before=level.getBlockState(q);if((dx*dx+dz*dz)<=2&&RingVegetation.target(before)){RingVegetation.clear(player,q);harvested|=before!=level.getBlockState(q);}}
+                harvested |= harvest(player,wall.getType()==HitResult.Type.MISS?net.minecraft.core.BlockPos.containing(end):wall.getBlockPos());
+                if(harvested) {f.remaining=f.reach+3;NEXT_THROW.put(id,now);if(f.chaining){f.previous=start;break;}}
                 wall=level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player) {
                     @Override public net.minecraft.world.phys.shapes.VoxelShape getBlockShape(net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.BlockGetter world,net.minecraft.core.BlockPos pos) {
                         if (RingVegetation.preservedBase(player,pos,state)) return net.minecraft.world.phys.shapes.Shapes.empty();
@@ -153,7 +159,8 @@ public final class RingBoomerangCombat {
                     f.previous=impact.add(normal.scale(.002));
                     Vec3 reflected=f.direction.subtract(normal.scale(2*f.direction.dot(normal))).normalize();
                     LivingEntity target=nearestEnemy(player,level,f.previous,f.reach,normal);
-                    Vec3 aim=target==null?reflected:target.getBoundingBox().getCenter().subtract(f.previous).normalize();
+                    Vec3 harvestAim=target==null&&RingMiningMode.sustainable(player)?nearestHarvest(player,level,f.previous,f.reach,normal,false):null;
+                    Vec3 aim=target!=null?target.getBoundingBox().getCenter().subtract(f.previous).normalize():harvestAim!=null?harvestAim:reflected;
                     // Avoid immediate re-entry into the same solid face; try other candidates next bounce.
                     f.direction=aim.dot(normal)>1e-5?aim:reflected;
                     f.outwardHits.clear(); f.remaining=f.reach + 3; budget-=Math.max(.002,start.distanceTo(impact));
@@ -179,10 +186,25 @@ public final class RingBoomerangCombat {
     }
     private static void state(ServerPlayer p,boolean active) { net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,new com.devaxo.templeoftheaxolotl.network.RingFlightStatePayload(active)); }
     private static boolean eligible(ServerPlayer p, LivingEntity e) {
-        return e.isAlive() && e!=p && !e.isAlliedTo(p) && !p.isAlliedTo(e)
+        return !com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.ghost(e) && e.isAlive() && e!=p && !e.isAlliedTo(p) && !p.isAlliedTo(e)
             && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())
             && !(e instanceof com.devaxo.templeoftheaxolotl.entity.WaifuAxoluthuEntity a && a.getBondedPlayer()!=null)
             && !(e instanceof net.minecraft.world.entity.player.Player other && (!p.canHarmPlayer(other) || (p.getTags().contains("in_temple") && other.getTags().contains("in_temple"))));
+    }
+    private static boolean harvest(ServerPlayer p,net.minecraft.core.BlockPos pos){
+        if(!p.serverLevel().hasChunk(pos.getX()>>4,pos.getZ()>>4))return false;
+        var before=p.serverLevel().getBlockState(pos);if(RingTreeHarvest.harvest(p,pos)){treeBreak(p);return true;}RingVegetation.clear(p,pos);return before!=p.serverLevel().getBlockState(pos);
+    }
+    private static Vec3 nearestHarvest(ServerPlayer p,ServerLevel l,Vec3 pos,double reach,Vec3 normal,boolean treesOnly){
+        int r=Math.min(6,(int)Math.ceil(reach));double best=reach*reach;Vec3 aim=null;
+        var center=net.minecraft.core.BlockPos.containing(pos);
+        for(var q:net.minecraft.core.BlockPos.betweenClosed(center.offset(-r,-r,-r),center.offset(r,r,r))){
+            if(!l.hasChunk(q.getX()>>4,q.getZ()>>4)||!(treesOnly?RingTreeHarvest.target(p,l.getBlockState(q)):RingVegetation.target(l.getBlockState(q)))||RingVegetation.preservedBase(p,q,l.getBlockState(q)))continue;
+            Vec3 delta=Vec3.atCenterOf(q).subtract(pos);double d=delta.lengthSqr();
+            if(d<.01||d>=best||normal.lengthSqr()>0&&delta.dot(normal)<=0)continue;
+            var hit=l.clip(new ClipContext(pos,Vec3.atCenterOf(q),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
+            if(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(q)){best=d;aim=delta.normalize();}
+        }return aim;
     }
     private static LivingEntity nearestEnemy(ServerPlayer p, ServerLevel l, Vec3 pos,double reach,Vec3 normal) {
         LivingEntity best=null; double bestDist=reach*reach;
@@ -228,6 +250,10 @@ public final class RingBoomerangCombat {
             float healthBefore = target.getHealth();
             player.attack(target);
             if (target.getHealth() < healthBefore || !target.isAlive()) {
+                var channel=level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolder(net.minecraft.world.item.enchantment.Enchantments.CHANNELING).orElse(null);
+                if(channel!=null&&flight.ring.getEnchantmentLevel(channel)>0&&level.isThundering()&&level.canSeeSky(target.blockPosition())){
+                    var bolt=net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);if(bolt!=null){bolt.moveTo(Vec3.atBottomCenterOf(target.blockPosition()));bolt.setCause(player);level.addFreshEntity(bolt);}
+                }
                 hits.add(target.getUUID()); flight.exitedAfterOutbound.remove(target.getUUID()); flight.lastHit.put(target.getUUID(),level.getGameTime());
             }
         }

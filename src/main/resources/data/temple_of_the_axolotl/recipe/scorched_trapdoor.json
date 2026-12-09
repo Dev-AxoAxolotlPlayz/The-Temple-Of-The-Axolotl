@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "temple_of_the_axolotl:scorched_planks"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:scorched_trapdoor",
+    "count": 2
+  }
+}

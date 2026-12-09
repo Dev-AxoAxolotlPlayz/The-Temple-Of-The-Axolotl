@@ -81,6 +81,7 @@ public class ModEntityEvents {
 
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(ModEntities.CHARON.get(),com.devaxo.templeoftheaxolotl.underworld.CharonEntity.attributes().build());
         for (AbyssBestiarySpecies species : AbyssBestiarySpecies.values()) {
             var entityType = switch (species) {
                 case BARREL_AMPHIPOD -> ModEntities.BARREL_AMPHIPOD.get();
@@ -139,6 +140,7 @@ public class ModEntityEvents {
                 .add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.28)
                 .add(Attributes.FOLLOW_RANGE, 24).add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 13.5D).build());
+        event.put(ModEntities.SPECTROLOTL.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,40).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FOLLOW_RANGE,24).add(Attributes.STEP_HEIGHT,1).add(Attributes.ATTACK_DAMAGE,13.5).build());
         event.put(ModEntities.AXOLEVIATHAN.get(),AxoleviathanEntity.attributes().build());
         event.put(ModEntities.AXOKRAKEN.get(), net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 180).add(Attributes.ATTACK_DAMAGE, 16.0D).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.MOVEMENT_SPEED, .34).build());
         event.put(ModEntities.MEROLOTL.get(), net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.ATTACK_DAMAGE, 8.0D).build());

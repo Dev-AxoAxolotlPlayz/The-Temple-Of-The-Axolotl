@@ -94,7 +94,8 @@ public final class TrapRuntime {
                     BlockPos at = center.offset(dx, dy, dz);
 
                     if (!level.hasChunk(at.getX() >> 4, at.getZ() >> 4)
-                            || !level.getBlockState(at).is(ModTrapBlocks.RNGESUS_TRAP.get())) {
+                            || !level.getBlockState(at).is(ModTrapBlocks.RNGESUS_TRAP.get())
+                            || level.getBlockState(at).getValue(RngesusTrapBlock.CONSUMED)) {
                         continue;
                     }
 
@@ -121,83 +122,15 @@ public final class TrapRuntime {
             s.curse = nearest;
             s.curseReady = now + 60;
 
-            // Nerf #2: 10% chance per eligible activation, not per tick.
+            // Preserve the existing activation roll; successful traps become one-shot.
             if (level.random.nextFloat() < 0.05F) {
-                BlockPos marker = findWarpMarkerAbove(level, nearest);
-
-                if (marker != null) {
-                    s.teleportReady = now + 60;
-
-                    player.teleportTo(
-                            marker.getX() + 0.5,
-                            marker.getY() + 1.0,
-                            marker.getZ() + 0.5
-                    );
-
-                    // Nerf #3: Only successful teleports increase curse stacks.
-                    // Also applies the 1-second blink effects.
-                    addCurse(player);
-                    s.warningAt = now + 20L;
-
-                    // Floor tracking must be updated separately
-                    // by the maze/portal transition system.
-                }
+                int percent=10+level.random.nextInt(41);
+                var items=com.devaxo.templeoftheaxolotl.loot.DungeonRewardInventory.read(player);
+                for(var stack:items) if(!stack.isEmpty()) stack.shrink(Math.min(Math.max(0,stack.getCount()-1),(stack.getCount()*percent+99)/100));
+                com.devaxo.templeoftheaxolotl.loot.DungeonRewardInventory.write(player,items);
+                level.setBlock(nearest,level.getBlockState(nearest).setValue(RngesusTrapBlock.CONSUMED,true),3);
+                player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(net.minecraft.network.chat.Component.literal("He Demanded Tribute of "+percent+"%")));
             }
         }
-    }
-
-    private static void addCurse(ServerPlayer player) {
-        TempleProgress.addCurse(player);
-
-        // Blink of Betrayal: both effects last 1 second (20 ticks).
-        player.addEffect(new MobEffectInstance(
-                MobEffects.BLINDNESS, 20, 0, true, false
-        ));
-        player.addEffect(new MobEffectInstance(
-                MobEffects.DARKNESS, 20, 0, true, false
-        ));
-    }
-
-    /** Find nearest safe chiseled-stone-brick warp marker at least 15 blocks above the trap. */
-    private static BlockPos findWarpMarkerAbove(ServerLevel level, BlockPos origin) {
-        BlockPos best = null;
-        double bestSq = Double.POSITIVE_INFINITY;
-        final int horizontal = 32;
-        final int maxUp = 64;
-
-        for (int dy = 15; dy <= maxUp; dy++) {
-            for (int dx = -horizontal; dx <= horizontal; dx++) {
-                for (int dz = -horizontal; dz <= horizontal; dz++) {
-                    if (dx * dx + dz * dz > horizontal * horizontal) continue;
-
-                    BlockPos at = origin.offset(dx, dy, dz);
-
-                    if (!level.hasChunk(at.getX() >> 4, at.getZ() >> 4)
-                            || !level.getBlockState(at).is(Blocks.CHISELED_STONE_BRICKS)) {
-                        continue;
-                    }
-                    if (!safe(level, at.above())) continue;
-
-                    double dist = dx * dx + dy * dy + dz * dz;
-                    if (dist < bestSq) {
-                        bestSq = dist;
-                        best = at;
-                    }
-                }
-            }
-        }
-        return best;
-    }
-
-    private static boolean safe(ServerLevel level, BlockPos feet) {
-        if (feet.getY() < level.getMinBuildHeight()
-                || feet.getY() + 1 >= level.getMaxBuildHeight()) return false;
-
-        if (!level.hasChunk(feet.getX() >> 4, feet.getZ() >> 4)) return false;
-
-        return level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
-                && level.getBlockState(feet.above())
-                .getCollisionShape(level, feet.above()).isEmpty();
     }
 }
-  

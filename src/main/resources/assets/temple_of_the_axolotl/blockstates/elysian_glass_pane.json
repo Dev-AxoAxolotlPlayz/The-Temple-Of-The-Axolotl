@@ -1,0 +1,45 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "temple_of_the_axolotl:block/elysian_glass_pane_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/elysian_glass_pane_side",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/elysian_glass_pane_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/elysian_glass_pane_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/elysian_glass_pane_side",
+        "y": 270
+      }
+    }
+  ]
+}

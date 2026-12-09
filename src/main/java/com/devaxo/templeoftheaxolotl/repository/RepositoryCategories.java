@@ -25,6 +25,8 @@ public final class RepositoryCategories {
                 || s.is(ItemTags.COPPER_ORES) || s.is(ItemTags.REDSTONE_ORES)
                 || s.is(ItemTags.LAPIS_ORES)) return true;
         Item item = s.getItem();
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+        if(id.getNamespace().equals("temple_of_the_axolotl") && java.util.Set.of("axolite_ore","deepslate_axolite_ore","raw_axolite_dust","refined_axolite_dust","axolite_ingot").contains(id.getPath()))return true;
         return item == Items.IRON_INGOT || item == Items.GOLD_INGOT || item == Items.COPPER_INGOT
             || item == Items.NETHERITE_INGOT || item == Items.IRON_NUGGET || item == Items.GOLD_NUGGET
             || item == Items.DIAMOND || item == Items.EMERALD || item == Items.LAPIS_LAZULI

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "consumed=false": {
       "model": "temple_of_the_axolotl:block/rngesus_trap"
+    },
+    "consumed=true": {
+      "model": "temple_of_the_axolotl:block/rngesus_trap_consumed"
     }
   }
 }

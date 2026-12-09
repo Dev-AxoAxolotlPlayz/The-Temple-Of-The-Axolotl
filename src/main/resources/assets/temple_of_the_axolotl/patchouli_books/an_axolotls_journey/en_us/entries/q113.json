@@ -1,0 +1,17 @@
+{
+  "name": "gotta keep my tail fins pretty",
+  "category": "temple_of_the_axolotl:chapter_09",
+  "icon": "temple_of_the_axolotl:tail_rudder",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "gotta keep my tail fins pretty",
+      "text": "Craft a tail rudder"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "113"
+    }
+  ]
+}

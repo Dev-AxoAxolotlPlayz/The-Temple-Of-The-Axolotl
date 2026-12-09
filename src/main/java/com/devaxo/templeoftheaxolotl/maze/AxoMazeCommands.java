@@ -79,6 +79,7 @@ public final class AxoMazeCommands {
         // Their ServerLevel belongs to a dead server and must not block recovery.
         discardStaleWorkers(level.getServer());
         if (fullReset != null || activeJob != null || activeUndo != null) return false;
+        com.devaxo.templeoftheaxolotl.loot.TempleExtractionEyes.clear(level);
         fullReset = new FullResetJob(level);
         return true;
     }
@@ -121,6 +122,7 @@ public final class AxoMazeCommands {
         if (hasPlayersInside(level)) {
             source.sendFailure(Component.literal("Full reset refused: a player is inside the temple dimension.")); return 0;
         }
+        com.devaxo.templeoftheaxolotl.loot.TempleExtractionEyes.clear(level);
         fullReset = new FullResetJob(level);
         source.sendSuccess(() -> Component.literal("Temple deep clean started: 1134 cells, Y=215 down to 0. Do not restart until complete."), true);
         return 1;
@@ -443,13 +445,14 @@ public final class AxoMazeCommands {
                 start.offset(task.size().getX() - 1, task.size().getY() - 1, task.size().getZ() - 1))) {
             BlockPos pos = cursor.immutable();
             var state = level.getBlockState(pos);
+            if((task.entities()||task.size().getY()==32)&&state.is(Blocks.REDSTONE_LAMP)&&state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT))com.devaxo.templeoftheaxolotl.loot.TempleExtractionEyes.register(level,pos);
             BlockEntity entity = level.getBlockEntity(pos);
             // Pre-07: convert empty treasure chests into inventory-free Celestial Caches
             // only after every structure has been placed. Never touch sushi barrels.
             if (state.is(Blocks.CHEST) && initialized.add(pos)) {
                 level.setBlock(pos, com.devaxo.templeoftheaxolotl.pre07.Pre07Blocks.CELESTIAL_CACHE.get().defaultBlockState(), 2);
                 if (level.getBlockEntity(pos) instanceof com.devaxo.templeoftheaxolotl.pre07.CelestialCacheEntity cache)
-                    cache.setTier(task.treasureLayer());
+                    {cache.setTier(task.treasureLayer());if(task.entities())cache.setMilestone(66);else if(task.size().getY()==32)cache.setMilestone(62+task.treasureLayer());}
                 continue;
             }
             if (!(entity instanceof RandomizableContainerBlockEntity container)) continue;
@@ -467,7 +470,7 @@ public final class AxoMazeCommands {
                 // Do not inspect or clear the inventory here: ordinary dungeon loot
                 // must remain an unopened, lazy loot table until first player access.
                 // The NBT templates contain empty treasure containers.
-                container.setLootTable(key, level.random.nextLong());
+                if(state.is(Blocks.BARREL))container.getPersistentData().putBoolean(com.devaxo.templeoftheaxolotl.workstation.DungeonFoodBarrels.MARK,true);container.setLootTable(key, level.random.nextLong());
                 TempleOfTheAxolotl.LOGGER.debug("Temple lazy loot assigned: {} at {} (module {} size {})",
                         table, pos, task.pos(), task.size());
             }
@@ -636,6 +639,7 @@ public final class AxoMazeCommands {
             buildCompleted = false;
             lastGeneration = new UndoRecord(level, seed, new ArrayList<>(), new HashSet<>());
             activeTempleId = UUID.randomUUID();
+            com.devaxo.templeoftheaxolotl.loot.TempleExtractionEyes.clear(level);
             activeJob = new BuildJob(level, source, seed, tasks);
             int total = tasks.size();
             source.sendSuccess(() -> Component.literal("The Temple Is Arising: " + total

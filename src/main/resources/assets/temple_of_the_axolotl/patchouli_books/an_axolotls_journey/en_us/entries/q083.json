@@ -1,0 +1,17 @@
+{
+  "name": "Cool down your flippers",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:annealing_kiln",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Cool down your flippers",
+      "text": "Make an Annealing Kiln"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "83"
+    }
+  ]
+}

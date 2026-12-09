@@ -21,7 +21,7 @@ public final class CelestialUnderwaterFog {
     }
     private static boolean applies(ViewportEvent event) {
         return Minecraft.getInstance().level!=null && event.getCamera().getFluidInCamera()==FogType.WATER
-                && (abyss()||CelestialWaterMode.enabled());
+                && abyss();
     }
     private static float clamp(double t) {return (float)Math.max(0,Math.min(1,t));}
     private static float smooth(float t) {return t*t*(3-2*t);}
@@ -45,7 +45,7 @@ public final class CelestialUnderwaterFog {
             event.setCanceled(true); return;
         }
         if (mc.level != null && mc.level.dimension() == Level.END
-                && CelestialWaterMode.enabled()
+                && CelestialAuroraMode.enabled()
                 && event.getCamera().getFluidInCamera() == FogType.NONE) {
             // Disable ordinary End distance fog without touching terrain depth tests.
             // This affects End atmosphere, not fog in other dimensions or fluids.

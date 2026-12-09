@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "type": "patchouli:custom",
+      "class": "com.devaxo.templeoftheaxolotl.client.guide.QuestStatusComponent",
+      "x": 3,
+      "y": 3,
+      "quest": "#quest"
+    }
+  ]
+}

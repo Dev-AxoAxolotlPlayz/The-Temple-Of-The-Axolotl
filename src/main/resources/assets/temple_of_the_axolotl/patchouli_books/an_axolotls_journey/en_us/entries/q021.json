@@ -1,0 +1,17 @@
+{
+  "name": "Careful. this is sharp and fragile",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:fillet_knife",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Careful. this is sharp and fragile",
+      "text": "Make a fillet knife"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "21"
+    }
+  ]
+}

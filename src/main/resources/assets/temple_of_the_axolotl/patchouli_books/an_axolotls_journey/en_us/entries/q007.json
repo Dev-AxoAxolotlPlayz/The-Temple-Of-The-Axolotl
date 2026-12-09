@@ -1,0 +1,17 @@
+{
+  "name": "Awww its a baby noodle!",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:abyssal_torch",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Awww its a baby noodle!",
+      "text": "Tame and Name your first Abyssal Axolotl with an abyssal moai"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "7"
+    }
+  ]
+}

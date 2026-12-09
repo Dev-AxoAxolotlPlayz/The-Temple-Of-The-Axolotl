@@ -21,7 +21,7 @@ public final class PalaceArmory {
  public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(TempleOfTheAxolotl.MODID);
  public static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,TempleOfTheAxolotl.MODID);
  public static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,TempleOfTheAxolotl.MODID);
- public static final DeferredBlock<CelestialArmorDisplayBlock> BLOCK=BLOCKS.register("celestial_armor_display",()->new CelestialArmorDisplayBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ).noOcclusion().strength(2.5f)));
+ public static final DeferredBlock<CelestialArmorDisplayBlock> BLOCK=BLOCKS.register("celestial_armor_display",()->new CelestialArmorDisplayBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.QUARTZ).sound(net.minecraft.world.level.block.SoundType.STONE).noOcclusion().strength(2.5f)));
  public static final DeferredItem<BlockItem> ITEM=ITEMS.register("celestial_armor_display",()->new BlockItem(BLOCK.get(),new Item.Properties()));
  public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<CelestialArmorDisplayEntity>> ENTITY=ENTITIES.register("celestial_armor_display",()->BlockEntityType.Builder.of(CelestialArmorDisplayEntity::new,BLOCK.get()).build(null));
  public static final DeferredHolder<MenuType<?>,MenuType<CelestialArmorDisplayMenu>> MENU=MENUS.register("celestial_armor_display",()->IMenuTypeExtension.create((id,inv,buf)->new CelestialArmorDisplayMenu(id,inv,buf.readBlockPos())));

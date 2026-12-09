@@ -137,6 +137,7 @@ public final class CelestialVitalsHud {
         if (maxShield > 0)
             bar(g, leftX, shieldY, width, 5, ratio(shield, maxShield), 0xFF3DDCF1, false);
         bar(g, leftX, healthY, width, 5, ratio(player.getHealth(), player.getMaxHealth()), 0xFFEC303C, false);
+        g.pose().pushPose();g.pose().translate(leftX+width/2.0,healthY+.1,0);g.pose().scale(.55F,.55F,1F);g.drawCenteredString(mc.font, String.format(java.util.Locale.ROOT,"%.1f / %.1f",player.getHealth(),player.getMaxHealth()),0,0,0xFFFFFFFF);g.pose().popPose();
         if (player.getArmorValue() > 0)
             bar(g, rightX, armorY, width, 5, ratio(player.getArmorValue(), 20), 0xFFB5B9C1, true);
         bar(g, rightX, saturationY, width, 5,
@@ -144,7 +145,8 @@ public final class CelestialVitalsHud {
         bar(g, rightX, hungerY, width, 5,
                 ratio(player.getFoodData().getFoodLevel(), 20), 0xFFF07617, true);
 
-        drawExperienceDial(g, mc, cx, hotbarTop - 13, player.experienceProgress, player.experienceLevel);
+        drawExperienceDial(g, mc, cx, hotbarTop - 13, player.experienceProgress, player.experienceLevel,event.getPartialTick().getGameTimeDeltaPartialTick(false));
+        if(thermal!=0){int c=thermal==3?0xFFE73A39:thermal==2?0xFFFFD52F:0xFFFF8E26;String[] flame={"00100","00110","01110","11011","11111","01110"};for(int yy=0;yy<flame.length;yy++)for(int xx=0;xx<5;xx++)if(flame[yy].charAt(xx)=='1')g.fill(cx-17+xx,hotbarTop-7+yy,cx-16+xx,hotbarTop-6+yy,c);}
         // Absorption remains a set of actual heart symbols above the OowoO bar, never more health rows.
         float absorption = player.getAbsorptionAmount();
         if (absorption > 0) {
@@ -199,18 +201,27 @@ public final class CelestialVitalsHud {
         return maximum <= 0f ? 0f : Math.max(0f, Math.min(1f, value / maximum));
     }
 
+    public static int thermal=0;
+    private static com.devaxo.templeoftheaxolotl.underworld.CharonTrackingPayload charon;
+    private static double trackFromX,trackFromZ; private static long trackStart;
+    private static double trackFraction(){return Math.max(0,Math.min(1,(System.nanoTime()-trackStart)/250_000_000.0));}
+    public static void charon(com.devaxo.templeoftheaxolotl.underworld.CharonTrackingPayload v){
+        double f=trackFraction(); boolean reset=charon==null||!charon.valid()||!v.valid()||v.dock()!=charon.dock()||v.dock()||Math.hypot(v.x()-charon.x(),v.z()-charon.z())>32;
+        trackFromX=reset?v.x():trackFromX+(charon.x()-trackFromX)*f;trackFromZ=reset?v.z():trackFromZ+(charon.z()-trackFromZ)*f;trackStart=System.nanoTime();charon=v;
+    }
+    private static boolean tracking(Minecraft mc){return charon!=null&&charon.valid()&&mc.player!=null&&mc.player.level().dimension().location().toString().equals("temple_of_the_axolotl:limbo");}
     private static void drawExperienceDial(GuiGraphics g, Minecraft mc, int cx, int cy,
-                                           float progress, int level) {
+                                           float progress, int level,float partial) {
         // One clockwise revolution per level, with the XP level counter above the dial.
         // Compact central XP counter; no overlap with the adjacent bar lanes.
-        int radius = 12;
+        boolean tracking=tracking(mc);int radius = 12;
         int outer2 = radius * radius;
         int inner2 = (radius - 2) * (radius - 2);
         for (int y = -radius; y <= radius; y++) {
             for (int x = -radius; x <= radius; x++) {
                 int r2 = x * x + y * y;
                 if (r2 > outer2) continue;
-                int color = r2 >= inner2 ? 0xFF277E10 : 0xFF79EE15;
+                int color = tracking?(r2>=inner2?0xFF8C7440:0xFFCFB16C):(r2 >= inner2 ? 0xFF277E10 : 0xFF79EE15);
                 g.fill(cx + x, cy + y, cx + x + 1, cy + y + 1, color);
             }
         }
@@ -220,13 +231,13 @@ public final class CelestialVitalsHud {
             int py = cy - (int)Math.round(Math.cos(angle) * 10);
             g.fill(px, py, px + 1, py + 1, 0xFF2D6E13);
         }
-        double angle = Math.PI * 2.0 * Math.max(0f, Math.min(1f, progress));
+        double angle = Math.PI * 2.0 * Math.max(0f, Math.min(1f, progress));double distance=0;if(tracking){var pos=mc.player.getPosition(partial);double f=trackFraction(),dx=trackFromX+(charon.x()-trackFromX)*f-pos.x,dz=trackFromZ+(charon.z()-trackFromZ)*f-pos.z;distance=Math.hypot(dx,dz);angle=Math.atan2(-dx,dz)-Math.toRadians(net.minecraft.util.Mth.rotLerp(partial,mc.player.yRotO,mc.player.getYRot()));}
         int ex = cx + (int)Math.round(Math.sin(angle) * 9);
         int ey = cy - (int)Math.round(Math.cos(angle) * 9);
         pixelLine(g, cx, cy, ex, ey, 0xFF163914);
         g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xFF163914);
-        String text = Integer.toString(level);
-        g.drawString(mc.font, text, cx - mc.font.width(text)/2, cy - radius - 12, 0xFF81F327, true);
+        String text = tracking?Math.round(distance)+"m":Integer.toString(level);
+        g.drawString(mc.font, text, cx - mc.font.width(text)/2, cy - radius - 12, tracking?0xFFE7CB83:0xFF81F327, true);
     }
 
     private static void pixelLine(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {

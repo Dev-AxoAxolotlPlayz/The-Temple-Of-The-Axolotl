@@ -1,0 +1,17 @@
+{
+  "name": "Built like a brick sushi roll.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:tank_medal",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Built like a brick sushi roll.",
+      "text": "Craft Tank"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "161"
+    }
+  ]
+}

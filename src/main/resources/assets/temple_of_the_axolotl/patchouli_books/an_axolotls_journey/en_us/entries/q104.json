@@ -1,0 +1,17 @@
+{
+  "name": "Death is not the end... but only the beginning",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:yang_singularity",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Death is not the end... but only the beginning",
+      "text": "Make a Yang Singularity"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "104"
+    }
+  ]
+}

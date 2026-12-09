@@ -1,0 +1,17 @@
+{
+  "name": "The Cosmic and the Seas... now to play it somewhere special",
+  "category": "temple_of_the_axolotl:chapter_06",
+  "icon": "temple_of_the_axolotl:disc_cosmic_seas",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Cosmic and the Seas... now to play it somewhere special",
+      "text": "Obtain the disc The Cosmic and the Seas"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "69"
+    }
+  ]
+}

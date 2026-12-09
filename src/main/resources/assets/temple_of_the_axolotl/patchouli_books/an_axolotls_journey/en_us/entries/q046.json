@@ -1,0 +1,17 @@
+{
+  "name": "One With the Seas (implementation note:challenge toast btw)",
+  "category": "temple_of_the_axolotl:chapter_02",
+  "icon": "temple_of_the_axolotl:axolite_chestplate",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "One With the Seas (implementation note:challenge toast btw)",
+      "text": "Get a full set of axolite armor"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "46"
+    }
+  ]
+}

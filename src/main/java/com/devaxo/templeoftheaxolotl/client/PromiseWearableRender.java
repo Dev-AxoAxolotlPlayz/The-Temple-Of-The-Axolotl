@@ -133,6 +133,7 @@ public final class PromiseWearableRender {
  // torso model part, so absolute server contacts still meet their world blocks.
  var base=pose.last().pose().transformPosition(new org.joml.Vector3f(0,1.501f,0));
  Vec3 renderOrigin=new Vec3(base.x,base.y,base.z);
+ beamWorldOffset=inventoryPreview?null:player.getPosition(partial).subtract(renderOrigin);WATER_CACHE.clear();
  pose.pushPose();
  // Crucial: this is the actual animated body ModelPart, not a hand-authored
  // crouch/swim/Elytra rotation. It inherits all upstream renderer transforms.
@@ -148,7 +149,7 @@ public final class PromiseWearableRender {
  strokeTime=swimClock(player,partial);
  float scale=1+.03f*snap.upgrade();
  var spineV=pose.last().pose().transformPosition(new org.joml.Vector3f(0,1.15f,0));Vec3 spine=new Vec3(spineV.x,spineV.y,spineV.z);
- for(var el:bones){var b=el.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("_Root_"))continue;pose.pushPose();float[] pivot=vec(b,"pivot");pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);tip=null;chain=PromiseRig.CHAINS.stream().filter(c->c.root().equals(name)).findFirst().orElse(null);int slot=PromiseRig.CHAINS.indexOf(chain);if(slot<0){pose.popPose();continue;}swimmingStroke=!inventoryPreview&&snap.locomotionArm(slot)&&player.isInWater()&&player.isSwimming();var anim=animations.getAsJsonObject(snap.enabled(slot)?"active_tentacle_idle":"dormant_tentacle_idle").getAsJsonObject("bones");Vec3 contact=!inventoryPreview&&snap.enabled(slot)&&player.getSwimAmount(partial)<0.001f&&!swimmingStroke?snap.target(slot):null;
+ for(var el:bones){var b=el.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("_Root_"))continue;pose.pushPose();float[] pivot=vec(b,"pivot");pose.translate(pivot[0]/16,pivot[1]/16,pivot[2]/16);pose.scale(scale,scale,scale);tip=null;chain=PromiseRig.CHAINS.stream().filter(c->c.root().equals(name)).findFirst().orElse(null);int slot=PromiseRig.CHAINS.indexOf(chain);if(slot<0){pose.popPose();continue;}swimmingStroke=!inventoryPreview&&snap.locomotionArm(slot)&&player.isInWater()&&player.isSwimming();recallBlend=snap.recallBlend(slot,partial);recallDormant=animations.getAsJsonObject("dormant_tentacle_idle").getAsJsonObject("bones");var anim=animations.getAsJsonObject((recallBlend>=0||snap.enabled(slot))?"active_tentacle_idle":"dormant_tentacle_idle").getAsJsonObject("bones");Vec3 contact=!inventoryPreview&&snap.enabled(slot)&&(!snap.locomotionArm(slot)||player.getSwimAmount(partial)<0.001f)&&!swimmingStroke?snap.target(slot):null;
  // The tentacle IK and its glowing contact geometry both work in the current
  // render coordinate frame; do not rotate contacts with the wearer's torso.
  renderTarget=contact==null?null:renderOrigin.add(contact.subtract(player.getPosition(partial)).subtract(bodyOffset));
@@ -157,9 +158,11 @@ public final class PromiseWearableRender {
 drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && !snap.enabled(slot)));pose.popPose(); if(tip!=null && contact!=null){if(beamOnly){beamPoints.add(tip);renderSpinalBeam(buffers,beamPoints);}Vec3 endpoint=renderTarget;int face=snap.face(slot);
  if(snap.locomotionArm(slot)&&face>=0&&face<6){var f=net.minecraft.core.Direction.from3DDataValue(face);Vec3 normal=new Vec3(f.getStepX(),f.getStepY(),f.getStepZ());Vec3 neck=endpoint.add(normal.scale(.18));curve(buffers,tip,neck,tangent,true);cup(buffers,endpoint,normal,player.tickCount+partial);}
  else curve(buffers,tip,endpoint,tangent,snap.locomotionArm(slot)); vc=buffers.getBuffer(PROMISE_FULLBRIGHT);}}
- pose.popPose();}
+ pose.popPose();beamWorldOffset=null;WATER_CACHE.clear();}
+ static float recallBlend=-1; static JsonObject recallDormant;
  static void drawBone(JsonObject b,JsonObject anim,PoseStack pose,VertexConsumer vc,int light,boolean physical){
- String name=b.get("name").getAsString();float[] p=vec(b,"pivot"),r=vec(b,"rotation");if(anim.has(name)){var a=anim.getAsJsonObject(name);if(a.has("rotation")&&a.get("rotation").isJsonObject()){var rr=vec(a.getAsJsonObject("rotation"),"vector");for(int i=0;i<3;i++)r[i]+=rr[i];}}
+ String name=b.get("name").getAsString();float[] p=vec(b,"pivot"),r=vec(b,"rotation");if(anim.has(name)){var a=anim.getAsJsonObject(name);if(a.has("rotation")&&a.get("rotation").isJsonObject()){var rr=vec(a.getAsJsonObject("rotation"),"vector");for(int i=0;i<3;i++)r[i]+=rr[i]*(recallBlend>=0?1-recallBlend:1);}}
+ if(recallBlend>=0&&recallDormant.has(name)){var a=recallDormant.getAsJsonObject(name);if(a.has("rotation")&&a.get("rotation").isJsonObject()){var rr=vec(a.getAsJsonObject("rotation"),"vector");for(int i=0;i<3;i++)r[i]+=rr[i]*recallBlend;}}
  // Root fan uses the reversed Z convention exactly once.
  if(chain!=null && name.equals(chain.root())) r[2]=(float)PromiseRig.clampZ(chain,0,-r[2]);
  // Constrained local aiming, starting at the authored pose. No physics writes.
@@ -208,6 +211,12 @@ drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().pl
  var uv=c.getAsJsonObject("uv");for(int f=0;f<6;f++){if(!uv.has(names[f]))continue;var face=uv.getAsJsonObject(names[f]);float[] t=vec(face,"uv"),sz=vec(face,"uv_size");for(int j=0;j<4;j++){float[] q=v[faces[f][j]],n=normals[f];vc.addVertex(pose.last().pose(),q[0],q[1],q[2]).setColor(255,255,255,255).setUv((t[0]+(j==1||j==2?sz[0]:0))/128,(t[1]+(j<2?sz[1]:0))/128).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(),n[0],n[1],n[2]);}}}
  if(name.contains("_Tip_") && Integer.parseInt(name.substring(name.lastIndexOf('_')+1))%3==0 && b.has("cubes")){var c=b.getAsJsonArray("cubes").get(0).getAsJsonObject();float[] o=vec(c,"origin"),sz=vec(c,"size");var q=pose.last().pose().transformPosition(new org.joml.Vector3f((o[0]+sz[0]/2-p[0])/16,(o[1]+sz[1]/2-p[1])/16,(o[2]+sz[2]-p[2])/16));tip=new Vec3(q.x,q.y,q.z);var d=pose.last().pose().transformDirection(new org.joml.Vector3f(0,0,1));tangent=new Vec3(d.x,d.y,d.z).normalize();}
  for(var child:CHILDREN.getOrDefault(name,List.of())){float[] q=vec(child,"pivot");pose.pushPose();pose.translate((q[0]-p[0])/16,(q[1]-p[1])/16,(q[2]-p[2])/16);drawBone(child,anim,pose,vc,light,physical);pose.popPose();}}
+ private static RenderType depthBeam(){return RenderType.entityTranslucent(id("textures/entity/promise_beam_white.png"));}
+ private static Vec3 beamWorldOffset;
+ private static final java.util.Map<net.minecraft.core.BlockPos,Boolean> WATER_CACHE=new java.util.HashMap<>();
+ private static void beamVertex(VertexConsumer out,Vec3 v,int r,int g,int b,int a){
+   var mc=Minecraft.getInstance();if(beamWorldOffset!=null&&mc.level!=null){var pos=net.minecraft.core.BlockPos.containing(v.add(beamWorldOffset));if(WATER_CACHE.computeIfAbsent(pos,k->mc.level.getFluidState(k).is(net.minecraft.tags.FluidTags.WATER))&&mc.gameRenderer.getMainCamera().getFluidInCamera()!=net.minecraft.world.level.material.FogType.WATER){r=(int)(r*.52);g=(int)(g*.61);b=(int)(b*.74);a=(int)(a*.35);}}
+   out.addVertex((float)v.x,(float)v.y,(float)v.z).setColor(r,g,b,a).setUv(.5f,.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xf000f0).setNormal(0,1,0);}
  private static void renderSpinalBeam(MultiBufferSource buffers,List<Vec3> raw){
    var points=new ArrayList<Vec3>();for(Vec3 p:raw)if(points.isEmpty()||points.getLast().distanceToSqr(p)>1e-7)points.add(p);if(points.size()<2)return;
    var samples=new ArrayList<Vec3>();samples.add(points.getFirst());for(int i=0;i+1<points.size();i++){
@@ -215,11 +224,11 @@ drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().pl
     for(int step=1;step<=3;step++){double t=step/3.0,t2=t*t,t3=t2*t;
      samples.add(p1.scale(2).add(p2.subtract(p0).scale(t)).add(p0.scale(2).subtract(p1.scale(5)).add(p2.scale(4)).subtract(p3).scale(t2)).add(p0.scale(-1).add(p1.scale(3)).subtract(p2.scale(3)).add(p3).scale(t3)).scale(.5));}
    }
-   var out=buffers.getBuffer(RenderType.lightning());Vec3 normal=null;Vec3[][] previous=null;
+   var out=buffers.getBuffer(depthBeam());Vec3 normal=null;Vec3[][] previous=null;
    for(int i=0;i<samples.size();i++){Vec3 center=samples.get(i),dir=samples.get(Math.min(samples.size()-1,i+1)).subtract(samples.get(Math.max(0,i-1))).normalize();if(dir.lengthSqr()<1e-6)dir=new Vec3(0,0,1);
     if(normal!=null)normal=normal.subtract(dir.scale(normal.dot(dir))).normalize();if(normal==null||normal.lengthSqr()<.01)normal=dir.cross(Math.abs(dir.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();Vec3 binormal=dir.cross(normal).normalize();
     Vec3[][] ring=new Vec3[2][6];for(int layer=0;layer<2;layer++)for(int k=0;k<6;k++){double a=k*Math.PI/3,rad=layer==0?.10:.032;ring[layer][k]=center.add(normal.scale(Math.cos(a)*rad)).add(binormal.scale(Math.sin(a)*rad));}
-    if(previous!=null)for(int layer=0;layer<2;layer++)for(int k=0;k<6;k++){int next=(k+1)%6;for(Vec3 v:List.of(previous[layer][k],previous[layer][next],ring[layer][next],ring[layer][k]))out.addVertex((float)v.x,(float)v.y,(float)v.z).setColor(85,230,255,layer==0?30:220);}previous=ring;
+    if(previous!=null)for(int layer=0;layer<2;layer++)for(int k=0;k<6;k++){int next=(k+1)%6;for(Vec3 v:List.of(previous[layer][k],previous[layer][next],ring[layer][next],ring[layer][k]))beamVertex(out,v,85,230,255,layer==0?30:220);}previous=ring;
    }
  }
  static void curve(MultiBufferSource buffers,Vec3 a,Vec3 b,Vec3 tangent,boolean curved){
@@ -253,15 +262,16 @@ drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().pl
        rings[layer][i][k]=q.add(normal.scale(radius*Math.cos(angle))).add(binormal.scale(radius*Math.sin(angle)));
      }
    }
+   boolean aboveWater=Minecraft.getInstance().gameRenderer.getMainCamera().getFluidInCamera()!=net.minecraft.world.level.material.FogType.WATER;
    for(int pass=0;pass<2;pass++){
      int layer=bold?1-pass:pass;
-     var layerOut=bold && layer==1 ? buffers.getBuffer(RenderType.debugQuads()) : buffers.getBuffer(RenderType.lightning());
+     var layerOut=bold ? buffers.getBuffer(layer==1?RenderType.debugQuads():RenderType.lightning()) : buffers.getBuffer(layer==1&&!aboveWater?RenderType.entityCutoutNoCull(id("textures/entity/promise_beam_white.png")):depthBeam());
      int r=bold && layer==0?80:red, g=bold && layer==0?233:green, bl=bold && layer==0?239:blue;
      int alpha=bold?(layer==0?55:255):(layer==0?35:220);
      for(int i=0;i<count;i++)for(int k=0;k<8;k++){
        int n=(k+1)%8;
        for(Vec3 point:List.of(rings[layer][i][k],rings[layer][i][n],rings[layer][i+1][n],rings[layer][i+1][k]))
-         layerOut.addVertex((float)point.x,(float)point.y,(float)point.z).setColor(r,g,bl,alpha);
+         {if(bold)layerOut.addVertex((float)point.x,(float)point.y,(float)point.z).setColor(r,g,bl,alpha);else beamVertex(layerOut,point,r,g,bl,alpha);}
      }
    }
  }
@@ -277,12 +287,12 @@ drawBone(b,anim,pose,vc,light, !beamOnly && !(player==Minecraft.getInstance().pl
      double a=i*2*Math.PI/sides;
      rings[j][i]=center.add(normal.scale(heights[j])).add(u.scale(Math.cos(a)*radii[j])).add(v.scale(Math.sin(a)*radii[j]));
    }
-   var out=buffers.getBuffer(RenderType.lightning());
+   var out=buffers.getBuffer(depthBeam());
    int glow=(int)(190+25*Math.sin(time*.08));
    for(int j=0;j<heights.length-1;j++)for(int i=0;i<sides;i++){
      int next=(i+1)%sides;
      for(Vec3 p:List.of(rings[j][i],rings[j][next],rings[j+1][next],rings[j+1][i]))
-       out.addVertex((float)p.x,(float)p.y,(float)p.z).setColor(85,230,255,j>=3?glow:100);
+       beamVertex(out,p,85,230,255,j>=3?glow:100);
    }
  }
 }

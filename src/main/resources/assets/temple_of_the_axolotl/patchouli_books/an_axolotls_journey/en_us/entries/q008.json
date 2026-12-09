@@ -1,0 +1,17 @@
+{
+  "name": "Wait. Why is all this empty?",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:book_of_commands",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait. Why is all this empty?",
+      "text": "Open the Book of Axoluthu for the first time"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "8"
+    }
+  ]
+}

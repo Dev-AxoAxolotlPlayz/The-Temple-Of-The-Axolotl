@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/oowoo_printer",
+    "top": "temple_of_the_axolotl:block/oowoo_printer_top",
+    "bottom": "temple_of_the_axolotl:block/oowoo_printer_top"
+  }
+}

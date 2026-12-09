@@ -29,5 +29,7 @@ public final class ModEffects {
             EFFECTS.register("the_bends", () -> new TempleMarkerEffect(MobEffectCategory.HARMFUL, 0xE7A1B3));
     public static final DeferredHolder<MobEffect, MobEffect> SHELL_SHOCKED =
             EFFECTS.register("shell_shocked", () -> new ShellShockedEffect());
+    public static final DeferredHolder<MobEffect,MobEffect> SPIRIT_WALKER=EFFECTS.register("spirit_walker",()->new TempleMarkerEffect(MobEffectCategory.BENEFICIAL,0xE1F8FF));
+    public static final DeferredHolder<MobEffect,MobEffect> YOU_ARE_NOT_ALONE=EFFECTS.register("you_are_not_alone",()->new TempleMarkerEffect(MobEffectCategory.NEUTRAL,0x858397));
     private ModEffects() {}
 }

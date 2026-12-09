@@ -1,0 +1,17 @@
+{
+  "name": "We have been reaching out about your life's extended warranty",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "minecraft:dark_oak_door",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "We have been reaching out about your life's extended warranty",
+      "text": "Find a woodland mansion"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "125"
+    }
+  ]
+}

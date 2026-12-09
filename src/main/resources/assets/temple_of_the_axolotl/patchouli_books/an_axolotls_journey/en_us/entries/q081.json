@@ -1,0 +1,17 @@
+{
+  "name": "Watch your flippers. it is hot",
+  "category": "temple_of_the_axolotl:chapter_07",
+  "icon": "temple_of_the_axolotl:scalding_plate",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Watch your flippers. it is hot",
+      "text": "Make a Scalding Plate"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "81"
+    }
+  ]
+}

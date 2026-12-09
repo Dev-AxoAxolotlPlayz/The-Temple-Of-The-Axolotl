@@ -47,6 +47,7 @@ public final class RingOreVeinMining {
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (ACTIVE.get() || event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)
+                || com.devaxo.templeoftheaxolotl.promise.PromiseActions.acting(player)
                 || !(player.level() instanceof ServerLevel level)
                 || !(ModItems.isAxolitePickaxe(player.getMainHandItem())
                     || (player.getMainHandItem().is(ModItems.RING_OF_THE_ONE.get()) && RingMiningMode.isMining(player)))) return;

@@ -17,16 +17,18 @@ public final class GuideControlsComponent implements ICustomComponent {
  public static boolean operator(){var p=Minecraft.getInstance().player;return p!=null&&p.hasPermissions(2);}
  @Override public void onVariablesAvailable(UnaryOperator<IVariable> lookup,HolderLookup.Provider provider){}
  @Override public void build(int x,int y,int page){this.x=x;this.y=y;this.page=page;}
- private static final String[] NAMES={"Physical item drops","Celestial waters","Celestial skies","First-person body"};
+ private static final String[] NAMES={"Physical Drops","Celestial Waters","Celestial Skies","First-Person Model"};
+ private String buttonLabel(int i){return value(i)?"I — On":"O — Off";}
  private boolean value(int i){return switch(i){case 0->state.physical();case 1->CelestialWaterMode.enabled();case 2->CelestialAuroraMode.enabled();default->FirstPersonModelMode.enabled();};}
  private void toggle(int i){var mc=Minecraft.getInstance();if(mc.player==null)return;boolean v=!value(i);
   switch(i){case 0->mc.player.connection.sendCommand("tota accessibility dropPhysicalItems "+v);case 1->CelestialWaterMode.set(v);case 2->CelestialAuroraMode.set(v);case 3->FirstPersonModelMode.set(v);}}
  @Override public void onDisplayed(IComponentRenderContext ctx){
   if(mode.equals("quests")){buttons=new Button[]{Button.builder(Component.literal("Open Progression"),b->{var p=Minecraft.getInstance().player;if(p!=null)p.connection.sendCommand("tota quests");}).bounds(x,y+15,110,22).build()};ctx.addWidget(buttons[0],page);return;}
   if(mode.equals("debug")){buttons=new Button[]{Button.builder(Component.literal("Open DEBUG"),b->{var mc=Minecraft.getInstance();if(operator())mc.setScreen(new GuideDebugScreen(mc.screen));}).bounds(x,y+15,110,22).build()};ctx.addWidget(buttons[0],page);return;}
-  buttons=new Button[4];for(int i=0;i<4;i++){final int index=i;buttons[i]=Button.builder(Component.literal(value(i)?"ON":"OFF"),b->toggle(index)).bounds(x,y+i*34+10,110,19).build();ctx.addWidget(buttons[i],page);}
+  buttons=new Button[5];for(int i=0;i<4;i++){final int index=i;buttons[i]=Button.builder(Component.literal(buttonLabel(i)),b->toggle(index)).bounds(x,y+i*28+10,110,14).build();ctx.addWidget(buttons[i],page);}
+  buttons[4]=Button.builder(Component.literal("Back to categories"),b->PatchouliAPI.get().openBookGUI(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","axolotls_field_guide"))).bounds(x,y+116,110,14).build();ctx.addWidget(buttons[4],page);
   var p=Minecraft.getInstance().player;if(p!=null)p.connection.sendCommand("tota accessibility dropPhysicalItems");
  }
  @Override public void render(GuiGraphics g,IComponentRenderContext ctx,float tick,int mx,int my){var font=Minecraft.getInstance().font;if(mode.equals("quests"))return;if(mode.equals("debug")){if(buttons!=null)buttons[0].active=operator();if(!operator())g.drawString(font,"Operator only",x,y,ctx.getTextColor(),false);return;}
-  for(int i=0;i<NAMES.length;i++){g.drawString(font,NAMES[i],x,y+i*34,ctx.getTextColor(),false);if(buttons!=null)buttons[i].setMessage(Component.literal(value(i)?"ON":"OFF"));}}
+  for(int i=0;i<NAMES.length;i++){g.drawString(font,NAMES[i],x,y+i*28,ctx.getTextColor(),false);if(buttons!=null)buttons[i].setMessage(Component.literal(buttonLabel(i)));}}
 }

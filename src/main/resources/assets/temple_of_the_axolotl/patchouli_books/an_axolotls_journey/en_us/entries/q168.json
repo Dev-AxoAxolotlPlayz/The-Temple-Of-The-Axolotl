@@ -1,0 +1,17 @@
+{
+  "name": "Why pick.. i want both. hmph. >:3",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:fused_demi_medal",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Why pick.. i want both. hmph. >:3",
+      "text": "Craft all Six Demi-Fusion Pairs"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "168"
+    }
+  ]
+}

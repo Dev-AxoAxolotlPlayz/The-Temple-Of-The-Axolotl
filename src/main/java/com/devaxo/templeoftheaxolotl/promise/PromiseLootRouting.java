@@ -30,12 +30,14 @@ public final class PromiseLootRouting {
   }
   if(stack.getCount()<original.getCount()&&!drop.getPersistentData().getBoolean("tota_noodle_fetch"))com.devaxo.templeoftheaxolotl.entity.NoodleProgression.discover(p,original);
   if(stack.isEmpty())return true;
-  if(com.devaxo.templeoftheaxolotl.loot.WorldLoot.eligible(p,stack)&&!drop.getPersistentData().hasUUID("tota_trap_loot_owner")){com.devaxo.templeoftheaxolotl.loot.WorldLoot.enqueuePhysical(p,stack,p.position());return true;}
+  if(com.devaxo.templeoftheaxolotl.loot.WorldLoot.eligible(p,stack)&&!drop.getPersistentData().hasUUID("tota_trap_loot_owner")){return com.devaxo.templeoftheaxolotl.loot.WorldLoot.capture(p,drop);}
   drop.setItem(stack);drop.setPos(p.getX(),p.getY()+.15,p.getZ());drop.setDeltaMovement(0,0,0);return false;
  }
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void block(BlockDropsEvent e){
   if(e.getBreaker() instanceof ServerPlayer p)e.getDrops().removeIf(d->PromiseActions.acting(p)?route(p,d):com.devaxo.templeoftheaxolotl.loot.WorldLoot.capture(p,d));
  }
+ @SubscribeEvent(priority=EventPriority.LOWEST) public static void mark(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e){if(!e.isCanceled()&&e.getSource().getEntity() instanceof ServerPlayer p&&PromiseActions.acting(p))e.getEntity().getPersistentData().putUUID("tota_promise_xp",p.getUUID());}
+ @SubscribeEvent(priority=EventPriority.LOWEST) public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent e){if(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel l&&e.getEntity().getPersistentData().hasUUID("tota_promise_xp")){var p=l.getServer().getPlayerList().getPlayer(e.getEntity().getPersistentData().getUUID("tota_promise_xp"));if(p!=null&&e.getDroppedExperience()>0){int xp=e.getDroppedExperience();e.setDroppedExperience(0);if(PromiseActions.acting(p))PromiseActions.queueExperience(p,xp);else{var orb=new net.minecraft.world.entity.ExperienceOrb(p.serverLevel(),p.getX(),p.getY(),p.getZ(),xp);int left=((com.devaxo.templeoftheaxolotl.mixin.PromiseExperienceRepairInvoker)orb).tota$repairPlayerItems(p,xp);if(left>0)p.giveExperiencePoints(left);}}}}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void mob(LivingDropsEvent e){
   if(e.getSource().getEntity() instanceof ServerPlayer p)e.getDrops().removeIf(d->PromiseActions.acting(p)?route(p,d):com.devaxo.templeoftheaxolotl.loot.WorldLoot.capture(p,d));
  }

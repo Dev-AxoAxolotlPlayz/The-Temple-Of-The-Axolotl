@@ -29,14 +29,16 @@ public class RingOfTheOneItem extends SwordItem implements software.bernie.gecko
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animationCache =
             software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
 
+    private static boolean isFlightVisual(ItemStack stack) { return stack != null && stack.getOrDefault(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getBoolean("tota_ring_flight_visual"); }
+
     @Override
     public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "ring_blades", 0,
-                state -> state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Outer_Ring_Stars"))));
+                state -> isFlightVisual(state.getData(software.bernie.geckolib.constant.DataTickets.ITEMSTACK)) ? state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Outer_Ring_Stars")) : software.bernie.geckolib.animation.PlayState.STOP));
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "ring_orbs", 0,
-                state -> state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Orbs"))));
+                state -> isFlightVisual(state.getData(software.bernie.geckolib.constant.DataTickets.ITEMSTACK)) ? state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Orbs")) : software.bernie.geckolib.animation.PlayState.STOP));
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "ring_star", 0,
-                state -> state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Central_Star"))));
+                state -> isFlightVisual(state.getData(software.bernie.geckolib.constant.DataTickets.ITEMSTACK)) ? state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("Central_Star")) : software.bernie.geckolib.animation.PlayState.STOP));
     }
 
     @Override
@@ -66,7 +68,7 @@ public class RingOfTheOneItem extends SwordItem implements software.bernie.gecko
     // =========================================
 
     public RingOfTheOneItem(Properties properties) {
-        super(Tiers.NETHERITE, properties);
+        super(Tiers.NETHERITE, properties.component(DataComponents.TOOL, net.minecraft.world.item.Items.NETHERITE_PICKAXE.getDefaultInstance().get(DataComponents.TOOL)));
     }
 
     @Override
@@ -82,6 +84,7 @@ public class RingOfTheOneItem extends SwordItem implements software.bernie.gecko
             return net.minecraft.world.InteractionResult.FAIL;
         }
         if (!level.isClientSide()) {
+            if(player instanceof net.minecraft.server.level.ServerPlayer sp) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,109);
             level.setBlock(pos, com.devaxo.templeoftheaxolotl.registry.ModBlocks.STAR_BLASTED_BEDROCK.get().defaultBlockState(), 3);
         }
         return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide());
@@ -142,22 +145,33 @@ public class RingOfTheOneItem extends SwordItem implements software.bernie.gecko
             ItemStack stack,
             Holder<Enchantment> enchantment
     ) {
-        return isCelestialEnchantment(enchantment);
+        if (isCelestialEnchantment(enchantment)) return true;
+        String path=enchantment.unwrapKey().map(k->k.location().toString()).orElse("");
+        if(path.equals("minecraft:loyalty")||path.equals("minecraft:riptide")) return false;
+        if(path.startsWith(MOD_ID+":")) return java.util.Set.of("treecapitator","auto_target","siphon","eternal_void","alchemical").contains(path.substring(MOD_ID.length()+1));
+        return new ItemStack(net.minecraft.world.item.Items.NETHERITE_PICKAXE).supportsEnchantment(enchantment)
+            || new ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD).supportsEnchantment(enchantment)
+            || new ItemStack(net.minecraft.world.item.Items.NETHERITE_AXE).supportsEnchantment(enchantment)
+            || new ItemStack(net.minecraft.world.item.Items.NETHERITE_SHOVEL).supportsEnchantment(enchantment)
+            || new ItemStack(net.minecraft.world.item.Items.TRIDENT).supportsEnchantment(enchantment);
     }
+
+    @Override public int getEnchantmentValue(ItemStack stack) { return 15; }
+    @Override public boolean isEnchantable(ItemStack stack) { return stack.getCount() == 1; }
 
     @Override
     public boolean isPrimaryItemFor(
             ItemStack stack,
             Holder<Enchantment> enchantment
     ) {
-        return false;
+        return supportsEnchantment(stack,enchantment) && !isCelestialEnchantment(enchantment);
     }
 
     // =========================================
     // SUPERNOVA I - ENCHANTMENT DETECTION
     // =========================================
 
-    private static boolean hasSupernova(
+    public static boolean hasSupernova(
             ItemStack stack
     ) {
         for (var entry : stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).entrySet()) {

@@ -50,14 +50,11 @@ public final class DungeonRewardDevCommands {
             }
             long remaining = Math.max(0, session.deadline() - now);
             if (remaining > EXTRACTION_TICKS) {
-                player.displayClientMessage(Component.literal("Collect the Boss Shulker! Extraction starts in " + ((remaining - EXTRACTION_TICKS + 19) / 20) + "s"), true);
+                player.displayClientMessage(Component.literal("Boss rewards secured! Extraction starts in " + ((remaining - EXTRACTION_TICKS + 19) / 20) + "s"), true);
             } else {
                 player.displayClientMessage(Component.literal("Sanctum extraction: " + ((remaining + 19) / 20) + "s"), true);
             }
-            if (remaining == 0 && TempleTravel.exit(player)) {
-                DungeonRewardInventory.succeed(player);
-                SESSIONS.remove(id);
-            }
+            if (remaining == 0) successfulExtraction(player,true);
         }
     }
 
@@ -67,6 +64,7 @@ public final class DungeonRewardDevCommands {
         // The existing system is per-player. Only reward participants near the defeated boss.
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator() || !player.isAlive() || player.distanceToSqr(boss) > 96.0 * 96.0) continue;
+            if(boss instanceof com.devaxo.templeoftheaxolotl.entity.BossWrathEntity&&com.devaxo.templeoftheaxolotl.event.BendsEvents.hasBends(player))com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,149);
             bossKill(player, boss.blockPosition());
         }
     }
@@ -85,37 +83,15 @@ public final class DungeonRewardDevCommands {
             player.sendSystemMessage(Component.literal("Boss reward already generated for this extraction."));
             return 0;
         }
-        BlockPos found = null;
-        BlockPos origin = rewardOrigin;
-        for (int radius = 0; radius <= 6 && found == null; radius++) {
-            for (int dx = -radius; dx <= radius && found == null; dx++) {
-                for (int dz = -radius; dz <= radius && found == null; dz++) {
-                    for (int dy = -2; dy <= 2; dy++) {
-                        BlockPos pos = origin.offset(dx, dy, dz);
-                        BlockPos below = pos.below();
-                        if (!level.getBlockState(below).isCollisionShapeFullBlock(level, below)) continue;
-                        if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) continue;
-                        found = pos;
-                        break;
-                    }
-                }
-            }
-        }
-        if (found == null) {
-            player.sendSystemMessage(Component.literal("No safe full-block floor found for the boss reward."));
-            return 0;
-        }
-        if (!level.setBlock(found, Blocks.PURPLE_SHULKER_BOX.defaultBlockState(), 3)) return 0;
-        if (!(level.getBlockEntity(found) instanceof RandomizableContainerBlockEntity box)) {
-            level.removeBlock(found, false);
-            return 0;
-        }
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE,
                 ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID, "chests/sanctum_boss_reward_phase62"));
-        box.setLootTable(key, level.random.nextLong());
-        box.setChanged();
-        SESSIONS.put(player.getUUID(), new BossSession(player.getUUID(), player.getServer().overworld().getGameTime() + GRACE_TICKS + EXTRACTION_TICKS, found));
-        player.sendSystemMessage(Component.literal("Boss defeated. Reward Shulker placed at " + found.toShortString() + "."));
+        var params=new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,net.minecraft.world.phys.Vec3.atCenterOf(rewardOrigin))
+            .withLuck(player.getLuck()).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        var generated=level.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params);
+        DungeonRewardInventory.addBossRewards(player,generated);
+        SESSIONS.put(player.getUUID(), new BossSession(player.getUUID(), player.getServer().overworld().getGameTime() + GRACE_TICKS + EXTRACTION_TICKS, rewardOrigin));
+        player.sendSystemMessage(Component.literal("Boss defeated. Rewards deposited in your locked Temple Lootbag."));
         player.sendSystemMessage(Component.literal("You have 10 seconds before the 30-second extraction countdown begins!"));
         player.sendSystemMessage(Component.literal("[Extract Now]").withStyle(style -> style
                 .withColor(net.minecraft.ChatFormatting.GREEN)
@@ -127,12 +103,19 @@ public final class DungeonRewardDevCommands {
     private static int extractNow(ServerPlayer player) {
         BossSession session = SESSIONS.get(player.getUUID());
         if (session == null || player.serverLevel().dimension() != TempleDimensionManager.TEMPLE_DIMENSION) return 0;
-        if (!TempleTravel.exit(player)) return 0;
-        DungeonRewardInventory.succeed(player);
-        SESSIONS.remove(player.getUUID());
-        return 1;
+        return successfulExtraction(player,true)?1:0;
     }
 
+    public static final String EARLY_EXIT="tota_early_extract_cache";
+    public static boolean successfulExtraction(ServerPlayer p,boolean boss){
+        if(!p.serverLevel().dimension().equals(TempleDimensionManager.TEMPLE_DIMENSION)||!TempleTravel.exit(p))return false;
+        DungeonRewardInventory.succeed(p);if(boss)com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,67);SESSIONS.remove(p.getUUID());p.getPersistentData().remove(EARLY_EXIT);return true;
+    }
+    public static void offerEarly(ServerPlayer p,BlockPos pos){
+        if(!p.serverLevel().dimension().equals(TempleDimensionManager.TEMPLE_DIMENSION))return;
+        p.getPersistentData().putLong(EARLY_EXIT,pos.asLong());
+        p.sendSystemMessage(Component.literal("Right-click a glowing wall-axolotl eye to extract, or proceed to the next layer."));
+    }
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
         com.devaxo.templeoftheaxolotl.guide.DevCommands.register(event,Commands.literal("temple")

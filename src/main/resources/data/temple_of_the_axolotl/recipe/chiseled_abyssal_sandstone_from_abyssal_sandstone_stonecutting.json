@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:abyssal_sandstone",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:abyssal_sandstone"
+  },
   "result": {
     "id": "temple_of_the_axolotl:chiseled_abyssal_sandstone",
     "count": 1

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "temple_of_the_axolotl:block/anguished_grass_side",
+    "top": "temple_of_the_axolotl:block/anguished_grass",
+    "bottom": "temple_of_the_axolotl:block/anguished_soil"
+  }
+}

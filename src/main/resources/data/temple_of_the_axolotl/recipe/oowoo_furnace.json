@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "FCF",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "item": "temple_of_the_axolotl:reinforced_iron_plating"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "temple_of_the_axolotl:machining_block"
+    },
+    "G": {
+      "item": "temple_of_the_axolotl:aquarium_cable"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:oowoo_furnace",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "temple_of_the_axolotl:elysian_glass"
+    }
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:elysian_glass_pane",
+    "count": 16
+  }
+}

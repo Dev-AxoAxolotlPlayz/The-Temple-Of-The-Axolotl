@@ -1,0 +1,17 @@
+{
+  "name": "why the music change?",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:chest",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "why the music change?",
+      "text": "make it to the boss layer (trigger is opening the celestial caches on the loot-to-sanctum module.)"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "66"
+    }
+  ]
+}

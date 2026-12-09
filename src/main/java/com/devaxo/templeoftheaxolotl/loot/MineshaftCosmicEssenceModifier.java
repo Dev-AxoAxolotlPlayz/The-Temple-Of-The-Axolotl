@@ -18,7 +18,7 @@ public final class MineshaftCosmicEssenceModifier extends LootModifier {
     public MineshaftCosmicEssenceModifier(LootItemCondition[] conditions) { super(conditions); }
     @Override public MapCodec<? extends IGlobalLootModifier> codec() { return CODEC; }
     @Override protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-        if (context.getRandom().nextFloat() < 0.035f) loot.add(new ItemStack(ModItems.COSMIC_ESSENCE.get()));
+        if (context.getRandom().nextFloat() < 0.01f) loot.add(new ItemStack(ModItems.COSMIC_ESSENCE.get()));
         return loot;
     }
 }

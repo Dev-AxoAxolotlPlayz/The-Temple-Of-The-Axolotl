@@ -1,0 +1,17 @@
+{
+  "name": "No more hopper spaghetti",
+  "category": "temple_of_the_axolotl:chapter_00",
+  "icon": "temple_of_the_axolotl:kelpdrive_chest",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "No more hopper spaghetti",
+      "text": "Craft and Place a KelpDrive Chest on a workstation"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "57"
+    }
+  ]
+}

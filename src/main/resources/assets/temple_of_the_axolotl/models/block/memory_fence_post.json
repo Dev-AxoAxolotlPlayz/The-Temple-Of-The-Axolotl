@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "temple_of_the_axolotl:block/memory_planks"
+  }
+}

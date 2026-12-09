@@ -1,0 +1,17 @@
+{
+  "name": "Wait. this might be possible",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "minecraft:bedrock",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wait. this might be possible",
+      "text": "Right click bedrock with a Supernova"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "109"
+    }
+  ]
+}

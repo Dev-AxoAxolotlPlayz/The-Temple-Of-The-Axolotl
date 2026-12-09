@@ -2,9 +2,13 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:wraths_pounce",
-    "temple_of_the_axolotl:celestial_grace",
-    "temple_of_the_axolotl:above_alls_grace",
     "temple_of_the_axolotl:treecapitator",
-    "temple_of_the_axolotl:siphon"
+    "temple_of_the_axolotl:siphon",
+    "temple_of_the_axolotl:gluttonous",
+    "temple_of_the_axolotl:blessing_of_the_seas",
+    "temple_of_the_axolotl:alchemical",
+    "temple_of_the_axolotl:tsunami",
+    "temple_of_the_axolotl:gillfrost",
+    "temple_of_the_axolotl:pressurized"
   ]
 }

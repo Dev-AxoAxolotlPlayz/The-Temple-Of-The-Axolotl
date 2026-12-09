@@ -1,0 +1,127 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "north": "temple_of_the_axolotl:block/soulwood_log",
+    "south": "temple_of_the_axolotl:block/soulwood_log",
+    "east": "temple_of_the_axolotl:block/soulwood_log",
+    "west": "temple_of_the_axolotl:block/soulwood_log",
+    "up": "temple_of_the_axolotl:block/soulwood_log",
+    "down": "temple_of_the_axolotl:block/soulwood_log",
+    "particle": "temple_of_the_axolotl:block/soulwood_log",
+    "glow_north": "temple_of_the_axolotl:block/soulwood_log_glow",
+    "glow_south": "temple_of_the_axolotl:block/soulwood_log_glow",
+    "glow_east": "temple_of_the_axolotl:block/soulwood_log_glow",
+    "glow_west": "temple_of_the_axolotl:block/soulwood_log_glow",
+    "glow_up": "temple_of_the_axolotl:block/soulwood_log_glow",
+    "glow_down": "temple_of_the_axolotl:block/soulwood_log_glow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.01,
+        -0.01,
+        -0.01
+      ],
+      "to": [
+        16.01,
+        16.01,
+        16.01
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#glow_north",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#glow_south",
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#glow_east",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#glow_west",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#glow_up",
+          "cullface": "up",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#glow_down",
+          "cullface": "down",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "All that rage in such a little sausage.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:berserker_medal",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "All that rage in such a little sausage.",
+      "text": "Craft Berserker"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "160"
+    }
+  ]
+}

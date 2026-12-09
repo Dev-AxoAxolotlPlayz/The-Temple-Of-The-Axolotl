@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "temple_of_the_axolotl:block/elysian_iron_bars"
+  }
+}

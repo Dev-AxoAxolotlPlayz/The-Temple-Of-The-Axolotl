@@ -157,7 +157,7 @@ public final class TempleTravel {
                 }
                 // Refuse entry if a previous run still owns staged rewards.
                 UUID templeId = AxoMazeCommands.activeTempleId(dungeon);
-                if (templeId == null || com.devaxo.templeoftheaxolotl.loot.DungeonRewardInventory.occupied(player) != 0) {
+                if (templeId == null || com.devaxo.templeoftheaxolotl.loot.DungeonRewardInventory.expeditionOccupied(player) != 0) {
                     player.displayClientMessage(Component.literal(
                             "Temple entry blocked: no active temple or unclaimed staged rewards remain."), true);
                     player.getPersistentData().remove(ANCHOR);
@@ -171,6 +171,7 @@ public final class TempleTravel {
                         player.getPersistentData().putInt(ORIGINAL_MODE, player.gameMode.getGameModeForPlayer().getId());
                     player.setGameMode(GameType.ADVENTURE);
                     visitedThisSession = true;
+                    com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,62);
                     com.devaxo.templeoftheaxolotl.loot.DungeonRewardInventory.bind(
                             player, templeId, AxoMazeCommands.activeTempleSeed(dungeon));
                     // A queued entry only counts once the player actually arrives.
@@ -232,6 +233,7 @@ public final class TempleTravel {
             // The server tick schedules a delayed deep clean after the final exit.
             // Do not invoke snapshot-based undo here.
             player.getPersistentData().remove(ANCHOR);
+            player.getPersistentData().remove(com.devaxo.templeoftheaxolotl.loot.DungeonRewardDevCommands.EARLY_EXIT);
             player.removeTag(TempleDimensionManager.IN_TEMPLE_TAG);
             player.removeTag(TempleDimensionManager.RETURN_PENDING_TAG);
         }

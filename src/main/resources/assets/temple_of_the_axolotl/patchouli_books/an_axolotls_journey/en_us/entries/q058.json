@@ -1,0 +1,17 @@
+{
+  "name": "Powered through the stars",
+  "category": "temple_of_the_axolotl:chapter_04",
+  "icon": "temple_of_the_axolotl:celestial_enchanter",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Powered through the stars",
+      "text": "Craft/obtain a celestial enchanter"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "58"
+    }
+  ]
+}

@@ -15,6 +15,10 @@ import java.util.*;
 public class CrackedTrapStoneItem extends Item {
  private final int tier;
  public CrackedTrapStoneItem(int tier, Properties props) { super(props); this.tier=tier; }
+ @Override public void onCraftedBy(ItemStack stack,Level level,Player player){
+  super.onCraftedBy(stack,level,player);
+  if(player instanceof ServerPlayer p && player.containerMenu instanceof net.minecraft.world.inventory.StonecutterMenu)com.devaxo.templeoftheaxolotl.quest.QuestProgress.flag(p,40);
+ }
  @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
   ItemStack held=player.getItemInHand(hand);
   if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer sp)) return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
@@ -38,7 +42,7 @@ public class CrackedTrapStoneItem extends Item {
    }
   }
   if(!sp.getAbilities().instabuild) held.shrink(rolls);
-  com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,40); if(tier>=2) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,42);
+  if(com.devaxo.templeoftheaxolotl.quest.QuestProgress.hasFlag(sp,40))com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,40); if(tier>=2) com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(sp,42);
   sp.sendSystemMessage(Component.literal("Redeemed " + rolls + " Tier " + tier + " cracked trap stone(s)."));
   return InteractionResultHolder.success(held);
  }

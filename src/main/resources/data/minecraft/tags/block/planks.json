@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "temple_of_the_axolotl:star_speckled_blossom_planks",
-    "temple_of_the_axolotl:lunawood_planks"
+    "temple_of_the_axolotl:lunawood_planks",
+    "temple_of_the_axolotl:hollowbark_hallow_planks",
+    "temple_of_the_axolotl:memory_planks",
+    "temple_of_the_axolotl:weeping_willow_planks",
+    "temple_of_the_axolotl:scorched_planks",
+    "temple_of_the_axolotl:soulwood_planks"
   ]
 }

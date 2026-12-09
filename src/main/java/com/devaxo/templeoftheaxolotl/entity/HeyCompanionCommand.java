@@ -17,7 +17,7 @@ import java.util.*;
 @EventBusSubscriber(modid = TempleOfTheAxolotl.MODID)
 public final class HeyCompanionCommand {
     private HeyCompanionCommand() {}
-    private static final List<String> NOODLE_ACTIONS = List.of("follow", "sit", "stop", "protect", "fetch", "come");
+    private static final List<String> NOODLE_ACTIONS = List.of("follow", "sit", "stop", "protect", "fetch", "come", "garden", "drill");
     private static final List<String> AXO_ACTIONS = List.of("journal", "build", "share", "come");
 
     private static List<AbyssalAxolotlEntity> noodles(ServerPlayer p) {
@@ -124,7 +124,7 @@ public final class HeyCompanionCommand {
             String name=StringArgumentType.getString(ctx,"companion_name");
             var noodle=noodles(p).stream().filter(a->a.permanentName().equalsIgnoreCase(name)).findFirst().orElse(null);
             if(noodle==null)return builder.buildFuture();
-            return SharedSuggestionProvider.suggest(BabyNoodleChat.rawSuggestions().stream().filter(id->{var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));return NoodleProgression.known(p,item)&&noodle.noodleLevel()>=NoodleProgression.minLevel(item);}).toList(),builder);
+            return SharedSuggestionProvider.suggest(BabyNoodleChat.rawSuggestions().stream().filter(id->{var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));return NoodleProgression.known(p,item)&&noodle.noodleLevel()>=NoodleProgression.minLevel(item)&&!NoodleFetchRules.forbidden(item)&&(NoodleFetchRules.natural(item)||noodle.hasInnate("gill_knowledge")&&NoodleFetchRules.plan(p,noodle,java.util.Map.of(item,1))!=null);}).toList(),builder);
         }
         return builder.buildFuture();
     };
@@ -159,6 +159,8 @@ public final class HeyCompanionCommand {
         for (var a : noodles(p)) {
             if (!a.permanentName().equalsIgnoreCase(name)) continue;
             if (!NOODLE_ACTIONS.contains(action)) break;
+            if(action.equals("drill"))return a.startDrill(p)?1:0;
+            if(action.equals("garden"))return a.startGarden(p)?1:0;
             String phrase = switch (action) {
                 case "follow" -> "follow me";
                 case "sit" -> "sit";
@@ -167,8 +169,8 @@ public final class HeyCompanionCommand {
                 case "fetch" -> "fetch " + args.trim();
                 default -> "";
             };
-            if (action.equals("fetch") && !args.matches("(?:minecraft:)?[a-z0-9_]+ [0-9]{1,4}")) {
-                source.sendFailure(Component.literal("Usage: /hey <name> fetch <raw_vanilla_item> <amount>")); return 0;
+            if (action.equals("fetch") && !args.matches("(?:[a-z0-9_.-]+:)?[a-z0-9_/.-]+ [0-9]{1,4}")) {
+                source.sendFailure(Component.literal("Usage: /hey <name> fetch <item_id> <amount>")); return 0;
             }
             BabyNoodleChat.handleText(p, "hey " + a.permanentName() + " " + phrase, a.getUUID());
             return 1;

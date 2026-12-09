@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "temple_of_the_axolotl:pearl",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:pearl"
+  },
   "result": {
     "id": "temple_of_the_axolotl:chiseled_pearl",
     "count": 1

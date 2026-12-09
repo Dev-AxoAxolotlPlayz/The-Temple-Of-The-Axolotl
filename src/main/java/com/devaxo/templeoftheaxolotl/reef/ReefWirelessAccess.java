@@ -16,7 +16,7 @@ import java.util.ArrayList;
 public final class ReefWirelessAccess {
     private ReefWirelessAccess() {}
     public static OowooConduitBlockEntity verified(ServerPlayer player, UUID frequency) {
-        if (player == null || frequency == null || !TempleHudModules.getSlot(player,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get())) return null;
+        if (player == null || com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(player) || frequency == null || !TempleHudModules.getSlot(player,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get())) return null;
         var registry = ReefFrequencyRegistry.get(player.serverLevel());
         if (!registry.canAccess(frequency, player.getUUID())) return null;
         var anchor = registry.anchor(frequency);

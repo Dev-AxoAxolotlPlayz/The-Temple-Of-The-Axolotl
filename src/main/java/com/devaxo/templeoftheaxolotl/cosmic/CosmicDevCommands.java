@@ -28,12 +28,14 @@ public final class CosmicDevCommands {
                     var player=source.getPlayerOrException();
                     ServerLevel realm=source.getServer().getLevel(CosmicRealmEvents.REALM);
                     if(realm==null){source.sendFailure(Component.literal("Realm of the Cosmic is not registered."));return 0;}
+                    if(com.devaxo.templeoftheaxolotl.guide.DeveloperDimensionReset.cosmicPending(source.getServer())){source.sendFailure(Component.literal("Cosmic reset pending; restart the world."));return 0;}
                     CosmicRealmEvents.makeSafeArrival(realm);
                     player.teleportTo(realm,0.5,36.0,0.5,Set.of(),player.getYRot(),player.getXRot());
                     source.sendSuccess(() -> Component.literal("Arrived in the Realm of the Cosmic."),false);
                     return 1;
                 }))
             .then(Commands.literal("reset")
+                .executes(ctx -> CosmicDimensionReset.request(ctx.getSource()))
                 .then(Commands.literal("confirm")
                     .executes(ctx -> CosmicDimensionReset.request(ctx.getSource()))))
             .then(Commands.literal("palace")
@@ -42,6 +44,7 @@ public final class CosmicDevCommands {
                     var player=source.getPlayerOrException();
                     ServerLevel realm=source.getServer().getLevel(CosmicRealmEvents.REALM);
                     if(realm==null){source.sendFailure(Component.literal("Realm of the Cosmic is not registered."));return 0;}
+                    if(com.devaxo.templeoftheaxolotl.guide.DeveloperDimensionReset.cosmicPending(source.getServer())){source.sendFailure(Component.literal("Cosmic reset pending; restart the world."));return 0;}
                     BlockPos p=CosmicRealmEvents.palaceCenter(realm);
                     // Avoid potentially embedded floors/ceilings; intended for Creative test mode.
                     player.teleportTo(realm,p.getX()+.5,p.getY()+50,p.getZ()+.5,Set.of(),player.getYRot(),player.getXRot());

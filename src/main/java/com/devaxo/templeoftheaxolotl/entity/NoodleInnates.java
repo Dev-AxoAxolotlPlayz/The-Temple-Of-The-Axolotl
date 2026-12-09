@@ -18,7 +18,7 @@ import java.util.*;
 public final class NoodleInnates {
     private NoodleInnates() {}
     private static final String MEDAL = "NoodleInnateMedal";
-    private static final String[] NAMES = {"creeper_sense","blink","impervious","devilish","angelic","berserker","tank","prospector","ghost","homing"};
+    private static final String[] NAMES = {"creeper_sense","blink","impervious","devilish","angelic","berserker","tank","prospector","ghost","homing","gill_knowledge","green_flippers","driller"};
     private static final Set<String> TYPES = Set.of(NAMES);
     private static final Set<String> FUSIONS = Set.of("blink:impervious","devilish:impervious","angelic:impervious","angelic:devilish","berserker:impervious","impervious:tank");
     private static final Set<String> GHOST_EXCLUDES = Set.of("creeper_sense","berserker","tank");
@@ -101,6 +101,9 @@ public final class NoodleInnates {
         if (template == Items.BLAZE_ROD && addition == Items.IRON_SWORD) return "berserker";
         if (template == Items.IRON_BLOCK && addition == Items.DIAMOND_CHESTPLATE) return "tank";
         if (template == Items.DIAMOND && addition == Items.IRON_PICKAXE) return "prospector";
+        if (template == Items.DIAMOND_PICKAXE && addition == Items.REDSTONE_BLOCK) return "driller";
+        if (template == Items.POISONOUS_POTATO && addition == Items.COMPOSTER) return "green_flippers";
+        if (template == Items.WRITABLE_BOOK && addition == Items.NETHER_STAR) return "gill_knowledge";
         if (template == Items.GHAST_TEAR && addition == Items.SOUL_LANTERN) return "ghost";
         return "";
     }

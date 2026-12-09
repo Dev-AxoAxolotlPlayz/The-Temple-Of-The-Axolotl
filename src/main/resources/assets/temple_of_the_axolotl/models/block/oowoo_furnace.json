@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "temple_of_the_axolotl:block/annealing_kiln_top",
+    "side": "temple_of_the_axolotl:block/annealing_kiln_side",
+    "front": "temple_of_the_axolotl:block/oowoo_furnace_front"
+  }
+}

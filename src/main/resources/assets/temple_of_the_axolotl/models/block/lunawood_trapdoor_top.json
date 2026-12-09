@@ -2,5 +2,6 @@
   "parent": "minecraft:block/template_orientable_trapdoor_top",
   "textures": {
     "texture": "temple_of_the_axolotl:block/lunawood_trapdoor"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

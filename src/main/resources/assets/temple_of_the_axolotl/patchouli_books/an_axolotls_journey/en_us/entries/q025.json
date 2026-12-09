@@ -1,0 +1,17 @@
+{
+  "name": "An Axolotl's simplest meal.",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:tropical_fish_sushi",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "An Axolotl's simplest meal.",
+      "text": "make your first tropical fish sushi"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "25"
+    }
+  ]
+}

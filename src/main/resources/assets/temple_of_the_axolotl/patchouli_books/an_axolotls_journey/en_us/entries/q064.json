@@ -1,0 +1,17 @@
+{
+  "name": "Oh boi... that last level was so tough..",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:chest",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Oh boi... that last level was so tough..",
+      "text": "make it to layer 3 for the first time (trigger is opening the second loot-to-layer's celestial caches)"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "64"
+    }
+  ]
+}

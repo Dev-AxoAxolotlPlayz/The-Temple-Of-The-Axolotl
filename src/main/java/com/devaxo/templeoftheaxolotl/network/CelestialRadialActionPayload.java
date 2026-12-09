@@ -21,7 +21,12 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
         event.registrar("1").playToServer(TYPE, STREAM_CODEC, (packet,context) -> context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer p)) return;
             if (packet.index() == -1) { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,4); sendState(p); return; }
+            if(com.devaxo.templeoftheaxolotl.promise.PromiseRecall.active(p))return;
             switch (packet.index()) {
+                case 14 -> com.devaxo.templeoftheaxolotl.event.HellboundEvents.toggle(p);
+                case 15 -> com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.toggleHoming(p);
+                case 16,17,18 -> com.devaxo.templeoftheaxolotl.combat.RingMiningMode.setTreeMode(p,packet.index()-16);
+                case 13 -> com.devaxo.templeoftheaxolotl.promise.PromiseRecall.start(p);
                 case 11 -> PromiseDashboardPayload.send(p,true);
                 case 12 -> { if (TempleHudModules.getSlot(p,13).is(ModItems.OOWOO_WIRELESS_NETWORKING.get()))
                     com.devaxo.templeoftheaxolotl.reef.ReefWirelessCommands.openFirst(p); }
@@ -34,13 +39,13 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
                     com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.cycleMagnet(p); }
                 case 8 -> { if (TempleHudModules.getSlot(p,11).is(ModItems.ABYSSAL_LANTERN.get()))
                     com.devaxo.templeoftheaxolotl.event.AbyssalLanternEvents.toggle(p); }
-                case 7 -> { if (TempleHudModules.getSlot(p,14).is(ModItems.ABYSSAL_COMPANION_REGISTRY.get())
+                case 7 -> { com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.closeShrine(p);com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.sync(p);if (TempleHudModules.getSlot(p,14).is(ModItems.ABYSSAL_COMPANION_REGISTRY.get())
                         || TempleHudModules.getSlot(p,17).is(ModItems.ABYSSAL_COMPANION_REGISTRY.get()))
                     PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(2)); }
                 case 4 -> { if (TempleHudModules.getSlot(p,15).is(ModBlocks.DIARY_ITEM.get()))
                     PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(0)); }
                 case 5 -> { if (TempleHudModules.getSlot(p,16).is(ModBlocks.FIELD_GUIDE_ITEM.get())) { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,1); PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(1)); }}
-                case 6 -> {
+                case 6 -> { com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.closeShrine(p);com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.sync(p);
                     if (TempleHudModules.getSlot(p,17).is(ModItems.NOODLE_COMMAND_BOOK.get())) {com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,8);
                         PacketDistributor.sendToPlayer(p,new CelestialRadialOpenBookPayload(3));}
                     else if (TempleHudModules.getSlot(p,17).is(ModItems.ABYSSAL_COMPANION_REGISTRY.get()))
@@ -81,6 +86,10 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
         if (com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.state(p)==2) flags |= 1 << 15;
         if (hasRing(p)) flags |= 1 << 16;
         if (com.devaxo.templeoftheaxolotl.combat.RingMiningMode.sustainable(p)) flags |= 1 << 17;
+        if(com.devaxo.templeoftheaxolotl.event.HellboundEvents.level(p)>0)flags|=1<<20;
+        if(com.devaxo.templeoftheaxolotl.event.HellboundEvents.enabled(p))flags|=1<<21;
+        if(com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.homing(com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.held(p)))flags|=1<<22;
+        if(hasRing(p)){flags|=com.devaxo.templeoftheaxolotl.combat.RingMiningMode.treeMode(p.getMainHandItem())<<23;var h=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","treecapitator"))).orElse(null);if(h!=null&&p.getMainHandItem().getEnchantmentLevel(h)>0)flags|=1<<25;}
         PacketDistributor.sendToPlayer(p, new CelestialRadialStatePayload(flags));
     }
 }

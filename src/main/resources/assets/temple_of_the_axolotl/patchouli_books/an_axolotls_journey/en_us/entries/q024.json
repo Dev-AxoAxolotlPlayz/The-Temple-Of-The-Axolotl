@@ -1,0 +1,17 @@
+{
+  "name": "hehe. balls.",
+  "category": "temple_of_the_axolotl:chapter_01",
+  "icon": "temple_of_the_axolotl:sushi_rice",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "hehe. balls.",
+      "text": "make your first Sushi Rice"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "24"
+    }
+  ]
+}

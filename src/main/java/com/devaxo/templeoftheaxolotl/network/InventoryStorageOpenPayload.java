@@ -26,7 +26,7 @@ public record InventoryStorageOpenPayload(int destination) implements CustomPack
         public static void register(RegisterPayloadHandlersEvent event) {
             event.registrar("1").playToServer(TYPE, STREAM_CODEC, (packet, context) ->
                     context.enqueueWork(() -> {
-                        if (!(context.player() instanceof ServerPlayer player)) return;
+                        if (!(context.player() instanceof ServerPlayer player)||com.devaxo.templeoftheaxolotl.promise.PromiseRecall.active(player)) return;
                         if (packet.destination() == 0) {
                             com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,3);
                             player.openMenu(new SimpleMenuProvider((id, inv, who) ->
@@ -36,6 +36,8 @@ public record InventoryStorageOpenPayload(int destination) implements CustomPack
                         } else if (packet.destination() == 2) {
                             com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,5);
                             TempleHudModules.open(player);
+                        } else if (packet.destination() == 3) {
+                            com.devaxo.templeoftheaxolotl.quest.QuestProgress.sync(player,true);
                         } else if (packet.destination() == 4 &&
                                 com.devaxo.templeoftheaxolotl.entity.ClucklesRegistry.get(player.serverLevel()).has(player.getUUID())) {
                             player.openMenu(new SimpleMenuProvider((id, inv, who) ->

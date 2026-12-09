@@ -28,6 +28,30 @@ public final class DimensionMusicController {
     private static final int RETRY_TICKS = 30;
     private static final int BOSS_STATE_TIMEOUT = 70; // heartbeat every ~2 sec from server
     private static LoopSound active;
+    private static final java.util.EnumMap<Song,LoopSound> borderStreams=new java.util.EnumMap<>(Song.class);
+    private static final java.util.EnumMap<Song,Integer> borderAges=new java.util.EnumMap<>(Song.class);
+    private static final Song[] REGIONS={Song.SHORES,Song.ASPHODEL,Song.MOURNING,Song.TARTARUS,Song.ELYSIUM};
+    private static void blendRegions(Minecraft mc,boolean enabled){
+        float[] gains=new float[5];
+        if(enabled){
+            double x=mc.player.getX(),z=mc.player.getZ(),shift=17*Math.sin(x/38)+7*Math.sin(x/17);
+            double[] borders={240,640,1040,1600};
+            int r=com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.region(x,z); gains[r]=1;
+            for(int i=0;i<4;i++){
+                // Distance along the local boundary normal (rather than just the biome ID).
+                double slope=0;
+                double signed=(z-borders[i])/Math.sqrt(1+slope*slope);if(Math.abs(signed)>=32)continue;double t=Math.max(0,Math.min(1,(signed+32)/64));
+                java.util.Arrays.fill(gains,0);gains[i]=(float)Math.cos(t*Math.PI/2);gains[i+1]=(float)Math.sin(t*Math.PI/2);break;
+            }
+        }
+        for(int i=0;i<5;i++){
+            Song song=REGIONS[i];LoopSound stream=borderStreams.get(song);
+            if(stream!=null){int age=borderAges.merge(song,1,Integer::sum);if(stream.isStopped()||(age>30&&!mc.getSoundManager().isActive(stream))){mc.getSoundManager().stop(stream);borderStreams.remove(song);borderAges.remove(song);stream=null;}}
+            if(gains[i]>0){if(stream==null){stream=new LoopSound(song.sound(),.72F,SoundSource.AMBIENT);stream.setDynamicGain(gains[i]);borderStreams.put(song,stream);borderAges.put(song,0);mc.getSoundManager().play(stream);}else stream.setDynamicGain(gains[i]);}
+            else if(stream!=null){stream.setDynamicGain(0);if(stream.volumeQuiet()){mc.getSoundManager().stop(stream);borderStreams.remove(song);borderAges.remove(song);}}
+        }
+    }
+    private static void clearBorderStreams(Minecraft mc){for(var stream:borderStreams.values())mc.getSoundManager().stop(stream);borderStreams.clear();borderAges.clear();}
     private static Song activeSong;
     private static int retry;
     private static int bossStateAge = BOSS_STATE_TIMEOUT;
@@ -36,11 +60,14 @@ public final class DimensionMusicController {
     // ten-second victory extraction and for any player left in the cleared arena.
     private static boolean eldritchVictorySilence;
     private static String lastDimension;
+    private static Song candidate;
+    private static int stableTicks;
+    private static boolean regional(Song s){return s==Song.SHORES||s==Song.ASPHODEL||s==Song.MOURNING||s==Song.TARTARUS||s==Song.ELYSIUM||s==Song.REUNION;}
 
     private DimensionMusicController() { }
 
     private enum Song {
-        ABYSS, ELDRITCH, ORIGIN, TEMPLE, RAGE;
+        ABYSS, ELDRITCH, ORIGIN, TEMPLE, RAGE, SHORES, ASPHODEL, MOURNING, TARTARUS, ELYSIUM, REUNION, SHALLOWS;
 
         SoundEvent sound() {
             return switch (this) {
@@ -49,6 +76,14 @@ public final class DimensionMusicController {
                 case ORIGIN -> CelestialMusicSounds.FRACTURED_ORIGIN.get();
                 case TEMPLE -> CelestialMusicSounds.TEMPLE_DIMENSION.get();
                 case RAGE -> CelestialMusicSounds.WRATH_RAGE.get();
+                case SHORES -> CelestialMusicSounds.SHORES.get();
+                case ASPHODEL -> CelestialMusicSounds.ASPHODEL.get();
+                case MOURNING -> CelestialMusicSounds.MOURNING.get();
+                case TARTARUS -> CelestialMusicSounds.TARTARUS.get();
+                case ELYSIUM -> CelestialMusicSounds.ELYSIUM.get();
+                case SHALLOWS -> CelestialMusicSounds.SHALLOWS.get();
+                case REUNION -> CelestialMusicSounds.REUNION.get();
+
             };
         }
 
@@ -61,6 +96,9 @@ public final class DimensionMusicController {
                 case "eldritch_waters" -> ELDRITCH;
                 case "fractured_origin" -> ORIGIN;
                 case "temple_dimension" -> TEMPLE;
+                case "the_shallows" -> SHALLOWS;
+                case "realm_of_the_cosmic" -> REUNION;
+                case "limbo" -> mc.player == null ? null : switch(com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.region(mc.player.getX(),mc.player.getZ())) {case 0 -> SHORES; case 1 -> ASPHODEL; case 2 -> MOURNING; case 3 -> TARTARUS; default -> ELYSIUM;};
                 default -> null;
             };
         }
@@ -75,8 +113,8 @@ public final class DimensionMusicController {
         private float fadeOutStartVolume = 0F;
         private float dynamicGain = 1.0F;
 
-        LoopSound(SoundEvent event, float maxVolume) {
-            super(event, SoundSource.AMBIENT, RandomSource.create());
+        LoopSound(SoundEvent event, float maxVolume, SoundSource source) {
+            super(event, source, RandomSource.create());
             this.maxVolume = maxVolume;
             this.volume = 0.015F;
             this.pitch = 1.0F;
@@ -118,6 +156,7 @@ public final class DimensionMusicController {
                 volume += (target - volume) * 0.18F;
             }
         }
+        boolean volumeQuiet(){return volume<.002F;}
         void halt() { stop(); }
     }
 
@@ -173,6 +212,11 @@ public final class DimensionMusicController {
         if (bossStateAge < BOSS_STATE_TIMEOUT) bossStateAge++;
 
         Song next = desired(mc);
+        if(next!=candidate){candidate=next;stableTicks=0;}else stableTicks++;
+        boolean spatial=nowDimension.equals(TempleOfTheAxolotl.MODID+":limbo")&&next!=Song.RAGE;
+        boolean ambientEnabled=mc.options.getSoundSourceVolume(SoundSource.AMBIENT)>0F&&mc.options.getSoundSourceVolume(SoundSource.MASTER)>0F;
+        if(!ambientEnabled)clearBorderStreams(mc);else blendRegions(mc,spatial);
+        if(spatial)next=null;
         boolean audible = mc.options.getSoundSourceVolume(SoundSource.AMBIENT) > 0F
                 && mc.options.getSoundSourceVolume(SoundSource.MASTER) > 0F;
         if (!audible) {
@@ -206,7 +250,7 @@ public final class DimensionMusicController {
         }
         // Sequential fade-out/fade-in: do not layer two soundtracks during a switch.
         if (active == null && next != null && retry == 0) {
-            active = new LoopSound(next.sound(), next == Song.RAGE ? 0.84F : 0.72F);
+            active = new LoopSound(next.sound(), next == Song.RAGE ? 0.84F : 0.72F, SoundSource.AMBIENT);
             activeSong = next;
             active.setDynamicGain(next == Song.ELDRITCH
                     ? EldritchCinematicOverlay.dominionCinematicGain(mc) : 1F);
@@ -216,10 +260,11 @@ public final class DimensionMusicController {
     }
 
     private static void reset(Minecraft mc) {
+        clearBorderStreams(mc);
         if (active != null) mc.getSoundManager().stop(active);
         active = null;
         activeSong = null;
-        lastDimension = null;
+        lastDimension = null; candidate=null; stableTicks=0;
         eldritchVictorySilence = false;
         wrathEncounter = false;
         bossStateAge = BOSS_STATE_TIMEOUT;

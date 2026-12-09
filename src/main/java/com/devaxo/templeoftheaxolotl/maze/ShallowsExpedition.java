@@ -37,6 +37,7 @@ public final class ShallowsExpedition {
     private static final int WIDTH = 5, FLOORS = 3, CELL = 15, HEIGHT = 16;
     private static final int PER_TICK = 3;
     private static final Set<UUID> QUEUED = new HashSet<>();
+    private static final Set<BlockPos> ENTRANCES=new HashSet<>();
     private static final List<Task> TASKS = new ArrayList<>();
     private static MinecraftServer owner;
     private static int cursor;
@@ -48,6 +49,7 @@ public final class ShallowsExpedition {
 
     public static void enter(ServerPlayer player, BlockPos portal) {
         if (player.serverLevel().dimension() != Level.OVERWORLD) return;
+        if(owner!=player.getServer()){owner=player.getServer();TASKS.clear();QUEUED.clear();ENTRANCES.clear();ENTRANCES.addAll(ShallowsSessionData.get(owner).positions());built=false;clearing=!ENTRANCES.isEmpty();cursor=0;idleTicks=0;clearCursor=0;}
         if (player.getPersistentData().contains(RETURN)) {
             player.displayClientMessage(Component.literal("You already have a Shallows visit."), true); return;
         }
@@ -59,6 +61,7 @@ public final class ShallowsExpedition {
         returnTag.putInt("x", portal.getX()); returnTag.putInt("y", portal.getY()); returnTag.putInt("z", portal.getZ());
         player.getPersistentData().put(RETURN, returnTag);
         QUEUED.add(player.getUUID());
+        ENTRANCES.add(portal.immutable()); ShallowsSessionData.get(player.getServer()).add(portal);
         if (!built && TASKS.isEmpty()) prepare();
         player.displayClientMessage(Component.literal("The Shallows are preparing their chambers..."), true);
     }
@@ -103,22 +106,77 @@ public final class ShallowsExpedition {
                 candidates.add(new int[]{x, z});
             }
         }
+        // The NBT has one upper NORTH doorway and one lower SOUTH doorway.
+        // A fourway neighbor assumption is false when a shaft touches an entrance/exit.
+        // Validate bidirectional openings and vertical links in the actual module graph.
         Collections.shuffle(candidates, random);
-        int[] first = candidates.get(0);
-        int[] second = candidates.get(1);
-        replaceWithElevator(first[0], first[1], 0);
-        replaceWithElevator(second[0], second[1], 1);
-        TempleOfTheAxolotl.LOGGER.info("Shallows fresh layout: elevator 1 at ({}, {}), elevator 2 at ({}, {})",
-                first[0], first[1], second[0], second[1]);
-        built=false;
+        List<Task> base = new ArrayList<>(TASKS);
+        List<Rotation> rotations = new ArrayList<>(List.of(Rotation.values()));
+        Collections.shuffle(rotations, random);
+        for(int[] first:candidates)for(int[] second:candidates){
+            if(first==second)continue;
+            for(Rotation a:rotations)for(Rotation b:rotations){
+                TASKS.clear();TASKS.addAll(base);
+                replaceWithElevator(first[0],first[1],0,a);
+                replaceWithElevator(second[0],second[1],1,b);
+                if(validRoute()){
+                    TempleOfTheAxolotl.LOGGER.info("Shallows validated layout: elevator 1 ({}, {}) {}, elevator 2 ({}, {}) {}",first[0],first[1],a,second[0],second[1],b);
+                    built=false;return;
+                }
+            }
+        }
+        TASKS.clear();built=false;
+        throw new IllegalStateException("No connected Shallows layout found");
     }
-    private static void replaceWithElevator(int x, int z, int upperFloor) {
+    private static void replaceWithElevator(int x, int z, int upperFloor,Rotation rotation) {
         int upperY = ORIGIN.getY() - upperFloor*HEIGHT;
         int lowerY = upperY-HEIGHT;
         int wx = ORIGIN.getX()+x*CELL, wz = ORIGIN.getZ()+z*CELL;
         TASKS.removeIf(t -> t.pos.getX()==wx && t.pos.getZ()==wz
                 && (t.pos.getY()==upperY || t.pos.getY()==lowerY));
-        TASKS.add(new Task(new BlockPos(wx,lowerY,wz),"tota_bubbleelevator",Rotation.NONE));
+        TASKS.add(new Task(new BlockPos(wx,lowerY,wz),"tota_bubbleelevator",rotation));
+    }
+    private static boolean validRoute(){
+        Map<BlockPos,Set<Direction>> openings=new HashMap<>();
+        Map<BlockPos,BlockPos> vertical=new HashMap<>();
+        for(Task task:TASKS){
+            Direction[] faces=switch(task.template){
+                case "shallows_chamber_entrance" -> new Direction[]{Direction.NORTH};
+                case "shallows_deadend_exit" -> new Direction[]{Direction.SOUTH};
+                case "tota_corner" -> new Direction[]{Direction.EAST,Direction.SOUTH};
+                case "tota_tjunction" -> new Direction[]{Direction.WEST,Direction.EAST,Direction.SOUTH};
+                case "tota_fourway" -> new Direction[]{Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST};
+                case "tota_bubbleelevator" -> new Direction[]{Direction.SOUTH};
+                default -> new Direction[0];
+            };
+            Set<Direction> doors=EnumSet.noneOf(Direction.class);
+            for(Direction face:faces)doors.add(task.rotation.rotate(face));
+            openings.put(task.pos,doors);
+            if(task.template.equals("tota_bubbleelevator")){
+                BlockPos upper=task.pos.above(HEIGHT);
+                openings.put(upper,EnumSet.of(task.rotation.rotate(Direction.NORTH)));
+                vertical.put(task.pos,upper);vertical.put(upper,task.pos);
+            }
+        }
+        if(openings.size()!=WIDTH*WIDTH*FLOORS)return false;
+        // All shaft doorways must have an actual reciprocal landing, even if a route
+        // could otherwise skip a disconnected corridor.
+        for(BlockPos shaft:vertical.keySet())for(Direction d:openings.get(shaft)){
+            var neighbor=openings.get(shaft.relative(d,CELL));
+            if(neighbor==null||!neighbor.contains(d.getOpposite()))return false;
+        }
+        BlockPos entrance=ORIGIN.offset(CELL,0,CELL),exit=ORIGIN.offset(3*CELL,-2*HEIGHT,3*CELL);
+        Set<BlockPos> seen=new HashSet<>();ArrayDeque<BlockPos> queue=new ArrayDeque<>();
+        seen.add(entrance);queue.add(entrance);
+        while(!queue.isEmpty()){
+            BlockPos at=queue.remove();
+            for(Direction d:openings.getOrDefault(at,Set.of())){
+                BlockPos next=at.relative(d,CELL);
+                if(openings.getOrDefault(next,Set.of()).contains(d.getOpposite())&&seen.add(next))queue.add(next);
+            }
+            BlockPos next=vertical.get(at);if(next!=null&&seen.add(next))queue.add(next);
+        }
+        return seen.contains(exit)&&seen.size()==openings.size();
     }
     private static void place(ServerLevel level, Task task) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID,"maze/"+task.template);
@@ -145,23 +203,24 @@ public final class ShallowsExpedition {
             } else if (be instanceof RandomizableContainerBlockEntity container && level.getBlockState(bp).is(Blocks.BARREL)) {
                 ResourceKey<LootTable> key=ResourceKey.create(Registries.LOOT_TABLE,
                     ResourceLocation.fromNamespaceAndPath(TempleOfTheAxolotl.MODID,"chests/sushi_barrel_layer_"+tier));
-                container.setLootTable(key,level.random.nextLong()); container.setChanged();
+                container.getPersistentData().putBoolean(com.devaxo.templeoftheaxolotl.workstation.DungeonFoodBarrels.MARK,true);container.setLootTable(key,level.random.nextLong()); container.setChanged();
             }
         }
     }
     @SubscribeEvent public void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (owner!=server) {
-            owner=server; TASKS.clear(); QUEUED.clear(); built=false;
-            clearing=false; cursor=0; idleTicks=0; clearCursor=0;
+            owner=server; TASKS.clear(); QUEUED.clear(); ENTRANCES.clear(); ENTRANCES.addAll(ShallowsSessionData.get(server).positions()); built=false;
+            clearing=!ENTRANCES.isEmpty(); cursor=0; idleTicks=0; clearCursor=0;
         }
         ServerLevel level = server.getLevel(DIMENSION);
         if (level==null) return;
         if (clearing) {
             // Never clear occupied chambers or an expedition about to admit players.
             if (!level.players().isEmpty() || !QUEUED.isEmpty()) return;
+            if(clearCursor==0){retireEntrances(server);clearLoadedEntities(level);}
             for (int i=0;i<3 && clearCursor<WIDTH*WIDTH*FLOORS;i++,clearCursor++) clearCell(level,clearCursor);
-            if (clearCursor>=WIDTH*WIDTH*FLOORS) {clearing=false;built=false;clearCursor=0;}
+            if (clearCursor>=WIDTH*WIDTH*FLOORS) {clearLoadedEntities(level);ShallowsSessionData.get(server).clear();clearing=false;built=false;clearCursor=0;}
             return;
         }
         if (!built && !TASKS.isEmpty()) {
@@ -193,6 +252,7 @@ public final class ShallowsExpedition {
                 if (moved) {
                     player.getPersistentData().putInt(MODE,player.gameMode.getGameModeForPlayer().getId());
                     player.setGameMode(GameType.ADVENTURE);
+                    com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(player,36);
                 } else player.getPersistentData().remove(RETURN);
             }
         }
@@ -200,6 +260,15 @@ public final class ShallowsExpedition {
             if (++idleTicks>=2) { clearing=true; clearCursor=0; idleTicks=0; }
         } else idleTicks=0;
     }
+    private static void retireEntrances(MinecraftServer server){var world=server.overworld();for(var p:ENTRANCES){world.getChunkAt(p);if(world.getBlockState(p).is(com.devaxo.templeoftheaxolotl.registry.ModBlocks.SHALLOWS_PORTAL.get()))world.removeBlock(p,false);}ENTRANCES.clear();}
+    /** Stale serialized entities from a retired expedition may arrive after block cleanup. */
+    @SubscribeEvent public void onEntityJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
+        if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION)||event.getEntity() instanceof net.minecraft.world.entity.player.Player)return;
+        var session=ShallowsSessionData.get(level.getServer());var entity=event.getEntity();var nbt=entity.getPersistentData();
+        if(clearing||!session.active()||(event.loadedFromDisk()&&(!nbt.contains("tota_shallows_generation")||nbt.getLong("tota_shallows_generation")!=session.generation()))){event.setCanceled(true);return;}
+        nbt.putLong("tota_shallows_generation",session.generation());
+    }
+    private static void clearLoadedEntities(ServerLevel level){var found=new java.util.ArrayList<net.minecraft.world.entity.Entity>();level.getAllEntities().forEach(e->{if(!(e instanceof net.minecraft.world.entity.player.Player))found.add(e);});found.forEach(net.minecraft.world.entity.Entity::discard);}
     // The Shallows only owns its own 75x75x48 footprint; never cleans the main Temple.
     private static void clearCell(ServerLevel level,int cell) {
         int xCell=cell%25%5, zCell=cell%25/5, floor=cell/25;
@@ -209,6 +278,8 @@ public final class ShallowsExpedition {
         for (int cx = baseX >> 4; cx <= (baseX + CELL - 1) >> 4; cx++)
             for (int cz = baseZ >> 4; cz <= (baseZ + CELL - 1) >> 4; cz++)
                 level.getChunk(cx, cz);
+        var area=new net.minecraft.world.phys.AABB(baseX,ORIGIN.getY()-floor*HEIGHT,baseZ,baseX+CELL,ORIGIN.getY()-floor*HEIGHT+HEIGHT,baseZ+CELL);
+        for(var entity:level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,area,e->!(e instanceof net.minecraft.world.entity.player.Player)))entity.discard();
         BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         for (int x=xCell*15;x<xCell*15+15;x++) for (int z=zCell*15;z<zCell*15+15;z++)
             for (int y=ORIGIN.getY()-floor*HEIGHT;y<ORIGIN.getY()-floor*HEIGHT+HEIGHT;y++) {
@@ -243,6 +314,7 @@ public final class ShallowsExpedition {
             // Reset only when the final explorer has departed; pending entries postpone it.
             ServerLevel shallows = server.getLevel(DIMENSION);
             if (shallows != null && shallows.players().isEmpty() && QUEUED.isEmpty() && built) {
+                retireEntrances(server);
                 clearing = true;
                 clearCursor = 0;
                 idleTicks = 0;
@@ -250,7 +322,10 @@ public final class ShallowsExpedition {
         }
     }
     @SubscribeEvent public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && player.serverLevel().dimension()==DIMENSION)
+        if (event.getEntity() instanceof ServerPlayer player && player.serverLevel().dimension()==DIMENSION){
+            var server=player.getServer();var saved=player.getPersistentData().getCompound(RETURN);
+            if(!saved.isEmpty()){var pos=new BlockPos(saved.getInt("x"),saved.getInt("y"),saved.getInt("z"));ShallowsSessionData.get(server).recoverLegacy(pos);if(owner==server){ENTRANCES.add(pos);clearing=true;clearCursor=0;}}
             exit(player); // safe return on reload; no orphaned adventure mode
+        }
     }
 }

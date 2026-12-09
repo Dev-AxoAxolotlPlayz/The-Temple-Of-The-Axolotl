@@ -95,6 +95,7 @@ public class ShipyardCraneBlockEntity extends BlockEntity implements GeoBlockEnt
      items.forEach(e -> e.discard());
      return;
    }
+   if (hasMiniatureSubmarineCargo() && !stands.isEmpty()) { items.forEach(e -> e.discard()); for(int i=1;i<stands.size();i++)stands.get(i).discard(); return; }
    if (!stands.isEmpty() && !items.isEmpty()) {
      // Keep the visual item attached to the fixed hook anchor.
      Vec3 anchor = hookPosition().add(0, -0.35, 0);
@@ -130,31 +131,41 @@ public class ShipyardCraneBlockEntity extends BlockEntity implements GeoBlockEnt
    diamond.addTag(DISPLAY_TAG);
    diamond.getPersistentData().putLong(OWNER_POS, worldPosition.asLong());
    server.addFreshEntity(target);
-   server.addFreshEntity(diamond);
+   if(!hasMiniatureSubmarineCargo())server.addFreshEntity(diamond);
  }
 
  // Called by the server-side AttackEntityEvent. Exactly one ingredient consumed.
  public void releaseCargo(net.minecraft.world.entity.player.Player player, ArmorStand hit) {
    if (!(level instanceof ServerLevel server) || !pendingCargo || !ownedBy(hit)) return;
    List<ItemEntity> items = displays(server);
-   if (items.isEmpty()) return;
+   boolean submarine=hasMiniatureSubmarineCargo();
+   if (items.isEmpty()&&!submarine) return;
+   ItemEntity submarineDrop=submarine?new ItemEntity(server,hookPosition().x,hookPosition().y-.35,hookPosition().z,new ItemStack(cargoItem())):null;
+   if(submarineDrop!=null&&!server.addFreshEntity(submarineDrop))return;
    pendingCargo = false;
    pendingOutputId = "";
    setChanged();
    server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
    hooks(server).forEach(e -> e.discard());
-   ItemEntity diamond = items.get(0);
+   ItemEntity diamond = submarineDrop!=null?submarineDrop:items.get(0);
    diamond.removeTag(DISPLAY_TAG);
    diamond.setInvisible(false);
    diamond.setInvulnerable(false);
    diamond.setNoGravity(false);
    diamond.setPickUpDelay(10);
    diamond.setDeltaMovement(0, -0.08, 0);
-   for (int i = 1; i < items.size(); i++) items.get(i).discard();
+   for (int i = submarineDrop!=null?0:1; i < items.size(); i++) items.get(i).discard();
  }
 
  public void clearCargo() {
    if (level instanceof ServerLevel server) {
+     if (pendingCargo) {
+       ItemStack output = new ItemStack(cargoItem());
+       pendingCargo = false;
+       pendingOutputId = "";
+       setChanged();
+       if (!output.isEmpty()) Containers.dropItemStack(server, worldPosition.getX()+.5, worldPosition.getY()+.5, worldPosition.getZ()+.5, output);
+     }
      hooks(server).forEach(e -> e.discard());
      displays(server).forEach(e -> e.discard());
    }

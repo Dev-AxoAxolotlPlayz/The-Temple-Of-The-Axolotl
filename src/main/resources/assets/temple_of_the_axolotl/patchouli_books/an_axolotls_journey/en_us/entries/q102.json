@@ -1,0 +1,17 @@
+{
+  "name": "The Power of a Dream",
+  "category": "temple_of_the_axolotl:chapter_08",
+  "icon": "temple_of_the_axolotl:white_axolotl_trophy",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Power of a Dream",
+      "text": "Make a White Axolotl Trophy"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "102"
+    }
+  ]
+}

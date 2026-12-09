@@ -26,7 +26,10 @@ public final class NoodleProgression {
  @SubscribeEvent public static void crafted(PlayerEvent.ItemCraftedEvent e){if(e.getEntity() instanceof ServerPlayer p)discover(p,e.getCrafting());}
  @SubscribeEvent public static void smelted(PlayerEvent.ItemSmeltedEvent e){if(e.getEntity() instanceof ServerPlayer p)discover(p,e.getSmelting());}
  @SubscribeEvent public static void clone(PlayerEvent.Clone e){if(e.getOriginal().getPersistentData().contains(DISCOVERY))e.getEntity().getPersistentData().put(DISCOVERY,e.getOriginal().getPersistentData().getCompound(DISCOVERY).copy());}
- public static int level(int xp){return Math.min(50,1+Math.max(0,xp)/100);}
+ public static int threshold(int level){return 100+20*(Math.max(1,level)-1);}
+ public static int baseXp(int level){int n=Math.max(0,Math.min(49,level-1));return 100*n+10*n*(n-1);}
+ public static int level(int xp){int l=1;while(l<50&&xp>=baseXp(l+1))l++;return l;}
+ public static int progress(int xp){return Math.max(0,xp-baseXp(level(xp)));}
  public static int rarity(Item item){String id=BuiltInRegistries.ITEM.getKey(item).getPath();return switch(id){
  case "ancient_debris" -> 4;
  case "diamond","emerald","ghast_tear","nautilus_shell","phantom_membrane","rabbit_foot","blaze_rod","ender_pearl" -> 3;
@@ -41,7 +44,7 @@ public final class NoodleProgression {
   if(wait>0){p.sendSystemMessage(Component.literal("Fetch cooldown: "+((wait+19)/20)+"s"));return false;}
   int total=0;
   for(var e:plan.entrySet()){
-   if(e.getValue()<1||!known(p,e.getKey())||a.noodleLevel()<minLevel(e.getKey())){p.sendSystemMessage(Component.literal("Resource not yet discovered or unlocked: "+e.getKey().getDescription().getString()));return false;}
+   if(e.getValue()<1||NoodleFetchRules.forbidden(e.getKey())||!known(p,e.getKey())||a.noodleLevel()<minLevel(e.getKey())){p.sendSystemMessage(Component.literal("Resource not yet discovered or unlocked: "+e.getKey().getDescription().getString()));return false;}
    total+=e.getValue();if(total>allowance(a.noodleLevel())){p.sendSystemMessage(Component.literal("This noodle can fetch up to "+allowance(a.noodleLevel())+" items per trip."));return false;}
   }
   return true;

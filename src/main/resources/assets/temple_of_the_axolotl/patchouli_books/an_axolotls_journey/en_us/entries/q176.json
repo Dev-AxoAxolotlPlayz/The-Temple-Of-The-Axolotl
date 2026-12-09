@@ -1,0 +1,17 @@
+{
+  "name": "The house always wins. Unfortunately, the noodle owns the house.",
+  "category": "temple_of_the_axolotl:chapter_10",
+  "icon": "temple_of_the_axolotl:training_medal",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The house always wins. Unfortunately, the noodle owns the house.",
+      "text": "Have a noodle unlock maximum luck of Fortune V by Fortune Stacking"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "176"
+    }
+  ]
+}

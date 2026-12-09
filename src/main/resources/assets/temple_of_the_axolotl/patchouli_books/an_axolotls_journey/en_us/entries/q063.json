@@ -1,0 +1,17 @@
+{
+  "name": "Yaay treasureee!",
+  "category": "temple_of_the_axolotl:chapter_05",
+  "icon": "minecraft:chest",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Yaay treasureee!",
+      "text": "make it to layer 2 for the first time (trigger is opening the first loot-to-layer's celestial caches)"
+    },
+    {
+      "type": "temple_of_the_axolotl:quest_status",
+      "quest": "63"
+    }
+  ]
+}

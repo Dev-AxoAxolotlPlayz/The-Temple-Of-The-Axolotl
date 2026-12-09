@@ -1,0 +1,16 @@
+{
+  "name": "OowoO Furnace",
+  "category": "temple_of_the_axolotl:glass_and_metals",
+  "icon": "temple_of_the_axolotl:oowoo_furnace",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "temple_of_the_axolotl:oowoo_furnace",
+      "text": "Nine input slots process up to four items each in parallel, into 27 output slots. The furnace runs at three times normal smelting speed. Conventional fuel or a powered Reef.IO connection supplies energy. A full batch of 36 normal iron smelts costs one coal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "temple_of_the_axolotl:oowoo_furnace"
+    }
+  ]
+}

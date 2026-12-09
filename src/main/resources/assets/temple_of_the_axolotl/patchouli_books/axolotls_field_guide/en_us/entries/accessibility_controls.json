@@ -10,6 +10,11 @@
       "type": "patchouli:text",
       "title": "World Loot Cache",
       "text": "With physical drops enabled, ordinary attributed drops form owner-bound bundles. Disable physical drops to send mining and combat loot directly to the unlocked World Cache (54 unique item variants, counted quantities). A full cache falls back to physical bundles. Temple rewards are always separate. Promise and magnet direct routing still follows their own settings."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Celestial Waters",
+      "text": "Toggle Starry Seas to switch between the animated native water textures and ordinary water. The client reloads its resource packs when the setting changes. Other resource packs can also alter water; the Water of the Styx and other custom fluids retain their own textures. Celestial Skies has its own setting."
     }
   ]
 }

@@ -63,7 +63,7 @@ public final class UnderworldTerrain {
     l.setBlock(p,expected,2);
    }
   }}
- static boolean natural(BlockState s){return s.is(Blocks.STONE)||s.is(Blocks.BASALT)||s.is(Blocks.BLACKSTONE)||s.is(Blocks.LADDER)||s.is(Blocks.WATER)||s.is(Blocks.LAVA)||s.is(Pre07Fluids.STYX_BLOCK.get())||UnderworldBlocks.BY_NAME.values().stream().anyMatch(b->s.is(b.get()));}
+ static boolean natural(BlockState s){return s.is(Blocks.STONE)||s.is(Blocks.BASALT)||s.is(Blocks.BLACKSTONE)||s.is(Blocks.LADDER)||s.is(Blocks.WATER)||s.is(Blocks.LAVA)||s.is(Pre07Fluids.STYX_BLOCK.get())||s.is(Pre07Fluids.ELYSIUM_BLOCK.get())||UnderworldBlocks.BY_NAME.values().stream().anyMatch(b->s.is(b.get()));}
  public static void repairNow(ServerLevel l,BlockPos p){var cp=new ChunkPos(p);if(!chunkInside(cp.x,cp.z)||paused(l,cp.toLong()))return;var c=l.getChunk(cp.x,cp.z);paint(l,c);repairColumns(l,c,0,256);}
  public static void prepareCorridor(ServerLevel l,BlockPos p){var cp=new ChunkPos(p);if(!paused(l,cp.toLong())&&repairedCorridor.add(cp.toLong()))repairNow(l,p);}
  private static void set(LevelChunk c,int x,int y,int z,BlockState s){if(!inside(x,z))return;var p=new BlockPos(x,y,z);if(c.getBlockState(p).getBlock() instanceof ElysianGateBlock||c.getBlockState(p).equals(s))return;c.setBlockState(p,s,false);}
@@ -84,7 +84,7 @@ public final class UnderworldTerrain {
    if(!inside(x,z))return;int r=region(x,z),h=surface(x,z);boolean wet=river(x,z),pit=pit(x,z),lava=lava(x,z),sand=sand(x,z);
    var soil=UnderworldBlocks.get(UnderworldBlocks.SOILS[r]+"_soil").defaultBlockState();var grass=UnderworldBlocks.get(UnderworldBlocks.SOILS[r]+"_grass").defaultBlockState();var sandState=UnderworldBlocks.get(UnderworldBlocks.SOILS[r]+"_sand").defaultBlockState();
    for(int y=45;y<=Math.max(h,WATER);y++){
-    BlockState state=y<h-3?(r==3?Blocks.BASALT:Blocks.STONE).defaultBlockState():y<h?soil:y==h?(pit||lava?Blocks.BLACKSTONE.defaultBlockState():sand?sandState:borderRock(x,z)?(r==3?Blocks.BASALT:Blocks.STONE).defaultBlockState():grass):wet?(r==4?Blocks.WATER.defaultBlockState():Pre07Fluids.STYX_BLOCK.get().defaultBlockState()):lava&&y<=h+2?Blocks.LAVA.defaultBlockState():Blocks.AIR.defaultBlockState();sink.set(x,y,z,state);
+    BlockState state=y<h-3?(r==3?Blocks.BASALT:Blocks.STONE).defaultBlockState():y<h?soil:y==h?(pit||lava?Blocks.BLACKSTONE.defaultBlockState():sand?sandState:borderRock(x,z)?(r==3?Blocks.BASALT:Blocks.STONE).defaultBlockState():grass):wet?(r==4?Pre07Fluids.ELYSIUM_BLOCK.get().defaultBlockState():Pre07Fluids.STYX_BLOCK.get().defaultBlockState()):lava&&y<=h+2?Blocks.LAVA.defaultBlockState():Blocks.AIR.defaultBlockState();sink.set(x,y,z,state);
    }
    if(trialArea(x,z))for(int y=h+1;y<=100;y++)sink.set(x,y,z,Blocks.AIR.defaultBlockState());
    if(!wet&&shore(x,z)>=0&&shore(x,z)<14&&!wallColumn(z)&&!dockArea(x,z)&&!trialArea(x,z)){for(int y=h+1;y<=76;y++)sink.set(x,y,z,Blocks.AIR.defaultBlockState());}
@@ -106,16 +106,16 @@ public final class UnderworldTerrain {
    // Ladders are canonical, including on already-painted chunks. One fixed
    // waterward deck edge, ladder climbs past the waterline to deck height.
    for(int i=0;i<=4;i++)for(int side:new int[]{-1,1}){if(i==4&&side==1)continue;var d=dock(i,side);int sx=i==4?d.getX():d.getX()-side*9,sz=i==4?d.getZ()-5:d.getZ();int lx=i==4?sx:sx-side,lz=i==4?sz-1:sz;var face=i==4?net.minecraft.core.Direction.NORTH:side>0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
-    if((x==sx&&z==sz)||(x==lx&&z==lz))for(int y=WATER-2;y<=WATER;y++)if(y>h)sink.set(x,y,z,(r==4?Blocks.WATER:Pre07Fluids.STYX_BLOCK.get()).defaultBlockState());
+    if((x==sx&&z==sz)||(x==lx&&z==lz))for(int y=WATER-2;y<=WATER;y++)if(y>h)sink.set(x,y,z,(r==4?Pre07Fluids.ELYSIUM_BLOCK.get():Pre07Fluids.STYX_BLOCK.get()).defaultBlockState());
     if(x==sx&&z==sz)sink.set(x,WATER+1,z,UnderworldBlocks.get(UnderworldBlocks.FAMILIES[i]+"_planks").defaultBlockState());
     if(x==lx&&z==lz){sink.set(x,WATER+1,z,Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING,face));sink.set(x,WATER+2,z,Blocks.AIR.defaultBlockState());sink.set(x,WATER+3,z,Blocks.AIR.defaultBlockState());}
    }
 
    if(r==4&&Math.abs(z-1880)<2&&Math.abs(x-center(z))>=148&&Math.abs(x-center(z))<=150){sink.set(x,h+1,z,Pre07Fluids.AMBROSIA_BLOCK.get().defaultBlockState());}
  }
- static Map<BlockPos,BlockState> canonicalColumn(int x,int z){if(trialArea(x,z)||Math.abs(x-home().getX())<=8&&Math.abs(z-home().getZ())<=8)return Map.of();var states=new LinkedHashMap<BlockPos,BlockState>();column(x,z,(a,b,d,state)->states.put(new BlockPos(a,b,d),state));return states;}
+ static Map<BlockPos,BlockState> canonicalColumn(int x,int z){if(Math.abs(x-home().getX())<=8&&Math.abs(z-home().getZ())<=8)return Map.of();var states=new LinkedHashMap<BlockPos,BlockState>();column(x,z,(a,b,d,state)->states.put(new BlockPos(a,b,d),state));return states;}
  /** Exact final natural column state; does not load a chunk or mutate the world. */
- public static BlockState canonical(BlockPos p){if(p.getY()<45||trialArea(p.getX(),p.getZ())||Math.abs(p.getX()-home().getX())<=8&&Math.abs(p.getZ()-home().getZ())<=8)return null;BlockState[] expected={null};column(p.getX(),p.getZ(),(x,y,z,state)->{if(y==p.getY())expected[0]=state;});return expected[0];}
+ public static BlockState canonical(BlockPos p){if(p.getY()<45||Math.abs(p.getX()-home().getX())<=8&&Math.abs(p.getZ()-home().getZ())<=8)return null;BlockState[] expected={null};column(p.getX(),p.getZ(),(x,y,z,state)->{if(y==p.getY())expected[0]=state;});return expected[0];}
  public static void clearRuntimeQueues(){queued.clear();resync.clear();paintProgress.clear();nextScan.clear();miningUntil.clear();repairProgress.clear();repairedCorridor.clear();repairCursor=0;UnderworldTerrainRepairs.clearRuntime();}
  public static Map<BlockPos,BlockState> treePlan(ChunkPos cp){
   int x=cp.getMinBlockX()+7+Math.floorMod(hash(cp.x,cp.z),3),z=cp.getMinBlockZ()+7+Math.floorMod(hash(cp.z,cp.x),3),r=region(x,z),h=surface(x,z);
@@ -124,6 +124,6 @@ public final class UnderworldTerrain {
   for(var q:plan.keySet())if(!treeColumn(q.getX(),q.getZ(),r)||q.getY()<=surface(q.getX(),q.getZ())||q.getX()>>4!=cp.x||q.getZ()>>4!=cp.z)return Map.of();return plan;
  }
  // Repair river holes without overwriting player-built blocks or trial snapshots.
- private static void repairWater(ServerLevel l,LevelChunk c){var cp=c.getPos();boolean changed=false;int budget=128;for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX()&&budget>0;x++)for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ()&&budget>0;z++){if(!inside(x,z))continue;if(pit(x,z)){int h=surface(x,z),pairs=1+Math.floorMod(hash(x,z),3);var fire=UnderworldBlocks.HELLFIRE.get().defaultBlockState();for(int n=0;n<pairs;n++){for(int half=0;half<2;half++){var q=new BlockPos(x,h+1+n*2+half,z);if(budget>0&&c.getBlockState(q).isAir()){budget--;c.setBlockState(q,half==0?fire:fire.setValue(UnderworldHellfire.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),false);changed=true;}}}continue;}if(!river(x,z))continue;int h=surface(x,z);var fluid=region(x,z)==4?Blocks.WATER.defaultBlockState():Pre07Fluids.STYX_BLOCK.get().defaultBlockState();for(int y=h+1;y<=WATER;y++){var p=new BlockPos(x,y,z);if(budget>0&&c.getBlockState(p).isAir()){budget--;c.setBlockState(p,fluid,false);changed=true;}}}if(changed){c.setUnsaved(true);resync.put(cp.toLong(),l.getGameTime()+10);}}
+ private static void repairWater(ServerLevel l,LevelChunk c){var cp=c.getPos();boolean changed=false;int budget=128;for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX()&&budget>0;x++)for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ()&&budget>0;z++){if(!inside(x,z))continue;if(pit(x,z)){int h=surface(x,z),pairs=1+Math.floorMod(hash(x,z),3);var fire=UnderworldBlocks.HELLFIRE.get().defaultBlockState();for(int n=0;n<pairs;n++){for(int half=0;half<2;half++){var q=new BlockPos(x,h+1+n*2+half,z);if(budget>0&&c.getBlockState(q).isAir()){budget--;c.setBlockState(q,half==0?fire:fire.setValue(UnderworldHellfire.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),false);changed=true;}}}continue;}if(!river(x,z))continue;int h=surface(x,z);var fluid=region(x,z)==4?Pre07Fluids.ELYSIUM_BLOCK.get().defaultBlockState():Pre07Fluids.STYX_BLOCK.get().defaultBlockState();for(int y=h+1;y<=WATER;y++){var p=new BlockPos(x,y,z);if(budget>0&&c.getBlockState(p).isAir()){budget--;c.setBlockState(p,fluid,false);changed=true;}}}if(changed){c.setUnsaved(true);resync.put(cp.toLong(),l.getGameTime()+10);}}
  private UnderworldTerrain(){}
 }

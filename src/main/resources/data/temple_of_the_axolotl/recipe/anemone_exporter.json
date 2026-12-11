@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "temple_of_the_axolotl:anemone_bundle"
+    },
+    {
+      "item": "temple_of_the_axolotl:axolite_ingot"
+    },
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "item": "temple_of_the_axolotl:aquarium_cable"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:anemone_exporter",
+    "count": 1
+  }
+}

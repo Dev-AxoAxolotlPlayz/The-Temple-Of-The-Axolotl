@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "metal": "temple_of_the_axolotl:block/h10_atlantean_metal",
+    "glow": "temple_of_the_axolotl:block/h10_atlantean_glow",
+    "glass": "temple_of_the_axolotl:block/h10_tank_glass",
+    "kelp": "temple_of_the_axolotl:block/h10_kelp",
+    "pink": "temple_of_the_axolotl:block/anemone_hd_0",
+    "blue": "temple_of_the_axolotl:block/anemone_hd_1",
+    "gold": "temple_of_the_axolotl:block/anemone_hd_2",
+    "particle": "temple_of_the_axolotl:block/h10_atlantean_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        14,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        16.005,
+        0.02,
+        14.6
+      ],
+      "to": [
+        16.015,
+        15.98,
+        15.4
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glow",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        15.3,
+        0,
+        0
+      ],
+      "to": [
+        15.5,
+        16,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0,
+        0,
+        15.3
+      ],
+      "to": [
+        14,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        14.6,
+        0.02,
+        16.005
+      ],
+      "to": [
+        15.4,
+        15.98,
+        16.015
+      ],
+      "faces": {
+        "south": {
+          "texture": "#glow",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "shade": false
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

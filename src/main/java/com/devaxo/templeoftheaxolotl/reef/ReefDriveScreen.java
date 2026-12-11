@@ -45,8 +45,8 @@ public final class ReefDriveScreen extends AbstractContainerScreen<ReefDriveMenu
         }
     }
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, "Reef.IO", (imageWidth - font.width("Reef.IO")) / 2, titleLabelY, 0xD3FAFF, false);
-        graphics.drawString(font, "Inventory", inventoryLabelX, inventoryLabelY, 0xABDCEB, false);
+        graphics.drawString(font, "Reef.IO", (imageWidth - font.width("Reef.IO")) / 2, titleLabelY, 0xFFB7F7FF, false);
+        graphics.drawString(font, "Inventory", inventoryLabelX, inventoryLabelY, 0xFFB7F7FF, false);
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics, mouseX, mouseY, partialTick);

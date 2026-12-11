@@ -1,19 +1,40 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "temple_of_the_axolotl:block/celestial_armor_display"
+  "multipart": [
+    {
+      "when": {
+        "upper": "false",
+        "glass": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/celestial_armor_display"
+      }
     },
-    "facing=east": {
-      "model": "temple_of_the_axolotl:block/celestial_armor_display",
-      "y": 90
+    {
+      "when": {
+        "upper": "false",
+        "glass": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/celestial_armor_display_glass_base"
+      }
     },
-    "facing=south": {
-      "model": "temple_of_the_axolotl:block/celestial_armor_display",
-      "y": 180
+    {
+      "when": {
+        "upper": "true",
+        "glass": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/celestial_armor_display_glass_upper"
+      }
     },
-    "facing=west": {
-      "model": "temple_of_the_axolotl:block/celestial_armor_display",
-      "y": 270
+    {
+      "when": {
+        "upper": "true",
+        "glass": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/celestial_armor_display_empty_upper"
+      }
     }
-  }
+  ]
 }

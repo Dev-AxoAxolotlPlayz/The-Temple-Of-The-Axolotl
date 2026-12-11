@@ -23,6 +23,7 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
             if (packet.index() == -1) { com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(p,4); sendState(p); return; }
             if(com.devaxo.templeoftheaxolotl.promise.PromiseRecall.active(p))return;
             switch (packet.index()) {
+                case 19,20,21,22,23 -> com.devaxo.templeoftheaxolotl.event.GluttonousEvents.setMode(p,packet.index()-19);
                 case 14 -> com.devaxo.templeoftheaxolotl.event.HellboundEvents.toggle(p);
                 case 15 -> com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.toggleHoming(p);
                 case 16,17,18 -> com.devaxo.templeoftheaxolotl.combat.RingMiningMode.setTreeMode(p,packet.index()-16);
@@ -90,6 +91,8 @@ public record CelestialRadialActionPayload(int index) implements CustomPacketPay
         if(com.devaxo.templeoftheaxolotl.event.HellboundEvents.enabled(p))flags|=1<<21;
         if(com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.homing(com.devaxo.templeoftheaxolotl.item.AxoliteTridentMode.held(p)))flags|=1<<22;
         if(hasRing(p)){flags|=com.devaxo.templeoftheaxolotl.combat.RingMiningMode.treeMode(p.getMainHandItem())<<23;var h=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl","treecapitator"))).orElse(null);if(h!=null&&p.getMainHandItem().getEnchantmentLevel(h)>0)flags|=1<<25;}
+        if(com.devaxo.templeoftheaxolotl.event.GluttonousEvents.level(p)>0)flags|=1<<26;
+        flags|=com.devaxo.templeoftheaxolotl.event.GluttonousEvents.mode(p)<<27;
         PacketDistributor.sendToPlayer(p, new CelestialRadialStatePayload(flags));
     }
 }

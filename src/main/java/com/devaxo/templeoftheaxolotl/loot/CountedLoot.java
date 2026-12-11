@@ -35,6 +35,7 @@ public final class CountedLoot {
   return claimBounded(p,slot,mode,attempts);
  }
  public long claimBounded(ServerPlayer p,int slot,int mode,int attempts){var e=entries[slot];if(e==null||p.isSpectator())return 0;
+  if(mode==0){int count=(int)Math.min(e.quantity(),(long)Math.max(1,attempts)*e.sample().getMaxStackSize());var stack=e.sample().copyWithCount(count);int accepted=WorldLoot.transfer(p,stack,0,false);subtract(slot,accepted);return accepted;}
   long left=e.quantity(),moved=0;
   for(int i=0;i<attempts&&left>0;i++){int count=(int)Math.min(left,e.sample().getMaxStackSize());
    var stack=e.sample().copyWithCount(count);int accepted=WorldLoot.transfer(p,stack,mode,false);

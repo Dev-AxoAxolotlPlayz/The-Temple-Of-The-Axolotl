@@ -109,7 +109,7 @@ public final class EclipseScreen extends AbstractContainerScreen<EclipseMenu> {
             var s = menu.slots.get(slot);
             // Vanilla item sprites used as empty-slot guides, not actual inventory items.
             g.renderFakeItem(icon, leftPos + s.x, topPos + s.y);
-            g.fill(leftPos + s.x, topPos + s.y, leftPos + s.x + 16, topPos + s.y + 16, 0x99241C37);
+            g.pose().pushPose();g.pose().translate(0,0,250);g.fill(leftPos + s.x, topPos + s.y, leftPos + s.x + 16, topPos + s.y + 16, 0xB3241C37);g.pose().popPose();
         }
     }
     private ItemStack cyclingGhost(ItemStack[] choices) {
@@ -166,7 +166,7 @@ public final class EclipseScreen extends AbstractContainerScreen<EclipseMenu> {
         return low;
     }
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font, title, titleLabelX, titleLabelY, 0xFFE9D3A5, false);
+        g.drawString(font, title, titleLabelX, titleLabelY, 0xFFB7F7FF, false);
         g.drawString(font, "Bank: " + menu.bankXp() + " XP", imageWidth + 5, 174, 0xFFF3D48B, false);
         if (menu.isInscription()) {
             g.drawCenteredString(font, "ITEM", 128, 59, 0xFFE9D3A5);
@@ -181,7 +181,7 @@ public final class EclipseScreen extends AbstractContainerScreen<EclipseMenu> {
             g.drawCenteredString(font, "DIAMOND", 128, 95, 0xFF8CE3E5);
             g.drawCenteredString(font, "Ritual: " + menu.displayedCost() + " XP (≈ Lv " + approximateLevel(menu.displayedCost()) + ")", 127, 27, 0xFFF3D48B);
         }
-        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFE9D3A5, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFB7F7FF, false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float tick) {
         renderBackground(g, mx, my, tick);

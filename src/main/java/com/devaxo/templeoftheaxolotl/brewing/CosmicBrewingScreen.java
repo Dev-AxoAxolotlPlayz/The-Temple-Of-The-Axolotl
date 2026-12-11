@@ -65,7 +65,7 @@ public final class CosmicBrewingScreen extends AbstractContainerScreen<CosmicBre
         // zones readable. Translucent panels leave the starfield visible.
         g.fill(x+5,y+5,x+315,y+198,0xcc19152c);
         g.fill(x+8,y+8,x+312,y+30,0xdd302044);
-        g.drawString(font,"Cosmic Brewing Stand",x+104,y+14,0xffffd69b,false);
+        g.drawString(font,"Cosmic Brewing Stand",x+104,y+14,0xFFB7F7FF,false);
 
         // Left rail: two completely independent categories, with distinct mode and
         // enable controls. Slots are identical to the server container coordinates.
@@ -93,7 +93,7 @@ public final class CosmicBrewingScreen extends AbstractContainerScreen<CosmicBre
         g.drawString(font,"Heat: "+menu.heat(),x+111,y+179,0xffffd69b,false);
         g.drawString(font,"W: "+menu.water()+"  C: "+menu.catalyst(),x+111,y+190,0xffc6f7ff,false);
 
-        g.drawString(font,"Inventory",x+77,y+201,0xffcab8d5,false);
+        g.drawString(font,"Inventory",x+77,y+201,0xFFB7F7FF,false);
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)
             inventoryFrame(g,77+c*18,211+r*18);
         for(int c=0;c<9;c++)

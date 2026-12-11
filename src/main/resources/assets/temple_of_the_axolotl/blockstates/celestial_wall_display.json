@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=north,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_north"
+    },
+    "facing=north,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_north_glow"
+    },
+    "facing=south,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_south"
+    },
+    "facing=south,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_south_glow"
+    },
+    "facing=east,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_east"
+    },
+    "facing=east,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_east_glow"
+    },
+    "facing=west,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_west"
+    },
+    "facing=west,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_west_glow"
+    },
+    "facing=up,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_up"
+    },
+    "facing=up,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_up_glow"
+    },
+    "facing=down,glowing=false": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_down"
+    },
+    "facing=down,glowing=true": {
+      "model": "temple_of_the_axolotl:block/celestial_wall_display_down_glow"
+    }
+  }
+}

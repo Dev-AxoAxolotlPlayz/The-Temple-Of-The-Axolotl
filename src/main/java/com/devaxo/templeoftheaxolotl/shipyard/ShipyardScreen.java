@@ -70,4 +70,9 @@ public class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> {
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
     }
+
+ @Override protected void renderLabels(GuiGraphics g,int mx,int my){
+    g.drawString(font,title,titleLabelX,titleLabelY,0xFFB7F7FF,false);
+    g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,0xFFB7F7FF,false);
+ }
 }

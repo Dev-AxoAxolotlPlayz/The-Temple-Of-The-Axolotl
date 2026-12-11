@@ -17,4 +17,9 @@ public final class CelestialEnchanterScreen extends AbstractContainerScreen<Cele
  @Override public boolean mouseClicked(double x,double y,int button){if(button==0&&x>=leftPos+60&&x<leftPos+231&&y>=topPos+21&&y<topPos+93){int n=scroll+(int)(y-topPos-21)/12;if(n<visible.size()){if(menu.available(visible.get(n)))send(10+visible.get(n));return true;}}return super.mouseClicked(x,y,button);}
  @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){if(x>=leftPos+60&&x<leftPos+231&&y>=topPos+20&&y<topPos+93){scroll=Math.max(0,Math.min(Math.max(0,visible.size()-6),scroll-(int)Math.signum(vertical)));return true;}return super.mouseScrolled(x,y,horizontal,vertical);}
  @Override public void render(GuiGraphics g,int mx,int my,float partial){super.render(g,mx,my,partial);renderTooltip(g,mx,my);}
+
+ @Override protected void renderLabels(GuiGraphics g,int mx,int my){
+    g.drawString(font,title,titleLabelX,titleLabelY,0xFFB7F7FF,false);
+    g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,0xFFB7F7FF,false);
+ }
 }

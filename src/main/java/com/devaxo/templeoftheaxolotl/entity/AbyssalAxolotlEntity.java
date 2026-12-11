@@ -24,6 +24,8 @@ import java.util.*;
 
 /** Phase 1 companion. Commands and item rewards are authoritative on the server. */
 public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
+    public boolean visualDockSwim;
+
     /**
      * Docked Noodles should not shove players or other entities. Docking is a physical
      * assignment/seat state, NOT a power state: overload, low OowoO, or an inactive
@@ -47,7 +49,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         return reefSeatCollision ? net.minecraft.world.entity.EntityDimensions.fixed(.05F,.05F)
                 : super.getDefaultDimensions(pose);
     }
-    private boolean reefIsDocked() {
+    public boolean reefIsDocked() {
         if (level().isClientSide) return entityData.get(REEF_DOCKED);
         if (!isTame() || !isOrderedToSit()) return false;
         var target = getPersistentData().getCompound("ReefDockTarget");
@@ -218,7 +220,18 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
 
 
-    private boolean shorePursuit(){return (isSpectral()&&!isTame()&&getNavigation().isInProgress())||getOwner()!=null&&!getOwner().isInWater()&&(activelyFollowingOwner||busy()||guarding);}
+    // Keep the existing land/water AI, amphibious navigation and animations in
+    // agreement, even when the water has its own registered NeoForge FluidType.
+    @Override public boolean isInWater() {
+        return super.isInWater() || ThermoclineSwimming.inElysianWater(this);
+    }
+
+    private boolean elysianSanctuaryShoreRoute(){
+        return ThermoclineSwimming.inElysianWater(this)
+                && com.devaxo.templeoftheaxolotl.underworld.ElysiumSanctuary.isProxy(this)
+                && getNavigation().isInProgress();
+    }
+    private boolean shorePursuit(){return elysianSanctuaryShoreRoute()||(isSpectral()&&!isTame()&&getNavigation().isInProgress())||getOwner()!=null&&!ThermoclineSwimming.inWaterOrElysium(getOwner())&&(activelyFollowingOwner||busy()||guarding);}
     @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {return !(isSpectral()&&type==com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.STYX_TYPE.get())&&super.canDrownInFluidType(type);}
     @Override public int getMaxAirSupply() { return 300; }
     @Override protected int increaseAirSupply(int air) { return getMaxAirSupply(); }
@@ -347,11 +360,11 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                     getNavigation().stop();
                     getMoveControl().setWantedPosition(trail.x, owner.getY() + owner.getBbHeight() * 0.35D,
                             trail.z, boost);
-                } else if (hasInnate("angelic") && !isOrderedToSit() && !busy()) {
+                } else if ((spectralFlight() || hasInnate("angelic")) && !isOrderedToSit() && !busy()) {
                     // True aerial pursuit: land pathfinding cannot steer a hovering entity.
                     getNavigation().stop();
                     net.minecraft.world.phys.Vec3 delta = new net.minecraft.world.phys.Vec3(
-                            trail.x - getX(), owner.getY() + 1.0D - getY(), trail.z - getZ());
+                            trail.x - getX(), spectralFlight()?0:owner.getY() + 1.0D - getY(), trail.z - getZ());
                     if (delta.lengthSqr() > 1.0D) {
                         double speed = gap > 10.0D ? 0.48D : 0.32D;
                         net.minecraft.world.phys.Vec3 desired = delta.normalize().scale(speed);
@@ -400,11 +413,11 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
                         .inSwimmingFluid(AbyssalAxolotlEntity.this);
             }
             @Override public boolean canUse() {
-                return !isTame() && swimming() && !isOrderedToSit() && !busy()
+                return !isTame() && swimming() && !elysianSanctuaryShoreRoute() && !isOrderedToSit() && !busy()
                         && greetingTarget == null && getTarget() == null && random.nextInt(55) == 0;
             }
             @Override public boolean canContinueToUse() {
-                return !isTame() && swimming() && remaining > 0 && !isOrderedToSit()
+                return !isTame() && swimming() && !elysianSanctuaryShoreRoute() && remaining > 0 && !isOrderedToSit()
                         && !busy() && greetingTarget == null && getTarget() == null
                         && !activelyFollowingOwner && waypoint != null;
             }
@@ -558,7 +571,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if ((isTame() && isOwnedBy(player) || isSpectral() && !isTame()) && (isSpectral()?stack.is(com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.STYX_BUCKET.get()):stack.is(Items.WATER_BUCKET))) {
+        if ((isTame() && isOwnedBy(player) || isSpectral() && !isTame()) && (isSpectral()?stack.is(com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.STYX_BUCKET.get()):(stack.is(Items.WATER_BUCKET)||stack.is(com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.ELYSIUM_BUCKET.get())))) {
             if (!level().isClientSide && player instanceof ServerPlayer owner) {
                 ItemStack bucket = com.devaxo.templeoftheaxolotl.entity.NoodleItems.makeFilledBucket(this);
                 if (!owner.getAbilities().instabuild) stack.shrink(1);
@@ -683,8 +696,13 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
             // the snap-to-anchor operation and reintroducing velocity later.
             return;
         }
-        if(isSpectral()&&getPersistentData().getBoolean("tota_damned_companion")&&!getPersistentData().getBoolean("tota_damned_return")&&getOwner() instanceof ServerPlayer rider&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(rider)&&rider.level()==level()&&rider.isAlive()&&!rider.isPassenger()&&distanceToSqr(rider)<144){getNavigation().stop();setOrderedToSit(false);if(getVehicle()!=rider){stopRiding();startRiding(rider,true);}}
-        if(getVehicle() instanceof ServerPlayer){getNavigation().stop();setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);}
+        // Release legacy player passengers, but never unseat ferry passengers.
+        if(isSpectral()&&getVehicle() instanceof ServerPlayer)stopRiding();
+        if(isSpectral()&&getPersistentData().getBoolean("tota_damned_companion")&&!getPersistentData().getBoolean("tota_damned_return")&&getOwner() instanceof ServerPlayer rider&&rider.level()==level()&&rider.isAlive()&&!rider.isPassenger()&&!isPassenger()){
+            if(com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.onDock(rider.blockPosition().getX(),rider.blockPosition().getZ())){
+                setOrderedToSit(false);if(distanceToSqr(rider)>1.5&&tickCount%5==0)getNavigation().moveTo(rider,1.2);
+            }
+        }
         if(isSpectral()&&!isTame()&&tickCount%10==0){var lure=level().getNearestPlayer(this,16);if(lure!=null&&!lure.isSpectator()&&(lure.getMainHandItem().is(Items.GHAST_TEAR)||lure.getOffhandItem().is(Items.GHAST_TEAR)))getNavigation().moveTo(lure,1.2);}
         if(gardenHome!=null&&level() instanceof ServerLevel gardenLevel){if(!hasInnate("green_flippers")){cancelJob();return;}if(tickCount%40==0)gardenCursor=NoodleGardening.tick(this,gardenLevel,gardenHome,gardenCursor);return;}
         if(!level().isClientSide&&entityData.get(DRILL_BEAM_ACTIVE)&&(!drilling||tickCount>=drillBeamUntil))entityData.set(DRILL_BEAM_ACTIVE,false);
@@ -694,7 +712,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         limitMovementToOwnerSpeed();
         // Flight uses direct velocity steering, not MoveControl, so it must also
         // update the server-authoritative heading (including body and head).
-        if (hasInnate("angelic") && !isInWater() && !isOrderedToSit() && !busy() && !onGround()) {
+        if ((spectralFlight()||hasInnate("angelic")) && !isInWater() && !isOrderedToSit() && !busy() && !onGround()) {
             net.minecraft.world.phys.Vec3 motion = getDeltaMovement();
             double horizontal = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
             if (horizontal > 0.025D) {
@@ -832,7 +850,10 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     }
     private void moveToward(double x, double y, double z) {
         if (isInWater()) { getNavigation().stop(); getMoveControl().setWantedPosition(x,y,z,1.0); }
-        else if ((tickCount+getId()) % 10 == 0) getNavigation().moveTo(x,y,z,1.15);
+        else if(spectralFlight()){
+            getNavigation().stop();var delta=new net.minecraft.world.phys.Vec3(x-getX(),0,z-getZ());var v=getDeltaMovement();
+            if(delta.horizontalDistanceSqr()>.09){var step=delta.normalize().scale(Math.min(.36,delta.horizontalDistance()*.3));if(level().noCollision(this,getBoundingBox().move(step)))setDeltaMovement(step.x,v.y,step.z);}
+        } else if ((tickCount+getId()) % 10 == 0) getNavigation().moveTo(x,y,z,1.15);
     }
     private boolean validEnemy(LivingEntity e) {
         if(isSpectral()&&e!=null&&com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.spectral(e))return e.isAlive()&&e.getPersistentData().getInt(com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.REGION)>0&&e.getPersistentData().getInt(com.devaxo.templeoftheaxolotl.underworld.UnderworldSpectres.REGION)<4;return CompanionTargetWhitelist.valid(this, e);
@@ -843,7 +864,7 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
     private void tickBoop() {
         if (boopCooldown > 0) --boopCooldown;
         LivingEntity owner = getOwner();
-        if (!isTame() || owner == null || !owner.isAlive() || hasInnate("ghost")) { setTarget(null); return; }
+        if (!isTame() || owner == null || !owner.isAlive() || (hasInnate("ghost")&&!isSpectral())) { setTarget(null); return; }
         boolean pursue = guarding && !busy() && !isOrderedToSit();
         double range = pursue ? OWNER_DEFENSE_RADIUS : 8;
         LivingEntity target = getTarget();
@@ -881,12 +902,49 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         boopCooldown=Math.max(2,Math.round(25/attackSpeed));
         if(hasInnate("creeper_sense") && target instanceof net.minecraft.world.entity.monster.Creeper)boopCooldown=Math.min(boopCooldown,5);
     }
+    private boolean spectralFlight(){
+        if(!isSpectral()||!isTame()||isPassenger()||isOrderedToSit()||busy()||ThermoclineSwimming.inSwimmingFluid(this)||reefIsDocked()||getPersistentData().getBoolean("tota_damned_return"))return false;
+        var owner=getOwner();return !(owner!=null&&com.devaxo.templeoftheaxolotl.grave.LimboRecovery.isLimbo(level())&&com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.onDock(owner.blockPosition().getX(),owner.blockPosition().getZ()));
+    }
+    private double spectralGround(double x,double z,double y){
+        var l=level();var start=net.minecraft.core.BlockPos.containing(x,y,z);
+        if(!l.hasChunk(start.getX()>>4,start.getZ()>>4))return Double.NaN;
+        for(int d=0;d<=12;d++){
+            var q=start.below(d);if(q.getY()<l.getMinBuildHeight())break;
+            var shape=l.getBlockState(q).getCollisionShape(l,q);var fluid=l.getFluidState(q);
+            if(fluid.is(net.minecraft.tags.FluidTags.WATER)
+                    ||fluid.is(com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.STYX.get())
+                    ||fluid.is(com.devaxo.templeoftheaxolotl.pre07.Pre07Fluids.STYX_FLOWING.get())){
+                return q.getY()+Math.max(fluid.getHeight(l,q),shape.isEmpty()?0:shape.max(net.minecraft.core.Direction.Axis.Y));
+            }
+            if(!shape.isEmpty())return q.getY()+shape.max(net.minecraft.core.Direction.Axis.Y);
+        }
+        return Double.NaN;
+    }
+    private void tickSpectralFlight(){
+        if(!spectralFlight()){setNoGravity(false);return;}
+        double ground=spectralGround(getX(),getZ(),getY());
+        if(!Double.isFinite(ground)){
+            var motion=getDeltaMovement();
+            ground=spectralGround(getX()+motion.x*2,getZ()+motion.z*2,getY());
+        }
+        if(!Double.isFinite(ground)){setNoGravity(false);return;}
+        setNoGravity(true);fallDistance=0;
+        var v=getDeltaMovement();double goal=ground+1.2;
+        var owner=getOwner();if(owner!=null&&owner.level()==level())goal=Math.max(ground+.6,Math.min(ground+2.6,owner.getY()+1.1));
+        if(getTarget()!=null&&getTarget().isAlive())goal=Math.max(ground+.6,Math.min(ground+2.6,getTarget().getY()+.8));
+        double vy=net.minecraft.util.Mth.clamp((goal-getY())*.18,-.25,.25);
+        vy=Math.max(-.35,Math.min(vy,ground+3-getY()));
+        if(!level().noCollision(this,getBoundingBox().move(0,vy,0)))vy=0;
+        setDeltaMovement(v.x,vy,v.z);
+    }
     private void tickInnateAbilities(){
         if(innateBlinkCooldown>0)--innateBlinkCooldown;
         if(innateGhostCooldown>0)--innateGhostCooldown;
         if(!(level() instanceof ServerLevel server))return;
         var owner=getOwner();
-        if(hasInnate("angelic")){
+        if(isSpectral()&&isTame()){tickSpectralFlight();}
+        else if(hasInnate("angelic")){
             fallDistance = 0;
             setNoGravity(!busy() && !isOrderedToSit() && !isPassenger() && !isInWater());
             if(tickCount%12==0)server.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,getX(),getY()+0.4,getZ(),2,.35,.25,.35,.01);
@@ -1073,7 +1131,8 @@ public class AbyssalAxolotlEntity extends TamableAnimal implements GeoEntity {
         controllers.add(new AnimationController<>(this, "movement", 5, state -> {
             if (entityData.get(SITTING)) return state.setAndContinue(RawAnimation.begin().thenLoop("sitting"));
             // Angelic aerial locomotion shares the aquatic swim cycle, not the cow-like land walk.
-            if (hasInnate("angelic") && !isInWater() && !isOrderedToSit() && !onGround())
+            if (visualDockSwim) return state.setAndContinue(RawAnimation.begin().thenLoop("swim_animation"));
+            if ((isSpectral()&&isTame()&&!isPassenger() || hasInnate("angelic")) && !isInWater() && !isOrderedToSit() && !onGround())
                 return state.setAndContinue(RawAnimation.begin().thenLoop("swim_animation"));
             if (state.isMoving()) return state.setAndContinue(RawAnimation.begin().thenLoop(ThermoclineSwimming.inSwimmingFluid(this) ? "swim_animation" : "land_walking"));
             return state.setAndContinue(RawAnimation.begin().thenLoop("idle_gills"));

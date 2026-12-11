@@ -1,6 +1,7 @@
 package com.devaxo.templeoftheaxolotl.entity;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
@@ -8,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import java.util.*;
+import com.devaxo.templeoftheaxolotl.reef.VirtualNoodleDocks;
 
 import com.devaxo.templeoftheaxolotl.TempleOfTheAxolotl;
 
@@ -23,7 +25,7 @@ public final class AbyssalCompanionRegistry {
     public static void observe(ServerPlayer player, AbyssalAxolotlEntity axo) {
         if (!player.getUUID().equals(axo.getOwnerUUID()) || !axo.isTame() || axo.getPersistentData().getBoolean("tota_forgotten_ghost")) return;
         CompoundTag all = all(player), tag = all.getCompound(key(axo.getUUID()));
-        if (tag.getString("State").equals("stored") || tag.getString("State").equals("revive") || tag.getString("State").equals("pending")) return;
+        if (tag.getString("State").equals("docked") || tag.getString("State").equals("stored") || tag.getString("State").equals("revive") || tag.getString("State").equals("pending")) return;
         tag.putString("Name", axo.getName().getString()); tag.putString("State", "active");
         tag.putBoolean("CustomNamed", axo.hasCustomName());
         CompoundTag noodleSnapshot = axo.saveWithoutId(new CompoundTag());
@@ -54,7 +56,7 @@ public final class AbyssalCompanionRegistry {
             axo.remove(Entity.RemovalReason.DISCARDED);
             return;
         }
-        if (state.equals("stored") && tag.contains("Entity")) {
+        if ((state.equals("stored")||state.equals("docked")) && tag.contains("Entity")) {
             // Stale loaded entity: registry is authoritative.
             axo.remove(Entity.RemovalReason.DISCARDED);
             return;
@@ -74,7 +76,7 @@ public final class AbyssalCompanionRegistry {
     }
     /** Store the exact loaded companion before it can become stranded. */
     public static void recallLoaded(ServerPlayer player, AbyssalAxolotlEntity axo) {
-        if (!axo.isTame() || !player.getUUID().equals(axo.getOwnerUUID())) return;
+        if (!axo.isTame() || !player.getUUID().equals(axo.getOwnerUUID()) || VirtualNoodleDocks.get(player.serverLevel()).find(axo.getUUID())!=null) return;
         CompoundTag all = all(player), tag = all.getCompound(key(axo.getUUID()));
         if ("stored".equals(tag.getString("State")) || "revive".equals(tag.getString("State"))) return;
         tag.putUUID("UUID", axo.getUUID());
@@ -87,6 +89,21 @@ public final class AbyssalCompanionRegistry {
         commit(player, all);
         axo.remove(Entity.RemovalReason.DISCARDED);
     }
+    /** Batch recall only living loaded companions; never queues unloaded entities or undocks workers. */
+    public static int recallNearby(ServerPlayer player, List<AbyssalAxolotlEntity> targets) {
+        int count=0;
+        for(var axo:List.copyOf(targets)) {
+            if(!axo.isAlive()||!axo.isOwnedBy(player)||axo.level()!=player.level()||axo.reefIsDocked()
+                    ||axo.getPersistentData().getBoolean("tota_forgotten_ghost")
+                    ||axo.getPersistentData().getBoolean("tota_damned_companion")
+                    ||axo.getPersistentData().getBoolean("tota_damned_return"))continue;
+            recallLoaded(player,axo);
+            if(axo.isRemoved())count++;
+        }
+        if(count>0)sync(player);
+        return count;
+    }
+
     /** Merge an authoritative death snapshot recorded while the owner was offline.
      * Never replace an already stored/revive snapshot with a stale active entry. */
     public static void applyOfflineDeath(ServerPlayer owner, CompoundTag death) {
@@ -212,7 +229,9 @@ public final class AbyssalCompanionRegistry {
         return false;
     }
 
+    private static void reconcileVirtualDocks(ServerPlayer p){var entries=all(p);boolean changed=false;var registry=VirtualNoodleDocks.get(p.serverLevel());for(String k:entries.getAllKeys()){var e=entries.getCompound(k);if(!e.hasUUID("UUID"))continue;var d=registry.find(e.getUUID("UUID"));if("docked".equals(e.getString("State"))&&(d==null||!d.owner().equals(p.getUUID()))){e.putString("State","stored");changed=true;}}if(changed)commit(p,entries);}
     public static void sync(ServerPlayer player) {
+        reconcileVirtualDocks(player);
         // Discover owned loaded companions before sending the roster.
         for (ServerLevel level : player.server.getAllLevels())
             for (Entity entity : level.getAllEntities())
@@ -248,6 +267,7 @@ public final class AbyssalCompanionRegistry {
             var dock = activeDock(player, noodleId);
             if (dock == null) continue;
             CompoundTag shown = publicEntries.getCompound(id);
+            shown.putString("State","active");
             shown.putBoolean("ReefDocked", true);
             shown.putInt("DockX", dock.pos().getX());
             shown.putInt("DockY", dock.pos().getY());
@@ -272,7 +292,7 @@ public final class AbyssalCompanionRegistry {
             // NBT (or a non-default historical display name) is authoritative.
             boolean named = original.getBoolean("CustomNamed");
             if (!named && ("stored".equals(original.getString("State")) ||
-                    "revive".equals(original.getString("State")))) {
+                    "revive".equals(original.getString("State")) || "docked".equals(original.getString("State")))) {
                 CompoundTag saved = original.getCompound("Entity");
                 named = saved.contains("CustomName", net.minecraft.nbt.Tag.TAG_STRING)
                         && !saved.getString("CustomName").isBlank();
@@ -411,7 +431,7 @@ public final class AbyssalCompanionRegistry {
         }
         axo.setUUID(id);
         axo.moveTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, player.getYRot(), 0);
-        if(entry.getBoolean("ElysiumRevived"))axo.setHealth(axo.getMaxHealth());
+        if(entry.getBoolean("ElysiumRevived"))cleanRevived(axo);
         if (!level.addFreshEntity(axo)) return;
         entry.remove("ElysiumRevived");
         // The owner-authorized Lectern + Moai summons are full-heal rituals,
@@ -422,6 +442,7 @@ public final class AbyssalCompanionRegistry {
     }
     /** Registry-backed selection; no name-based identity and no revive bypass. */
     public static java.util.List<UUID> dockableNoodles(ServerPlayer owner) {
+        reconcileVirtualDocks(owner);
         CompoundTag entries = all(owner);
         java.util.List<UUID> result = new java.util.ArrayList<>();
         for (String key : entries.getAllKeys()) {
@@ -430,7 +451,7 @@ public final class AbyssalCompanionRegistry {
             UUID id = entry.getUUID("UUID");
             if (!key.equals(id.toString())) continue;
             String state = entry.getString("State");
-            if ("active".equals(state) || "stored".equals(state)) result.add(id);
+            if (("active".equals(state) || "stored".equals(state)) && VirtualNoodleDocks.get(owner.serverLevel()).find(id)==null) result.add(id);
         }
         result.sort(java.util.Comparator.comparing(UUID::toString));
         return result;
@@ -446,6 +467,8 @@ public final class AbyssalCompanionRegistry {
     /** Authoritative live Conduit seat. Independent of network power or overload. */
     public static LiveDock activeDock(ServerPlayer owner, UUID noodleId) {
         if (owner == null || noodleId == null) return null;
+        var virtual=VirtualNoodleDocks.get(owner.serverLevel()).find(noodleId);
+        if(virtual!=null&&virtual.owner().equals(owner.getUUID()))for(ServerLevel dim:owner.server.getAllLevels())if(dim.dimension().location().equals(virtual.dimension()))return new LiveDock(dim,virtual.pos());
         for (ServerLevel dimension : owner.server.getAllLevels()) {
             Entity entity = dimension.getEntity(noodleId);
             if (!(entity instanceof AbyssalAxolotlEntity noodle) || !noodle.isAlive()
@@ -465,53 +488,29 @@ public final class AbyssalCompanionRegistry {
         return null;
     }
     /** Explicit owner selection. Restore only stored Noodles, never missing active entities. */
-    public static boolean dockAtConduit(ServerPlayer owner, UUID id, ServerLevel destination, BlockPos conduitPos) {
-        if (!dockableNoodles(owner).contains(id)) return false;
-        if (!(destination.getBlockEntity(conduitPos) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity)) return false;
-        BlockPos seat = conduitPos.above();
-        if (!destination.getBlockState(seat).getCollisionShape(destination, seat).isEmpty()
-                || !destination.getBlockState(seat.above()).getCollisionShape(destination, seat.above()).isEmpty()) return false;
-        CompoundTag entries = all(owner), entry = entries.getCompound(key(id));
-        String state = entry.getString("State");
-        if ("active".equals(state)) {
-            for (ServerLevel dimension : owner.server.getAllLevels()) {
-                Entity entity = dimension.getEntity(id);
-                if (entity instanceof AbyssalAxolotlEntity axo && axo.isTame()
-                        && owner.getUUID().equals(axo.getOwnerUUID())) {
-                    if (dimension != destination) return false; // No cross-dimensional teleport for active Noodles.
-                    axo.setOrderedToSit(false);
-                    CompoundTag target = new CompoundTag();
-                    target.putLong("Pos", conduitPos.asLong());
-                    target.putString("Dimension", destination.dimension().location().toString());
-                    axo.getPersistentData().put("ReefDockTarget", target);
-                    return true;
-                }
-                if (entity != null) return false;
-            }
-            return false; // Unloaded active companion: never manufacture a duplicate.
-        }
-        if (!"stored".equals(state) || !entry.contains("Entity", net.minecraft.nbt.Tag.TAG_COMPOUND)) return false;
-        for (ServerLevel dimension : owner.server.getAllLevels()) if (dimension.getEntity(id) != null) return false;
-        AbyssalAxolotlEntity axo = ("Spectral".equals(entry.getString("Category"))||entry.getCompound("Entity").getBoolean("Spectral")?ModEntities.SPECTROLOTL:ModEntities.ABYSSAL_AXOLOTL).get().create(destination);
-        if (axo == null) return false;
-        try { axo.load(entry.getCompound("Entity").copy()); }
-        catch (RuntimeException error) {
-            TempleOfTheAxolotl.LOGGER.error("Reef.IO failed to restore stored Noodle {}", id, error);
-            return false;
-        }
-        axo.setUUID(id);
-        axo.moveTo(seat.getX()+0.5, seat.getY(), seat.getZ()+0.5, 0, 0);
-        if (!axo.isTame() || !owner.getUUID().equals(axo.getOwnerUUID())) return false;
-        axo.setOrderedToSit(true);
-        if (!destination.addFreshEntity(axo)) return false;
-        entry.putString("State", "active"); entries.put(key(id), entry); commit(owner, entries); sync(owner);
-        destination.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,
-                axo.getX(), axo.getY()+0.5, axo.getZ(), 15, .3, .3, .3, .05);
-        return true;
+    public static CompoundTag dockVirtual(ServerPlayer owner, UUID id, ServerLevel destination, BlockPos pos) {
+        reconcileVirtualDocks(owner);
+        if(!dockableNoodles(owner).contains(id))return null;
+        var existing=activeDock(owner,id);if(existing!=null&&(!existing.pos().equals(pos)||existing.level()!=destination))return null;
+        var entries=all(owner);var entry=entries.getCompound(key(id));String state=entry.getString("State");
+        AbyssalAxolotlEntity loaded=null;CompoundTag snapshot;
+        if("active".equals(state)){
+            for(ServerLevel l:owner.server.getAllLevels()){var entity=l.getEntity(id);if(entity==null)continue;if(!(entity instanceof AbyssalAxolotlEntity a)||!a.isAlive()||!a.isOwnedBy(owner)||l!=destination||a.isPassenger()||a.isVehicle()||a.getPersistentData().getBoolean("tota_damned_companion")||a.getPersistentData().getBoolean("tota_damned_return")||a.getPersistentData().getBoolean("tota_forgotten_ghost"))return null;loaded=a;break;}
+            if(loaded==null)return null;observe(owner,loaded);entries=all(owner);entry=entries.getCompound(key(id));snapshot=loaded.saveWithoutId(new CompoundTag());
+        }else if("stored".equals(state)&&entry.contains("Entity",Tag.TAG_COMPOUND)){
+            for(ServerLevel l:owner.server.getAllLevels())if(l.getEntity(id)!=null)return null;snapshot=entry.getCompound("Entity").copy();
+        }else return null;
+        if(!snapshot.hasUUID("Owner")||!owner.getUUID().equals(snapshot.getUUID("Owner")))return null;
+        if(!VirtualNoodleDocks.get(destination).assign(id,owner.getUUID(),destination,pos))return null;
+        if(snapshot.contains("NeoForgeData",Tag.TAG_COMPOUND))snapshot.getCompound("NeoForgeData").remove("ReefDockTarget");
+        snapshot.putBoolean("Sitting",false);snapshot.putBoolean("NoodleSitting",false);entry.put("Entity",snapshot.copy());entry.putString("State","docked");entries.put(key(id),entry);commit(owner,entries);
+        if(loaded!=null)loaded.discard();return snapshot;
     }
+    public static void releaseVirtual(ServerPlayer owner,UUID id){reconcileVirtualDocks(owner);sync(owner);}
     public static CompoundTag damnedRoster(ServerPlayer p){var roster=new CompoundTag();var entries=all(p);for(String k:entries.getAllKeys()){var e=entries.getCompound(k);if(!e.hasUUID("UUID")||!("Spectral".equals(e.getString("Category"))||e.getCompound("Entity").getBoolean("Spectral")))continue;var n=new CompoundTag();n.putUUID("UUID",e.getUUID("UUID"));n.putString("Name",e.getString("Name"));n.putInt("Level",Math.max(1,Math.max(e.getInt("NoodleLevel"),e.getCompound("Entity").getInt("NoodleLevel"))));boolean available="stored".equals(e.getString("State"));for(var l:p.server.getAllLevels())if(l.getEntity(e.getUUID("UUID"))!=null)available=false;n.putBoolean("Available",available);n.putString("State",e.getString("State"));roster.put(k,n);}return roster;}
-    public static AbyssalAxolotlEntity summonDamned(ServerPlayer p,UUID selected){var entries=all(p);for(String k:new java.util.TreeSet<>(entries.getAllKeys())){var entry=entries.getCompound(k);if(!"stored".equals(entry.getString("State"))||!entry.hasUUID("UUID")||!("Spectral".equals(entry.getString("Category"))||entry.getCompound("Entity").getBoolean("Spectral")))continue;UUID id=entry.getUUID("UUID");if(!id.equals(selected))continue;boolean loaded=false;for(var l:p.server.getAllLevels())if(l.getEntity(id)!=null){loaded=true;break;}if(loaded)continue;var axo=ModEntities.SPECTROLOTL.get().create(p.serverLevel());if(axo==null)continue;try{axo.load(entry.getCompound("Entity").copy());}catch(RuntimeException ex){continue;}if(!axo.isTame()||!p.getUUID().equals(axo.getOwnerUUID()))continue;net.minecraft.core.BlockPos spot=null;var level=p.serverLevel();var base=p.blockPosition();for(int r=1;r<=4&&spot==null;r++)for(int dx=-r;dx<=r&&spot==null;dx++)for(int dz=-r;dz<=r&&spot==null;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;for(int dy=-1;dy<=2;dy++){var q=base.offset(dx,dy,dz);var floor=q.below();if(!level.hasChunk(q.getX()>>4,q.getZ()>>4)||!level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)||!level.getFluidState(q).isEmpty()||!level.getFluidState(q.above()).isEmpty()||level.getBlockState(q).is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.HELLFIRE.get())||level.getBlockState(q.above()).is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.HELLFIRE.get()))continue;axo.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,p.getYRot(),0);if(level.noCollision(axo,axo.getBoundingBox())){spot=q;break;}}}if(spot==null)continue;axo.setUUID(id);axo.setSpectral(true);axo.setOrderedToSit(false);axo.setInSittingPose(false);axo.getPersistentData().putBoolean("tota_damned_companion",true);axo.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,p.getYRot(),0);if(!p.serverLevel().addFreshEntity(axo))continue;entry.putString("State","active");entry.putString("EntityType","temple_of_the_axolotl:spectrolotl");entries.put(k,entry);commit(p,entries);sync(p);return axo;}return null;}
+    public static AbyssalAxolotlEntity summonDamned(ServerPlayer p,UUID selected){var entries=all(p);for(String k:new java.util.TreeSet<>(entries.getAllKeys())){var entry=entries.getCompound(k);if(!"stored".equals(entry.getString("State"))||!entry.hasUUID("UUID")||!("Spectral".equals(entry.getString("Category"))||entry.getCompound("Entity").getBoolean("Spectral")))continue;UUID id=entry.getUUID("UUID");if(!id.equals(selected))continue;boolean loaded=false;for(var l:p.server.getAllLevels())if(l.getEntity(id)!=null){loaded=true;break;}if(loaded)continue;var axo=ModEntities.SPECTROLOTL.get().create(p.serverLevel());if(axo==null)continue;try{axo.load(entry.getCompound("Entity").copy());}catch(RuntimeException ex){continue;}if(!axo.isTame()||!p.getUUID().equals(axo.getOwnerUUID()))continue;net.minecraft.core.BlockPos spot=null;var level=p.serverLevel();var base=p.blockPosition();for(int r=1;r<=4&&spot==null;r++)for(int dx=-r;dx<=r&&spot==null;dx++)for(int dz=-r;dz<=r&&spot==null;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;for(int dy=-1;dy<=2;dy++){var q=base.offset(dx,dy,dz);var floor=q.below();if(!level.hasChunk(q.getX()>>4,q.getZ()>>4)||!level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)||!level.getFluidState(q).isEmpty()||!level.getFluidState(q.above()).isEmpty()||level.getBlockState(q).is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.HELLFIRE.get())||level.getBlockState(q.above()).is(com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.HELLFIRE.get()))continue;axo.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,p.getYRot(),0);if(level.noCollision(axo,axo.getBoundingBox())){spot=q;break;}}}if(spot==null)continue;axo.setUUID(id);axo.setSpectral(true);axo.setOrderedToSit(false);axo.setInSittingPose(false);axo.getPersistentData().putBoolean("tota_damned_companion",true);axo.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,p.getYRot(),0);if(entry.getBoolean("ElysiumRevived"))cleanRevived(axo);if(!p.serverLevel().addFreshEntity(axo))continue;entry.remove("ElysiumRevived");entry.putString("State","active");entry.putString("EntityType","temple_of_the_axolotl:spectrolotl");entries.put(k,entry);commit(p,entries);sync(p);return axo;}return null;}
     public static void action(ServerPlayer player, UUID id) {
+        reconcileVirtualDocks(player);
         CompoundTag all = all(player);
         if (!all.contains(key(id), net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             player.sendSystemMessage(Component.literal("Companion entry missing on server. The book may be showing an outdated roster; reopen it after reconnecting."));
@@ -542,13 +541,13 @@ public final class AbyssalCompanionRegistry {
             return;
         }
         String state = tag.getString("State");
-        if ("active".equals(state)) {
+        if ("active".equals(state)||"docked".equals(state)) {
             // A docked companion's Registry action is UNDOCK, not Recall.
             // Validate the live seating, frequency and ownership via activeDock;
             // clearAssignment also re-checks the owning player server-side.
             LiveDock dock = activeDock(player, id);
             if (dock != null) {
-                if (dock.level().getBlockEntity(dock.pos()) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit
+                if (dock.level().getChunkSource().hasChunk(dock.pos().getX()>>4,dock.pos().getZ()>>4) && dock.level().getBlockEntity(dock.pos()) instanceof com.devaxo.templeoftheaxolotl.reef.OowooConduitBlockEntity conduit
                         && conduit.isAssignedTo(id) && conduit.clearAssignment(player)) {
                     player.sendSystemMessage(Component.literal("Noodle undocked from its OowoO Conduit."));
                 } else {
@@ -638,7 +637,7 @@ public final class AbyssalCompanionRegistry {
                 player.sendSystemMessage(Component.literal("Cannot summon: saved companion owner/taming data does not match. Entry preserved for recovery."));
                 return;
             }
-            if(tag.getBoolean("ElysiumRevived"))axo.setHealth(axo.getMaxHealth());
+            if(tag.getBoolean("ElysiumRevived"))cleanRevived(axo);
             if (!level.addFreshEntity(axo)) {
                 player.sendSystemMessage(Component.literal("Cannot summon: world rejected the entity. Entry preserved for recovery."));
                 return;
@@ -733,7 +732,7 @@ public final class AbyssalCompanionRegistry {
                 return;
             }
             restored.moveTo(destination.getX()+0.5, destination.getY(), destination.getZ()+0.5, player.getYRot(), 0);
-            if(tag.getBoolean("ElysiumRevived"))restored.setHealth(restored.getMaxHealth());
+            if(tag.getBoolean("ElysiumRevived"))cleanRevived(restored);
             if (!level.addFreshEntity(restored)) {
                 player.sendSystemMessage(Component.literal("World rejected companion; saved snapshot preserved."));
                 return;
@@ -786,6 +785,10 @@ public final class AbyssalCompanionRegistry {
         return null;
     }
 
+    private static void cleanRevived(net.minecraft.world.entity.LivingEntity e){
+        e.clearFire();e.setRemainingFireTicks(0);e.removeAllEffects();e.setTicksFrozen(0);e.fallDistance=0;e.setAirSupply(e.getMaxAirSupply());e.setHealth(e.getMaxHealth());e.setLastHurtByMob(null);
+        if(e instanceof net.minecraft.world.entity.Mob m){m.setTarget(null);m.getNavigation().stop();}
+    }
     private static boolean reviveInElysium(ServerPlayer player, UUID id, CompoundTag all, CompoundTag entry) {
         if (!"revive".equals(entry.getString("State"))) return false;
         if (!com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.shrineOpen(player)) {com.devaxo.templeoftheaxolotl.underworld.RevivalPilgrimage.claim(player,id);sync(player);return true;}

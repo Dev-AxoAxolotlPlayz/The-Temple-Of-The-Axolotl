@@ -32,6 +32,7 @@ public final class OowooAquariumNetwork {
         if(block.is(ModBlocks.OOWOO_CONDUIT.get()))return direction!=Direction.UP;
         return channelDevice(level,machinePos);
     }
+    private static BlockPos controllerRoot(ServerLevel l,BlockPos p){var s=l.getBlockState(p);return s.getBlock() instanceof OowooConduitBlock?OowooConduitBlock.root(p,s):null;}
     private static boolean freeEndpoint(ServerLevel level,BlockPos p){var s=level.getBlockState(p);return s.is(ModBlocks.REEF_DASHBOARD.get())||s.is(ModBlocks.ABYSSAL_CHEST.get())||s.is(Workstations.DRIVE.get());}
     public static boolean channelDevice(ServerLevel level,BlockPos p){
         if(!loaded(level,p))return false;
@@ -78,9 +79,10 @@ public final class OowooAquariumNetwork {
         Set<BlockPos> reefs=new HashSet<>(),workstations=new HashSet<>(),controllers=new HashSet<>();
         Set<BlockPos> freeEndpoints=new HashSet<>();
         controllers.add(controller.immutable());
-        for(Direction d:Direction.values()){
+        int parts=level.getBlockState(controller).getBlock() instanceof OowooConduitBlock&&level.getBlockState(controller).getValue(OowooConduitBlock.TANK)?12:1;
+        for(int i=0;i<parts;i++)for(Direction d:Direction.values()){
             if(!port(d))continue;
-            BlockPos next=controller.relative(d);
+            BlockPos next=controller.offset(OowooConduitBlock.offset(i)).relative(d);
             if(loaded(level,next)&&freeEndpoint(level,next)){workstations.add(next.immutable());freeEndpoints.add(next.immutable());}
             if(cable(level,next)&&!distances.containsKey(next)){
                 distances.put(next.immutable(),1);queue.add(next.immutable());
@@ -99,7 +101,12 @@ public final class OowooAquariumNetwork {
                         distances.put(other.immutable(),distance+1);queue.add(other.immutable());
                     }
                 }else if(accepts(level,other,pos)){
-                    if(level.getBlockState(other).is(ModBlocks.OOWOO_CONDUIT.get()))controllers.add(other.immutable());
+                    if(level.getBlockState(other).is(ModBlocks.OOWOO_CONDUIT.get())){
+                        var root=controllerRoot(level,other);if(loaded(level,root)&&controllers.add(root.immutable())){
+                            int count=level.getBlockState(root).getValue(OowooConduitBlock.TANK)?12:1;
+                            for(int i=0;i<count;i++)for(Direction d:Direction.values()){if(!port(d))continue;var q=root.offset(OowooConduitBlock.offset(i)).relative(d);if(cable(level,q)&&!distances.containsKey(q)){distances.put(q.immutable(),distance+1);queue.add(q.immutable());}if(loaded(level,q)&&freeEndpoint(level,q)){workstations.add(q.immutable());freeEndpoints.add(q.immutable());}}
+                        }
+                    }
                     else if(level.getBlockState(other).is(ModBlocks.CORAL_REEF.get()))reefs.add(other.immutable());
                     else if(channelDevice(level,other)){
                         BlockPos endpoint=other.immutable();
@@ -131,8 +138,8 @@ public final class OowooAquariumNetwork {
                 if(!loaded(level,next))continue;
                 if(cable(level,next)){
                     if(seen.add(next.immutable()))queue.add(next.immutable());
-                }else if(level.getBlockEntity(next) instanceof OowooConduitBlockEntity
-                        && accepts(level,next,p))result.add(next.immutable());
+                }else if(controllerRoot(level,next)!=null
+                        && accepts(level,next,p)){var root=controllerRoot(level,next);if(loaded(level,root)&&result.add(root.immutable())){int count=level.getBlockState(root).getValue(OowooConduitBlock.TANK)?12:1;for(int i=0;i<count;i++)for(Direction side:Direction.values()){if(!port(side))continue;var q=root.offset(OowooConduitBlock.offset(i)).relative(side);if(cable(level,q)&&seen.add(q.immutable()))queue.add(q.immutable());}}}
             }
         }
         return seen.size()>MAX_VISITS?Set.of():Set.copyOf(result);
@@ -142,7 +149,7 @@ public final class OowooAquariumNetwork {
         ArrayDeque<BlockPos> queue=new ArrayDeque<>();Set<BlockPos> seen=new HashSet<>(),result=new HashSet<>();
         for(Direction direction:Direction.values()){
             BlockPos next=machine.relative(direction);
-            if(loaded(level,next)&&freeEndpoint(level,machine)&&level.getBlockEntity(next) instanceof OowooConduitBlockEntity&&port(direction.getOpposite()))result.add(next.immutable());
+            if(loaded(level,next)&&freeEndpoint(level,machine)&&controllerRoot(level,next)!=null&&port(direction.getOpposite()))result.add(controllerRoot(level,next).immutable());
             if(accepts(level,machine,next) && cable(level,next) && seen.add(next.immutable()))queue.add(next.immutable());
         }
         while(!queue.isEmpty() && seen.size()<=MAX_VISITS){
@@ -152,8 +159,8 @@ public final class OowooAquariumNetwork {
                 if(!loaded(level,n))continue;
                 if(cable(level,n)){
                     if(seen.add(n.immutable()))queue.add(n.immutable());
-                }else if(level.getBlockEntity(n) instanceof OowooConduitBlockEntity && accepts(level,n,pos)){
-                    result.add(n.immutable());
+                }else if(controllerRoot(level,n)!=null && accepts(level,n,pos)){
+                    result.add(controllerRoot(level,n).immutable());
                 }
             }
         }

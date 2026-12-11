@@ -79,8 +79,12 @@ public final class TrapRuntime {
         }
 
         // BURN TRAP (legacy SNEAK_TRAP registry ID)
-        if (standingOnTop && level.getBlockState(beneath).is(ModTrapBlocks.SNEAK_TRAP.get())) {
-            player.igniteForSeconds(3.0F);
+        for(int dy=1;dy<=3;dy++){
+            BlockPos trap=feet.below(dy);
+            if(level.getBlockState(trap).is(ModTrapBlocks.SNEAK_TRAP.get())){
+                if(com.devaxo.templeoftheaxolotl.underworld.UnderworldHellfire.burst(level,trap.above(),20))level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME,trap.getX()+.5,trap.getY()+1.8,trap.getZ()+.5,3,.3,.4,.3,.02);
+                break;
+            }
         }
 
         // RNGESUS CURSE TRAP

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "temple_of_the_axolotl:pearl"
+  },
+  "result": {
+    "id": "temple_of_the_axolotl:seashell_command_whistle",
+    "count": 1
+  }
+}

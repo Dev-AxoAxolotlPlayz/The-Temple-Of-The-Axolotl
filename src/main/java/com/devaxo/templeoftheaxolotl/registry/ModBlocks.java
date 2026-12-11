@@ -215,7 +215,7 @@ public final class ModBlocks {
                     BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).sound(net.minecraft.world.level.block.SoundType.STONE).strength(4f).noOcclusion()));
     public static final DeferredItem<BlockItem> CELESTIAL_GRINDSTONE_ITEM = ITEMS.register("celestial_grindstone",
             () -> new com.devaxo.templeoftheaxolotl.item.StructureGeoBlockItem(CELESTIAL_GRINDSTONE.get(),new Item.Properties(),"celestial_grindstone"));
-    public static final DeferredBlock<Block> OOWOO_CONDUIT = BLOCKS.register("oowoo_conduit", () -> new com.devaxo.templeoftheaxolotl.reef.OowooConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).strength(3.0F).noOcclusion()));
+    public static final DeferredBlock<Block> OOWOO_CONDUIT = BLOCKS.register("oowoo_conduit", () -> new com.devaxo.templeoftheaxolotl.reef.OowooConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).strength(3.0F).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).lightLevel(st->st.getValue(com.devaxo.templeoftheaxolotl.reef.OowooConduitBlock.ACTIVE)?10:5)));
     public static final DeferredItem<BlockItem> OOWOO_CONDUIT_ITEM = ITEMS.register("oowoo_conduit", () -> new BlockItem(OOWOO_CONDUIT.get(), new Item.Properties()));
     public static final DeferredBlock<Block> REEF_DASHBOARD = BLOCKS.register("reef_dashboard", () ->
             new com.devaxo.templeoftheaxolotl.reef.ReefDashboardBlock(

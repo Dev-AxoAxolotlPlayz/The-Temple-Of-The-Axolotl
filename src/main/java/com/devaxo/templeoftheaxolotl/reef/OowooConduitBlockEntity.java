@@ -15,6 +15,8 @@ import com.devaxo.templeoftheaxolotl.registry.ModBlocks;
 
 /** Physical connection scan; no simulated power, ownership or chunk tickets. */
 public final class OowooConduitBlockEntity extends BlockEntity {
+    private CompoundTag virtualSnapshot=new CompoundTag();
+    public CompoundTag visualSnapshot(){return virtualSnapshot.copy();}
     private UUID assignedNoodle;
     private UUID assignedOwner;
     private UUID activeNoodle;
@@ -80,35 +82,19 @@ public final class OowooConduitBlockEntity extends BlockEntity {
     public UUID assignedOwnerId() { return assignedOwner; }
     public boolean isAssignedTo(UUID noodleId) { return noodleId != null && noodleId.equals(assignedNoodle); }
     public boolean assign(net.minecraft.server.level.ServerPlayer player, UUID noodleId) {
-        if (!(level instanceof ServerLevel server) || player.distanceToSqr(
-                worldPosition.getX()+0.5, worldPosition.getY()+0.5, worldPosition.getZ()+0.5) > 64) return false;
-        if (!com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.dockAtConduit(player, noodleId, server, worldPosition)) return false;
-        // Release an old loaded Noodle's docking instruction before reassigning.
-        if (assignedNoodle != null && !assignedNoodle.equals(noodleId)) {
-            for (ServerLevel dimension : player.server.getAllLevels()) {
-                var previous = dimension.getEntity(assignedNoodle);
-                if (previous instanceof AbyssalAxolotlEntity old)
-                    old.getPersistentData().remove("ReefDockTarget");
-            }
-        }
-        assignedNoodle = noodleId;
-        assignedOwner = player.getUUID();
-        // An assigned Noodle is a seat occupant, not a roaming pathfinding mob.
-        // The Registry already validated ownership, dimension and clear seat space.
-        var seatedEntity = server.getEntity(noodleId);
-        if (seatedEntity instanceof AbyssalAxolotlEntity seated) {
-            seated.setOrderedToSit(true);
-            seated.getNavigation().stop();
-            seated.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-            seated.moveTo(worldPosition.getX()+.5,worldPosition.getY()+1.0,worldPosition.getZ()+.5,
-                    seated.getYRot(),seated.getXRot());
-            seated.noPhysics = true;
-            seated.setReefSeatCollision(true);
-        }
-        activeNoodle = null;
-        activeOwner = null;
-        setChanged();
-        return true;
+        if(!(level instanceof ServerLevel server)||player.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)>64||assignedNoodle!=null)return false;
+        if(!com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.dockableNoodles(player).contains(noodleId))return false;
+        if(!ReefFrequencyRegistry.get(server).register(noodleId,player.getUUID(),com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.dockingName(player,noodleId)))return false;
+        CompoundTag snapshot=com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.dockVirtual(player,noodleId,server,worldPosition);
+        if(snapshot==null)return false;
+        assignedNoodle=noodleId;assignedOwner=player.getUUID();virtualSnapshot=snapshot;activeNoodle=noodleId;activeOwner=assignedOwner;lastGraph=null;syncVisual();
+        com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.sync(player);return true;
+    }
+    private void syncVisual(){setChanged();if(level instanceof ServerLevel s)s.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
+    public void releaseOnBreak(){if(!(level instanceof ServerLevel server))return;var owner=assignedOwner;var id=assignedNoodle;
+        if(id!=null&&owner!=null){VirtualNoodleDocks.get(server).release(id,owner,server,worldPosition);var entity=server.getEntity(id);if(entity instanceof AbyssalAxolotlEntity a){a.getPersistentData().remove("ReefDockTarget");a.setReefSeatCollision(false);a.setOrderedToSit(false);a.noPhysics=false;}}
+        assignedNoodle=null;assignedOwner=null;activeNoodle=null;activeOwner=null;virtualSnapshot=new CompoundTag();lastGraph=null;syncVisual();
+        if(owner!=null&&id!=null){var p=server.getServer().getPlayerList().getPlayer(owner);if(p!=null)com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.releaseVirtual(p,id);}
     }
     /** Unmasked contribution to the shared channel pool (independent of overload). */
     public boolean hasLiveNoodlePower() { return activeNoodle != null && activeOwner != null; }
@@ -116,52 +102,31 @@ public final class OowooConduitBlockEntity extends BlockEntity {
     public boolean isPowered() { return hasLiveNoodlePower() && !overloaded; }
     public UUID activeFrequencyId() { return isPowered() ? activeNoodle : null; }
     public UUID activeOwnerId() { return isPowered() ? activeOwner : null; }
-    public boolean clearAssignment(net.minecraft.server.level.ServerPlayer player) {
-        if (!(level instanceof ServerLevel) || assignedOwner == null || !assignedOwner.equals(player.getUUID())) return false;
-        for (ServerLevel dimension : player.server.getAllLevels()) {
-            var entity = assignedNoodle == null ? null : dimension.getEntity(assignedNoodle);
-            if (entity instanceof AbyssalAxolotlEntity axo) {
-                axo.getPersistentData().remove("ReefDockTarget");
-                axo.setOrderedToSit(false);
-                axo.setReefSeatCollision(false);
+    public boolean clearAssignment(net.minecraft.server.level.ServerPlayer p){if(assignedOwner==null||!assignedOwner.equals(p.getUUID()))return false;releaseOnBreak();return true;}
+    public static void serverTick(Level level,BlockPos pos,BlockState state,OowooConduitBlockEntity conduit){
+        if(!(level instanceof ServerLevel server))return;
+        // Convert old physical seats only with the actual owner and loaded original available. Never spawn a replacement.
+        if(conduit.assignedNoodle!=null&&conduit.virtualSnapshot.isEmpty()){
+            var owner=conduit.assignedOwner==null?null:server.getServer().getPlayerList().getPlayer(conduit.assignedOwner);
+            if(owner!=null&&server.getEntity(conduit.assignedNoodle) instanceof AbyssalAxolotlEntity a&&a.isOwnedBy(owner)){
+                var snap=com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.dockVirtual(owner,conduit.assignedNoodle,server,pos);
+                if(snap!=null){conduit.virtualSnapshot=snap;conduit.syncVisual();com.devaxo.templeoftheaxolotl.entity.AbyssalCompanionRegistry.sync(owner);}
             }
         }
-        assignedNoodle = null; assignedOwner = null; activeNoodle = null; activeOwner = null;
-        setChanged(); return true;
-    }
-
-    public static void serverTick(Level level, BlockPos pos, BlockState state, OowooConduitBlockEntity conduit) {
-        if (!(level instanceof ServerLevel server)) return;
-        // A seated Noodle must actually occupy the top of this specific Conduit.
-        AABB seat = new AABB(pos.getX() + 0.15, pos.getY() + 0.95, pos.getZ() + 0.15,
-                pos.getX() + 0.85, pos.getY() + 2.15, pos.getZ() + 0.85);
-        AbyssalAxolotlEntity seated = null;
-        for (AbyssalAxolotlEntity noodle : server.getEntitiesOfClass(AbyssalAxolotlEntity.class, seat,
-                n -> n.isAlive() && n.isTame() && n.isOrderedToSit() && n.getOwnerUUID() != null
-                        && n.getUUID().equals(conduit.assignedNoodle)
-                        && n.getOwnerUUID().equals(conduit.assignedOwner))) {
-            if (noodle.blockPosition().getX() != pos.getX() || noodle.blockPosition().getZ() != pos.getZ()
-                    || noodle.blockPosition().getY() != pos.getY() + 1) continue;
-            seated = noodle;
-            break;
-        }
-        UUID nextNoodle = null;
-        UUID nextOwner = null;
-        if (seated != null) {
-            UUID owner = seated.getOwnerUUID();
-            ReefFrequencyRegistry registry = ReefFrequencyRegistry.get(server);
-            if (registry.register(seated.getUUID(), owner, seated.getName().getString())) {
-                registry.rename(seated.getUUID(), owner, seated.getName().getString());
-                nextNoodle = seated.getUUID();
-                nextOwner = owner;
-                registry.updateAnchor(seated.getUUID(), server, pos);
-            }
+        if(!state.getValue(OowooConduitBlock.TANK)&&(conduit.assignedNoodle==null||!conduit.virtualSnapshot.isEmpty())&&server.getGameTime()%40==0){if(OowooConduitBlock.expand(server,pos,state))state=server.getBlockState(pos);}
+        UUID nextNoodle=null,nextOwner=null;
+        if(!conduit.virtualSnapshot.isEmpty()&&VirtualNoodleDocks.get(server).matches(conduit.assignedNoodle,conduit.assignedOwner,server,pos)){
+            var registry=ReefFrequencyRegistry.get(server);var id=conduit.assignedNoodle;var owner=conduit.assignedOwner;
+            if(registry.register(id,owner,"Noodle")){nextNoodle=id;nextOwner=owner;registry.updateAnchor(id,server,pos);}
+        }else if(conduit.virtualSnapshot.isEmpty()&&conduit.assignedNoodle!=null&&server.getEntity(conduit.assignedNoodle) instanceof AbyssalAxolotlEntity a&&a.reefIsDocked()){
+            // Legacy occupied stations remain functional until their owner logs in to migrate.
+            if(ReefFrequencyRegistry.get(server).register(a.getUUID(),a.getOwnerUUID(),a.getName().getString())){nextNoodle=a.getUUID();nextOwner=a.getOwnerUUID();ReefFrequencyRegistry.get(server).updateAnchor(nextNoodle,server,pos);}
         }
         boolean powered = nextNoodle != null && nextOwner != null;
         // Vanilla Soul Speed soul particles; server broadcasts to nearby clients only.
         if (powered && server.getGameTime() % 8L == 0L) {
             server.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL,
-                    pos.getX() + 0.5, pos.getY() + 1.02, pos.getZ() + 0.5,
+                    pos.getX() + (state.getValue(OowooConduitBlock.TANK)?1:.5), pos.getY() + 1.02, pos.getZ() + (state.getValue(OowooConduitBlock.TANK)?1:.5),
                     2, 0.36, 0.15, 0.36, 0.025);
         }
         // Update live frequency before re-evaluating endpoint power.
@@ -180,7 +145,7 @@ public final class OowooConduitBlockEntity extends BlockEntity {
                 if(conduit.activeNoodleHasHoming())com.devaxo.templeoftheaxolotl.quest.QuestProgress.signal(owner,147);
             }
         }
-        boolean physicallyDocked = seated != null;
+        boolean physicallyDocked = nextNoodle != null;
         if (state.getValue(OowooConduitBlock.ACTIVE) != powered
                 || state.getValue(OowooConduitBlock.DOCKED) != physicallyDocked) {
             server.setBlock(pos, state.setValue(OowooConduitBlock.ACTIVE,powered)
@@ -208,20 +173,12 @@ public final class OowooConduitBlockEntity extends BlockEntity {
         }
     }
 
-    public boolean activeNoodleHasHoming() {
-        if (!(level instanceof ServerLevel server) || !isPowered()) return false;
-        AABB seat = new AABB(worldPosition.getX(), worldPosition.getY() + .9, worldPosition.getZ(),
-                worldPosition.getX() + 1, worldPosition.getY() + 2.2, worldPosition.getZ() + 1);
-        for (AbyssalAxolotlEntity noodle : server.getEntitiesOfClass(AbyssalAxolotlEntity.class, seat,
-                n -> n.isAlive() && n.isOrderedToSit() && n.getUUID().equals(activeNoodle))) {
-            net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
-            noodle.saveWithoutId(tag);
-            return com.devaxo.templeoftheaxolotl.entity.NoodleInnates.readTraits(tag).contains("homing");
-        }
-        return false;
-    }
+    public boolean activeNoodleHasHoming(){if(!isPowered())return false;if(!virtualSnapshot.isEmpty())return com.devaxo.templeoftheaxolotl.entity.NoodleInnates.readTraits(virtualSnapshot).contains("homing");if(level instanceof ServerLevel s&&s.getEntity(activeNoodle) instanceof AbyssalAxolotlEntity a)return com.devaxo.templeoftheaxolotl.entity.NoodleInnates.readTraits(a.saveWithoutId(new CompoundTag())).contains("homing");return false;}
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var n=new CompoundTag();if(!virtualSnapshot.isEmpty()){var visual=new CompoundTag();visual.putBoolean("Spectral",virtualSnapshot.getBoolean("Spectral"));n.put("VirtualNoodle",visual);}return n;}
+    @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if(!virtualSnapshot.isEmpty())tag.put("VirtualNoodle",virtualSnapshot.copy());
         if (assignedNoodle != null && assignedOwner != null) {
             tag.putUUID("ReefAssignedNoodle", assignedNoodle);
             tag.putUUID("ReefAssignedOwner", assignedOwner);
@@ -229,6 +186,7 @@ public final class OowooConduitBlockEntity extends BlockEntity {
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        virtualSnapshot=tag.getCompound("VirtualNoodle").copy();
         assignedNoodle = tag.hasUUID("ReefAssignedNoodle") ? tag.getUUID("ReefAssignedNoodle") : null;
         assignedOwner = tag.hasUUID("ReefAssignedOwner") ? tag.getUUID("ReefAssignedOwner") : null;
         activeNoodle = null;

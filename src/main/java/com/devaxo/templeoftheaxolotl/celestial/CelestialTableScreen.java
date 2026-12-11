@@ -30,7 +30,7 @@ public final class CelestialTableScreen extends AbstractContainerScreen<Celestia
     @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
         g.blit(COSMIC_BACKGROUND,x,y,0,0,imageWidth,imageHeight,imageWidth,imageHeight);
-        g.drawString(font,"Celestial Table",x+15,y+15,0xffd9f8ff,false);
+        g.drawString(font,"Celestial Table",x+15,y+15,0xFFB7F7FF,false);
         g.drawString(font,"3x3 Crafting",x+27,y+35,0xffbfeefa,false);
         g.drawString(font,"Uncraft  >  Refund",x+148,y+35,0xffbfeefa,false);
         for(int i=0;i<9;i++)slotFrame(g,x+28+(i%3)*18,y+48+(i/3)*18,0xff66bece);
@@ -40,7 +40,7 @@ public final class CelestialTableScreen extends AbstractContainerScreen<Celestia
         g.drawString(font,"→",x+86,y+70,0xffa7ffff,false);
         g.drawString(font,"→",x+177,y+54,0xffa7ffff,false);
         g.drawString(font,"Durability >75%",x+148,y+94,0xff9bc8da,false);
-        g.drawString(font,"Inventory",x+59,y+134,0xffbfeefa,false);
+        g.drawString(font,"Inventory",x+59,y+134,0xFFB7F7FF,false);
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)slotFrame(g,x+59+c*18,y+148+r*18,0xff3e7a91);
         for(int c=0;c<9;c++)slotFrame(g,x+59+c*18,y+206,0xff3e7a91);
     }

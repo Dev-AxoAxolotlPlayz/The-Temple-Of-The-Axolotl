@@ -8,6 +8,15 @@
           "type": "minecraft:item",
           "name": "temple_of_the_axolotl:celestial_armor_display"
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "temple_of_the_axolotl:celestial_armor_display",
+          "properties": {
+            "upper": "false"
+          }
+        }
       ]
     }
   ]

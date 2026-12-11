@@ -10,6 +10,7 @@ public final class PalaceCreative {
      for(var entry:PalaceArchitecture.CREATIVE.entrySet())
        if(!PalaceArchitecture.LEGACY_CHISELED.contains(entry.getKey()))event.accept(entry.getValue().get());
      event.accept(PalaceArmory.ITEM.get());
+        event.accept(PalaceArmory.WALL_ITEM.get());
    }
  }
 }

@@ -12,6 +12,13 @@
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "temple_of_the_axolotl:oowoo_conduit",
+          "properties": {
+            "part": "0"
+          }
         }
       ]
     }

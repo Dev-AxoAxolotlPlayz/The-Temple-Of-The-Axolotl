@@ -1,7 +1,29 @@
 {
   "variants": {
-    "": {
+    "facing=up": {
       "model": "temple_of_the_axolotl:block/celestial_grindstone"
+    },
+    "facing=down": {
+      "model": "temple_of_the_axolotl:block/celestial_grindstone",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "temple_of_the_axolotl:block/celestial_grindstone",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "temple_of_the_axolotl:block/celestial_grindstone",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "temple_of_the_axolotl:block/celestial_grindstone",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "temple_of_the_axolotl:block/celestial_grindstone",
+      "x": 90,
+      "y": 90
     }
   }
 }

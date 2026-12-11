@@ -1,36 +1,130 @@
 {
-  "variants": {
-    "active=false,facing=north": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
-      "y": 0
+  "multipart": [
+    {
+      "when": {
+        "tank": "false",
+        "active": "false"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive"
+      }
     },
-    "active=false,facing=east": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
-      "y": 90
+    {
+      "when": {
+        "tank": "false",
+        "active": "true"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_conduit_active"
+      }
     },
-    "active=false,facing=south": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
-      "y": 180
+    {
+      "when": {
+        "tank": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_0"
+      }
     },
-    "active=false,facing=west": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_inactive",
-      "y": 270
+    {
+      "when": {
+        "tank": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_1"
+      }
     },
-    "active=true,facing=north": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
-      "y": 0
+    {
+      "when": {
+        "tank": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_2"
+      }
     },
-    "active=true,facing=east": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
-      "y": 90
+    {
+      "when": {
+        "tank": "true",
+        "part": "3"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_3"
+      }
     },
-    "active=true,facing=south": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
-      "y": 180
+    {
+      "when": {
+        "tank": "true",
+        "part": "4"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_4"
+      }
     },
-    "active=true,facing=west": {
-      "model": "temple_of_the_axolotl:block/oowoo_conduit_active",
-      "y": 270
+    {
+      "when": {
+        "tank": "true",
+        "part": "5"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_5"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "6"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_6"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "7"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_7"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "8"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_8"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "9"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_9"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "10"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_10"
+      }
+    },
+    {
+      "when": {
+        "tank": "true",
+        "part": "11"
+      },
+      "apply": {
+        "model": "temple_of_the_axolotl:block/oowoo_tank_11"
+      }
     }
-  }
+  ]
 }

@@ -278,15 +278,15 @@ public final class AbyssWorldDecorations {
         int floor=top(x,z),height=5+(int)(h(x,z,141)*6);
         // Full cyan stained glass has connected, aquatic-looking uninterrupted stems.
         for(int y=floor+1;y<floor+height;y++)
-            setWater(chunk,cp,x,y,z,Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+            setWater(chunk,cp,x,y,z,Blocks.CYAN_CONCRETE.defaultBlockState());
         setWater(chunk,cp,x,floor+height,z,Blocks.SEA_LANTERN.defaultBlockState());
         for(int dir=0;dir<4;dir++) {
             if(h(x+dir,z-dir,142)<.24)continue;
             int dx=(dir==0?1:dir==1?-1:0),dz=(dir==2?1:dir==3?-1:0);
             int yy=floor+2+(int)(h(x+dir,z,143)*(height-3));
             // A connecting horizontal branch plus a rising glass twig.
-            for(int n=1;n<=3;n++)setWater(chunk,cp,x+dx*n,yy,z+dz*n,Blocks.CYAN_STAINED_GLASS.defaultBlockState());
-            setWater(chunk,cp,x+dx*3,yy+1,z+dz*3,Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+            for(int n=1;n<=3;n++)setWater(chunk,cp,x+dx*n,yy,z+dz*n,Blocks.CYAN_CONCRETE.defaultBlockState());
+            setWater(chunk,cp,x+dx*3,yy+1,z+dz*3,Blocks.CYAN_CONCRETE.defaultBlockState());
             setWater(chunk,cp,x+dx*3,yy+2,z+dz*3,Blocks.SEA_LANTERN.defaultBlockState());
         }
     }
@@ -308,9 +308,9 @@ public final class AbyssWorldDecorations {
         for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++) {
             int d=dx*dx+dz*dz;
             if(d>10)continue;
-            BlockState st=(d<3?Blocks.PINK_WOOL:d<7?Blocks.PINK_CONCRETE:Blocks.PINK_STAINED_GLASS).defaultBlockState();
+            BlockState st=(d<3?Blocks.PINK_WOOL:d<7?Blocks.PINK_CONCRETE:Blocks.MAGENTA_TERRACOTTA).defaultBlockState();
             setWater(chunk,cp,x+dx,cy,z+dz,st);
-            if(d<=7)setWater(chunk,cp,x+dx,cy+1,z+dz,Blocks.PINK_STAINED_GLASS.defaultBlockState());
+            if(d<=7)setWater(chunk,cp,x+dx,cy+1,z+dz,Blocks.MAGENTA_TERRACOTTA.defaultBlockState());
         }
         int count=5+(int)(h(x,z,167)*5);
         for(int n=0;n<count;n++){
@@ -322,7 +322,7 @@ public final class AbyssWorldDecorations {
             for(int d=1;d<=len;d++){
                 int drift=d>2?(int)Math.round(Math.sin(d*.67+angle)*Math.min(2,(d-2)*.22)):0;
                 setWater(chunk,cp,bx+drift,cy-d,bz,
-                    (n%3==0?Blocks.PINK_CONCRETE:Blocks.PINK_STAINED_GLASS).defaultBlockState());
+                    (n%3==0?Blocks.PINK_CONCRETE:Blocks.MAGENTA_TERRACOTTA).defaultBlockState());
                 if(n%4==0 && d>3 && d%3==0)
                     setWater(chunk,cp,bx+drift,cy-d,bz+1,Blocks.PINK_WOOL.defaultBlockState());
             }
@@ -423,7 +423,7 @@ public final class AbyssWorldDecorations {
         for(int dx=-radius;dx<=radius;dx++)for(int dy=-radius;dy<=radius;dy++)for(int dz=-radius;dz<=radius;dz++) {
             double d=dx*dx+dy*dy+dz*dz;
             if(d<(radius-.9)*(radius-.9) || d>radius*radius+.8)continue;
-            setWater(chunk,cp,x+dx,y+dy,z+dz,Blocks.GLASS.defaultBlockState());
+            setWater(chunk,cp,x+dx,y+dy,z+dz,Blocks.GLOWSTONE.defaultBlockState());
         }
     }
     private static void wrecks(ServerLevel level,LevelChunk chunk,ChunkPos cp) {

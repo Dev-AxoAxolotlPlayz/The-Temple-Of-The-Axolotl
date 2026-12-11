@@ -452,7 +452,7 @@ public class TameableWrathEntity extends TamableAnimal implements GeoEntity {
         }
         // Aquatic pitch follows actual swimming velocity, independently of aerial flight.
         // The mounted Above All retains its rider-controlled pitch instead.
-        if (this.isInWater() && true) {
+        if (ThermoclineSwimming.inWaterOrElysium(this) && true) {
             Vec3 swim = this.getDeltaMovement();
             double horizontal = Math.sqrt(swim.x * swim.x + swim.z * swim.z);
             if (horizontal + Math.abs(swim.y) > 0.025D) {

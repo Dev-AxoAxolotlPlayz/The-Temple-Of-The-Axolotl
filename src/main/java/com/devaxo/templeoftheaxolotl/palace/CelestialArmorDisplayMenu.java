@@ -18,10 +18,12 @@ public final class CelestialArmorDisplayMenu extends AbstractContainerMenu {
  private final ContainerLevelAccess access;
  private final BlockPos pos;
  private final Container items;
+ public int rotation;
  public CelestialArmorDisplayMenu(int id,Inventory player,BlockPos pos){this(id,player,ContainerLevelAccess.create(player.player.level(),pos),pos);}
  public CelestialArmorDisplayMenu(int id,Inventory player,ContainerLevelAccess access,BlockPos pos){
    super(PalaceArmory.MENU.get(),id);this.access=access;this.pos=pos;
    this.items=player.player.level().getBlockEntity(pos) instanceof CelestialArmorDisplayEntity be ? be.inventory():new SimpleContainer(4);
+   addDataSlot(new net.minecraft.world.inventory.DataSlot(){public int get(){return player.player.level().getBlockEntity(pos) instanceof CelestialArmorDisplayEntity be?be.rotation():rotation;}public void set(int v){rotation=v;}});
    for(int i=0;i<4;i++){
      final int idx=i;
      addSlot(new Slot(items,i,52+i*25,35){
@@ -29,13 +31,18 @@ public final class CelestialArmorDisplayMenu extends AbstractContainerMenu {
        @Override public int getMaxStackSize(){return 1;}
      });
    }
-   for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(player,9+row*9+col,8+col*18,84+row*18));
-   for(int col=0;col<9;col++)addSlot(new Slot(player,col,8+col*18,142));
+   for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(player,9+row*9+col,8+col*18,112+row*18));
+   for(int col=0;col<9;col++)addSlot(new Slot(player,col,8+col*18,170));
  }
  @Override public boolean stillValid(Player p){return stillValid(access,p,PalaceArmory.BLOCK.get());}
  @Override public boolean clickMenuButton(Player player,int id){
-   if(id!=0||player.level().isClientSide||!stillValid(player))return false;
+   if(player.level().isClientSide||!stillValid(player))return false;
    if(!(player.level().getBlockEntity(pos) instanceof CelestialArmorDisplayEntity be))return false;
+   if(id>=100&&id<=280){be.setRotation(id-190);return true;}
+   var state=be.getBlockState();
+   if(id==1)return CelestialArmorDisplayBlock.setMode(player.level(),pos,!state.getValue(CelestialArmorDisplayBlock.FULL),state.getValue(CelestialArmorDisplayBlock.GLASS));
+   if(id==2)return CelestialArmorDisplayBlock.setMode(player.level(),pos,state.getValue(CelestialArmorDisplayBlock.FULL),!state.getValue(CelestialArmorDisplayBlock.GLASS));
+   if(id!=0)return false;
    // Validate all item types before changing either inventory.
    for(int i=0;i<4;i++){
      ItemStack fromPlayer=player.getItemBySlot(EQUIP[i]);

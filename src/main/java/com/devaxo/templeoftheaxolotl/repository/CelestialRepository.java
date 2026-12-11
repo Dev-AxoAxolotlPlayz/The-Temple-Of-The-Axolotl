@@ -28,6 +28,7 @@ public final class CelestialRepository {
     private static final String SECOND_KEY = "tota_celestial_repository_page_two_prototype";
     private static final String THIRD_KEY = "tota_celestial_repository_page_three";
     private static final String FOURTH_KEY = "tota_celestial_repository_page_four";
+    private static final String UPGRADE_KEY = "tota_repository_upgrade_page_h10";
     private CelestialRepository() {}
     private static final String REVISION_KEY = "tota_repository_revision";
     public static long revision(ServerPlayer player) { return player.getPersistentData().getLong(REVISION_KEY); }
@@ -46,22 +47,26 @@ public final class CelestialRepository {
         if (module.is(com.devaxo.templeoftheaxolotl.item.ModItems.CELESTIAL_REPOSITORY.get())) return 1;
         return 0;
     }
-    public static int pages(ServerPlayer player) { return tier(player) >= 5 ? 4 : tier(player) >= 2 ? 3 : tier(player) >= 1 ? 2 : 1; }
+    public static int basePages(ServerPlayer player) { return tier(player) >= 5 ? 4 : tier(player) >= 2 ? 3 : tier(player) >= 1 ? 2 : 1; }
+    public static int upgrade(ServerPlayer p){return RepositoryUpgrade.level(com.devaxo.templeoftheaxolotl.compass.TempleHudModules.getSlot(p,3));}
+    private static int overflowCapacity(ServerPlayer p){return Math.max(upgrade(p)*9, readGroups(p,basePages(p)).size());}
+    public static int pages(ServerPlayer player) { return basePages(player)+(upgrade(player)>0||readGroups(player,basePages(player)).size()>0?1:0); }
+    public static int pageCapacity(ServerPlayer p,int page){return page<basePages(p)?TYPES:upgrade(p)*9; }
     public static int multiplier(ServerPlayer player) { return tier(player) >= 5 ? 128 : tier(player) >= 3 ? 64 : 32; }
-    private static String key(int page) { return page == 0 ? KEY : page == 1 ? SECOND_KEY : page == 2 ? THIRD_KEY : FOURTH_KEY; }
+    private static String key(ServerPlayer p,int page) { return page>=basePages(p)?UPGRADE_KEY:page == 0 ? KEY : page == 1 ? SECOND_KEY : page == 2 ? THIRD_KEY : FOURTH_KEY; }
     private static final String GROUP_SUFFIX = "_grouped_v2";
-    private static String groupedKey(int page) { return key(page) + GROUP_SUFFIX; }
+    private static String groupedKey(ServerPlayer p,int page) { return key(p,page) + GROUP_SUFFIX; }
 
     /** Reads all exact variants, including those nested inside shared unstackable slots. */
     public static java.util.List<Entry> readPage(ServerPlayer player, int page) {
         java.util.ArrayList<Entry> result = new java.util.ArrayList<>();
-        if (player.getPersistentData().contains(groupedKey(page), Tag.TAG_LIST)) {
+        if (player.getPersistentData().contains(groupedKey(player,page), Tag.TAG_LIST)) {
             for (RepositoryItemGroups.Group group : readGroups(player, page))
                 for (RepositoryItemGroups.Variant v : group.variants())
                     result.add(new Entry(v.sample().copy(), v.quantity()));
             return result;
         }
-        ListTag list = player.getPersistentData().getList(key(page), Tag.TAG_COMPOUND);
+        ListTag list = player.getPersistentData().getList(key(player,page), Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompound(i);
             ItemStack sample = ItemStack.parseOptional(player.registryAccess(), tag.getCompound("item"));
@@ -74,13 +79,13 @@ public final class CelestialRepository {
     }
     /** Physical groups, not variant entries. Legacy pages are grouped on read, without destructive migration. */
     public static java.util.List<RepositoryItemGroups.Group> readGroups(ServerPlayer player, int page) {
-        if (!player.getPersistentData().contains(groupedKey(page), Tag.TAG_LIST)) {
+        if (!player.getPersistentData().contains(groupedKey(player,page), Tag.TAG_LIST)) {
             java.util.List<RepositoryItemGroups.Variant> legacy = new java.util.ArrayList<>();
             for (Entry entry : readPage(player, page))
                 legacy.add(new RepositoryItemGroups.Variant(entry.sample(), entry.quantity()));
             return RepositoryItemGroups.pack(legacy, multiplier(player));
         }
-        ListTag list = player.getPersistentData().getList(groupedKey(page), Tag.TAG_COMPOUND);
+        ListTag list = player.getPersistentData().getList(groupedKey(player,page), Tag.TAG_COMPOUND);
         java.util.List<RepositoryItemGroups.Group> groups = new java.util.ArrayList<>();
         for (int i = 0; i < list.size(); i++) {
             ListTag variants = list.getCompound(i).getList("variants", Tag.TAG_COMPOUND);
@@ -118,7 +123,7 @@ public final class CelestialRepository {
             }
             if (!variants.isEmpty()) { record.put("variants", variants); list.add(record); }
         }
-        player.getPersistentData().put(groupedKey(page), list);
+        player.getPersistentData().put(groupedKey(player,page), list);
         changed(player);
     }
     private static void writePage(ServerPlayer player, int page, java.util.List<Entry> entries) {
@@ -139,9 +144,10 @@ public final class CelestialRepository {
         int start = tier(player) >= 4 ? 0 : page;
         int end = tier(player) >= 4 ? pages(player) : page + 1;
         for (int p = start; p < end && remaining > 0; p++) {
+            int beforePage=remaining;
             java.util.List<RepositoryItemGroups.Group> groups = new java.util.ArrayList<>(readGroups(player, p));
             // Legacy overfull pages are not truncated or rewritten until they can be safely represented.
-            if (groups.size() > TYPES) continue;
+            if (groups.size() > pageCapacity(player,p)) continue;
             for (int i = 0; i < groups.size() && remaining > 0; i++) {
                 var group = groups.get(i);
                 if (!RepositoryItemGroups.sameGroup(group.variants().get(0).sample(), offered)) continue;
@@ -164,14 +170,14 @@ public final class CelestialRepository {
                 remaining -= amount;
             }
             int capacity = RepositoryItemGroups.groupCapacity(offered, multiplier(player));
-            while (remaining > 0 && groups.size() < TYPES) {
+            while (remaining > 0 && groups.size() < pageCapacity(player,p)) {
                 int amount = Math.min(remaining, capacity);
                 ItemStack sample = offered.copyWithCount(1);
                 groups.add(new RepositoryItemGroups.Group(RepositoryItemGroups.key(sample),
                         java.util.List.of(new RepositoryItemGroups.Variant(sample, amount)), amount, capacity));
                 remaining -= amount;
             }
-            writeGroups(player, p, groups);
+            if(remaining!=beforePage)writeGroups(player, p, groups);
         }
         return offered.getCount() - remaining;
     }
@@ -208,14 +214,16 @@ public final class CelestialRepository {
             var groups = readGroups(player, page);
             sizes[page] = groups.size();
             if (gap && !groups.isEmpty()) changedLayout = true;
-            if (groups.size() < TYPES) gap = true;
+            if (groups.size() < pageCapacity(player,page)) gap = true;
             all.addAll(groups);
         }
         if (!changedLayout) return;
+        int capacity=0; for(int page=0;page<pages;page++)capacity+=pageCapacity(player,page);
+        if(all.size()>capacity)return;
         // Move whole groups only. Never repack exact component variants or overflow pages.
         int cursor = 0;
         for (int page = 0; page < pages; page++) {
-            int end = Math.min(cursor + TYPES, all.size());
+            int end = Math.min(cursor + pageCapacity(player,page), all.size());
             writeGroups(player, page, new java.util.ArrayList<>(all.subList(cursor, end)));
             cursor = end;
         }
@@ -257,20 +265,16 @@ public final class CelestialRepository {
     @SubscribeEvent
     public static void clonePlayer(PlayerEvent.Clone event) {
         CompoundTag original = event.getOriginal().getPersistentData();
-        for (int page = 0; page < 4; page++) {
-            String groupKey = groupedKey(page);
+        CompoundTag target = event.getEntity().getPersistentData();
+        // Copy physical storage keys, independent of the equipped module or active page count.
+        // Otherwise a respawn with a different module could hide a legacy page or omit U1-U8 storage.
+        for (String storageKey : new String[]{KEY, SECOND_KEY, THIRD_KEY, FOURTH_KEY, UPGRADE_KEY}) {
+            if (original.contains(storageKey, Tag.TAG_LIST))
+                target.put(storageKey, original.get(storageKey).copy());
+            String groupKey = storageKey + GROUP_SUFFIX;
             if (original.contains(groupKey, Tag.TAG_LIST))
-                event.getEntity().getPersistentData().put(groupKey, original.get(groupKey).copy());
+                target.put(groupKey, original.get(groupKey).copy());
         }
-
-        if (original.contains(FOURTH_KEY, Tag.TAG_LIST))
-            event.getEntity().getPersistentData().put(FOURTH_KEY, original.get(FOURTH_KEY).copy());
-        if (original.contains(THIRD_KEY, Tag.TAG_LIST))
-            event.getEntity().getPersistentData().put(THIRD_KEY, original.get(THIRD_KEY).copy());
-        if (original.contains(SECOND_KEY, Tag.TAG_LIST))
-            event.getEntity().getPersistentData().put(SECOND_KEY, original.get(SECOND_KEY).copy());
-        if (original.contains(KEY, Tag.TAG_LIST))
-            event.getEntity().getPersistentData().put(KEY, original.get(KEY).copy());
     }
 
     @SubscribeEvent

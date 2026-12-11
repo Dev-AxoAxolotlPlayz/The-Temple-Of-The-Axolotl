@@ -21,10 +21,19 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
         inventoryLabelY = 93;
     }
     private boolean oxygenPage;
+    private boolean shiftSent;
+    private net.minecraft.client.gui.components.Button foodTransfer;
+    private void syncShift(){boolean held=hasShiftDown();if(held!=shiftSent){shiftSent=held;click(held?26:27);}}
+    @Override protected void containerTick(){super.containerTick();syncShift();if(foodTransfer!=null){foodTransfer.setMessage(Component.literal(menu.pantry()?"Foods → Repo":"Foods → Pantry"));foodTransfer.visible=!oxygenPage;}}
+    @Override public boolean keyPressed(int key,int scan,int modifiers){syncShift();return super.keyPressed(key,scan,modifiers);}
+    @Override public boolean keyReleased(int key,int scan,int modifiers){syncShift();return super.keyReleased(key,scan,modifiers);}
+
     private net.minecraft.client.gui.components.Button oxygenButton;
     private net.minecraft.client.gui.components.Button variantBackButton;
     @Override protected void init() {
         super.init();
+        foodTransfer=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(menu.pantry()?"Foods → Repo":"Foods → Pantry"),b->click(28)).bounds(leftPos+155,topPos+79,101,14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Transfer all food between Pantry and Repository"))).build());
+        syncShift();
         oxygenButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("O2"), b -> setOxygenPage(!oxygenPage)).bounds(leftPos+133,topPos+165,21,15).build());
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> click(7))
             .bounds(leftPos+135,topPos+124,16,20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Deposit Inventory"))).build());
@@ -45,6 +54,7 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return to grouped storage"))).build());
     }
     @Override public boolean mouseClicked(double x,double y,int button){
+        syncShift();
         if (!oxygenPage && button == 2) {
             int sx = (int)x - leftPos - 8, sy = (int)y - topPos - 26;
             if (sx >= 0 && sx < 126 && sy >= 0 && sy < 144) {
@@ -115,7 +125,9 @@ public final class CelestialRepositoryScreen extends AbstractContainerScreen<Cel
             case 2 -> "Iron Repository";
             default -> "Celestial Repository";
         };
+        if(!menu.pantry()&&menu.upgradeLevel()>0)name+=" U"+menu.upgradeLevel();
         g.drawString(font, name, 78 - font.width(name) / 2, 9, 0xFFFFFFFF, true);
+        if(!menu.pantry()&&menu.upgradeLevel()>0)g.drawString(font,"+"+(menu.upgradeLevel()*9)+" slots",158,5,0xFFB7F7FF,false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFE9E5FF, true);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float partialTick) {

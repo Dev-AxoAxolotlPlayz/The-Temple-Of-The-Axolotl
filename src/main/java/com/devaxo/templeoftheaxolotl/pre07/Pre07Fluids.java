@@ -56,4 +56,18 @@ public final class Pre07Fluids {
  public static final DeferredItem<Item> AMBROSIA_BOTTLE=ITEMS.register("ambrosia_bottle",()->new com.devaxo.templeoftheaxolotl.underworld.AmbrosiaBottle(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
  private static BaseFlowingFluid.Properties styxProps(){return new BaseFlowingFluid.Properties(STYX_TYPE,STYX,STYX_FLOWING).block(STYX_BLOCK).bucket(STYX_BUCKET).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);}
  private static BaseFlowingFluid.Properties ambrosiaProps(){return new BaseFlowingFluid.Properties(AMBROSIA_TYPE,AMBROSIA,AMBROSIA_FLOWING).block(AMBROSIA_BLOCK).bucket(()->Items.AIR).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);}
+ public static final DeferredHolder<FluidType,FluidType> ELYSIUM_TYPE=TYPES.register("waters_of_elysium_type",()->new FluidType(FluidType.Properties.create()
+  .descriptionId("block.temple_of_the_axolotl.waters_of_elysium").density(1000).viscosity(1000).canSwim(true).canDrown(true)
+  .fallDistanceModifier(0F).canExtinguish(true).canHydrate(true).canConvertToSource(true).supportsBoating(true)
+  .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL,SoundEvents.BUCKET_FILL)
+  .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY,SoundEvents.BUCKET_EMPTY)
+  .sound(net.neoforged.neoforge.common.SoundActions.FLUID_VAPORIZE,SoundEvents.FIRE_EXTINGUISH)) {
+   @Override public boolean canConvertToSource(FluidState state,net.minecraft.world.level.LevelReader reader,net.minecraft.core.BlockPos pos){return reader instanceof net.minecraft.world.level.Level l?l.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_WATER_SOURCE_CONVERSION):super.canConvertToSource(state,reader,pos);}
+   @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(FluidState state,net.minecraft.world.level.BlockGetter level,net.minecraft.core.BlockPos pos,net.minecraft.world.entity.Mob mob,boolean canFluidLog){return canFluidLog?super.getBlockPathType(state,level,pos,mob,true):null;}
+  });
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Source> ELYSIUM=FLUIDS.register("waters_of_elysium",()->new BaseFlowingFluid.Source(elysiumProps()));
+ public static final DeferredHolder<Fluid,BaseFlowingFluid.Flowing> ELYSIUM_FLOWING=FLUIDS.register("flowing_waters_of_elysium",()->new BaseFlowingFluid.Flowing(elysiumProps()));
+ public static final DeferredBlock<LiquidBlock> ELYSIUM_BLOCK=BLOCKS.register("waters_of_elysium",()->new LiquidBlock(ELYSIUM.get(),BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable()));
+ public static final DeferredItem<Item> ELYSIUM_BUCKET=ITEMS.register("waters_of_elysium_bucket",()->new BucketItem(ELYSIUM.get(),new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+ private static BaseFlowingFluid.Properties elysiumProps(){return new BaseFlowingFluid.Properties(ELYSIUM_TYPE,ELYSIUM,ELYSIUM_FLOWING).block(ELYSIUM_BLOCK).bucket(ELYSIUM_BUCKET).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);}
 }

@@ -34,7 +34,7 @@ public final class CelestialGrindstoneScreen extends AbstractContainerScreen<Cel
     @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
         g.blit(COSMIC_BACKGROUND,x,y,0,0,imageWidth,imageHeight,imageWidth,imageHeight);
-        g.drawString(font,"Celestial Grindstone",x+25,y+15,0xffd6fdff,false);
+        g.drawString(font,"Celestial Grindstone",x+25,y+15,0xFFB7F7FF,false);
         for(int[] s:new int[][]{{40,50},{69,50},{133,50}}){
             g.fill(x+s[0]-2,y+s[1]-2,x+s[0]+18,y+s[1]+18,0xff6fe7f4);
             g.fill(x+s[0],y+s[1],x+s[0]+16,y+s[1]+16,0xff12384b);
@@ -47,7 +47,7 @@ public final class CelestialGrindstoneScreen extends AbstractContainerScreen<Cel
             g.fill(xx,yy,xx+16,yy+16,0xff163447);
         }
         g.drawString(font,"Stored XP: "+menu.xpAmount(),x+123,y+117,0xffa3f5ca,false);
-        g.drawString(font,"Inventory",x+40,y+133,0xffc6faff,false);
+        g.drawString(font,"Inventory",x+40,y+133,0xFFB7F7FF,false);
         for(int row=0;row<4;row++)for(int col=0;col<9;col++){
             int xx=x+40+col*18,yy=y+(row==3?205:147+row*18);
             g.fill(xx-1,yy-1,xx+17,yy+17,0xff43849a);

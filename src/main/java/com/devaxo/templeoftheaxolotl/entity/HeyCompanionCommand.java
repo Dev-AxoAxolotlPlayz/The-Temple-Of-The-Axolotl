@@ -20,9 +20,12 @@ public final class HeyCompanionCommand {
     private static final List<String> NOODLE_ACTIONS = List.of("follow", "sit", "stop", "protect", "fetch", "come", "garden", "drill");
     private static final List<String> AXO_ACTIONS = List.of("journal", "build", "share", "come");
 
-    private static List<AbyssalAxolotlEntity> noodles(ServerPlayer p) {
+    public static List<AbyssalAxolotlEntity> nearbyOwnedNoodles(ServerPlayer p) {
         return p.serverLevel().getEntitiesOfClass(AbyssalAxolotlEntity.class,
-                p.getBoundingBox().inflate(32), a -> a.isAlive() && a.isTame() && a.isOwnedBy(p) && a.hasPermanentName());
+                p.getBoundingBox().inflate(32), a -> a.isAlive() && a.isTame() && a.isOwnedBy(p));
+    }
+    private static List<AbyssalAxolotlEntity> noodles(ServerPlayer p) {
+        return nearbyOwnedNoodles(p).stream().filter(AbyssalAxolotlEntity::hasPermanentName).toList();
     }
     private static List<WaifuAxoluthuEntity> axoluthus(ServerPlayer p) {
         return p.serverLevel().getEntitiesOfClass(WaifuAxoluthuEntity.class,

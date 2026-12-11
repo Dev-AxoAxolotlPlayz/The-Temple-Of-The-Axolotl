@@ -640,7 +640,7 @@ public class AxolotlAllfatherEntity extends TamableAnimal
         }
         // Aquatic pitch follows actual swimming velocity, independently of aerial flight.
         // The mounted Allfather retains its rider-controlled pitch instead.
-        if (this.isInWater() && this.getControllingPassenger() == null) {
+        if (ThermoclineSwimming.inWaterOrElysium(this) && this.getControllingPassenger() == null) {
             Vec3 swim = this.getDeltaMovement();
             double horizontal = Math.sqrt(swim.x * swim.x + swim.z * swim.z);
             if (horizontal + Math.abs(swim.y) > 0.025D) {

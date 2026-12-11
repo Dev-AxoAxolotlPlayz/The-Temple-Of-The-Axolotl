@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter"
+    },
+    "facing=up": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter",
+      "x": 180
+    },
+    "facing=south": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter",
+      "x": 90
+    },
+    "facing=north": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter",
+      "x": 270
+    },
+    "facing=east": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west": {
+      "model": "temple_of_the_axolotl:block/anemone_exporter",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

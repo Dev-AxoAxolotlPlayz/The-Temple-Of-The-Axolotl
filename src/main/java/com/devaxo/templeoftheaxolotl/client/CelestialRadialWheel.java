@@ -71,7 +71,7 @@ public final class CelestialRadialWheel extends Screen {
     /** Only actual equipped actions are rendered. Existing action IDs remain unchanged. */
     private static List<Integer> activeActions() {
         List<Integer> result = new ArrayList<>();
-        if((moduleFlags&((1<<10)|(1<<11)|(1<<20)))!=0)result.add(0);result.add(2);if((moduleFlags&(1<<13))!=0)result.add(3);
+        if((moduleFlags&((1<<10)|(1<<11)|(1<<20)|(1<<26)))!=0)result.add(0);result.add(2);if((moduleFlags&(1<<13))!=0)result.add(3);
         for (int i = 4; i <= 7; i++) if ((moduleFlags & (1 << i)) != 0) result.add(i);
         if ((moduleFlags & 512) != 0) result.add(8);
         

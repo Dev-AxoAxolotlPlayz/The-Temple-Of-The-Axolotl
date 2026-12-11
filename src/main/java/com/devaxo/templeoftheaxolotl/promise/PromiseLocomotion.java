@@ -26,7 +26,7 @@ public final class PromiseLocomotion {
         final Map<PromiseAnchorPlanner.Candidate,Integer> slots=new HashMap<>();
         int lastSync=-1000;
         double altitude=Double.NaN;
-        boolean suspended, engaged, lastUp, activationHeld, swimming; boolean hoverGravity, previousGravity;
+        boolean suspended, engaged, lastUp, lastVertical, activationHeld, swimming; boolean hoverGravity, previousGravity;
     }
     @SubscribeEvent public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("tota").then(Commands.literal("promise")
@@ -128,6 +128,7 @@ public final class PromiseLocomotion {
         if(activate){s.engaged=true;s.activationHeld=true;s.altitude=p.getY();}
         if(!up)s.activationHeld=false;
         if(s.activationHeld)down=false;
+        boolean commanded=up!=down;boolean released=s.lastVertical&&!commanded;s.lastVertical=commanded;if(released){s.altitude=p.getY();}
         if(s.engaged&&!activate&&!s.activationHeld&&p.onGround()&&down){s.engaged=false;}
         if(!s.engaged&&!hover&&v.y<-.45&&!p.onGround()){s.engaged=true;}
         if(!s.engaged){s.altitude=Double.NaN;s.anchors.clear();}
@@ -181,6 +182,7 @@ public final class PromiseLocomotion {
                 double verticalCap=.28+.05*PromiseUpgrade.overdrive(p);
                 double y=Math.max(-verticalCap,Math.min(verticalCap,(s.altitude-p.getY())*.32));
                 if(!hover&&!up&&!down&&p.onGround())y=v.y;
+                if(released)y=0;
                 Vec3 horizontal=new Vec3(v.x,0,v.z).add(input.scale(.045));
                 // +1 block/s horizontal mobility per Overdrive stage (20 ticks/s).
                 double speed=((p.isSprinting()?.40:.25)+.05*PromiseUpgrade.overdrive(p))*(PromiseUpgrade.overdrive(p)==4?2:1);

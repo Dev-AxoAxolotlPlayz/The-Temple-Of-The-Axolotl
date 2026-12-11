@@ -85,6 +85,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     public int activeFilter() { return activeFilter; }
     private record Location(int page, int index, CelestialRepository.Entry entry) {}
     private java.util.List<Location> frozenOrdering;
+    private boolean shiftHeld, bulkCrafting;
     private java.util.List<Location> matching(ServerPlayer player) {
         java.util.ArrayList<Location> matches = new java.util.ArrayList<>();
         for (int page = 0; page < CelestialRepository.pages(player); page++) {
@@ -106,6 +107,8 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     }
     private int activePage = 0;
     private int moduleEquipped = 0;
+    private int upgradeLevel;
+    public int upgradeLevel(){return upgradeLevel;}
     public int activePage() { return activePage; }
     public int tier() { return moduleEquipped; }
     public boolean hasSecondPage() { return moduleEquipped != 0; }
@@ -119,6 +122,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     public CelestialRepositoryMenu(int id, Inventory inventory) {
         super(CelestialRepositoryMenuTypes.REPOSITORY.get(), id);
         this.inventory = inventory;
+        addDataSlot(new DataSlot(){public int get(){return upgradeLevel;}public void set(int v){upgradeLevel=v;}});
         addDataSlot(new DataSlot(){public int get(){return pantryMode;}public void set(int n){pantryMode=n;}});
         for (int i = 0; i < CelestialRepository.TYPES; i++) {
             final int index = i;
@@ -236,7 +240,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     }
 
     private void refresh(ServerPlayer player) {
-        moduleEquipped = CelestialRepository.tier(player);
+        moduleEquipped = CelestialRepository.tier(player);upgradeLevel=CelestialRepository.upgrade(player);
         if (moduleEquipped >= 4) CelestialRepository.consolidate(player);
         logisticsEquipped = hasModule(player, 7, com.devaxo.templeoftheaxolotl.item.ModItems.LOGISTICS_MAESTRO.get()) ? 1 : 0;
         logisticsInbound = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.inbound(player) ? 1 : 0;
@@ -249,7 +253,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         updateRepair(player);
         RepositoryItemGroups.Group expanded = expandedMode != 0 ? expandedGroup(player) : null;
         if (expandedMode != 0 && expanded == null) closeExpansion();
-        if(pantry()){var foods=GluttonousPantry.read(player);filteredPageCount=1;for(int i=0;i<CelestialRepository.TYPES;i++){var food=foods[i];visiblePhysicalPage[i]=-1;visiblePhysicalIndex[i]=-1;visibleVariantIndex[i]=0;groupVariants[i]=0;counts[i]=food==null?0:food.count();display.setItem(i,food==null?ItemStack.EMPTY:food.sample().copy());}} else if (expanded != null) {
+        if(pantry()){if(!shiftHeld)GluttonousPantry.compact(player);var foods=GluttonousPantry.read(player);filteredPageCount=1;for(int i=0;i<CelestialRepository.TYPES;i++){var food=foods[i];visiblePhysicalPage[i]=-1;visiblePhysicalIndex[i]=-1;visibleVariantIndex[i]=0;groupVariants[i]=0;counts[i]=food==null?0:food.count();display.setItem(i,food==null?ItemStack.EMPTY:food.sample().copy());}} else if (expanded != null) {
             expandedPageCount = Math.max(1, (expanded.variants().size() + CelestialRepository.TYPES - 1) / CelestialRepository.TYPES);
             expandedVariantPage = Math.min(expandedVariantPage, expandedPageCount - 1);
             for (int i = 0; i < CelestialRepository.TYPES; i++) {
@@ -339,11 +343,12 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     @Override public void slotsChanged(Container container) {
         super.slotsChanged(container);
         if (inventory != null && inventory.player instanceof ServerPlayer player) {
-            if (container == craft) updateCraft(player);
+            if (container == craft && !bulkCrafting) updateCraft(player);
             if (container == repair) updateRepair(player);
         }
     }
     @Override public void broadcastChanges() {
+        if(bulkCrafting)return;
         if (inventory.player instanceof ServerPlayer server
                 && lastRepositoryRevision != CelestialRepository.revision(server)) {
             refresh(server);
@@ -363,6 +368,16 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player player, int id) {
         if (!(player instanceof ServerPlayer server) || server.containerMenu != this) return false;
+        if(id==26){shiftHeld=true;if(frozenOrdering==null&&!pantry())frozenOrdering=matching(server);return true;}
+        if(id==27){shiftHeld=false;frozenOrdering=null;GluttonousPantry.compact(server);refresh(server);return true;}
+        if(id==28){
+            if(pantry()){
+                for(var e:GluttonousPantry.read(server)){if(e==null)continue;int accepted=depositAny(server,e.sample().copyWithCount(e.count()));if(accepted>0)GluttonousPantry.takeMatching(server,e.sample(),accepted);}
+            }else{
+                for(int pg=0;pg<CelestialRepository.pages(server);pg++)for(var e:CelestialRepository.readPage(server,pg))if(GluttonousPantry.edible(server,e.sample())){int accepted=GluttonousPantry.insert(server,-1,e.sample().copyWithCount(e.quantity()));if(accepted>0)CelestialRepository.takeMatching(server,e.sample(),accepted);}
+            }
+            if(!shiftHeld)GluttonousPantry.compact(server);refresh(server);return true;
+        }
         if(id==25){pantryMode=pantry()?0:1;closeExpansion();activePage=0;refresh(server);return true;}
         if(pantry()&&id>=20&&id<=24){pantryMode=0;}
         if(pantry()&&(id==7||id==1||id==8))return false;
@@ -435,6 +450,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         java.util.ArrayList<ItemStack> samples = new java.util.ArrayList<>();
         java.util.ArrayList<Integer> available = new java.util.ArrayList<>();
         for(int page=0;page<CelestialRepository.pages(player);page++)for(var entry:CelestialRepository.readPage(player,page))mergeSupply(samples,available,entry.sample(),entry.quantity());
+        for(var e:GluttonousPantry.read(player))if(e!=null)mergeSupply(samples,available,e.sample(),e.count());
         for(int i=0;i<36;i++){var stack=player.getInventory().getItem(i);if(!stack.isEmpty())mergeSupply(samples,available,stack,stack.getCount());}
         int[] selected = new int[9];
         java.util.Arrays.fill(selected, -1);
@@ -469,6 +485,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
                 if(!stack.isEmpty()&&ItemStack.isSameItemSameComponents(stack,sample)){int n=Math.min(remaining,stack.getCount());stack.shrink(n);remaining-=n;}
             }
             remaining-=CelestialRepository.takeMatching(player,sample,remaining);
+            remaining-=GluttonousPantry.takeMatching(player,sample,remaining);
             extracted.add(sample.copyWithCount(batches-remaining));
             if(remaining>0){for(var returned:extracted){if(returned.isEmpty())continue;player.getInventory().add(returned);for(int page=0;page<CelestialRepository.pages(player)&&!returned.isEmpty();page++)returned.shrink(CelestialRepository.insertPage(player,page,returned));if(!returned.isEmpty())player.drop(returned,false);}refresh(player);return false;}
         }
@@ -479,7 +496,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         return true;
     }
 
-    private static void mergeSupply(java.util.List<ItemStack> samples,java.util.List<Integer> counts,ItemStack stack,int count){for(int i=0;i<samples.size();i++)if(ItemStack.isSameItemSameComponents(samples.get(i),stack)){counts.set(i,counts.get(i)+count);return;}samples.add(stack.copyWithCount(1));counts.add(count);}
+    private static void mergeSupply(java.util.List<ItemStack> samples,java.util.List<Integer> counts,ItemStack stack,int count){for(int i=0;i<samples.size();i++)if(ItemStack.isSameItemSameComponents(samples.get(i),stack)){counts.set(i,(int)Math.min(Integer.MAX_VALUE,(long)counts.get(i)+count));return;}samples.add(stack.copyWithCount(1));counts.add(count);}
     private static boolean reserveIngredients(java.util.List<net.minecraft.world.item.crafting.Ingredient> ingredients,
                                               int index, java.util.List<ItemStack> samples,
                                               java.util.List<Integer> counts, int[] selected,int batches,int[] budget) {
@@ -508,7 +525,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         if (slotId >= 0 && slotId < CelestialRepository.TYPES && lastRepositoryRevision != CelestialRepository.revision(server)) {
             refresh(server); return;
         }
-        if(pantry()&&slotId>=0&&slotId<CelestialRepository.TYPES){if(type==ClickType.PICKUP&&!getCarried().isEmpty()){var carried=getCarried();int moved=GluttonousPantry.insert(server,slotId,button==1?carried.copyWithCount(1):carried);carried.shrink(moved);setCarried(carried.isEmpty()?ItemStack.EMPTY:carried);}else if((type==ClickType.PICKUP&&button==0)||type==ClickType.QUICK_MOVE){var withdrawn=GluttonousPantry.take(server,slotId,type==ClickType.QUICK_MOVE?display.getItem(slotId).getMaxStackSize():1);if(!withdrawn.isEmpty()){server.getInventory().add(withdrawn);if(!withdrawn.isEmpty()){int moved=GluttonousPantry.insert(server,slotId,withdrawn);withdrawn.shrink(moved);if(!withdrawn.isEmpty())com.devaxo.templeoftheaxolotl.loot.NoodleLootDelivery.deliver(server.serverLevel(),server.getUUID(),withdrawn);}}}refresh(server);return;}
+        if(pantry()&&slotId>=0&&slotId<CelestialRepository.TYPES){if(type==ClickType.QUICK_MOVE)shiftHeld=true;if(type==ClickType.PICKUP&&!getCarried().isEmpty()){var carried=getCarried();int moved=GluttonousPantry.insert(server,slotId,button==1?carried.copyWithCount(1):carried);carried.shrink(moved);setCarried(carried.isEmpty()?ItemStack.EMPTY:carried);}else if((type==ClickType.PICKUP&&button==0)||type==ClickType.QUICK_MOVE){var withdrawn=GluttonousPantry.take(server,slotId,type==ClickType.QUICK_MOVE?display.getItem(slotId).getMaxStackSize():1);if(!withdrawn.isEmpty()){server.getInventory().add(withdrawn);if(!withdrawn.isEmpty()){int moved=GluttonousPantry.insert(server,slotId,withdrawn);withdrawn.shrink(moved);if(!withdrawn.isEmpty())com.devaxo.templeoftheaxolotl.loot.NoodleLootDelivery.deliver(server.serverLevel(),server.getUUID(),withdrawn);}}}refresh(server);return;}
         if (slotId >= CelestialRepository.TYPES && slotId < CelestialRepository.TYPES + 12) {
             if (slotId < CelestialRepository.TYPES + 10 && craftEnabled == 0) return;
             if (slotId >= CelestialRepository.TYPES + 10 && repairEnabled == 0) return;
@@ -554,7 +571,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             clickMenuButton(server, 100 + slotId);
             return;
         } else if ((type == ClickType.PICKUP && button == 0) || type == ClickType.QUICK_MOVE) {
-            if(type==ClickType.QUICK_MOVE&&frozenOrdering==null)frozenOrdering=matching(server);
+            if(type==ClickType.QUICK_MOVE&&frozenOrdering==null){shiftHeld=true;frozenOrdering=matching(server);}
             int requested=type==ClickType.QUICK_MOVE?display.getItem(slotId).getMaxStackSize():1;
             ItemStack withdrawn;
             if(showingVariants()||groupVariants[slotId]>1)withdrawn=CelestialRepository.extractGroupVariant(server,visiblePhysicalPage[slotId],visiblePhysicalIndex[slotId],visibleVariantIndex[slotId],requested);
@@ -578,7 +595,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
         }
         if(index!=9)return ItemStack.EMPTY;
         ItemStack first=craftResult.getItem(0).copy();if(first.isEmpty())return ItemStack.EMPTY;
-        for(int n=0;n<4096;n++){
+        bulkCrafting=true;try{for(int n=0;n<256;n++){
             ItemStack result=craftResult.getItem(0).copy();if(result.isEmpty()||!ItemStack.isSameItemSameComponents(first,result))break;
             int room=0;for(int i=0;i<36;i++){var cur=p.getInventory().getItem(i);if(cur.isEmpty())room+=result.getMaxStackSize();else if(ItemStack.isSameItemSameComponents(cur,result))room+=Math.max(0,cur.getMaxStackSize()-cur.getCount());}
             if(room<result.getCount()&&!com.devaxo.templeoftheaxolotl.loot.WorldLoot.canCache(p,result.copyWithCount(result.getCount()-room)))break;
@@ -587,7 +604,7 @@ public final class CelestialRepositoryMenu extends AbstractContainerMenu {
             com.devaxo.templeoftheaxolotl.loot.WorldLoot.transfer(p,taken,1,false);taken.shrink(com.devaxo.templeoftheaxolotl.loot.WorldLoot.insertCache(p,taken));if(!taken.isEmpty())com.devaxo.templeoftheaxolotl.loot.NoodleLootDelivery.deliver(p.serverLevel(),p.getUUID(),taken);
             updateCraft(p);
         }
-        refresh(p);broadcastChanges();return first;
+        }finally{bulkCrafting=false;}refresh(p);broadcastChanges();return first;
     }
     @Override public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) { return false; }
     @Override public boolean stillValid(Player player) { return true; }

@@ -37,6 +37,7 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     private boolean descendingSort = false;
     private static final String[] SORT_NAMES = {"Name", "Mod", "Item Count", "Tag"};
     private String lastSentSearch = "";
+    private boolean massCraftClick;
 
     public ReefDashboardScreen(ReefDashboardMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -174,8 +175,9 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
         syncLayout();
         if (targetButton != null) {
             targetButton.setMessage(Component.literal(menu.shiftCraftToStorage() ? "Shift → Reef.IO" : "Shift → Inventory"));
-            targetButton.setTooltip(tip("Shift-click crafting output to "
-                    + (menu.shiftCraftToStorage() ? "Reef.IO storage" : "player inventory")));
+            targetButton.setTooltip(tip("Shift-click: up to 1 output stack. Ctrl+Shift-click: up to 10 output stacks to "
+                    + (menu.shiftCraftToStorage() ? "Reef.IO storage" : "player inventory")
+                    + ". Wait for the current bulk craft to finish before repeating."));
         }
         if (restockButton != null) {
             restockButton.setMessage(Component.literal(menu.autoRestock() ? "Auto-refill: ON" : "Auto-refill: OFF"));
@@ -459,6 +461,24 @@ public final class ReefDashboardScreen extends AbstractContainerScreen<ReefDashb
     }
     @Override public boolean mouseClicked(double x,double y,int button) {
         if(searchBox!=null&&!searchBox.isMouseOver(x,y)) searchBox.setFocused(false);
+        if (!menu.wireless() && button == 0 && hasShiftDown() && hasControlDown()
+                && menu.getCarried().isEmpty()) {
+            var output = menu.slots.get(ReefDashboardMenu.CRAFT_RESULT);
+            if (x >= leftPos + output.x && x < leftPos + output.x + 16
+                    && y >= topPos + output.y && y < topPos + output.y + 16) {
+                massCraftClick = true;
+                send(ReefDashboardMenu.MASS_CRAFT_BUTTON);
+                return true; // do not also send vanilla QUICK_MOVE
+            }
+        }
         return super.mouseClicked(x,y,button);
+    }
+
+    @Override public boolean mouseReleased(double x, double y, int button) {
+        if (button == 0 && massCraftClick) {
+            massCraftClick = false;
+            return true;
+        }
+        return super.mouseReleased(x, y, button);
     }
 }

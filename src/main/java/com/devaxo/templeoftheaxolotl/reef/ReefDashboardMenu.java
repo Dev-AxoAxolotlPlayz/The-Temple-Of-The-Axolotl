@@ -3,6 +3,7 @@ package com.devaxo.templeoftheaxolotl.reef;
 import com.devaxo.templeoftheaxolotl.repository.RepositoryItemGroups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
@@ -36,7 +37,11 @@ import java.util.Set;
 public final class ReefDashboardMenu extends ChestMenu {
     private static final int ITEMS_PER_PAGE = 45;
     private static final int CRAFT_INPUT_START = 90;
-    private static final int CRAFT_RESULT = 99;
+    static final int CRAFT_RESULT = 99;
+    static final int MASS_CRAFT_BUTTON = 408;
+    private static final int MASS_CRAFT_STACKS = 10;
+    private static final int MASS_CRAFTS_PER_TICK = 32;
+    private static final long MASS_CRAFT_NANOS = 4_000_000L;
     private static final int REMOTE_START = 100;
     private static final int MACHINE_ROWS = 2;
     private static final int MACHINE_SLOT_COUNT = MACHINE_ROWS * 3;
@@ -52,10 +57,11 @@ public final class ReefDashboardMenu extends ChestMenu {
     private final SimpleContainer[] remoteMirrors = {new SimpleContainer(3), new SimpleContainer(3)};
     private boolean updatingRecipe;
     private boolean refillingGrid;
-    // Bound one shift-click crafting burst, especially when Reef.IO has a
-    // very large ingredient pool and auto-refill is enabled.
-    private long lastShiftCraftTick = Long.MIN_VALUE;
-    private int shiftCraftsThisTick;
+    private ResourceLocation currentCraftRecipe;
+    private ResourceLocation massCraftRecipe;
+    private ItemStack massCraftOutput = ItemStack.EMPTY;
+    private long massCraftRemaining; // finished output items, not recipe executions
+    private long lastMassCraftTick = Long.MIN_VALUE;
     private int machineKind = -1; // -1 means the remote workstation panel is collapsed
     private int machinePage = 0;
     // Pin exact block positions while a machine page is selected. If a machine is
@@ -293,6 +299,7 @@ public final class ReefDashboardMenu extends ChestMenu {
     public boolean fillFromNetwork(ServerPlayer owner, net.minecraft.resources.ResourceLocation recipeId) {
         if (wireless)return false;
         if (owner.containerMenu != this || !stillValid(owner)) return false;
+        stopMassCraft();
         if(java.util.stream.IntStream.range(0,9).anyMatch(i->!craftingGrid.getItem(i).isEmpty()))clearCraftingGrid(owner);
         for (int i = 0; i < 9; i++) if (!craftingGrid.getItem(i).isEmpty()) return false;
 
@@ -463,24 +470,26 @@ public final class ReefDashboardMenu extends ChestMenu {
     }
 
     /** Real ingredient, not a ghost: first player inventory, then authorized Reef.IO. */
-    private ItemStack takeOneIngredient(ServerPlayer owner, ItemStack sample) {
+    private ItemStack takeOneIngredient(ServerPlayer owner, ItemStack sample) {return takeIngredient(owner,sample,1);}
+    private ItemStack takeIngredient(ServerPlayer owner, ItemStack sample,int amount) {
         if (sample.isEmpty()) return ItemStack.EMPTY;
         for (int slot = 0; slot < 36; slot++) {
             ItemStack held = owner.getInventory().getItem(slot);
             if (!held.isEmpty() && ItemStack.isSameItemSameComponents(held, sample)) {
-                ItemStack taken = held.split(1);
+                ItemStack taken = held.split(amount);
                 owner.getInventory().setChanged();
                 return taken;
             }
         }
         for (var conduit : authorizedStorage(owner).values()) {
-            ItemStack taken = ReefStorageAccess.withdraw(owner, conduit, sample, 1);
+            ItemStack taken = ReefStorageAccess.withdraw(owner, conduit, sample, amount);
             if (!taken.isEmpty()) return taken;
         }
         return ItemStack.EMPTY;
     }
 
     /** Refill only emptied ingredient cells, leaving vanilla crafting remainders alone. */
+    private boolean bulkCrafting;
     private void refillAfterCraft(ServerPlayer owner, ItemStack[] template) {
         if (refillingGrid || owner.containerMenu != this || !stillValid(owner)) return;
         refillingGrid = true;
@@ -488,7 +497,7 @@ public final class ReefDashboardMenu extends ChestMenu {
         try {
             for (int i = 0; i < 9; i++) {
                 if (!template[i].isEmpty() && craftingGrid.getItem(i).isEmpty()) {
-                    ItemStack next = takeOneIngredient(owner, template[i]);
+                    ItemStack next = takeIngredient(owner, template[i],1);
                     if (!next.isEmpty()) craftingGrid.setItem(i, next);
                 }
             }
@@ -497,7 +506,7 @@ public final class ReefDashboardMenu extends ChestMenu {
             refillingGrid = false;
         }
         recomputeRecipe(owner);
-        refresh(owner);
+        if(!bulkCrafting)refresh(owner);
     }
 
     /** Network first, player inventory second; retain overflow. */
@@ -594,18 +603,20 @@ public final class ReefDashboardMenu extends ChestMenu {
             var found = owner.serverLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, owner.serverLevel());
             ItemStack result = found.map(recipe -> recipe.value().assemble(input, owner.registryAccess()))
                     .orElse(ItemStack.EMPTY);
+            currentCraftRecipe = found.map(recipe -> recipe.id()).orElse(null);
             craftingResult.setRecipeUsed(found.orElse(null));
             craftingResult.setItem(0, result);
-            super.broadcastChanges();
+            if(!bulkCrafting)super.broadcastChanges();
         } finally { updatingRecipe = false; }
     }
 
     @Override public void slotsChanged(net.minecraft.world.Container container) {
-        if (container == craftingGrid && viewer instanceof ServerPlayer owner) recomputeRecipe(owner);
+        if (container == craftingGrid && viewer instanceof ServerPlayer owner){if(!bulkCrafting)recomputeRecipe(owner);}
         else super.slotsChanged(container);
     }
 
     @Override public void removed(Player player) {
+        stopMassCraft();
         super.removed(player);
         if (!player.level().isClientSide) clearContainer(player, craftingGrid);
     }
@@ -783,7 +794,9 @@ public final class ReefDashboardMenu extends ChestMenu {
     }
 
     @Override public void broadcastChanges() {
+        if(bulkCrafting)return;
         if (!refreshing && viewer instanceof ServerPlayer owner && stillValid(owner)) {
+            if (owner.containerMenu == this && !massCraftOutput.isEmpty()) runMassCraftBatch(owner);
             updateWorkshop(owner);
             var storage = ReefFrequencyStorage.get((ServerLevel) owner.level());
             if (storage.revision() != lastRevision || networks(owner).hashCode() != lastNetworkHash) {
@@ -802,6 +815,12 @@ public final class ReefDashboardMenu extends ChestMenu {
             return;
         }
         if (!stillValid(owner)) return;
+        // Any manual slot interaction cancels the queued operation before changing its inputs.
+        stopMassCraft();
+        if (!wireless && slotId == CRAFT_RESULT && type == ClickType.QUICK_MOVE) {
+            craftOneStack(owner);
+            return; // do not enter vanilla's repeated QUICK_MOVE loop
+        }
         if (slotId >= 0 && slotId < 54) {
             if (slotId == 45) { page = Math.max(0, page - 1); refresh(owner); return; }
             if (slotId == 53) { page = Math.min(maxPage(), page + 1); refresh(owner); return; }
@@ -858,7 +877,13 @@ public final class ReefDashboardMenu extends ChestMenu {
     /** Mouse wheel and buttons use the normal server-validated menu-button packet. */
     @Override public boolean clickMenuButton(Player player, int buttonId) {
         if (!(player instanceof ServerPlayer owner) || !stillValid(owner)) return false;
-        if(wireless && ((buttonId>=300&&buttonId<=402)||(buttonId>=404&&buttonId<=407)))return false;
+        if(wireless && ((buttonId>=300&&buttonId<=402)||(buttonId>=404&&buttonId<=MASS_CRAFT_BUTTON)))return false;
+        if (buttonId == MASS_CRAFT_BUTTON) {
+            if (massCraftOutput.isEmpty()) startMassCraft(owner); // one bounded request at a time
+            return true;
+        }
+        if (buttonId == 400 || buttonId == 401 || buttonId == 402 || buttonId == 403
+                || buttonId == 320 || buttonId == 321) stopMassCraft();
         if (buttonId == 0) page = Math.max(0, page - 1);
         else if (buttonId == 1) page = Math.min(maxPage(), page + 1);
         else if (buttonId == 2) { expandedKey = null; page = 0; }
@@ -938,6 +963,112 @@ public final class ReefDashboardMenu extends ChestMenu {
 
     private int maxPage() { return visible.isEmpty() ? 0 : (visible.size() - 1) / ITEMS_PER_PAGE; }
 
+    /** Shift-click is one stack of FINISHED output, not one stack of recipe executions. */
+    private void craftOneStack(ServerPlayer owner) {
+        if (owner.containerMenu != this || !stillValid(owner) || !getCarried().isEmpty()) return;
+        recomputeRecipe(owner);
+        ItemStack sample = craftingResult.getItem(0).copy();
+        if (sample.isEmpty()) return;
+        ResourceLocation recipe = currentCraftRecipe;
+        int remaining = sample.getMaxStackSize();
+        boolean made = false;
+        bulkCrafting = true;
+        try {
+            while (sameCraft(recipe, sample)) {
+                int count = craftingResult.getItem(0).getCount();
+                if (count > remaining || !craftOnce(owner)) break;
+                remaining -= count;
+                made = true;
+            }
+        } finally { bulkCrafting = false; }
+        if (made) finishCraftBatch(owner);
+    }
+
+    private boolean sameCraft(ResourceLocation recipe, ItemStack sample) {
+        ItemStack result = craftingResult.getItem(0);
+        return recipe != null && recipe.equals(currentCraftRecipe) && !result.isEmpty()
+                && result.getCount() == sample.getCount()
+                && ItemStack.isSameItemSameComponents(result, sample);
+    }
+
+    /** Only consume ingredients after a full recipe yield fits the selected destination. */
+    private boolean craftOnce(ServerPlayer owner) {
+        ItemStack result = craftingResult.getItem(0).copy();
+        if (result.isEmpty() || owner.containerMenu != this || !stillValid(owner)) return false;
+        if (shiftCraftToStorage()) {
+            if (!depositCraftOutput(owner, result)) return false;
+        } else {
+            if (playerCapacity(owner, result) < result.getCount()) return false;
+            ItemStack remaining = result.copy();
+            owner.getInventory().add(remaining);
+            if (!remaining.isEmpty()) owner.drop(remaining, false);
+        }
+        Slot source = slots.get(CRAFT_RESULT);
+        // Remove the virtual result through ResultSlot, retaining vanilla crafting hooks.
+        source.remove(result.getCount());
+        source.onTake(owner, result);
+        if (!autoRestock()) recomputeRecipe(owner);
+        return true;
+    }
+
+    private void finishCraftBatch(ServerPlayer owner) {
+        owner.getInventory().setChanged();
+        refresh(owner);
+    }
+
+    private void stopMassCraft() {
+        massCraftOutput = ItemStack.EMPTY;
+        massCraftRecipe = null;
+        massCraftRemaining = 0;
+    }
+
+    private void startMassCraft(ServerPlayer owner) {
+        if (wireless || owner.containerMenu != this || !stillValid(owner) || !getCarried().isEmpty()) return;
+        recomputeRecipe(owner);
+        ItemStack output = craftingResult.getItem(0).copy();
+        if (output.isEmpty() || currentCraftRecipe == null) return;
+        // Ten stacks of finished output per request; indivisible recipe yields
+        // that would cross this limit are not crafted.
+        massCraftRemaining = (long) MASS_CRAFT_STACKS * output.getMaxStackSize();
+        massCraftRecipe = currentCraftRecipe;
+        massCraftOutput = output;
+        runMassCraftBatch(owner);
+    }
+
+    /** Continue across normal menu broadcasts, at most once per server tick. */
+    private void runMassCraftBatch(ServerPlayer owner) {
+        if (massCraftOutput.isEmpty()) return;
+        if (owner.containerMenu != this || !stillValid(owner) || !getCarried().isEmpty()) {
+            stopMassCraft();
+            return;
+        }
+        long tick = owner.serverLevel().getGameTime();
+        if (tick == lastMassCraftTick) return;
+        lastMassCraftTick = tick;
+        recomputeRecipe(owner);
+        boolean made = false;
+        long started = System.nanoTime();
+        bulkCrafting = true;
+        try {
+            for (int i = 0; i < MASS_CRAFTS_PER_TICK; i++) {
+                if (massCraftRemaining < massCraftOutput.getCount()
+                        || !sameCraft(massCraftRecipe, massCraftOutput) || !craftOnce(owner)) {
+                    stopMassCraft();
+                    break;
+                }
+                made = true;
+                massCraftRemaining -= massCraftOutput.getCount();
+                if (massCraftRemaining < massCraftOutput.getCount()
+                        || !sameCraft(massCraftRecipe, massCraftOutput)) {
+                    stopMassCraft();
+                    break;
+                }
+                if (System.nanoTime() - started >= MASS_CRAFT_NANOS) break;
+            }
+        } finally { bulkCrafting = false; }
+        if (made) finishCraftBatch(owner);
+    }
+
     /**
      * Route shift-click by real slot type, never treat a virtual craft result
      * as an item that can be shrunk without consuming ingredients.
@@ -952,33 +1083,9 @@ public final class ReefDashboardMenu extends ChestMenu {
         ItemStack sample = original.copy();
 
         if (index == CRAFT_RESULT) {
-            long tick = owner.serverLevel().getGameTime();
-            if (tick != lastShiftCraftTick) {
-                lastShiftCraftTick = tick;
-                shiftCraftsThisTick = 0;
-            }
-            if (shiftCraftsThisTick >= 64) return ItemStack.EMPTY;
-            if (shiftCraftToStorage()) {
-                if (!depositCraftOutput(owner, sample)) return ItemStack.EMPTY;
-            } else {
-                // Require room for the ENTIRE result before consuming a craft.
-                // Partial placement would otherwise void the unused output.
-                if (playerCapacity(owner, sample) < sample.getCount()) return ItemStack.EMPTY;
-                ItemStack remaining = sample.copy();
-                owner.getInventory().add(remaining);
-                if (!remaining.isEmpty()) {
-                    // Unexpected third-party inventory restriction: preserve
-                    // the remaining output as a drop rather than void items.
-                    owner.drop(remaining, false);
-                }
-            }
-            // Minecraft's real result slot consumes the materials, processes
-            // bucket/remainder items, grants advancements, and invokes restock.
-            source.onTake(owner, sample);
-            shiftCraftsThisTick++;
-            owner.getInventory().setChanged();
-            refresh(owner);
-            return sample;
+            stopMassCraft();
+            craftOneStack(owner);
+            return ItemStack.EMPTY; // never invite a second vanilla quick-move iteration
         }
 
         // Shift-clicking a crafting input returns it to the inventory rather

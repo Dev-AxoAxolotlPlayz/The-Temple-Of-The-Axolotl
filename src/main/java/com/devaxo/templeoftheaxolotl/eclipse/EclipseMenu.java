@@ -91,6 +91,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
         ItemStack left = altar.offerings.getItem(0);
         ItemStack right = altar.offerings.getItem(1);
         if (left.isEmpty() || right.isEmpty()) return ItemStack.EMPTY;
+        if(com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.recipe(left,right))return com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.upgrade(left);
         if(com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.recipe(left,right))return com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.upgrade(left);
         if(left.getCount()==1 && left.is(com.devaxo.templeoftheaxolotl.workstation.Workstations.ENCHANTER_ITEM.get()) && right.is(com.devaxo.templeoftheaxolotl.item.ModItems.CELESTIAL_KEY.get()))return new ItemStack(com.devaxo.templeoftheaxolotl.workstation.Workstations.COSMIC_ENCHANTER_ITEM.get());
         if(com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgradeRecipe(left,right))return com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgrade(left);
@@ -117,6 +118,7 @@ public final class EclipseMenu extends AbstractContainerMenu {
     private int ritualCost() {
         if (inscription) return inscriptionCost();
         if (enchantResult().isEmpty()) return 0;
+        if(com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.recipe(altar.offerings.getItem(0),altar.offerings.getItem(1)))return com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.COST[com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.level(altar.offerings.getItem(0))];
         if(com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.recipe(altar.offerings.getItem(0),altar.offerings.getItem(1)))return com.devaxo.templeoftheaxolotl.promise.PromiseUpgrade.COST[com.devaxo.templeoftheaxolotl.workstation.MachineUpgrade.tier(altar.offerings.getItem(0))];
         if(enchantResult().is(com.devaxo.templeoftheaxolotl.workstation.Workstations.COSMIC_ENCHANTER_ITEM.get()))return 20000;
         if(com.devaxo.templeoftheaxolotl.compass.TempleSeekerItem.upgradeRecipe(altar.offerings.getItem(0),altar.offerings.getItem(1)))return 1000;

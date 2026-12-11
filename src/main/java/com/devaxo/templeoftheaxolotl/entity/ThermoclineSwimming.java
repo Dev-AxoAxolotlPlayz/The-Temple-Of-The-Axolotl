@@ -5,6 +5,7 @@ import com.devaxo.templeoftheaxolotl.pre07.SubthermalThermoclineBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Entity;
 
 /** Shared fluid waypoint rules for licensed large swimmers. */
 public final class ThermoclineSwimming {
@@ -19,8 +20,17 @@ public final class ThermoclineSwimming {
     public static boolean inThermocline(PathfinderMob mob) {
         return licensed(mob) && isThermocline(mob.level().getFluidState(mob.blockPosition()));
     }
+    /** NeoForge tracks custom fluid immersion separately from vanilla water.
+     * Both Elysian source and flowing fluids share this type. Use actual immersion
+     * height, not a feet-block guess (which is inaccurate at shallow surfaces). */
+    public static boolean inElysianWater(Entity entity) {
+        return entity.getFluidTypeHeight(Pre07Fluids.ELYSIUM_TYPE.get()) > 0.0D;
+    }
+    public static boolean inWaterOrElysium(Entity entity) {
+        return entity.isInWater() || inElysianWater(entity);
+    }
     public static boolean inSwimmingFluid(PathfinderMob mob) {
-        return mob.isInWater() || inThermocline(mob) || (mob instanceof AbyssalAxolotlEntity a && a.isSpectral() && (mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX.get())||mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX_FLOWING.get())));
+        return inWaterOrElysium(mob) || inThermocline(mob) || (mob instanceof AbyssalAxolotlEntity a && a.isSpectral() && (mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX.get())||mob.level().getFluidState(mob.blockPosition()).is(Pre07Fluids.STYX_FLOWING.get())));
     }
     public static boolean isNavigable(PathfinderMob mob, BlockPos pos) {
         var fluid = mob.level().getFluidState(pos);

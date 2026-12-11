@@ -22,7 +22,12 @@ import org.jetbrains.annotations.Nullable;
 /** Celestial workstation; 3 working slots, 9 saved filter specimens, stored XP. */
 public final class CelestialGrindstoneBlock extends BaseEntityBlock {
     public static final MapCodec<CelestialGrindstoneBlock> CODEC=simpleCodec(CelestialGrindstoneBlock::new);
-    public CelestialGrindstoneBlock(Properties properties){super(properties);}
+    public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
+    public CelestialGrindstoneBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(FACING,net.minecraft.core.Direction.UP));}
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block,BlockState> b){b.add(FACING);}
+    @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c){return defaultBlockState().setValue(FACING,c.getClickedFace());}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s,net.minecraft.world.level.BlockGetter l,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){var base=s.getValue(FACING).getOpposite();return net.minecraft.world.phys.shapes.Shapes.or(com.devaxo.templeoftheaxolotl.workstation.SixFaceShapes.oriented(base,0,16,0,3),com.devaxo.templeoftheaxolotl.workstation.SixFaceShapes.oriented(base,2.5,13.5,3,16));}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState s,net.minecraft.world.level.BlockGetter l,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){return getShape(s,l,p,c);}
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
     @Override public RenderShape getRenderShape(BlockState state){return RenderShape.ENTITYBLOCK_ANIMATED;}
     @Override public @Nullable BlockEntity newBlockEntity(BlockPos pos,BlockState state){

@@ -108,6 +108,15 @@ public final class BabyNoodleChat {
         handleText(event.getPlayer(), event.getRawText().trim(), null);
     }
 
+    /** Same mode transition used by chat, /hey and the Seashell Command Whistle. */
+    public static void applyMode(AbyssalAxolotlEntity a, int mode) {
+        a.cancelJob();
+        a.setGuarding(false);
+        a.setOrderedToSit(mode==0);
+        if(mode==2)a.setGuarding(true);
+        a.acknowledge();
+    }
+
     /** Shared entry for chat and /hey. A non-null target restricts execution to one owned companion. */
     public static void handleText(ServerPlayer owner, String text, java.util.UUID target) {
         var nearby = owner.serverLevel().getEntitiesOfClass(AbyssalAxolotlEntity.class,
@@ -147,16 +156,16 @@ public final class BabyNoodleChat {
             }
             if (command.isEmpty()) { a.acknowledge(); return; }
             if (command.equalsIgnoreCase("follow me") || command.equalsIgnoreCase("follow")) {
-                a.cancelJob(); a.setGuarding(false); a.setOrderedToSit(false); a.acknowledge(); return;
+                applyMode(a,1); return;
             }
             if (command.equalsIgnoreCase("sit") || command.equalsIgnoreCase("stay")) {
-                a.cancelJob(); a.setGuarding(false); a.setOrderedToSit(true); a.acknowledge(); return;
+                applyMode(a,0); return;
             }
             if (command.equalsIgnoreCase("stop") || command.equalsIgnoreCase("cancel")) {
                 a.cancelJob(); a.setGuarding(false); a.acknowledge(); return;
             }
             if (command.equalsIgnoreCase("protect me") || command.equalsIgnoreCase("please protect me")) {
-                a.cancelJob(); a.setOrderedToSit(false); a.setGuarding(true); a.acknowledge();
+                applyMode(a,2);
                 owner.sendSystemMessage(Component.literal(a.permanentName() + " is guarding you.")); return;
             }
             if (command.toLowerCase(Locale.ROOT).startsWith("fetch ")) {

@@ -1,0 +1,351 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "metal": "temple_of_the_axolotl:block/h10_atlantean_metal",
+    "glow": "temple_of_the_axolotl:block/h10_atlantean_glow",
+    "glass": "temple_of_the_axolotl:block/h10_tank_glass",
+    "kelp": "temple_of_the_axolotl:block/h10_kelp",
+    "pink": "temple_of_the_axolotl:block/anemone_hd_0",
+    "blue": "temple_of_the_axolotl:block/anemone_hd_1",
+    "gold": "temple_of_the_axolotl:block/anemone_hd_2",
+    "particle": "temple_of_the_axolotl:block/h10_atlantean_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        2,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        -0.015,
+        3.02,
+        0.6
+      ],
+      "to": [
+        -0.005,
+        15.98,
+        1.4
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glow",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        0.5,
+        3,
+        2
+      ],
+      "to": [
+        0.7,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        2,
+        3,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        5,
+        3,
+        5
+      ],
+      "to": [
+        6.0,
+        8,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pink"
+        },
+        "south": {
+          "texture": "#pink"
+        },
+        "west": {
+          "texture": "#pink"
+        },
+        "east": {
+          "texture": "#pink"
+        },
+        "up": {
+          "texture": "#pink"
+        },
+        "down": {
+          "texture": "#pink"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        6.0,
+        6.8,
+        5
+      ],
+      "to": [
+        7.4,
+        8,
+        5.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#pink"
+        },
+        "down": {
+          "texture": "#pink"
+        },
+        "north": {
+          "texture": "#pink"
+        },
+        "south": {
+          "texture": "#pink"
+        },
+        "east": {
+          "texture": "#pink"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        8,
+        3,
+        4
+      ],
+      "to": [
+        9.0,
+        6,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        9.0,
+        4.8,
+        4
+      ],
+      "to": [
+        10.4,
+        6,
+        4.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        4,
+        3,
+        8
+      ],
+      "to": [
+        5.0,
+        7,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blue"
+        },
+        "south": {
+          "texture": "#blue"
+        },
+        "west": {
+          "texture": "#blue"
+        },
+        "east": {
+          "texture": "#blue"
+        },
+        "up": {
+          "texture": "#blue"
+        },
+        "down": {
+          "texture": "#blue"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        5.0,
+        5.8,
+        8
+      ],
+      "to": [
+        6.4,
+        7,
+        8.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#blue"
+        },
+        "down": {
+          "texture": "#blue"
+        },
+        "north": {
+          "texture": "#blue"
+        },
+        "south": {
+          "texture": "#blue"
+        },
+        "east": {
+          "texture": "#blue"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0.6,
+        3.02,
+        -0.015
+      ],
+      "to": [
+        1.4,
+        15.98,
+        -0.005
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "shade": false
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

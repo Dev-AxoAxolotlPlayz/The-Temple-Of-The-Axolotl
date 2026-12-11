@@ -14,7 +14,7 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
     private final SimpleContainer modules = new SimpleContainer(18);
     private final SimpleContainer discs = new SimpleContainer(9);
     private final Inventory playerInventory;
-    private final int[] control = new int[18];
+    private final int[] control = new int[19];
     private boolean loadingSlots = false;
     public int tridentMode() { return control[16]; }
     public int playing() { return control[0] - 1; }
@@ -22,6 +22,7 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
     public boolean shuffle() { return control[2] != 0; }
     public int repeat() { return control[3]; }
     public int nextUp() { return control[4] - 1; }
+    public boolean repositoryRefill(){return control[18]!=0;}
     public int magnetMode() { return control[5]; }
     public boolean hasCluckles() { return control[6] != 0; }
     public boolean inbound() { return control[8] != 0; }
@@ -140,6 +141,7 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
         control[3] = CelestialMusicRack.repeat(p);
         control[4] = CelestialMusicRack.nextUp(p) + 1;
         control[5] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(p);
+        control[18]=com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.refill(p)?1:0;
         control[6] = com.devaxo.templeoftheaxolotl.entity.ClucklesRegistry.get(p.serverLevel()).has(p.getUUID()) ? 1 : 0;
         control[7] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.enabled(p) ? 1 : 0;
         control[8] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.inbound(p) ? 1 : 0;
@@ -160,6 +162,7 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
             control[3] = CelestialMusicRack.repeat(server);
             control[4] = CelestialMusicRack.nextUp(server) + 1;
             control[5] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.magnetMode(server);
+            control[18]=com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.refill(server)?1:0;
             control[6] = com.devaxo.templeoftheaxolotl.entity.ClucklesRegistry.get(server.serverLevel()).has(server.getUUID()) ? 1 : 0;
             control[7] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.enabled(server) ? 1 : 0;
             control[8] = com.devaxo.templeoftheaxolotl.entity.ClucklesLogistics.inbound(server) ? 1 : 0;
@@ -179,6 +182,7 @@ public final class CelestialModulesMenu extends AbstractContainerMenu {
         if (!(player instanceof ServerPlayer server)) return false;
         syncDiscRack(server);
         if (id >= 0 && id < 9) CelestialMusicRack.toggle(server, id);
+        else if (id == 27) com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.toggle(server);
         else if (id == 10) CelestialMusicRack.pauseResume(server);
         else if (id == 11) CelestialMusicRack.toggleShuffle(server);
         else if (id == 12) CelestialMusicRack.cycleRepeat(server);

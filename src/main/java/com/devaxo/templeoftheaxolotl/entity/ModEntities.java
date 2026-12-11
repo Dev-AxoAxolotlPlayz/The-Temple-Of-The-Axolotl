@@ -58,7 +58,7 @@ public class ModEntities {
             ENTITY_TYPES.register("abyssal_axolotl", () -> EntityType.Builder.of(AbyssalAxolotlEntity::new, MobCategory.CREATURE)
                     .sized(1.0f, 0.8f).clientTrackingRange(10).build("abyssal_axolotl"));
 
-    public static final DeferredHolder<EntityType<?>,EntityType<AbyssalAxolotlEntity>> SPECTROLOTL=ENTITY_TYPES.register("spectrolotl",()->EntityType.Builder.of(AbyssalAxolotlEntity::new,MobCategory.CREATURE).sized(1.0f,.8f).clientTrackingRange(10).build("spectrolotl"));
+    public static final DeferredHolder<EntityType<?>,EntityType<AbyssalAxolotlEntity>> SPECTROLOTL=ENTITY_TYPES.register("spectrolotl",()->EntityType.Builder.of(AbyssalAxolotlEntity::new,MobCategory.CREATURE).sized(.448f,.36f).clientTrackingRange(10).build("spectrolotl"));
     public static final DeferredHolder<EntityType<?>,EntityType<AxoleviathanEntity>> AXOLEVIATHAN=ENTITY_TYPES.register("axoleviathan",()->EntityType.Builder.of(AxoleviathanEntity::new,MobCategory.MONSTER).sized(3f,3f).clientTrackingRange(20).build("axoleviathan"));
     public static final DeferredHolder<EntityType<?>, EntityType<Shorkolotl100Entity>> SHORKOLOTL_100 =
             ENTITY_TYPES.register("shorkolotl_100", () -> EntityType.Builder

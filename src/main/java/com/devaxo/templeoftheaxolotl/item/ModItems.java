@@ -31,6 +31,7 @@ public final class ModItems {
     public static final DeferredItem<Item> ANGLER_BULB = basic("angler_bulb", 64);
     public static final DeferredItem<Item> ANEMONE_BUNDLE = basic("anemone_bundle", 64);
     public static final DeferredItem<Item> KELP_BUNDLE = basic("kelp_bundle", 64);
+    public static final DeferredItem<Item> SEAWEED_WRAPPED_FILLET = ITEMS.registerSimpleItem("seaweed_wrapped_fillet",new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(.8F).fast().build()));
     public static final DeferredItem<Item> CORAL_BASE = basic("coral_base", 64);
     public static final DeferredItem<Item> TROPICAL_FISH_DRIVE = basic("tropical_fish_drive", 1);
     public static final DeferredItem<Item> JELLYFISH_DRIVE = basic("jellyfish_drive", 1);
@@ -48,6 +49,7 @@ public final class ModItems {
             new com.devaxo.templeoftheaxolotl.entity.AbyssalCharmItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> NOODLE_COMMAND_BOOK = ITEMS.register("book_of_commands", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleCommandBookItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SEASHELL_COMMAND_WHISTLE = ITEMS.register("seashell_command_whistle", () -> new SeashellCommandWhistleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> ABYSSAL_RING = basic("abyssal_ring", 1);
     public static final DeferredItem<Item> ABYSSAL_COMPANION_REGISTRY = ITEMS.register("abyssal_companion_registry", () ->
             new com.devaxo.templeoftheaxolotl.entity.NoodleCommandBookItem(new Item.Properties().stacksTo(1)));
@@ -788,6 +790,7 @@ public final class ModItems {
         output.accept(ANGLER_BULB.get());
         output.accept(ANEMONE_BUNDLE.get());
         output.accept(KELP_BUNDLE.get());
+        output.accept(SEAWEED_WRAPPED_FILLET.get());
         output.accept(CORAL_BASE.get());
         output.accept(TROPICAL_FISH_DRIVE.get());
         output.accept(JELLYFISH_DRIVE.get());
@@ -799,6 +802,7 @@ public final class ModItems {
         output.accept(NOODLE_STARTER.get());
         output.accept(NOODLE_TRAINING_MEDAL.get());
         output.accept(ABYSSAL_CHARM.get());
+        output.accept(SEASHELL_COMMAND_WHISTLE.get());
         output.accept(NOODLE_COMMAND_BOOK.get());
         output.accept(ABYSSAL_RING.get());
         output.accept(ABYSSAL_COMPANION_REGISTRY.get());

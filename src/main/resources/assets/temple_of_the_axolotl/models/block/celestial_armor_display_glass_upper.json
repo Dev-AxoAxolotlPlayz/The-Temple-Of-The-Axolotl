@@ -1,0 +1,117 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "glass": "temple_of_the_axolotl:block/h10_tank_glass",
+    "trim": "temple_of_the_axolotl:block/celestial_glass",
+    "particle": "minecraft:block/quartz_bricks"
+  },
+  "elements": [
+    {
+      "from": [
+        0.4,
+        0,
+        0.4
+      ],
+      "to": [
+        0.6,
+        15,
+        15.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        15.4,
+        0,
+        0.4
+      ],
+      "to": [
+        15.6,
+        15,
+        15.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0.6,
+        0,
+        0.4
+      ],
+      "to": [
+        15.4,
+        15,
+        0.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0.6,
+        0,
+        15.4
+      ],
+      "to": [
+        15.4,
+        15,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    },
+    {
+      "from": [
+        0.4,
+        15,
+        0.4
+      ],
+      "to": [
+        15.6,
+        15.2,
+        15.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      },
+      "shade": true
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

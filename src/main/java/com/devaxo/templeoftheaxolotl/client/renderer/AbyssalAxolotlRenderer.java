@@ -16,7 +16,7 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
         super(context, glow?new AbyssalAxolotlModel():new com.devaxo.templeoftheaxolotl.client.model.SpectrolotlModel());
         if(glow)addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
-    @Override public net.minecraft.client.renderer.RenderType getRenderType(AbyssalAxolotlEntity entity,net.minecraft.resources.ResourceLocation texture,MultiBufferSource buffers,float partialTick){return entity.isSpectral()?net.minecraft.client.renderer.RenderType.entityCutoutNoCull(texture):super.getRenderType(entity,texture,buffers,partialTick);}
+    @Override public net.minecraft.client.renderer.RenderType getRenderType(AbyssalAxolotlEntity entity,net.minecraft.resources.ResourceLocation texture,MultiBufferSource buffers,float partialTick){return entity.isSpectral()?net.minecraft.client.renderer.RenderType.entityTranslucent(texture):super.getRenderType(entity,texture,buffers,partialTick);}
     @Override
     public void preRender(PoseStack poseStack, AbyssalAxolotlEntity animatable, software.bernie.geckolib.cache.object.BakedGeoModel model, MultiBufferSource bufferSource, com.mojang.blaze3d.vertex.VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
         // GeoEntityRenderer applies yaw but not the entity's X rotation to the full model.
@@ -28,7 +28,8 @@ public class AbyssalAxolotlRenderer extends GeoEntityRenderer<AbyssalAxolotlEnti
             poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(pitch));
             poseStack.translate(0.0D, -animatable.getBbHeight() * 0.5D, 0.0D);
         }
-        poseStack.scale(0.45f, 0.45f, 0.45f);
+        float scale=animatable.isSpectral()?.20f:.45f;
+        poseStack.scale(scale,scale,scale);
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
 
     }

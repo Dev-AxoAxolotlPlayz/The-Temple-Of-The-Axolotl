@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp_block"
+    },
+    {
+      "item": "temple_of_the_axolotl:sushi_rice"
+    },
+    {
+      "item": "temple_of_the_axolotl:tropical_fish_fillet"
+    }
+  ],
+  "result": {
+    "id": "temple_of_the_axolotl:seaweed_wrapped_fillet",
+    "count": 1
+  }
+}

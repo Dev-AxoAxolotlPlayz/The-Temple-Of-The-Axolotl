@@ -36,6 +36,11 @@ public final class ReefDashboardBlock extends Block {
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
+    @Override protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s,net.minecraft.world.level.BlockGetter l,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){
+        var base=net.minecraft.world.phys.shapes.Shapes.or(Block.box(1,0,1,15,2,15),Block.box(5,2,5,11,7,11),Block.box(2,7,2,14,9,14));
+        var head=switch(s.getValue(FACING)){case NORTH->Block.box(2,9,9,14,16,15);case SOUTH->Block.box(2,9,1,14,16,7);case EAST->Block.box(1,9,2,7,16,14);default->Block.box(9,9,2,15,16,14);};
+        return net.minecraft.world.phys.shapes.Shapes.or(base,head);
+    }
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
         if (!level.isClientSide) level.scheduleTick(pos, this, 1);

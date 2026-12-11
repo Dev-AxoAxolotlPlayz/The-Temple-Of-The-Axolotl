@@ -31,6 +31,7 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         addIcon("", 14, 168, 71, "Magnet on / off");
         addIcon("⛏", 16, 228, 48, "Mining mode: on / off");
         addIcon("F", 25, 208, 48, "Sustainable Farming: preserve bamboo and sugarcane roots (held Ring)");
+        refillButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> clickControl(27)).bounds(leftPos+168,topPos+48,18,18).build());
         repositoryRouteButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(),
                 b -> clickControl(26)).bounds(leftPos+188,topPos+48,18,18).build());
         tridentButton = addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> clickControl(24)).bounds(leftPos+248,topPos+48,18,18).build());
@@ -40,7 +41,7 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         addIcon("L", 23, 188, 71, "Abyssal Lantern: cyan light on / off");
     }
     private net.minecraft.client.gui.components.Button tridentButton;
-    private net.minecraft.client.gui.components.Button repositoryRouteButton;
+    private net.minecraft.client.gui.components.Button repositoryRouteButton,refillButton;
     protected void addIcon(String glyph, int id, int x, int y, String tooltip) {
         addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(), b -> clickControl(id))
                 .bounds(leftPos + x, topPos + y, 18, 18)
@@ -104,6 +105,7 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         AbyssalLanternVisuals.updateModule(menu.lanternEnabled());
         // Custom pixel-art icons, avoiding missing Unicode glyphs in Minecraft's font.
         if (menu.sustainable()) g.renderOutline(leftPos + 207, topPos + 47, 20, 20, 0xFF68F4CA);
+        if(menu.repositoryRefill())g.renderOutline(leftPos+167,topPos+47,20,20,0xFF68F4CA);
         if(menu.magnetMode()==0)g.renderOutline(leftPos+187,topPos+47,20,20,0xFF68F4CA);
         else if(menu.magnetMode()==1)g.renderOutline(leftPos+187,topPos+47,20,20,0xFF83C6FF);
         if (menu.miningMode()) g.renderOutline(leftPos + 227, topPos + 47, 20, 20, 0xFF68F4CA);
@@ -161,6 +163,7 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
         g.drawString(font, this.playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFFFFFFF, false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float tick) {
+        if(refillButton!=null){refillButton.active=com.devaxo.templeoftheaxolotl.repository.RepositoryUpgrade.level(menu.getSlot(3).getItem())==8;refillButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(refillButton.active?"Auto-Refill: "+(menu.repositoryRefill()?"ON":"OFF"):"Requires Repository U8")));}
         if(repositoryRouteButton!=null){
             net.minecraft.world.item.ItemStack repository=menu.getSlot(3).getItem();
             boolean equipped=com.devaxo.templeoftheaxolotl.compass.TempleHudModules.accepts(3,repository);
@@ -184,6 +187,8 @@ public class CelestialModulesScreen extends AbstractContainerScreen<CelestialMod
             ModuleIcons.glyph(g,leftPos+149,topPos+26,"next");
             ModuleIcons.glyph(g,leftPos+177,topPos+26,"shuffle");
             ModuleIcons.glyph(g,leftPos+197,topPos+26,"repeat");
+            if(refillButton!=null){int x=leftPos+168,y=topPos+48,c=refillButton.active?(menu.repositoryRefill()?0xFF8FF8E1:0xFFC6CFDC):0xFF727783;
+              if(menu.repositoryRefill())g.renderOutline(x,y,18,18,c);g.fill(x+4,y+4,x+13,y+6,c);g.fill(x+11,y+3,x+14,y+8,c);g.fill(x+4,y+12,x+13,y+14,c);g.fill(x+3,y+10,x+6,y+15,c);g.fill(x+4,y+5,x+6,y+9,c);g.fill(x+12,y+9,x+14,y+13,c);}
             // Real equipped module icon (Celestial / Iron / Gold / Diamond / Netherite),
             // never a hard-coded texture that misidentifies the installed tier.
             net.minecraft.world.item.ItemStack repository=menu.getSlot(3).getItem();

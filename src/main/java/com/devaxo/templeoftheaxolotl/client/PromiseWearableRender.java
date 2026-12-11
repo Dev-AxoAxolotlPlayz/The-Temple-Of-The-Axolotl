@@ -34,8 +34,9 @@ public final class PromiseWearableRender {
    double vertical=player.isVisuallySwimming()&&pitch>0&&player.isUnderWater()?.6*Math.sin(Math.toRadians(pitch)):0;
    return new Vec3(distance*Math.sin(angle),vertical,-distance*Math.cos(angle));
  }
+ private static boolean usingCommandWhistle(net.minecraft.world.entity.LivingEntity player){return player!=null&&player.isUsingItem()&&player.getUseItem().getItem() instanceof com.devaxo.templeoftheaxolotl.item.SeashellCommandWhistleItem;}
  @SubscribeEvent public static void hands(net.neoforged.neoforge.client.event.RenderHandEvent e){
-   var mc=Minecraft.getInstance();if(FirstPersonModelMode.enabled()&&mc.player!=null&&mc.options.getCameraType().isFirstPerson()&&PromiseVisualState.get(mc.player.getUUID()).equipped()&&!mc.player.isInvisible())e.setCanceled(true);
+   var mc=Minecraft.getInstance();if(FirstPersonModelMode.enabled()&&mc.player!=null&&mc.options.getCameraType().isFirstPerson()&&PromiseVisualState.get(mc.player.getUUID()).equipped()&&!mc.player.isInvisible()&&!usingCommandWhistle(mc.player))e.setCanceled(true);
  }
  static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("temple_of_the_axolotl",p);}
  static final ResourceLocation TEX=id("textures/entity/axoluthus_promise.png");
@@ -85,7 +86,7 @@ public final class PromiseWearableRender {
  var pose=e.getPoseStack();var offset=mc.player.getPosition(partial).subtract(e.getCamera().getPosition());
  var buffers=mc.renderBuffers().bufferSource();var dispatcher=mc.getEntityRenderDispatcher();int light=dispatcher.getPackedLightCoords(mc.player,partial);
  var renderer=dispatcher.getRenderer(mc.player);
- boolean immersive=FirstPersonModelMode.enabled();
+ boolean immersive=FirstPersonModelMode.enabled()&&!usingCommandWhistle(mc.player);
  bodyOffset=immersive?immersiveOffset(mc.player,partial):Vec3.ZERO;
  pose.pushPose();
  try{

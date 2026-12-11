@@ -34,21 +34,20 @@ public final class DimensionMusicController {
     private static void blendRegions(Minecraft mc,boolean enabled){
         float[] gains=new float[5];
         if(enabled){
-            double x=mc.player.getX(),z=mc.player.getZ(),shift=17*Math.sin(x/38)+7*Math.sin(x/17);
-            double[] borders={240,640,1040,1600};
+            double x=mc.player.getX(),z=mc.player.getZ();
+            int[] borders=com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.BORDERS;
             int r=com.devaxo.templeoftheaxolotl.underworld.UnderworldGeography.region(x,z); gains[r]=1;
             for(int i=0;i<4;i++){
                 // Distance along the local boundary normal (rather than just the biome ID).
-                double slope=0;
-                double signed=(z-borders[i])/Math.sqrt(1+slope*slope);if(Math.abs(signed)>=32)continue;double t=Math.max(0,Math.min(1,(signed+32)/64));
-                java.util.Arrays.fill(gains,0);gains[i]=(float)Math.cos(t*Math.PI/2);gains[i+1]=(float)Math.sin(t*Math.PI/2);break;
+                double start=borders[i]-1,end=borders[i]+2;if(z<start||z>=end)continue;double t=(z-start)/(end-start);
+                java.util.Arrays.fill(gains,0);gains[i]=(float)(1-t);gains[i+1]=(float)t;break;
             }
         }
         for(int i=0;i<5;i++){
             Song song=REGIONS[i];LoopSound stream=borderStreams.get(song);
             if(stream!=null){int age=borderAges.merge(song,1,Integer::sum);if(stream.isStopped()||(age>30&&!mc.getSoundManager().isActive(stream))){mc.getSoundManager().stop(stream);borderStreams.remove(song);borderAges.remove(song);stream=null;}}
-            if(gains[i]>0){if(stream==null){stream=new LoopSound(song.sound(),.72F,SoundSource.AMBIENT);stream.setDynamicGain(gains[i]);borderStreams.put(song,stream);borderAges.put(song,0);mc.getSoundManager().play(stream);}else stream.setDynamicGain(gains[i]);}
-            else if(stream!=null){stream.setDynamicGain(0);if(stream.volumeQuiet()){mc.getSoundManager().stop(stream);borderStreams.remove(song);borderAges.remove(song);}}
+            if(gains[i]>0){if(stream==null){stream=new LoopSound(song.sound(),.72F,SoundSource.AMBIENT);stream.setSpatialGain(gains[i]);borderStreams.put(song,stream);borderAges.put(song,0);mc.getSoundManager().play(stream);}else stream.setSpatialGain(gains[i]);}
+            else if(stream!=null){stream.setSpatialGain(0);mc.getSoundManager().stop(stream);borderStreams.remove(song);borderAges.remove(song);}
         }
     }
     private static void clearBorderStreams(Minecraft mc){for(var stream:borderStreams.values())mc.getSoundManager().stop(stream);borderStreams.clear();borderAges.clear();}
@@ -136,7 +135,10 @@ public final class DimensionMusicController {
         }
         void setDynamicGain(float value) { dynamicGain = Math.max(0F, Math.min(1F, value)); }
 
+        private boolean spatial;
+        void setSpatialGain(float gain){spatial=true;setDynamicGain(gain);volume=maxVolume*dynamicGain;}
         @Override public void tick() {
+            if(spatial){volume=maxVolume*dynamicGain;return;}
             if (requested == 0F) {
                 // Cosine ease, exact endpoint: slow and musical on boss victory,
                 // with no never-quite-zero tail and no premature sound stop.

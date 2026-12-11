@@ -27,11 +27,11 @@ public final class WorldLoot {
  public static void toggleAutoDeposit(ServerPlayer p){p.getPersistentData().putBoolean(AUTO_DEPOSIT,!autoDeposit(p));}
  private static final Map<UUID,Integer> CACHE_CURSOR=new HashMap<>();
  @SubscribeEvent public static void depositTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
-  if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%10!=0||!autoDeposit(p)||p.isSpectator()||com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(p))return;
+  if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%2!=0||!autoDeposit(p)||p.isSpectator()||com.devaxo.templeoftheaxolotl.grave.LimboRecovery.active(p))return;
   var cache=readCache(p);if(cache.empty())return;int start=CACHE_CURSOR.getOrDefault(p.getUUID(),0);boolean changed=false;
-  for(int i=0;i<8;i++){int slot=(start+i)%CountedLoot.TYPES;var entry=cache.get(slot);if(entry==null)continue;
-   if(cache.claimBounded(p,slot,0,4)>0){NoodleProgression.discover(p,entry.sample());changed=true;}}
-  CACHE_CURSOR.put(p.getUUID(),(start+8)%CountedLoot.TYPES);if(changed)saveCache(p,cache);
+  for(int i=0;i<32;i++){int slot=(start+i)%CountedLoot.TYPES;var entry=cache.get(slot);if(entry==null)continue;
+   if(cache.claimBounded(p,slot,0,256)>0){NoodleProgression.discover(p,entry.sample());changed=true;}}
+  CACHE_CURSOR.put(p.getUUID(),(start+32)%CountedLoot.TYPES);if(changed)saveCache(p,cache);
  }
  private static final String CONTENTS="world_loot", OWNER="owner", RETRY="tota_world_loot_retry_v1";
  private record Batch(ServerLevel level,Vec3 pos,boolean physical,CountedLoot loot){}

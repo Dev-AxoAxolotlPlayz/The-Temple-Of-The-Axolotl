@@ -62,7 +62,9 @@ public class TempleOfTheAxolotl {
                                 ModItems.addToCreativeTab(output);
                                 // Handpicked Palace highlights; full building palette lives in Building Blocks.
                                 output.accept(com.devaxo.templeoftheaxolotl.palace.PalaceArmory.ITEM.get());
+        output.accept(com.devaxo.templeoftheaxolotl.palace.PalaceArmory.WALL_ITEM.get());
                                 output.accept(com.devaxo.templeoftheaxolotl.workstation.Workstations.DRIVE_ITEM.get());
+                                output.accept(com.devaxo.templeoftheaxolotl.workstation.Workstations.EXPORTER_ITEM.get());
                                 output.accept(com.devaxo.templeoftheaxolotl.workstation.Workstations.ENCHANTER_ITEM.get());
                                 output.accept(com.devaxo.templeoftheaxolotl.workstation.Workstations.COSMIC_ENCHANTER_ITEM.get());
                                 for (var painting: com.devaxo.templeoftheaxolotl.palace.PalacePaintings.ALL.values()) output.accept(painting.get());
@@ -114,6 +116,7 @@ public class TempleOfTheAxolotl {
                                 output.accept(Pre07Items.CELESTIAL_CACHE.get());
                                 output.accept(Pre07Fluids.DILUTED_BUCKET.get());
                                 output.accept(Pre07Fluids.STYX_BUCKET.get());
+                                output.accept(Pre07Fluids.ELYSIUM_BUCKET.get());
                                 output.accept(Pre07Fluids.AMBROSIA_BOTTLE.get());
                                 for(var entry:com.devaxo.templeoftheaxolotl.underworld.UnderworldBlocks.CREATIVE.values())output.accept(entry.get());
                                 output.accept(Pre07Items.TRIAL_TRAP_SPAWNER.get());
@@ -256,6 +259,8 @@ public class TempleOfTheAxolotl {
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AxoluthuBlueprintClaimPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AbyssalLorePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.RepositoryRecipeFillPayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.RepositoryPickPayload::register);
+        modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.ArmorDisplayRotationPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.network.AccessibilityStatePayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.quest.QuestPayload::register);
         modEventBus.addListener(com.devaxo.templeoftheaxolotl.grave.GraveLocatorPayload::register);

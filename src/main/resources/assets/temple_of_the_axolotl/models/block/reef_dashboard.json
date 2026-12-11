@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "temple_of_the_axolotl:block/cyan_respawn_anchor_top"
-  }
+  "parent": "temple_of_the_axolotl:block/reef_dashboard_active"
 }
